@@ -25,16 +25,20 @@ $desktop = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'VuneStr
 if ((Test-Path $base) -or (Test-Path $fishstrap)) { throw 'VuneStrap or Fishstrap is already here, so this is not a clean machine.' }
 
 function Assert([bool]$Condition, [string]$What) {
-    if (-not $Condition) { throw "FAIL: $What" }
+    if (-not $Condition) {
+        Show-Log
+        Write-Host "FAIL: $What"
+        [Environment]::Exit(1) # after a throw, the thread that plays GitHub would keep this alive
+    }
+
     Write-Host "ok: $What"
 }
 
 function Show-Log {
-    $log = Get-ChildItem "$base\Logs\*.log", "$env:TEMP\VuneStrap\Logs\*.log" -ErrorAction SilentlyContinue |
-        Sort-Object LastWriteTime | Select-Object -Last 1
-
-    if ($log) { Write-Host "--- $($log.FullName)"; Get-Content $log.FullName | Write-Host }
-    else { Write-Host 'no log file found' }
+    # an update has two
+    Get-ChildItem "$base\Logs\*.log", "$env:TEMP\VuneStrap\Logs\*.log" -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime | Select-Object -Last 2 |
+        ForEach-Object { Write-Host "--- $($_.FullName)"; Get-Content $_.FullName | Write-Host }
 }
 
 # -quiet suppresses message boxes, but anything that still opens a dialog would hang forever without the timeout
@@ -45,11 +49,9 @@ function Invoke-App([string]$Path, [string[]]$Arguments, [int]$Seconds = 90) {
 
     if (-not $process.WaitForExit($Seconds * 1000)) {
         $process.Kill($true)
-        Show-Log
-        throw "FAIL: '$Arguments' did not finish in $Seconds seconds"
+        Assert $false "'$Arguments' finished in $Seconds seconds"
     }
 
-    if ($process.ExitCode -ne 0) { Show-Log }
     Assert ($process.ExitCode -eq 0) "'$Arguments' exited with 0 (got $($process.ExitCode))"
 }
 
@@ -57,7 +59,6 @@ function Wait-For([scriptblock]$Condition, [int]$Seconds, [string]$What) {
     $deadline = (Get-Date).AddSeconds($Seconds)
     while (-not ($met = [bool](& $Condition)) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 500 }
 
-    if (-not $met) { Show-Log }
     Assert $met $What
 }
 

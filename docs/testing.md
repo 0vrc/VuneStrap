@@ -33,7 +33,7 @@ Two more variables change what you see:
 | `ImporterTests` | converting settings, copying files, backups, and leaving the source untouched |
 | `ImportPageTests` | importing, resetting and exporting a backup in the settings window and the install wizard |
 | `EmojiFontTests` | refusing a downloaded emoji font that isn't the expected file |
-| `InstallerTests` | which folder and which Roblox links the installer and the uninstaller may touch |
+| `InstallerTests` | which folder and which Roblox links the installer and the uninstaller may touch, and which starts count as a double click |
 
 A binding error or an unhandled exception fails the test that caused it.
 

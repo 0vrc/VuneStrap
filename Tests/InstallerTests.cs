@@ -41,6 +41,29 @@ namespace VuneStrap.Tests
             Assert.True(Installer.IsFreeOrOurs(folder));
         });
 
+        [Fact]
+        public void A_fresh_update_is_no_duplicate_launch() => Ui.Run(() =>
+        {
+            static bool Start()
+            {
+                var logger = new Logger();
+                logger.Initialize();
+                return logger.Initialized;
+            }
+
+            // log names only go down to the second, and all three starts need the same one
+            while (DateTime.UtcNow.Millisecond > 500)
+                Thread.Sleep(20);
+
+            Assert.True(Start());
+            Assert.False(Start()); // a double click
+
+            App.LaunchSettings.UpgradeFlag.Active = true;
+
+            try { Assert.True(Start()); }
+            finally { App.LaunchSettings.UpgradeFlag.Active = false; }
+        });
+
         [Theory]
         [InlineData("\"C:\\Vune\\VuneStrap.exe\" -player \"%1\"", true)]
         [InlineData("\"c:\\vune\\vunestrap.exe\" \"%1\"", true)]

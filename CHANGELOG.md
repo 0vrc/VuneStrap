@@ -9,6 +9,10 @@
 - **Roblox upgrades** under **Deployment**. Switch it off to stay on the Roblox version that you have. A reinstall gives you the same version again, as long as Roblox still offers it. Roblox can stop old versions from joining games, so switch it on again if that happens. Older versions of Fishstrap had this switch too, and the import carries your choice over.
 - **Latest (since 2021)** in the **Mouse cursor** list under **Mods**. It gives you Roblox's newest cursor, whichever Roblox version you have. **Default** still leaves the cursor to Roblox.
 
+### Fixed
+
+- After an update that downloads in less than a second, VuneStrap could quit without starting Roblox. Fishstrap has the same bug.
+
 ## 1.0.0
 
 The first version of VuneStrap. It is based on Fishstrap 3.3.1, and this list shows what is different.

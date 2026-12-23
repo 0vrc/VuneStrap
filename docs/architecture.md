@@ -11,7 +11,7 @@ The first commit is Fishstrap 3.3.1 as published, so `git diff 10a9f8f` shows ev
 ## From start to Roblox
 
 1. `App.OnStartup` reads the uninstall entry in the registry to find the install folder. If there is none, `LaunchHandler.LaunchInstaller` opens the install wizard. With `-quiet` it installs without the wizard, and imports settings from Fishstrap or Bloxstrap unless VuneStrap already has its own.
-2. If VuneStrap is installed, `App.OnStartup` loads the settings files and passes the command line to `LaunchHandler.ProcessLaunchArgs`.
+2. If VuneStrap is installed, `App.OnStartup` opens a log file, loads the settings files and passes the command line to `LaunchHandler.ProcessLaunchArgs`. Log names only go down to the second. If the file already exists, VuneStrap quits, so that a double click doesn't start Roblox twice. A start with `-upgrade`, `-watcher` or `-backgroundupdater` comes from VuneStrap itself, so its log has a name of its own.
 3. `ProcessLaunchArgs` starts the first mode that matches:
 
 | Argument | What runs |
@@ -25,7 +25,7 @@ The first commit is Fishstrap 3.3.1 as published, so `git diff 10a9f8f` shows ev
 | `-bloxshade` | a notice that Bloxshade isn't supported anymore |
 | none | the launch menu |
 
-4. `Bootstrapper.Run` checks for a VuneStrap update (see [Updates](#updates)), asks Roblox which version is current, downloads and extracts missing packages, applies mods and fast flags, and starts Roblox.
+4. `Bootstrapper.Run` checks for a VuneStrap update (see [Updates](#updates)), asks Roblox which version is current, downloads and extracts missing packages, applies mods and fast flags, and starts Roblox. With **Roblox upgrades** off, `GetLatestVersionInfo` takes the installed version instead of asking.
 5. If a feature needs it, the bootstrapper starts a second VuneStrap with `-watcher`. `ActivityWatcher` reads Roblox's log file to learn which game is running. `DiscordRichPresence`, the tray menu and `WindowManipulation` use that information.
 
 ## Updates

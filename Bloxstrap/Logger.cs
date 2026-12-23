@@ -20,7 +20,12 @@
 
             string directory = useTempDir ? Path.Combine(Paths.TempLogs) : Path.Combine(Paths.Base, "Logs");
             string timestamp = DateTime.UtcNow.ToString("yyyyMMdd'T'HHmmss'Z'");
-            string filename = $"{App.ProjectName}_{timestamp}.log";
+
+            // VuneStrap makes these starts itself, maybe within the same second, and the same name would count as a duplicate launch
+            var flags = App.LaunchSettings;
+            string? kind = new[] { flags.UpgradeFlag, flags.WatcherFlag, flags.BackgroundUpdaterFlag }.FirstOrDefault(x => x.Active)?.Identifiers;
+
+            string filename = $"{App.ProjectName}_{timestamp}{(kind is null ? "" : "_" + kind)}.log";
             string location = Path.Combine(directory, filename);
 
             WriteLine(LOG_IDENT, $"Initializing at {location}");
