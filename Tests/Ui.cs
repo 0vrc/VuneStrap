@@ -1,0 +1,150 @@
+using System.Diagnostics;
+using System.IO;
+using System.Reflection;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Threading;
+
+using Bloxstrap;
+using Bloxstrap.Extensions;
+
+[assembly: Xunit.CollectionBehavior(DisableTestParallelization = true)] // App keeps its settings in statics
+
+namespace VuneStrap.Tests
+{
+    /// <summary>
+    /// Hosts the real app resources on one STA thread, pointed at an empty temp folder.
+    /// Nothing here reads or writes the registry or an installed copy.
+    /// </summary>
+    internal static class Ui
+    {
+        public static readonly string Folder = Path.Combine(Path.GetTempPath(), "VuneStrap.Tests", Path.GetRandomFileName());
+
+        /// <summary>Set VUNE_SHOTS to a folder to keep a PNG of everything the tests render.</summary>
+        private static readonly string? _shots = Environment.GetEnvironmentVariable("VUNE_SHOTS");
+
+        private static readonly List<string> _bindingErrors = new();
+
+        // lazy, because the UI thread uses this class and would wait for its own static initialiser
+        private static readonly Lazy<Dispatcher> _dispatcher = new(Start);
+
+        public static void Run(Action test) => _dispatcher.Value.Invoke(test);
+
+        private static Dispatcher Start()
+        {
+            var ready = new TaskCompletionSource<Dispatcher>();
+
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    Directory.CreateDirectory(Folder);
+                    Paths.Initialize(Folder);
+
+                    // pack:// URIs resolve against the entry assembly, which is the test host here, and WPF has no public way to change that
+                    typeof(Application).GetField("_resourceAssembly", BindingFlags.NonPublic | BindingFlags.Static)!.SetValue(null, typeof(App).Assembly);
+                    typeof(BaseUriHelper).GetProperty("ResourceAssembly", BindingFlags.NonPublic | BindingFlags.Static)!.SetValue(null, typeof(App).Assembly);
+
+                    typeof(App).GetProperty(nameof(App.LaunchSettings))!.SetValue(null, new LaunchSettings(Array.Empty<string>()));
+                    new App().InitializeComponent();
+
+                    // the Global Settings page edits Roblox's own file, so give it the built-in template instead of this PC's
+                    using (var template = Application.GetResourceStream(new Uri("pack://application:,,,/Resources/GlobalBasicSettings_Template.xml")).Stream)
+                        App.GlobalSettings.Document = System.Xml.Linq.XDocument.Load(template);
+
+                    App.GlobalSettings.Loaded = true;
+
+                    PresentationTraceSources.Refresh();
+                    PresentationTraceSources.DataBindingSource.Switch.Level = SourceLevels.Error;
+                    PresentationTraceSources.DataBindingSource.Listeners.Add(new BindingListener());
+
+                    ready.SetResult(Dispatcher.CurrentDispatcher);
+                }
+                catch (Exception ex)
+                {
+                    ready.SetException(ex);
+                    return;
+                }
+
+                Dispatcher.Run();
+            }) { IsBackground = true };
+
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+
+            return ready.Task.GetAwaiter().GetResult();
+        }
+
+        /// <summary>Lets bindings, layout and animations run for a moment.</summary>
+        public static void Settle(int milliseconds = 350)
+        {
+            var frame = new DispatcherFrame();
+            var timer = new DispatcherTimer(DispatcherPriority.ApplicationIdle) { Interval = TimeSpan.FromMilliseconds(milliseconds) };
+            timer.Tick += (_, _) => { timer.Stop(); frame.Continue = false; };
+            timer.Start();
+            Dispatcher.PushFrame(frame);
+        }
+
+        /// <summary>Shows a window where nobody sees it.</summary>
+        public static void Show(Window window)
+        {
+            window.WindowStartupLocation = WindowStartupLocation.Manual;
+            window.ShowActivated = false;
+            window.ShowInTaskbar = false;
+            window.Left = -20000;
+            window.Top = 0;
+            window.Show();
+            Settle();
+        }
+
+        /// <summary>Renders a window's content and returns the binding errors since the last capture.</summary>
+        public static List<string> Capture(Window window, string name)
+        {
+            Settle();
+            Save((FrameworkElement)window.Content, name);
+
+            var errors = _bindingErrors.Distinct().ToList();
+            _bindingErrors.Clear();
+            return errors;
+        }
+
+        public static void Save(FrameworkElement element, string name)
+        {
+            var size = new Size(element.ActualWidth, element.ActualHeight);
+            Xunit.Assert.True(size.Width > 0 && size.Height > 0, $"{name} has no size");
+
+            // stands in for the Mica backdrop, which Windows draws and a render target can't see
+            bool dark = App.Settings.Prop.Theme.GetFinal() == Bloxstrap.Enums.Theme.Dark;
+            var backdrop = new SolidColorBrush(dark ? Color.FromRgb(0x20, 0x20, 0x20) : Color.FromRgb(0xF3, 0xF3, 0xF3));
+
+            var visual = new DrawingVisual();
+            using (var context = visual.RenderOpen())
+            {
+                context.DrawRectangle(backdrop, null, new Rect(size));
+                context.DrawRectangle(new VisualBrush(element) { Stretch = Stretch.None, AlignmentX = AlignmentX.Left, AlignmentY = AlignmentY.Top, ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new Rect(size) }, null, new Rect(size));
+            }
+
+            var bitmap = new RenderTargetBitmap((int)Math.Ceiling(size.Width), (int)Math.Ceiling(size.Height), 96, 96, PixelFormats.Pbgra32);
+            bitmap.Render(visual);
+
+            if (_shots is null)
+                return;
+
+            Directory.CreateDirectory(_shots);
+            var encoder = new PngBitmapEncoder();
+            encoder.Frames.Add(BitmapFrame.Create(bitmap));
+            using var stream = File.Create(Path.Combine(_shots, name + ".png"));
+            encoder.Save(stream);
+        }
+
+        private class BindingListener : TraceListener
+        {
+            public override void Write(string? message) { }
+
+            public override void WriteLine(string? message) => _bindingErrors.Add(message ?? "");
+        }
+    }
+}

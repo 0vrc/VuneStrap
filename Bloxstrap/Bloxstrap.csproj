@@ -86,6 +86,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="VuneStrap.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <AssemblyAttribute Include="Bloxstrap.Models.Attributes.BuildMetadataAttribute">
       <_Parameter1>$([System.DateTime]::UtcNow.ToString("s"))Z</_Parameter1>
       <_Parameter2>$(CommitHash)</_Parameter2>
