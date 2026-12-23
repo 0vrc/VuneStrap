@@ -285,11 +285,6 @@ Haga clic para más información</value>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>Ocurrió una excepción mientras VuneStrap se ejecutaba</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>Consulta primero la [Wiki de VuneStrap]({0}) para ver si este problema ya se ha solucionado.
-
-Si no es así, informe de esta excepción a través de un [Problema en GitHub]({1}) junto con una copia del archivo de registro que se creó.</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>Excepción de VuneStrap</value>
   </data>
@@ -411,17 +406,11 @@ Si no es así, informe de esta excepción a través de un [Problema en GitHub]({
   <data name="Menu.About.Description" xml:space="preserve">
     <value>Un iniciador alternativo de Roblox con un montón de características adicionales.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Servidor de Discord</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>Repositorio de Github</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>Ayuda e Información</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>Licencias</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>Licencia BSD 2-Clause</value>
@@ -968,22 +957,11 @@ VuneStrap se instaló en «{1}».</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>Configurar ajustes</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>¿Tiene algún problema?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Consulte la Wiki para obtener ayuda</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>Actualmente no tienes instalado el runtime WebView2. Algunas funciones de Roblox no funcionarán correctamente sin él, como la aplicación de escritorio. ¿Te gustaría descargarlo ahora?</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>VuneStrap no ha podido crear accesos directos para el Escritorio y el menú de Inicio. Intente crearlos más tarde a través de la configuración.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>Visite la [wiki de VuneStrap]({0}) primero para ver si este problema se ha resuelto con un parche.
-Si no, entonces reporte este error a los mantenedores de este fork. NO reporte esto en el GitHub de VuneStrap, ya que esto es una build no oficial.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>Estos son accesos directos generales que abren un menú de inicio con varias opciones. Los accesos directos para funciones específicas pueden crearse posteriormente en los ajustes.</value>

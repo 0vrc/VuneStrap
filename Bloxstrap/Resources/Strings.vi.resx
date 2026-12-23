@@ -285,11 +285,6 @@ Bấm để biết thêm thông tin</value>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>Một trường hợp ngoại lệ đã xảy ra khi đang chạy VuneStrap</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>Hãy xem qua [Bloxstrap Wiki]({0}) trước để xem nếu vấn đề này đã được khắc phục chưa
-
-Nếu chưa, xin hay báo cáo lỗi này qua [GitHub issue]({1}) với bản copy của tệp log vừa được tạo.</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>Lỗi ngoại lệ VuneStrap</value>
   </data>
@@ -411,17 +406,11 @@ Bạn có muốn nâng cấp phiên bản đã cài đặt không?</value>
   <data name="Menu.About.Description" xml:space="preserve">
     <value>Một trình khởi động phụ dành cho Roblox với các tính năng đa dạng.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Máy chủ Discord</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>Trang GitHub</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>Trợ giúp và thông tin</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>Các giấy phép</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>Giấy phép BSD 2-Clause</value>
@@ -970,23 +959,11 @@ VuneStrap đã được cài đặt tại "{1}".</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>Cài đặt cấu hình</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Đang gặp vấn đề?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Xem trang Wiki để tìm trợ giúp</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>Hiện tại bạn chưa cài đặt WebView2 runtime. Một số tính năng của Roblox sẽ không hoạt động bình thường nếu không có nó, chẳng hạn như ứng dụng trên màn hình chính. Bạn có muốn tải nó ngay bây giờ không?</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>VuneStrap không thể tạo phím tắt cho màn hình chính và Start Menu. Hãy thử tạo chúng thông qua cài đặt.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>Tìm xem [Bloxstrap Wiki]({0}) trước để xem nếu vấn đề này đã có phương pháp giải quyết.
-
-Nếu không, thì hãy báo cáo vấn đề này đến người quản lí của bản sao này. ĐỪNG báo cáo vấn đề này đến GitHub của VuneStrap, bởi vì đây là một bản sao không chính thức.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>Đây là các phím tắt chung giúp mở menu khởi chạy với nhiều lựa chọn. Các phím tắt cho các chức năng cụ thể có thể được tạo sau trong phần cài đặt.</value>

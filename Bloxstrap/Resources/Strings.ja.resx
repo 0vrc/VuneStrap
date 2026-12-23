@@ -285,11 +285,6 @@
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>VuneStrapの実行中に例外が発生しました</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>最初に[Bloxstrap Wiki]({0})で解決策がないか確認してください。
-
-解決策が見つからない場合は、作成されたログファイルとともに[GitHub issue]({1})またはDiscordで報告してください。</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>例外エラー</value>
   </data>
@@ -411,17 +406,11 @@
   <data name="Menu.About.Description" xml:space="preserve">
     <value>便利機能の詰まったRoblox用カスタムランチャー</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Discordサーバー</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>GitHubリポジトリ</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>ヘルプ&amp;インフォメーション</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>ライセンス</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>BSD 2-Clause License</value>
@@ -979,24 +968,11 @@ VuneStrapのインストール場所: {1}</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>設定を変更する</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>問題がありますか？</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Wikiでヘルプを確認できます</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>現在、WebView2のランタイムがインストールされていません。デスクトップアプリなどのRobloxの一部機能が動作しない可能性があります。今すぐダウンロードしますか？</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>デスクトップまたはスタートメニューにショートカットを作ることができませんでした。しばらくしてから再度お試しください。</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>最初に[Bloxstrap Wiki]({0})で解決策がないか確認してください。
-
-解決策が見つからない場合は、エラーをこのフォークのメンテナーに報告してください。絶対に公式版VuneStrapのGitHub issuesに投稿しないでください。
-このVuneStrapは非公式版です。</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>操作を選択する画面を表示するショートカットです。

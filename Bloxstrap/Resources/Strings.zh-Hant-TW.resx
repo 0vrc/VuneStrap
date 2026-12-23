@@ -285,11 +285,6 @@
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>執行VuneStrap時出現了錯誤</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>請先瀏覽 [Bloxstrap Wiki]({0}) 來看此問題是否已解決。
-
-如果尚未被解決的話，那請透過 [GitHub Issue]({1}) 中回報此問題，並附上所創建的日誌文件副本。</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>VuneStrap異常</value>
   </data>
@@ -410,17 +405,11 @@
   <data name="Menu.About.Description" xml:space="preserve">
     <value>一個專為 Roblox 設計，具有許多實用功能的第三方啟動器。</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Discord 伺服器</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>Github 代碼庫</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>幫助和資訊</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>授權條款</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>BSD 2-clause 授權條款</value>
@@ -968,23 +957,11 @@ VuneStrap 安裝在 "{1}"。</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>更改設定</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>遇到問題了嗎？</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>查看 Wiki 以獲取幫助</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>您目前未安裝 WebView2 執行階段。某些 Roblox 功能（例如桌面應用程式）在沒有它的情況下將無法正常運行。您想現在下載 WebView2 嗎？</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>VuneStrap 無法為桌面和開始功能表創建捷徑。請稍後通過設置創建捷徑。</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>請您首先在 [Bloxstrap Wiki]({0}) 查看這個問題是否已被修復。
-
-如果沒有，請向此分支的維護者報告此異常。請勿在 VuneStrap 的 GitHub 上開 Issues，因為這是一個非官方的版本。</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>這些是調出多選啟動菜單的一般快捷鍵。特定功能的快捷鍵可以在設定中稍後創建。</value>

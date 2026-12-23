@@ -285,11 +285,6 @@ Pindutin para sa marami pang impormasyon</value>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>May exception na nangyari habang pinapatakbo ang VuneStrap</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>Suriin muna ang [Bloxstrap Wiki]({0}) upang makita kung itong problema ay meron nang paraan ng pag-aayos.
-
-Kung hindi, paki ulat itong pagbubukod, gamit ang [GitHub issue]({1}) kasama ang kopya ng log file na nilikha.</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>VuneStrap Exception</value>
   </data>
@@ -410,17 +405,11 @@ Kung hindi, paki ulat itong pagbubukod, gamit ang [GitHub issue]({1}) kasama ang
   <data name="Menu.About.Description" xml:space="preserve">
     <value>Isang alternatibong bootstrapper para sa Roblox na may maraming karagdagang feature.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Discord server</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>Github repository</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>Tulong at Impormasyon</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>Licenses</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>BSD 2-Clause License</value>
@@ -966,23 +955,11 @@ Na-installed ang VuneStrap sa "{1}".</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>I-configure ang mga setting</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Nagkaroon kang issue?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Tumingin sa Wiki para magtanong</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>Hindi mo pa nainstall ang WebView2 runtime. Hindi gagana ng maayos ang mga Roblox features kung wala pa yan, katulad ng desktop app. Gusto mong I-download ito ngayon?</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Hindi kaya ng VuneStrap na gumawa ng shortcuts para sa Desktop at Start Menu. Subukan mong gawin ito sa ibang pagkakataon sa mga settings.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>Tumingin sa [Bloxstrap Wiki]({0}) muna para makita kung itong problema ay tinutugunan ng pag-aayos.
-
-Kung hindi, I-report mo itong eksepsyon sa maintainers ng fork nito. HUWAG mong i-report ito sa GitHub issues ng VuneStrap, dahil ito ang unofficial build.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>Ito ang mga pangkalahatang mga shortcuts na ilabas ang multi-choice launch menu. Ang mga shortcuts para sa mga tiyak na functions ay magagawa din sa susunod sa loob ng settings.</value>

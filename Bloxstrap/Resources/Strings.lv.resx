@@ -285,11 +285,6 @@ Spiedied šeit priekš vairāk informācijas</value>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>Notika izņēmums palaižot Bloxstrap</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>Pārbaudiet [Bloxstrap Vikipēdiju]({0}), lai redzētu vai šai problēmai jau ir atrasts risinājums.
-
-Ja nav, tad lūdzu ziņojiet par šo izņēmumu caur [GitHub issue]({1}) līdzās ar žurnāla faila kopiju, kas tika izveidota.</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>Bloxstrap Izņēmums</value>
   </data>
@@ -410,17 +405,11 @@ Ja nav, tad lūdzu ziņojiet par šo izņēmumu caur [GitHub issue]({1}) līdzā
   <data name="Menu.About.Description" xml:space="preserve">
     <value>Alternatīvs palaišanas ielādētājs priekš Roblox, ar daudz papildus funkcijām.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Discord serveris</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>GitHub krātuve</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>Palīdzība un Informācija</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>Licences</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>BSD 2-Clause Licence</value>
@@ -968,23 +957,11 @@ Bloxstrap tika instalēts "{1}".</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>Konfigurēt iestatījumus</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Vai jums ir problēma?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Skatiet Vikipēdiju priekš palīdzības</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>Jums šobrīd nav instalēts WebView2 runtime. Dažas Roblox funkcijas nestrādās pareizi bez tā, piemēram, darbavirsmas aplikācija. Vai jūs vēlaties to lejupielādēt tagad?</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Bloxstrap nespēja izveidot īsceļu priekš Darbavirsmas un Sākuma izvēlnes. Pamēģiniet tos uztaisīt caur iestatījumiem.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>Pārbaudiet [Bloxstrap Vikipēdija]({0}), lai redzētu vai šai problēmai jau ir risinājums.
-
-Ja nav, tad lūdzu ziņojiet par šo izņēmumu šī fork veidotājiem. NEZIŅOJIET par šo Bloxstrap GitHub issues sadaļā, jo šī ir neoficiāla uzbūve.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>Šie ir vispārēji īsceļi, kas atver multi-izvēļu izvēlni. Īsceļi priekš specifiskām funkcijām var tikt izveidoti vēlāk iestatījumos.</value>

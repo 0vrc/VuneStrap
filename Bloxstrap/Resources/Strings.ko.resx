@@ -285,11 +285,6 @@
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>VuneStrap 실행 중 예외 오류가 발생했습니다.</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>[VuneStrap 위키]({0})에서 이 문제에 대한 해결책이 있는지 확인하세요.
-
-만약 해결책이 없다면, 생성된 로그 파일과 함께 [GitHub issue]({1})를 통해 이 오류를 보고해 주세요.</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>VuneStrap 예외 오류</value>
   </data>
@@ -411,17 +406,11 @@
   <data name="Menu.About.Description" xml:space="preserve">
     <value>다양한 추가 기능을 갖춘 Roblox 전용 부트스트래퍼입니다.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Discord 서버</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>GitHub 리포지토리</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>도움말과 정보</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>라이선스</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>BSD 2-Clause 라이선스</value>
@@ -968,23 +957,11 @@ VuneStrap이 “{1}”에 설치되어 있습니다.</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>설정 변경하기</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>문제가 있나요?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>도움이 필요하면 Wiki를 확인하세요</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>현재 WebView2 런타임이 설치되어 있지 않습니다. 이 런타임이 없으면 데스크톱 애플리케이션과 같은 일부 Roblox 기능이 제대로 작동하지 않습니다. 지금 다운로드하시겠습니까?</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>VuneStrap에서 데스크톱 및 시작 메뉴에 대한 바로 가기를 만들 수 없었습니다. 나중에 설정을 통해 생성해 보세요.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>[Bloxstrap Wiki]({0})에서 이 문제가 이미 수정으로 해결되었는지 먼저 확인해 주세요.
-
-그렇지 않은 경우 이 포크의 관리자에게 이 오류를 보고해 주세요. 이 포크는 비공식 빌드이므로 VuneStrap's GitHub issues에 보고하지 마세요.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>이는 다중 선택 실행 메뉴를 불러오는 일반적인 바로 가기입니다. 특정 기능에 대한 바로 가기는 나중에 설정에서 만들 수 있습니다.</value>

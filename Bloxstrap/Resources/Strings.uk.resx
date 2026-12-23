@@ -285,11 +285,6 @@
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>Під час запуску VuneStrap виникла помилка</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>Перевірте спочатку [VuneStrap Вікі]({0}), щоб побачити, чи ця проблема вже була вирішена за допомогою виправлення.
-
-Якщо ні, то повідомте про цей виняток за допомогою [GitHub issue]({1}) разом з копією створеного лог-файлу.</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>Виняток для VuneStrap</value>
   </data>
@@ -411,17 +406,11 @@
   <data name="Menu.About.Description" xml:space="preserve">
     <value>Альтернативний завантажник (бутстраппер) для Roblox з купою додаткових функцій.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Discord сервер</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>GitHub репозиторій</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>Довідка та інформація</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>Ліцензії</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>Ліцензія BSD 2-Clause</value>
@@ -965,23 +954,11 @@ VuneStrap встановлено на "{1}".</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>Налаштування параметрів</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Виникла проблема?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Для довідки, зверніться до Wiki</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>У вас наразі не встановлено середовище виконання WebView2. Деякі функції Roblox не працюватимуть належним чином без нього, такі як настільний додаток. Бажаєте завантажити його зараз?</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>VuneStrap не вдалося створити ярлики для Робочого столу та меню Пуск. Спробуйте створити їх пізніше через налаштування.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>Спочатку перевірте [Bloxstrap Wiki]({0}), щоб побачити, чи ця проблема вже була вирішена за допомогою виправлення.
-
-Якщо ні, то, будь ласка, повідомте про цей виняток супровідникам цієї збірки. НЕ повідомляйте про це на GitHub VuneStrap, оскільки це неофіційна збірка.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>Це загальні ярлики, які відкривають меню запуску з кількома варіантами. Ярлики для конкретних функцій можна створити пізніше в налаштуваннях.</value>

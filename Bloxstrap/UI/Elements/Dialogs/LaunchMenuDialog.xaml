@@ -8,11 +8,13 @@
         xmlns:base="clr-namespace:Bloxstrap.UI.Elements.Base"
         xmlns:models="clr-namespace:Bloxstrap.UI.ViewModels"
         xmlns:resources="clr-namespace:Bloxstrap.Resources"
+        xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
+        FocusManager.FocusedElement="{Binding ElementName=LaunchRobloxAction}"
         mc:Ignorable="d"
         Title="VuneStrap"
         MinWidth="0"
         MinHeight="0"
-        Width="580"
+        Width="620"
         SizeToContent="Height"
         ResizeMode="NoResize"
         Background="{ui:ThemeResource ApplicationBackgroundBrush}"
@@ -24,60 +26,34 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Grid.Row="0" Grid.ColumnSpan="2" Padding="8" ShowMinimize="False" ShowMaximize="False" Title="VuneStrap" Icon="pack://application:,,,/VuneStrap.ico" CanMaximize="False" KeyboardNavigation.TabNavigation="None" />
+        <ui:TitleBar Grid.Row="0" ShowMinimize="False" ShowMaximize="False" CanMaximize="False" KeyboardNavigation.TabNavigation="None" />
 
-        <Grid Grid.Row="1">
+        <Grid Grid.Row="1" Margin="20,0,20,20">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="280" />
+                <ColumnDefinition Width="230" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <Grid Grid.Column="0" VerticalAlignment="Center">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                </Grid.RowDefinitions>
-                
-                <Grid Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,32">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
+            <StackPanel Margin="0,0,20,0" VerticalAlignment="Center">
+                <Image Width="80" Height="80" Source="pack://application:,,,/VuneStrap.ico" RenderOptions.BitmapScalingMode="HighQuality" />
+                <TextBlock Margin="0,12,0,0" FontFamily="{StaticResource AppDisplayFont}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="VuneStrap" TextAlignment="Center" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding Version, Mode=OneTime}" TextAlignment="Center" TextWrapping="Wrap" />
+            </StackPanel>
 
-                    <Image Grid.Column="0" Width="64" Height="64" Source="pack://application:,,,/VuneStrap.ico" RenderOptions.BitmapScalingMode="HighQuality" />
-                    <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-                        <TextBlock x:Name="LaunchTitle" Text="VuneStrap" FontSize="24" />
-                        <TextBlock Text="{Binding Version, Mode=OneTime}" VerticalAlignment="Bottom" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                    </StackPanel>
-                </Grid>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <controls:SettingsGroup Margin="0">
+                    <ui:CardAction x:Name="LaunchRobloxAction" TabIndex="0" Icon="Play24" Command="{Binding LaunchRobloxCommand, Mode=OneTime}" AutomationProperties.Name="{x:Static resources:Strings.LaunchMenu_LaunchRoblox}">
+                        <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.LaunchMenu_LaunchRoblox}" />
+                    </ui:CardAction>
+                    <ui:CardAction TabIndex="1" Icon="Settings24" Command="{Binding LaunchSettingsCommand, Mode=OneTime}" AutomationProperties.Name="{x:Static resources:Strings.LaunchMenu_ConfigureSettings}">
+                        <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.LaunchMenu_ConfigureSettings}" />
+                    </ui:CardAction>
+                    <ui:CardAction TabIndex="2" Icon="Wrench24" Command="{Binding LaunchRobloxStudioCommand, Mode=OneTime}" AutomationProperties.Name="{x:Static resources:Strings.LaunchMenu_LaunchRobloxStudio}">
+                        <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.LaunchMenu_LaunchRobloxStudio}" />
+                    </ui:CardAction>
+                </controls:SettingsGroup>
 
-                <StackPanel Grid.Row="1" HorizontalAlignment="Center">
-                    <ui:Hyperlink Icon="QuestionCircle48" Content="{x:Static resources:Strings.About_Title}" Margin="0,0,0,8" Command="{Binding LaunchAboutCommand, Mode=OneTime}" HorizontalAlignment="Center" />
-                    <ui:Hyperlink Icon="Chat48" Content="{x:Static resources:Strings.LaunchMenu_Discord}" NavigateUri="https://discord.gg/xSsamjAU84" HorizontalAlignment="Center" />
-                </StackPanel>
-            </Grid>
-
-            <StackPanel Grid.Column="1" Margin="16">
-                <ui:CardAction Icon="ArrowRight12" TabIndex="0" Command="{Binding LaunchRobloxCommand, Mode=OneTime}">
-                    <StackPanel>
-                        <TextBlock FontSize="14" Text="{x:Static resources:Strings.LaunchMenu_LaunchRoblox}" />
-                    </StackPanel>
-                </ui:CardAction>
-
-
-                <ui:CardAction Margin="0,8,0,0" TabIndex="1" Icon="Settings28" Command="{Binding LaunchSettingsCommand, Mode=OneTime}">
-                    <StackPanel>
-                        <TextBlock FontSize="14" Text="{x:Static resources:Strings.LaunchMenu_ConfigureSettings}" />
-                    </StackPanel>
-                </ui:CardAction>
-
-                <Border Margin="16" />
-
-                <ui:CardAction Visibility="Visible" Margin="0,8,0,0" TabIndex="2" Icon="Wrench24" Command="{Binding LaunchRobloxStudioCommand, Mode=OneTime}">
-                    <StackPanel>
-                        <TextBlock FontSize="14" Text="{x:Static resources:Strings.LaunchMenu_LaunchRobloxStudio}" />
-                    </StackPanel>
-                </ui:CardAction>
+                <ui:Button Margin="0,8,0,0" HorizontalAlignment="Right" TabIndex="3" Appearance="Transparent" Icon="Info24" Content="{x:Static resources:Strings.About_Title}" Command="{Binding LaunchAboutCommand, Mode=OneTime}" />
             </StackPanel>
         </Grid>
     </Grid>

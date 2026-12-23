@@ -27,18 +27,21 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Grid.Row="0" Grid.ColumnSpan="2" Padding="8" Title="VuneStrap" ShowMinimize="False" ShowMaximize="False" CanMaximize="False" KeyboardNavigation.TabNavigation="None" Icon="pack://application:,,,/VuneStrap.ico" />
+        <ui:TitleBar Grid.Row="0" Padding="20,0,0,0" Title="VuneStrap" ShowMinimize="False" ShowMaximize="False" CanMaximize="False" KeyboardNavigation.TabNavigation="None" Icon="pack://application:,,,/VuneStrap.ico" />
 
-        <StackPanel Grid.Row="1" Margin="12">
-            <TextBlock FontSize="20" FontWeight="SemiBold" Text="{x:Static resources:Strings.Uninstaller_Title}" />
-            <controls:MarkdownTextBlock FontSize="14" Margin="0,0,0,16" MarkdownText="{Binding Text, Mode=OneTime}" TextWrapping="Wrap" />
-            <CheckBox Content="{x:Static resources:Strings.Uninstaller_KeepData_Label}" IsChecked="{Binding KeepData, Mode=TwoWay}" />
-            <TextBlock FontSize="14" Text="{x:Static resources:Strings.Uninstaller_KeepData_Description}" TextWrapping="Wrap">
+        <StackPanel Grid.Row="1" Margin="20,4,20,20">
+            <TextBlock FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{x:Static resources:Strings.Uninstaller_Title}" TextWrapping="Wrap" />
+            <controls:MarkdownTextBlock Margin="0,8,0,16" MarkdownText="{Binding Text, Mode=OneTime}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            <CheckBox IsChecked="{Binding KeepData, Mode=TwoWay}">
+                <TextBlock Text="{x:Static resources:Strings.Uninstaller_KeepData_Label}" TextWrapping="Wrap" />
+            </CheckBox>
+            <TextBlock Margin="0,4,0,0" FontSize="12" Text="{x:Static resources:Strings.Uninstaller_KeepData_Description}" TextWrapping="Wrap">
                 <TextBlock.Style>
                     <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding KeepData, Mode=OneWay}" Value="False">
-                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Setter Property="Visibility" Value="Hidden" />
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
@@ -46,11 +49,11 @@
             </TextBlock>
         </StackPanel>
 
-        <Border Grid.Row="2" Margin="0,10,0,0" Padding="15" Background="{ui:ThemeResource SolidBackgroundFillColorSecondaryBrush}">
-            <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight" HorizontalAlignment="Right">
-                <Button MinWidth="100" Content="{x:Static resources:Strings.Uninstaller_Uninstall}" Command="{Binding ConfirmUninstallCommand}" />
-                <Button MinWidth="100" Margin="12,0,0,0" Content="{x:Static resources:Strings.Common_Cancel}" IsCancel="True" />
-            </StackPanel>
+        <Border Grid.Row="2" Padding="16,8" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="0,1,0,0">
+            <WrapPanel HorizontalAlignment="Right">
+                <ui:Button MinWidth="100" Margin="4" Appearance="Primary" Content="{x:Static resources:Strings.Uninstaller_Uninstall}" Command="{Binding ConfirmUninstallCommand}" />
+                <ui:Button MinWidth="100" Margin="4" Content="{x:Static resources:Strings.Common_Cancel}" IsCancel="True" />
+            </WrapPanel>
         </Border>
     </Grid>
 </base:WpfUiWindow>

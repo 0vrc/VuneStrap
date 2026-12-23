@@ -36,11 +36,12 @@ namespace Bloxstrap.UI.Elements.Dialogs
             DataContext = viewModel;
 
             InitializeComponent();
-            Random Chance = new();
-            if (Chance.Next(0, 10000) == 1)
+
+            KeyDown += (_, e) =>
             {
-                LaunchTitle.Text = "Fishtrap";
-            }
+                if (e.Key == Key.Escape)
+                    Close();
+            };
         }
     }
 }

@@ -285,11 +285,6 @@ Clicca per maggiori informazioni</value>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>Si è verificata un'eccezione durante l'esecuzione di bloxtrap</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>Controlla la [Bloxstrap Wiki]({0}) prima per vedere se il problema è già stato risolto.
-
-Se no, per favore segnala questa eccezione attraverso una [GitHub issue]({1}) con una copia del file di registro che è stato creato.</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>Errore di VuneStrap</value>
   </data>
@@ -411,17 +406,11 @@ Vorresti aggiornare la versione attualmente installata?</value>
   <data name="Menu.About.Description" xml:space="preserve">
     <value>Un bootstrapper alternativo per Roblox con qualche funzionalità in più.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Server Discord</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>Repositorio GitHub</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>Aiuto e Informazioni</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>Licenze</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>Licenza BSD 2 Clausole</value>
@@ -968,23 +957,11 @@ VuneStrap è stato installato in "{1}".</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>Configurazione delle impostazioni</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Stai avendo problemi?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Vedi la Wiki per aiuto</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>Al momento non hai il runtime WebView2 installato. Alcune funzionalità di Roblox potrebbero non funzionare correttamente senza di esso, come l’applicazione desktop. Vorresti scaricarlo ora?</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>VuneStrap non è stato in grado di creare scorciatoie per il Desktop e il menu Start. Prova a crearle più tardi tramite le impostazioni.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>Controlla prima la [Wiki di VuneStrap]({0}) per vedere se il problema è stato già risolto.
-
-In caso contrario, si prega di segnalare questa eccezione ai manutentori di questo fork. NON segnalarlo ai problemi di GitHub di VuneStrap, perché si tratta di una build non ufficiale.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>Si trattano di scorciatoie generiche che consentono di visualizzare un menu di avvio a scelta multipla. I collegamenti per funzioni specifiche possono essere creati successivamente nelle impostazioni.</value>

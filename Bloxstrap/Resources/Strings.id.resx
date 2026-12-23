@@ -285,11 +285,6 @@ Tekan untuk informasi lebih lanjut.</value>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>Sebuah eror telah terjadi ketika menjalankan VuneStrap</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>Periksa [Bloxstrap Wiki]({0}) terlebih dahulu jika masalah ini sudah diperbaiki
-
-Jika belym, Mohon laporkan masalah ini melalui [GitHub issue]({1}) bersama file log yang dibuat.</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>Error VuneStrap</value>
   </data>
@@ -411,17 +406,11 @@ Apakah Anda ingin memperbarui versi yang sudah Anda install?</value>
   <data name="Menu.About.Description" xml:space="preserve">
     <value>Bootstrapper alternatif untuk Roblox dengan fitur ekstra yang banyak.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Server Discord</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>Repositori GitHub</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>Bantuan dan Informasi</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>Lisensi</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>Lisensi BSD 2-Clause</value>
@@ -969,23 +958,11 @@ VuneStrap terpasang di "{1}".</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>Atur setelan</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Mempunyai masalah?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Lihat wiki untuk bantuan</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>Saat ini Anda belum menginstal runtime WebView2. Beberapa fitur Roblox tidak akan berfungsi dengan baik tanpanya, seperti aplikasi desktop. Apakah Anda ingin mengunduhnya sekarang?</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>VuneStrap tidak dapat membuat pintasan untuk Desktop dan Start menu. Coba membuatnya nanti melalui pengaturan.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>Periksa [Wiki Bloxstrap]({0}) terlebih dahulu untuk melihat apakah masalah ini telah ditangani dengan solusi.
-
-Jika tidak, harap laporkan pengecualian ini kepada pengelola fork ini. JANGAN laporkan ini ke masalah GitHub VuneStrap, karena ini adalah versi yang tidak resmi.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>Ini adalah pintasan umum yang memunculkan banyak pilihan menu peluncuran. Pintasan untuk fungsi khusus dapat dibuat nanti di pengaturan.</value>

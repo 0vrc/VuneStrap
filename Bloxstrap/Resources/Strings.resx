@@ -296,11 +296,6 @@ Uptime: {1}</value>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>An exception occurred while running VuneStrap</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>Check the [Bloxstrap Wiki]({0}) first to see if this problem has already been addressed with a fix.
-
-If not, then please report this exception through a [GitHub issue]({1}) along with a copy of the log file that was created.</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>VuneStrap Exception</value>
   </data>
@@ -422,17 +417,11 @@ Would you like to upgrade your currently installed version?</value>
   <data name="Menu.About.Description" xml:space="preserve">
     <value>Built on Fishstrap and Bloxstrap.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Discord server</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>GitHub repository</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>Help and Information</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>Licenses</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>BSD 2-Clause License</value>
@@ -982,23 +971,11 @@ VuneStrap was installed at "{1}".</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>Configure settings</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Having an issue?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>See the Wiki for help</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>You currently do not have the WebView2 runtime installed. Some Roblox features will not work properly without it, such as the desktop app. Would you like to download it now?</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>VuneStrap was unable to create shortcuts for the Desktop and Start menu. Try creating them later through the settings.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>Check the [Bloxstrap Wiki]({0}) first to see if this problem has already been addressed with a fix.
-
-If not, then please report this exception to the maintainers of this fork. Do NOT report this to Bloxstrap's GitHub issues, as this is an unoffical build.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>These are general shortcuts that bring up a multi-choice launch menu. Shortcuts for specific functions can be created later in the settings.</value>
@@ -1160,10 +1137,6 @@ Would you like to enable test mode?</value>
     <value>Install</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Discord" xml:space="preserve">
-    <value>Join our Discord server</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Icons</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1188,6 +1161,11 @@ Would you like to enable test mode?</value>
   </data>
   <data name="Dialog.Exception.Version" xml:space="preserve">
     <value>Version {0}</value>
+  </data>
+  <data name="Dialog.Exception.Help" xml:space="preserve">
+    <value>Check the [help pages]({0}) first to see if this problem already has a fix.
+
+If it doesn't, [report it to VuneStrap]({1}) and attach the log file.</value>
   </data>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Custom</value>
@@ -1697,6 +1675,42 @@ Defaulting to {1}.</value>
   </data>
   <data name="About.Title" xml:space="preserve">
     <value>About VuneStrap</value>
+  </data>
+  <data name="About.GithubRepository.Description" xml:space="preserve">
+    <value>Source code and downloads</value>
+  </data>
+  <data name="About.HelpInformation.Description" xml:space="preserve">
+    <value>Guides and answers on the Bloxstrap wiki</value>
+  </data>
+  <data name="About.ReportIssue.Description" xml:space="preserve">
+    <value>Tell us about a bug or suggest a feature</value>
+  </data>
+  <data name="About.BuildInformation.Title" xml:space="preserve">
+    <value>Build information</value>
+  </data>
+  <data name="About.BuildInformation.Timestamp" xml:space="preserve">
+    <value>Built</value>
+  </data>
+  <data name="About.BuildInformation.CommitHash" xml:space="preserve">
+    <value>Commit hash</value>
+  </data>
+  <data name="About.BuildInformation.CommitRef" xml:space="preserve">
+    <value>Commit ref</value>
+  </data>
+  <data name="About.Licenses.Description" xml:space="preserve">
+    <value>VuneStrap is made with the work of these projects. Select one to read its license.</value>
+  </data>
+  <data name="About.Licenses.Group.App" xml:space="preserve">
+    <value>VuneStrap and what it is built on</value>
+  </data>
+  <data name="About.Licenses.Group.Libraries" xml:space="preserve">
+    <value>Libraries</value>
+  </data>
+  <data name="About.Licenses.Group.Fonts" xml:space="preserve">
+    <value>Fonts and icons</value>
+  </data>
+  <data name="About.Licenses.Group.Other" xml:space="preserve">
+    <value>Code and data</value>
   </data>
   <data name="Common.GlobalSettings" xml:space="preserve">
     <value>Global Settings</value>

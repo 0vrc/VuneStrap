@@ -285,11 +285,6 @@ Klicka för mer information</value>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>Ett undantag skedde när VuneStrap kördes</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>Kolla [Bloxstrap Wikin]({0}) först för att se om problemet redan har en lösning.
-
-Om det inte har det, rapportera gärna detta undantag med ett [GitHub-ärende]({1}) tillsammans med en kopia av loggfilen som skapades.</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>VuneStrapsundantag</value>
   </data>
@@ -411,17 +406,11 @@ Vill du uppdatera din nuvarande installerade version?</value>
   <data name="Menu.About.Description" xml:space="preserve">
     <value>Ett alternativt startprogram för Roblox med en massa extra funktioner.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Discord-server</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>GitHub-repository</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>Hjälp och information</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>Licenser</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>BSD 2-Clause-licens</value>
@@ -968,23 +957,11 @@ VuneStrap installerades i "{1}".</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>Konfigurera inställningar</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Har du ett problem?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Se wikin för hjälp</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>Du har för närvarande inte WebView2 installerat. Vissa Roblox funktioner kommer inte att fungera korrekt utan det, såsom skrivbordsappen. Vill du installera det nu?</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>VuneStrap kunde inte skapa genvägar på skrivbordet och för Start-menyn. Försök att skapa dem senare genom inställningarna.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>Kolla [Bloxstrap Wikin]({0}) först för att se om detta problem redan har en fix.
-
-Annars så rapportera detta felmeddelande till de ansvariga för denna fork. Rapportera INTE detta på VuneStraps egna GitHub sida, eftersom detta är en inofficiell version av VuneStrap.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>Dessa är generella genvägar som visar en flervalsmeny. Genvägar för specifika funktioner kan skapas senare i inställningarna.</value>

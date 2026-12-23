@@ -285,11 +285,6 @@
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>Возникла ошибка при работе VuneStrap</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>Сначала проверьте [Bloxstrap Wiki]({0}), чтобы увидеть, была ли эта проблема уже решена.
-
-Если нет, то сообщите об этом исключении через [GitHub issue]({1}) вместе с копией созданного файла журнала.</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>Ошибка VuneStrap</value>
   </data>
@@ -411,17 +406,11 @@
   <data name="Menu.About.Description" xml:space="preserve">
     <value>Альтернативный лаунчер для Roblox с дополнительными функциями.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Discord сервер</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>Репозиторий GitHub</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>Помощь и справка</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>Лицензии</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>Лицензия BSD 2-Clause</value>
@@ -968,23 +957,11 @@ VuneStrap был установлен по адресу "{1}".</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>Настройка параметров</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Возникли проблемы?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Обратитесь к Wiki за помощью</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>В настоящее время у вас отсутствует среда выполнения WebView2. Некоторые возможности Roblox не будут работать должным образом без неё, такие, как настольное приложение. Желаете ли вы загрузить её сейчас?</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>VuneStrap не смог создать ярлыки для Рабочего стола и меню Пуск. Попробуйте создать их позже через настройки.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>Сначала проверьте [Wiki VuneStrap]({0}), чтобы узнать, была ли эта проблема уже решена с помощью исправления.
-
-Если нет, то, пожалуйста, сообщите об этом исключении разработчикам этой сборки. НЕ сообщайте о проблеме в GitHub VuneStrap, так как это неофициальная сборка.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>Это общие ярлыки, которые вызывают меню запуска с несколькими вариантами выбора. Ярлыки для конкретных функций можно создать позже в настройках.</value>

@@ -24,31 +24,24 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Grid.Row="0" Grid.ColumnSpan="2" Padding="8" x:Name="RootTitleBar" ShowMinimize="False" ShowMaximize="False" CanMaximize="False" KeyboardNavigation.TabNavigation="None" Title="{x:Static resources:Strings.Dialog_Exception_Title}" />
+        <ui:TitleBar x:Name="RootTitleBar" Grid.Row="0" Padding="20,0,0,0" Title="{x:Static resources:Strings.Dialog_Exception_Title}" ShowMinimize="False" ShowMaximize="False" CanMaximize="False" KeyboardNavigation.TabNavigation="None" />
 
-        <Grid Grid.Row="1" Margin="16">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Image Grid.Column="0" Width="32" Height="32" Margin="0,0,15,0" VerticalAlignment="Top" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/MessageBox/Error.png" />
-            <StackPanel Grid.Column="1">
-                <TextBlock Text="{x:Static resources:Strings.Dialog_Exception_Info_1}" FontSize="18" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextWrapping="Wrap" />
-                <RichTextBox x:Name="ErrorRichTextBox" Padding="8" Margin="0,16,0,0" Block.LineHeight="2" FontFamily="Courier New" IsReadOnly="True" />
+        <DockPanel Grid.Row="1" Margin="20,4,20,20">
+            <Image Width="32" Height="32" Margin="0,0,14,0" VerticalAlignment="Top" DockPanel.Dock="Left" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/MessageBox/Error.png" />
+            <StackPanel>
+                <TextBlock Text="{x:Static resources:Strings.Dialog_Exception_Info_1}" Margin="0,4,0,0" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextWrapping="Wrap" />
+                <RichTextBox x:Name="ErrorRichTextBox" Padding="8" Margin="0,16,0,0" MaxHeight="300" VerticalScrollBarVisibility="Auto" AcceptsReturn="False" Block.LineHeight="2" FontFamily="Consolas" IsReadOnly="True" AutomationProperties.Name="{x:Static resources:Strings.Dialog_Exception_Title}" />
                 <controls:MarkdownTextBlock x:Name="HelpMessageMDTextBlock" Margin="0,16,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                <TextBlock x:Name="VersionText" Margin="0,12,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
             </StackPanel>
-        </Grid>
+        </DockPanel>
 
-        <Border Grid.Row="2" Padding="15" Background="{ui:ThemeResource SolidBackgroundFillColorSecondaryBrush}">
-            <Grid>
-                <TextBlock x:Name="VersionText" VerticalAlignment="Center" HorizontalAlignment="Left" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Version 2.8.6.7" />
-                
-                <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight" HorizontalAlignment="Right">
-                    <Button x:Name="ReportExceptionButton" Content="{x:Static resources:Strings.Dialog_Exception_Report}" />
-                    <Button x:Name="LocateLogFileButton" Content="{x:Static resources:Strings.Common_OpenLogFile}" Margin="12,0,0,0" />
-                    <Button x:Name="CloseButton" MinWidth="100" Content="{x:Static resources:Strings.Common_Close}" Margin="12,0,0,0" />
-                </StackPanel>
-            </Grid>
+        <Border Grid.Row="2" Padding="16,8" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="0,1,0,0">
+            <WrapPanel HorizontalAlignment="Right">
+                <ui:Button x:Name="ReportExceptionButton" Margin="4" Appearance="Primary" Content="{x:Static resources:Strings.Dialog_Exception_Report}" />
+                <ui:Button x:Name="LocateLogFileButton" Margin="4" Content="{x:Static resources:Strings.Common_OpenLogFile}" />
+                <ui:Button x:Name="CloseButton" MinWidth="100" Margin="4" IsCancel="True" Content="{x:Static resources:Strings.Common_Close}" />
+            </WrapPanel>
         </Border>
     </Grid>
 </base:WpfUiWindow>

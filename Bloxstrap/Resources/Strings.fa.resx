@@ -285,11 +285,6 @@
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>خطایی هنگام اجرای بلاکسترپ رخ داد</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>[ویکی بلاکسترپ]({0}) را بررسی کنید تا ببینید آیا این مشکل قبلاً با یک راه‌حل برطرف شده است یا خیر.
-
-اگر نه، لطفا این مشکل را از [مشکلات گیتهاب]({1}) به همراه کپی فایل از لاگ ساخته شده گزارش نمایید.</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>استثنا های بلاکسترپ</value>
   </data>
@@ -410,17 +405,11 @@
   <data name="Menu.About.Description" xml:space="preserve">
     <value>یک بوت استرپر جایگزین برای روبلاکس با بسیاری ویژگی های جدید.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>سرور دیسکورد</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>مخزن گیت هاب</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>راهنما و اطلاعات</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>مجوز ها</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>مجوز BSD 2-Clause</value>
@@ -967,23 +956,11 @@
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>پیکربندی تنظیمات ها</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>مشکلی دارید؟</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>برای دریافت راهنما، به ویکی مراجعه کنید</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>شما در حال حاضر "WebView2 runtime" را نصب ندارید. برخی از ویژگی‌های روبلاکس بدون آن به درستی کار نخواهند کرد، مانند برنامه دسکتاپ. آیا می‌خواهید آن را اکنون دانلود کنید؟</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>بلاکسترپ نتوانست یک میانبر برای دسکتاپ و صفحه شروع بسازد. تلاش کنید که آنها را بعدا از طریق تنظیمات بسازید.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>ابتدا [ویکی بلاکسترپ]({0}) را بررسی کنید تا ببینید آیا این مشکل قبلاً با یک راه‌حل برطرف شده است یا خیر.
-
-اگر نه، لطفاً این استثنا را به مدیرهای این فورک گزارش دهید. این مشکلات را در گیتهاب بلاکسترپ گزارش نکنید، زیرا این یک نسخه غیر رسمی است.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>این‌ها میانبرهای عمومی هستند که منوی راه‌اندازی چندگانه را نمایش می‌دهند. میانبرهای عملکرد خاص را می‌توان بعداً در تنظیمات ایجاد کرد.</value>

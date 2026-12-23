@@ -11,89 +11,163 @@
       d:DesignHeight="1500" d:DesignWidth="800"
       Title="AboutPage"
       Scrollable="True">
-    <StackPanel Margin="0,0,14,14">
-        <TextBlock Text="{x:Static resources:Strings.Menu_About_Licenses}" FontWeight="Medium" FontSize="24" Margin="0,0,0,16" />
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
-                <RowDefinition Height="*" />
-                <RowDefinition Height="*" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
+    <StackPanel Style="{StaticResource SettingsPage}">
+        <TextBlock Style="{StaticResource PageDescription}" Text="{x:Static resources:Strings.About_Licenses_Description}" />
 
-            <ui:CardAction Grid.Row="0" Grid.Column="0" Margin="0,8,8,0" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/bloxstraplabs/bloxstrap/blob/main/LICENSE">
+        <controls:SettingsGroup Header="{x:Static resources:Strings.About_Licenses_Group_App}">
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/0vrc/VuneStrap/blob/main/LICENSE">
                 <StackPanel>
-                    <TextBlock FontSize="14" Text="Bloxstrap" />
-                    <TextBlock Margin="0,2,0,0" FontSize="12" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    <TextBlock Style="{StaticResource RowTitle}" Text="VuneStrap" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />
                 </StackPanel>
             </ui:CardAction>
-            <ui:CardAction Grid.Row="0" Grid.Column="1" Margin="0,8,8,0" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/lepoco/wpfui/blob/main/LICENSE">
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/fishstrap/fishstrap/blob/main/LICENSE">
                 <StackPanel>
-                    <TextBlock FontSize="14" Text="WPF-UI" />
-                    <TextBlock Margin="0,2,0,0" FontSize="12" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    <TextBlock Style="{StaticResource RowTitle}" Text="Fishstrap" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />
                 </StackPanel>
             </ui:CardAction>
-            <ui:CardAction Grid.Row="0" Grid.Column="2" Margin="0,8,0,0" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/securifybv/ShellLink/blob/master/LICENSE.txt">
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/bloxstraplabs/bloxstrap/blob/main/LICENSE">
                 <StackPanel>
-                    <TextBlock FontSize="14" Text="ShellLink" />
-                    <TextBlock Margin="0,2,0,0" FontSize="12" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    <TextBlock Style="{StaticResource RowTitle}" Text="Bloxstrap" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />
                 </StackPanel>
             </ui:CardAction>
+        </controls:SettingsGroup>
 
+        <controls:SettingsGroup Header="{x:Static resources:Strings.About_Licenses_Group_Libraries}">
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/icsharpcode/AvalonEdit/blob/master/LICENSE">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="AvalonEdit" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />
+                </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/CommunityToolkit/dotnet/blob/main/License.md">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="CommunityToolkit.Mvvm" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />
+                </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/microsoft/CsWin32/blob/main/LICENSE">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="CsWin32" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />
+                </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/Lachee/discord-rpc-csharp/blob/master/LICENSE">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="DiscordRPC" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />
+                </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/xoofx/markdig/blob/master/license.txt">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="Markdig" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_BSD2}" />
+                </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/JamesNK/Newtonsoft.Json/blob/master/LICENSE.md">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="Newtonsoft.Json" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />
+                </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/securifybv/PropertyStore/blob/master/LICENSE.txt">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="PropertyStore" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />
+                </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/ElinamLLC/SharpVectors/blob/master/License.md">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="SharpVectors" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="BSD 3-Clause License" />
+                </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/icsharpcode/SharpZipLib/blob/master/LICENSE.txt">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="SharpZipLib" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />
+                </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/securifybv/ShellLink/blob/master/LICENSE.txt">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="ShellLink" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />
+                </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="http://go.microsoft.com/fwlink/?LinkId=329770">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="System.Resources.ResourceManager" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="Microsoft .NET Library License" />
+                </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/dotnet/runtime/blob/main/LICENSE.TXT">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="System.Runtime.CompilerServices.Unsafe" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />
+                </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/lepoco/wpfui/blob/main/LICENSE">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="WPF-UI" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />
+                </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/XamlAnimatedGif/XamlAnimatedGif/blob/master/LICENSE.txt">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="XamlAnimatedGif" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="Apache License 2.0" />
+                </StackPanel>
+            </ui:CardAction>
+        </controls:SettingsGroup>
 
-            <ui:CardAction Grid.Row="1" Grid.Column="0" Margin="0,8,8,0" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/Lachee/discord-rpc-csharp/blob/master/LICENSE">
+        <controls:SettingsGroup Header="{x:Static resources:Strings.About_Licenses_Group_Fonts}">
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/microsoft/cascadia-code/blob/main/LICENSE">
                 <StackPanel>
-                    <TextBlock FontSize="14" Text="DiscordRPC" />
-                    <TextBlock Margin="0,2,0,0" FontSize="12" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    <TextBlock Style="{StaticResource RowTitle}" Text="Cascadia Code" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="SIL Open Font License 1.1" />
                 </StackPanel>
             </ui:CardAction>
-            <ui:CardAction Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/MaximumADHD/Roblox-Studio-Mod-Manager/blob/main/LICENSE">
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/tonsky/FiraCode/blob/master/LICENSE">
                 <StackPanel>
-                    <TextBlock FontSize="13" Text="Roblox Studio Mod Manager" />
-                    <TextBlock Margin="0,2,0,0" FontSize="12" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    <TextBlock Style="{StaticResource RowTitle}" Text="Fira Code" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="SIL Open Font License 1.1" />
                 </StackPanel>
             </ui:CardAction>
-            <ui:CardAction Grid.Row="3" Grid.Column="1" Margin="0,8,8,0" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/NotValra/RoValra/blob/main/LICENSE">
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/microsoft/fluentui-system-icons/blob/main/LICENSE">
                 <StackPanel>
-                    <TextBlock FontSize="14" Text="RoValra" />
-                    <TextBlock Margin="0,2,0,0" FontSize="12" Text="GPL-3.0 License" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    <TextBlock Style="{StaticResource RowTitle}" Text="Fluent UI System Icons" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />
                 </StackPanel>
             </ui:CardAction>
-            <ui:CardAction Grid.Row="3" Grid.Column="2" Margin="0,8,0,0" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/ElinamLLC/SharpVectors/blob/master/License.md">
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/notofonts/thai/blob/main/OFL.txt">
                 <StackPanel>
-                    <TextBlock FontSize="14" Text="SharpVectors" />
-                    <TextBlock Margin="0,2,0,0" FontSize="12" Text="BSD 3-Clause License" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    <TextBlock Style="{StaticResource RowTitle}" Text="Noto Sans Thai" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="SIL Open Font License 1.1" />
                 </StackPanel>
             </ui:CardAction>
-            <ui:CardAction Grid.Row="2" Grid.Column="0" Margin="0,8,8,0" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/icsharpcode/SharpZipLib/blob/master/LICENSE.txt">
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/googlefonts/rubik/blob/main/OFL.txt">
                 <StackPanel>
-                    <TextBlock FontSize="13" Text="SharpZipLib" />
-                    <TextBlock Margin="0,2,0,0" FontSize="12" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    <TextBlock Style="{StaticResource RowTitle}" Text="Rubik" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="SIL Open Font License 1.1" />
                 </StackPanel>
             </ui:CardAction>
-            <ui:CardAction Grid.Row="2" Grid.Column="1" Margin="0,8,8,0" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/xoofx/markdig/blob/master/license.txt">
+        </controls:SettingsGroup>
+
+        <controls:SettingsGroup Header="{x:Static resources:Strings.About_Licenses_Group_Other}">
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/MaximumADHD/Roblox-Studio-Mod-Manager/blob/main/LICENSE">
                 <StackPanel>
-                    <TextBlock FontSize="14" Text="Markdig" />
-                    <TextBlock Margin="0,2,0,0" FontSize="12" Text="{x:Static resources:Strings.Menu_About_Licenses_BSD2}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    <TextBlock Style="{StaticResource RowTitle}" Text="Roblox Studio Mod Manager" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />
                 </StackPanel>
             </ui:CardAction>
-            <ui:CardAction Grid.Row="2" Grid.Column="2" Margin="0,8,0,0" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/icsharpcode/AvalonEdit/blob/master/LICENSE">
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/NotValra/RoValra/blob/main/LICENSE">
                 <StackPanel>
-                    <TextBlock FontSize="14" Text="AvalonEdit" />
-                    <TextBlock Margin="0,2,0,0" FontSize="12" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    <TextBlock Style="{StaticResource RowTitle}" Text="RoValra" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="GPL-3.0 License" />
                 </StackPanel>
             </ui:CardAction>
-            <ui:CardAction Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="1" Margin="0,8,8,0" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/returnrqt/fishstrap/blob/main/LICENSE">
-                <StackPanel>
-                    <TextBlock FontSize="13" Text="VuneStrap" />
-                    <TextBlock Margin="0,2,0,0" FontSize="12" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                </StackPanel>
-            </ui:CardAction>
-        </Grid>
+        </controls:SettingsGroup>
     </StackPanel>
 </ui:UiPage>

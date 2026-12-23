@@ -28,6 +28,13 @@ namespace Bloxstrap.UI.Elements.Dialogs
             InitializeComponent();
 
             viewModel.CloseRequestEvent += (_, _) => Close();
+
+            // there's no Cancel button, so Escape does what the close button does
+            KeyDown += (_, e) =>
+            {
+                if (e.Key == Key.Escape)
+                    Close();
+            };
         }
     }
 }

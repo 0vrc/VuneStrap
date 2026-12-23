@@ -285,11 +285,6 @@
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>Възникна грешка при изпълнение на VuneStrap</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>Първо проверете нашата [Уики страница]({0}), за да видите дали проблемът вече е бил решен.
-
-Ако не е, моля сигнализирайте за този проблем чрез [GitHub issues]({1}), заедно с копие на създадения log файл.</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>Грешка в VuneStrap</value>
   </data>
@@ -410,17 +405,11 @@
   <data name="Menu.About.Description" xml:space="preserve">
     <value>Алтернативен начален зареждащ модул за Roblox с множество допълнителни функции.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Discord сървър</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>GitHub хранилище</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>Помощ и Информация</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>Лицензи</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>BSD 2-Clause Лиценз</value>
@@ -967,23 +956,11 @@ VuneStrap е инсталиран на „{1}“.</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>Конфигурирай</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Имате проблем?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Вижте нашата страница за помощ</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>WebView2 не е инсталиран. Някои функции на Roblox няма да работят правилно без него, като например десктоп приложението. Искате ли да го изтеглите сега?</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>VuneStrap не успя да създаде преки пътища за работния плот и старт менюто. Опитайте да ги създадете по-късно чрез настройките.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>Първо проверете [нашата страница]({0}), за да видите дали този проблем вече е адресиран с корекция.
-
-Ако не, моля, съобщете за този проблем на поддръжниците на вашата версия. НЕ съобщавайте за това на GitHub страницата на VuneStrap, тъй като това е неофициална версия.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>Това са общи преки пътища, които отварят меню за стартиране с няколко опции. Преки пътища за конкретни функции могат да бъдат създадени по-късно в настройките.</value>

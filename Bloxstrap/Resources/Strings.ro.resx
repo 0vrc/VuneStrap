@@ -285,11 +285,6 @@ Apasă pentru mai multe informații</value>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>O excepție a avut loc în timp ce VuneStrap a rulat</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>Verificați mai întâi [Wiki-ul de VuneStrap]({0}) pentru a vedea dacă problema a fost deja abordată cu o soluție.
-
-Dacă nu, atunci vă rugăm să raportați această eroare printr-o [problemă GitHub]({1}) împreună cu o copie a fișierului jurnal care a fost creat.</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>Excepție VuneStrap</value>
   </data>
@@ -411,17 +406,11 @@ Doriți să actualizați versiunea instalată în prezent?</value>
   <data name="Menu.About.Description" xml:space="preserve">
     <value>Un inițializator alternativ pentru Roblox cu o mulțime de funcții suplimentare.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Server de Discord</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>Depozit GitHub</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>Ajutor și Informații</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>Licențe</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>Licența BSD 2-Clause</value>
@@ -968,23 +957,11 @@ VuneStrap a fost instalat la „{1}”.</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>Configurează setările</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Aveți o problemă?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Vezi Wiki-ul pentru ajutor</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>În prezent, nu ai instalat runtime-ul WebView2. Unele funcții Roblox nu vor funcționa corect fără acesta, cum ar fi aplicația de desktop. Vrei să-l descarci acum?</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>VuneStrap nu a putut crea comenzi rapide pentru Desktop și meniul de Pornire. Încearcă să le creezi mai târziu în setări.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>Verificați mai întâi [Bloxstrap Wiki]({0}) pentru a vedea dacă această problemă a fost deja rezolvată printr-o soluție.
-
-Dacă nu, atunci vă rugăm să raportați această excepție deținătorilor acestei bifurcații. NU raportați acest lucru pe problemele GitHub ale VuneStrap-ului, deoarece acesta este un element neoficial.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>Acestea sunt comenzi rapide generale care afișează un meniu de lansare cu mai multe opțiuni. Comenzile rapide pentru funcții specifice pot fi create ulterior în setări.</value>

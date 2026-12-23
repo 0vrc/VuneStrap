@@ -44,7 +44,7 @@ namespace Bloxstrap.UI.Elements.ContextMenu
             if (_watcher.RichPresence is not null)
                 RichPresenceMenuItem.Visibility = Visibility.Visible;
 
-            VersionTextBlock.Text = $"{App.ProjectName} v{App.Version}";
+            VersionMenuItem.Header = $"{App.ProjectName} v{App.Version}";
         }
 
         public void ShowServerInformationWindow()

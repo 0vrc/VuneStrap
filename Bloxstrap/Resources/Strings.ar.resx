@@ -285,11 +285,6 @@
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>حدث استثناء خلال تشغيل VuneStrap</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>تحقق من [Bloxstrap Wiki]({0}) أولاً لمعرفة ما إذا كانت هذه المشكلة قد تمت معالجتها بالفعل بإصلاحها.
-
-إذا لم يكن الأمر كذلك، فيرجى الإبلاغ عن هذا الاستثناء من خلال [مشكلة GitHub]({1}) مع نسخة من ملف السجل الذي تم إنشاؤه.</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>استثناء VuneStrap</value>
   </data>
@@ -411,17 +406,11 @@
   <data name="Menu.About.Description" xml:space="preserve">
     <value>أداة تمهيد بديلة لـ Roblox مع مجموعة من الميزات الإضافية.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>سيرفر Discord</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>مستودع GitHub</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>المعلومات والمساعدة</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>التراخيص</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>رخصة BSD 2-Clause</value>
@@ -966,23 +955,11 @@
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>ضبط الإعدادات</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>هل لديك مشكلة؟</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>أنضر إلى الويكي للحصول على المساعدة</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>ليس لديك حاليا وقت تشغيل WebView2. لن تعمل بعض ميزات Roblox بدونها، مثل تطبيق سطح المكتب. هل ترغب في تنزيله الآن؟</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>لم يتمكن VuneStrap من إنشاء اختصارات لقائمة سطح المكتب وبدء التشغيل. حاول إنشاءها لاحقاً من خلال الإعدادات.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>تحقق من [Bloxstrap Wiki]({0}) أولاً لمعرفة ما إذا كانت هذه المشكلة قد عولجت بالفعل مع إصلاح.
-
-إن لم يكن الأمر كذلك، فيرجى الإبلاغ عن هذا الاستثناء إلى مشرفي هذه الفورك. لا تبلغ عن هذا إلى مشاكل VuneStrap's GitHub، لأن هذا مبنى غير مسؤول.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>هذه اختصارات عامة تثير قائمة إطلاق متعددة الخيارات. يمكن إنشاء اختصارات لوظائف محددة في وقت لاحق في الإعدادات.</value>

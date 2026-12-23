@@ -285,11 +285,6 @@ Kattintson további információért</value>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
     <value>Kivétel lépett fel a VuneStrap futtatása közben</value>
   </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>Először nézze át a [Bloxstrap Wikit]({0}), mert lehet, hogy a problémáját már megválaszoltuk.
-
-Ha nem, kérjük, hogy jelentse ezt egy [GitHub problémaként]({1}) a VuneStrap által készített naplófájllal együtt.</value>
-  </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
     <value>VuneStrap kivétel</value>
   </data>
@@ -411,17 +406,11 @@ Szeretné frissíteni a jelenleg telepített verzióját?</value>
   <data name="Menu.About.Description" xml:space="preserve">
     <value>Egy alternatív indító a Roblox-hoz csomó extra funkcióval.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Discord szerver</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>GitHub tároló</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>Segítség és információ</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>Licencek</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>BSD 2-Clause Licensz</value>
@@ -966,23 +955,11 @@ A VuneStrap telepítése a „{1}” helyre történt.</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>Beállítások konfigurálása</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Problémája van?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Segítségért lásd a Wiki-t</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>Jelenleg nincs telepítve a WebView2 runtime. Egyes Roblox funkciók nem fognak megfelelően működni nélküle, például az asztali alkalmazás. Szeretnéd most letölteni?</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>A VuneStrap nem tudott parancsikonokat létrehozni az Asztal és a Start menü számára. Próbálja meg később létrehozni őket a beállításokon keresztül.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>Nézd meg először a [Bloxstrap Wiki]({0}) oldalát, hátha már találtak megoldást erre a problémára.
-
-Ha nem, akkor kérjük, jelentse ezt a kivételt a fork karbantartóinak. NE jelentse ezt a VuneStrap GitHub issue-jeiben, mivel ez egy nem hivatalos build.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>Ezek általános parancsikonok, amelyek egy több választási lehetőséget tartalmazó indítási menüt hoznak létre. Az egyes funkciókhoz tartozó parancsikonok később a beállításokban hozhatók létre.</value>
