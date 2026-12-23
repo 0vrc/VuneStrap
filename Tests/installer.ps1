@@ -236,10 +236,13 @@ function Get-PlayerVersion { (Get-Content "$base\RobloxState.json" -Raw | Conver
 # Roblox's server doesn't know this version and answers 403 for it
 $newest = $roblox.Directory.Name
 $old = 'version-0000000000000000'
-Rename-Item $roblox.Directory $old
-$state = Get-Content "$base\RobloxState.json" -Raw | ConvertFrom-Json
-$state.Player.VersionGuid = $old
-$state | ConvertTo-Json -Depth 10 | Set-Content "$base\RobloxState.json"
+function Set-OldVersion {
+    Rename-Item $roblox.Directory $old
+    $state = Get-Content "$base\RobloxState.json" -Raw | ConvertFrom-Json
+    $state.Player.VersionGuid = $old
+    $state | ConvertTo-Json -Depth 10 | Set-Content "$base\RobloxState.json"
+}
+Set-OldVersion
 
 # a new file, so it can only be in Roblox's folder if this run applied the mods
 $mod = "$base\Modifications\content\vunestrap-test-upgrades.txt"
@@ -250,6 +253,14 @@ Assert ((Get-RobloxFolders) -eq $old) "with upgrades off only the old version is
 Assert ((Get-PlayerVersion) -eq $old) 'RobloxState.json still names the old version'
 Assert (Test-Path "$base\Versions\$old\content\vunestrap-test-upgrades.txt") 'the mod arrived in the old version'
 
+Invoke-App $app '-player', '-quiet', '-nolaunch', '-force'
+Assert (Test-Path "$base\Versions\$old\RobloxPlayerBeta.exe") "a forced reinstall doesn't delete a version that Roblox no longer offers"
+
+Remove-Item "$base\Versions\$old\RobloxPlayerBeta.exe"
+Invoke-App $app '-player', '-quiet', '-nolaunch' -Seconds 300
+Assert ((Get-RobloxFolders) -eq $newest) "without RobloxPlayerBeta.exe the newest version is installed instead (got $(Get-RobloxFolders))"
+
+Set-OldVersion
 Set-UpdateRoblox $true
 # unpacks all of Roblox again
 Invoke-App $app '-player', '-quiet', '-nolaunch' -Seconds 300

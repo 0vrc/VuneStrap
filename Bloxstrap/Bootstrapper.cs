@@ -367,6 +367,9 @@ namespace Bloxstrap
 
             bool ChannelFlag = App.LaunchSettings.ChannelFlag.Active && !string.IsNullOrEmpty(App.LaunchSettings.ChannelFlag.Data);
 
+            bool versionFromArguments = App.LaunchSettings.VersionFlag.Active && !string.IsNullOrEmpty(App.LaunchSettings.VersionFlag.Data);
+            bool keepInstalledVersion = !versionFromArguments && !App.Settings.Prop.UpdateRoblox && !string.IsNullOrEmpty(AppData.State.VersionGuid);
+
             // CHANNEL CHANGE MODE
 
             void EnrollChannel(string Channel = "production") => Deployment.Channel = Channel;
@@ -400,7 +403,8 @@ namespace Bloxstrap
 
             if (!ChannelFlag)
             {
-                switch (App.Settings.Prop.ChannelChangeMode)
+                // the kept version stays in the channel that it came from
+                switch (keepInstalledVersion ? ChannelChangeMode.Ignore : App.Settings.Prop.ChannelChangeMode)
                 {
                     case ChannelChangeMode.Automatic:
                         App.Logger.WriteLine(LOG_IDENT, "Enrolling into channel");
@@ -448,9 +452,6 @@ namespace Bloxstrap
                     EnrollChannel(ChannelFlagData);
                 }
             }
-
-            bool versionFromArguments = App.LaunchSettings.VersionFlag.Active && !string.IsNullOrEmpty(App.LaunchSettings.VersionFlag.Data);
-            bool keepInstalledVersion = !versionFromArguments && !App.Settings.Prop.UpdateRoblox && !string.IsNullOrEmpty(AppData.State.VersionGuid);
 
             if (!versionFromArguments && !keepInstalledVersion)
             {
@@ -546,10 +547,22 @@ namespace Bloxstrap
             {
                 pkgManifestData = await App.HttpClient.GetStringAsync(pkgManifestUrl);
             }
-            catch (HttpRequestException ex) when (keepInstalledVersion && !_mustUpgrade && ex.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.NotFound)
+            catch (HttpRequestException ex) when (keepInstalledVersion && ex.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.NotFound)
             {
-                // nothing has to be installed, so an empty list still lets mods apply and Roblox start
-                App.Logger.WriteLine(LOG_IDENT, $"No package list for the kept version ({(int)ex.StatusCode!}), going on without it");
+                App.Logger.WriteLine(LOG_IDENT, $"Roblox no longer offers the kept version ({(int)ex.StatusCode!})");
+
+                if (!File.Exists(AppData.ExecutablePath))
+                {
+                    // nothing is left to keep, so the newest version has to do
+                    AppData.State.VersionGuid = "";
+                    await GetLatestVersionInfo();
+                    return;
+                }
+
+                // a forced reinstall would delete a client that can't be downloaded again
+                App.LaunchSettings.ForceFlag.Active = App.State.Prop.ForceReinstall = false;
+
+                // an empty list still lets mods apply and Roblox start
                 pkgManifestData = "v0";
             }
 

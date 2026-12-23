@@ -115,7 +115,7 @@ namespace VuneStrap.Tests
             toggle.IsChecked = false;
             Ui.Settle(300);
             Assert.False(App.Settings.Prop.UpdateRoblox);
-            Assert.Equal(new[] { Strings.Menu_Channel_ClientDistribution_Title, Strings.Common_Channel }, Disabled().Except(before));
+            Assert.Equal(new[] { Strings.Menu_Channel_ClientDistribution_Title, Strings.Common_Channel, Strings.Menu_Channel_ChangeAction_Title }, Disabled().Except(before));
             Assert.Empty(Ui.Capture(window, $"Deployment-UpgradesOff-{theme}"));
 
             toggle.IsChecked = true;

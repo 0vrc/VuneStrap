@@ -197,6 +197,7 @@
             </ContentControl>
 
             <controls:OptionControl
+                IsEnabled="{Binding UpdateRoblox}"
                 Header="{x:Static resources:Strings.Menu_Channel_ChangeAction_Title}"
                 Description="{x:Static resources:Strings.Menu_Channel_ChangeAction_Description}">
                 <ComboBox Width="200" ItemsSource="{Binding ChannelChangeModes.Keys, Mode=OneTime}" Text="{Binding SelectedChannelChangeMode, Mode=TwoWay}" />
