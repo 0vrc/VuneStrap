@@ -38,15 +38,15 @@ function Show-Log {
 }
 
 # -quiet suppresses message boxes, but anything that still opens a dialog would hang forever without the timeout
-function Invoke-App([string]$Path, [string[]]$Arguments) {
+function Invoke-App([string]$Path, [string[]]$Arguments, [int]$Seconds = 90) {
     Start-Sleep -Seconds 1 # log names only go down to the second, and a second run with the same name quits
     $process = Start-Process $Path -ArgumentList $Arguments -PassThru
     $null = $process.Handle # without this ExitCode stays empty
 
-    if (-not $process.WaitForExit(90000)) {
+    if (-not $process.WaitForExit($Seconds * 1000)) {
         $process.Kill($true)
         Show-Log
-        throw "FAIL: '$Arguments' did not finish in 90 seconds"
+        throw "FAIL: '$Arguments' did not finish in $Seconds seconds"
     }
 
     if ($process.ExitCode -ne 0) { Show-Log }
@@ -223,6 +223,41 @@ $roblox = Get-ChildItem "$base\Versions\*\RobloxPlayerBeta.exe"
 Assert (@($roblox).Count -eq 1) "Roblox is installed in $($roblox.Directory.Name)"
 Assert ((Get-AuthenticodeSignature $roblox).SignerCertificate.Subject -like '*Roblox Corporation*') 'its exe is signed by Roblox'
 $github.Stop()
+
+Write-Host '--- Roblox upgrades off keeps the installed version, on moves to the newest'
+function Set-UpdateRoblox([bool]$Value) {
+    Get-Content "$base\Settings.json" -Raw | ConvertFrom-Json |
+        Add-Member UpdateRoblox $Value -Force -PassThru | ConvertTo-Json -Depth 10 | Set-Content "$base\Settings.json"
+}
+
+function Get-RobloxFolders { (Get-ChildItem "$base\Versions\*\RobloxPlayerBeta.exe").Directory.Name -join ', ' }
+function Get-PlayerVersion { (Get-Content "$base\RobloxState.json" -Raw | ConvertFrom-Json).Player.VersionGuid }
+
+# Roblox's server doesn't know this version and answers 403 for it
+$newest = $roblox.Directory.Name
+$old = 'version-0000000000000000'
+Rename-Item $roblox.Directory $old
+$state = Get-Content "$base\RobloxState.json" -Raw | ConvertFrom-Json
+$state.Player.VersionGuid = $old
+$state | ConvertTo-Json -Depth 10 | Set-Content "$base\RobloxState.json"
+
+# a new file, so it can only be in Roblox's folder if this run applied the mods
+$mod = "$base\Modifications\content\vunestrap-test-upgrades.txt"
+Set-Content $mod 'a new mod'
+Set-UpdateRoblox $false
+Invoke-App $app '-player', '-quiet', '-nolaunch'
+Assert ((Get-RobloxFolders) -eq $old) "with upgrades off only the old version is installed (got $(Get-RobloxFolders))"
+Assert ((Get-PlayerVersion) -eq $old) 'RobloxState.json still names the old version'
+Assert (Test-Path "$base\Versions\$old\content\vunestrap-test-upgrades.txt") 'the mod arrived in the old version'
+
+Set-UpdateRoblox $true
+# unpacks all of Roblox again
+Invoke-App $app '-player', '-quiet', '-nolaunch' -Seconds 300
+Assert ((Get-RobloxFolders) -eq $newest) "with upgrades on only the newest version is installed (got $(Get-RobloxFolders))"
+Assert (-not (Test-Path "$base\Versions\$old")) 'the old version folder is gone'
+Assert ((Get-PlayerVersion) -eq $newest) 'RobloxState.json names the newest version'
+Assert (Test-Path $roblox) 'the newest Roblox is back where it was'
+Remove-Item $mod
 
 Write-Host '--- start Roblox, with GitHub out of reach'
 Start-Process $app '-player'
