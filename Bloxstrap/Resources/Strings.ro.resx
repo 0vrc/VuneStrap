@@ -732,9 +732,6 @@ NU folosiți acest editor pentru a importa „liste de flag-uri” făcute de al
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Tipuri de Emoji preferate</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Alegeți între două cursoare clasice de Roblox.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Cursorul mouse-ului</value>
   </data>

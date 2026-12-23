@@ -730,9 +730,6 @@
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>نوع الإيموجي المفضل</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>الاختيار بين أشكال مؤشر Roblox الكلاسيكية.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>مؤشر الفأرة</value>
   </data>

@@ -732,9 +732,6 @@ Również NIE używaj tego do importowania dużych „list fast flagów” utwor
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Preferowany wygląd emoji</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Wybierz między dwoma klasycznymi kursorami.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Kursor myszki</value>
   </data>

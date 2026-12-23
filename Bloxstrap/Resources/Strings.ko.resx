@@ -732,9 +732,6 @@
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>선호하는 이모지 유형</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>두 가지 클래식 Roblox 커서 스타일 중 선택하세요.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>마우스 커서</value>
   </data>

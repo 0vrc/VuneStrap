@@ -733,9 +733,6 @@ JANGAN gunakan ini untuk mengimpor kumpulan "flag lists" yang dibuat orang lain 
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Tipe emoji yang disukai</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Pilih di antara dua tipe kursor Roblox klasik.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Kursor mouse</value>
   </data>

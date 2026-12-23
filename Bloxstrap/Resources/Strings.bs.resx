@@ -731,9 +731,6 @@ NE koristite ovo za uvoz velikih "popisa zastava" koje su napravili drugi ljudi 
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Preferirana vrsta emoji-ja</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Izaberi između korištenja dva klasična stila kursora u Roblox-u.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Kursor miša</value>
   </data>

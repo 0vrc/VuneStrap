@@ -731,9 +731,6 @@
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>ชนิดอิโมจิที่ต้องการ</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>เลือกว่าจะใช้เคอร์เซอร์ของเมาส์แบบไหน</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>เคอเซอร์เมาส์</value>
   </data>

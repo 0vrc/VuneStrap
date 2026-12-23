@@ -732,9 +732,6 @@ Använd INTE detta för att importera stora "flagglistor" gjorda av andra person
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Föredragen emoji-typ</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Välj mellan att använda två klassiska Roblox-markörstilar.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Muspekare</value>
   </data>

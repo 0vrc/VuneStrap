@@ -733,9 +733,6 @@ Bạn có chắc chắn muốn tiếp tục không?</value>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Loại emoji yêu thích</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Chọn giữa hai loại trỏ chuột Roblox cổ điển.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Con trỏ chuột</value>
   </data>

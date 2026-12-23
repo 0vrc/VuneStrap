@@ -732,9 +732,6 @@ NO los uses para importar grandes "listas de flags" creadas por otras personas q
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Tipo de emoji preferido</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Escoge entre usar dos estilos del cursor de Roblox clásico.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Cursor de ratón</value>
   </data>

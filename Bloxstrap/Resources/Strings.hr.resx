@@ -732,9 +732,6 @@ NE koristite ovo da biste uvozili velike "flag liste" od drugi ljudi koje obeća
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Preferirani tip emotikona</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Izaberi između dva klasična Roblox kursor stilova.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Kursor miša</value>
   </data>

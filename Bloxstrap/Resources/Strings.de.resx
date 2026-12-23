@@ -732,9 +732,6 @@ Benutze dies NICHT, um "große Flag list" zu importieren, die von anderen Leuten
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Bevorzugter Emoji-Typ</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Wähle zwischen zwei klassischen Roblox Mauszeigern.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Mauszeiger</value>
   </data>

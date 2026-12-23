@@ -730,9 +730,6 @@ Biztosan folytatja?</value>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Előnyben részesített emoji típus</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Válassz két klasszikus Roblox kurzorstílus használata közül.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Egér kurzor</value>
   </data>

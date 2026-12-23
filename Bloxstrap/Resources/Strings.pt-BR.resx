@@ -732,9 +732,6 @@ NÃO USE o editor para importar grandes "flag lists" feitas por outras pessoas q
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Tipo de emoji favorito</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Escolher entre usar dois estilos clássicos do ponteiro do mouse.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Ponteiro do mouse</value>
   </data>

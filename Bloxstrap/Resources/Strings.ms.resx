@@ -729,9 +729,6 @@ JANGAN mengimport sebarang senarai "Fast Flags" yang dibuat oleh pengguna lain y
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Pilih jenis emoji</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Pilih antara dua gaya klasik kursor yang akan digunakan oleh Roblox.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Kursor Tetikus</value>
   </data>
