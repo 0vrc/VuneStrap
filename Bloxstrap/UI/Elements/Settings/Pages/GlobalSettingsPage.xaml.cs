@@ -7,7 +7,7 @@ using Wpf.Ui.Mvvm.Contracts;
 namespace Bloxstrap.UI.Elements.Settings.Pages
 {
     /// <summary>
-    /// Interaction logic for FastFlagsPage.xaml
+    /// Interaction logic for GlobalSettingsPage.xaml
     /// </summary>
     public partial class GlobalSettingsPage
     {
@@ -27,6 +27,6 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         }
 
         private void ValidateUInt32(object sender, TextCompositionEventArgs e) => e.Handled = !UInt32.TryParse(e.Text, out uint _);
-        private void ValidateFloat(object sender, TextCompositionEventArgs e) => e.Handled = !Regex.IsMatch(e.Text, @"^\d*\.?\d*$");
+        private void ValidateFloat(object sender, TextCompositionEventArgs e) => e.Handled = !Regex.IsMatch(e.Text, @"^[\d.,]+$");
     }
 }

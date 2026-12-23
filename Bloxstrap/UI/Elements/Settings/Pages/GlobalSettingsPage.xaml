@@ -11,80 +11,74 @@
       d:DesignHeight="1500" d:DesignWidth="800"
       Title="GBSEditor"
       Scrollable="True">
-    <StackPanel Margin="0,0,14,14">
-        <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_GBSEditor_Description}" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+    <StackPanel Style="{StaticResource SettingsPage}">
+        <TextBlock Style="{StaticResource PageDescription}" Text="{x:Static resources:Strings.Menu_GBSEditor_Description}" />
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_GBSEditor_ReadOnly_Title}" 
-            Description="{x:Static resources:Strings.Menu_GBSEditor_ReadOnly_Description}">
-            <ui:ToggleSwitch Margin="5,0,0,0" Padding="10,5,10,5" IsChecked="{Binding ReadOnly}" />
-        </controls:OptionControl>
+        <controls:SettingsGroup Header="{x:Static resources:Strings.Menu_GBSEditor_Groups_Graphics}">
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_GBSEditor_GraphicsQuality_Title}"
+                Description="{x:Static resources:Strings.Menu_GBSEditor_GraphicsQuality_Description}">
+                <StackPanel Orientation="Horizontal">
+                    <Slider Width="200" Minimum="1" Maximum="10" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding GraphicsQuality, Mode=TwoWay}" AutomationProperties.Name="{x:Static resources:Strings.Menu_GBSEditor_GraphicsQuality_Title}" />
+                    <TextBlock Width="40" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding GraphicsQualityText, Mode=OneWay}" />
+                </StackPanel>
+            </controls:OptionControl>
 
-        <TextBlock Text="{x:Static resources:Strings.Common_Presets}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_GPSEditor_FramerateCap_Title}"
+                Description="{x:Static resources:Strings.Menu_GPSEditor_FramerateCap_Description}">
+                <ui:TextBox Width="200" Text="{Binding FramerateCap, Mode=TwoWay}" PreviewTextInput="ValidateUInt32" />
+            </controls:OptionControl>
+        </controls:SettingsGroup>
 
-        <TextBlock Text="{x:Static resources:Strings.Menu_FastFlags_Presets_Categories_Rendering}" FontSize="16" FontWeight="Medium" Margin="0,16,0,0" />
+        <controls:SettingsGroup Header="{x:Static resources:Strings.Menu_GBSEditor_Groups_Interface}">
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_GBSEditor_UITransparency_Title}"
+                Description="{x:Static resources:Strings.Menu_GBSEditor_UITransparency_Description}">
+                <StackPanel Orientation="Horizontal">
+                    <Slider Width="200" Minimum="0" Maximum="3" TickFrequency="0.1" IsSnapToTickEnabled="True" Value="{Binding UITransparency, Mode=TwoWay}" AutomationProperties.Name="{x:Static resources:Strings.Menu_GBSEditor_UITransparency_Title}" />
+                    <TextBlock Width="40" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding UITransparencyText, Mode=OneWay}" />
+                </StackPanel>
+            </controls:OptionControl>
 
-                <controls:OptionControl Margin="0,8,0,0" Header="{x:Static resources:Strings.Menu_GBSEditor_GraphicsQuality_Title}" Description="{x:Static resources:Strings.Menu_GBSEditor_GraphicsQuality_Description}">
-                    <Grid Width="256">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <Slider Grid.Column="0" Margin="0,0,8,0" Minimum="1" Maximum="10" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding GraphicsQuality, Mode=TwoWay}" />
-                        <Border Margin="0,-4,0,0" Grid.Column="1" Width="30" BorderBrush="{ui:ThemeResource SolidBackgroundFillColorSecondarybrush}" Background="{ui:ThemeResource SolidBackgroundFillColorSecondarybrush}" BorderThickness="1" CornerRadius="4">
-                            <TextBlock HorizontalAlignment="Center" Padding="4" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding GraphicsQuality, Mode=TwoWay}" />
-                        </Border>
-                    </Grid>
-                </controls:OptionControl>
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_GBSEditor_ReducedMotion_Title}"
+                Description="{x:Static resources:Strings.Menu_GBSEditor_ReducedMotion_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding ReducedMotion}" />
+            </controls:OptionControl>
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_GPSEditor_FramerateCap_Title}" 
-            Description="{x:Static resources:Strings.Menu_GPSEditor_FramerateCap_Description}">
-            <ui:TextBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" Text="{Binding FramerateCap, Mode=TwoWay}" PreviewTextInput="ValidateUInt32" />
-        </controls:OptionControl>
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_GBSEditor_FontSize_Title}"
+                Description="{x:Static resources:Strings.Menu_GBSEditor_FontSize_Description}">
+                <ComboBox Width="200" ItemsSource="{Binding FontSizes.Keys, Mode=OneTime}" Text="{Binding SelectedFontSize, Mode=TwoWay}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </controls:OptionControl>
+        </controls:SettingsGroup>
 
-        <TextBlock Text="{x:Static resources:Strings.Menu_FastFlags_Presets_Categories_UserInterface}" FontSize="16" FontWeight="Medium" Margin="0,16,0,0" />
-        <controls:OptionControl Margin="0,8,0,0" Header="{x:Static resources:Strings.Menu_GBSEditor_UITransparency_Title}" Description="{x:Static resources:Strings.Menu_GBSEditor_UITransparency_Description}">
-                    <Grid Width="256">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <Slider Grid.Column="0" Margin="0,0,8,0" Minimum="0" Maximum="3" TickFrequency="0.1" IsSnapToTickEnabled="True" Value="{Binding UITransparency, Mode=TwoWay}" />
-                        <Border Margin="0,-4,0,0" Grid.Column="1" Width="30" BorderBrush="{ui:ThemeResource SolidBackgroundFillColorSecondarybrush}" Background="{ui:ThemeResource SolidBackgroundFillColorSecondarybrush}" BorderThickness="1" CornerRadius="4">
-                            <TextBlock HorizontalAlignment="Center" Padding="4" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding UITransparency, Mode=TwoWay}" />
-                        </Border>
-                    </Grid>
-                </controls:OptionControl>
+        <controls:SettingsGroup Header="{x:Static resources:Strings.Menu_GBSEditor_Groups_Input}">
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_GBSEditor_MouseSensitivity_Title}"
+                Description="{x:Static resources:Strings.Menu_GBSEditor_MouseSensitivity_Description}">
+                <ui:TextBox Width="200" Text="{Binding MouseSensitivity, Mode=TwoWay}" PreviewTextInput="ValidateFloat" />
+            </controls:OptionControl>
 
-                <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_GBSEditor_ReducedMotion_Title}" 
-            Description="{x:Static resources:Strings.Menu_GBSEditor_ReducedMotion_Description}">
-                    <ui:ToggleSwitch Margin="5,0,0,0" Padding="10,5,10,5" IsChecked="{Binding ReducedMotion}" />
-                </controls:OptionControl>
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_GBSEditor_VREnabled_Title}">
+                <ui:ToggleSwitch IsChecked="{Binding VREnabled}" />
+            </controls:OptionControl>
+        </controls:SettingsGroup>
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_GBSEditor_FontSize_Title}" 
-            Description="{x:Static resources:Strings.Menu_GBSEditor_FontSize_Description}">
-            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding FontSizes.Keys, Mode=OneTime}" Text="{Binding SelectedFontSize, Mode=TwoWay}">
-                <ComboBox.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
-                    </DataTemplate>
-                </ComboBox.ItemTemplate>
-            </ComboBox>
-        </controls:OptionControl>
-
-        <TextBlock Text="{x:Static resources:Strings.Common_Other}" FontSize="16" FontWeight="Medium" Margin="0,16,0,0" />
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_GBSEditor_MouseSensitivity_Title}" 
-            Description="{x:Static resources:Strings.Menu_GBSEditor_MouseSensitivity_Description}">
-            <ui:TextBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" Text="{Binding MouseSensitivity, Mode=TwoWay}" PreviewTextInput="ValidateFloat" />
-        </controls:OptionControl>
-
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_GBSEditor_VREnabled_Title}">
-            <ui:ToggleSwitch Margin="5,0,0,0" Padding="10,5,10,5" IsChecked="{Binding VREnabled}" />
-        </controls:OptionControl>
+        <controls:SettingsGroup Header="{x:Static resources:Strings.Menu_GBSEditor_Groups_File}" Description="{x:Static resources:Strings.Menu_GBSEditor_Groups_File_Description}">
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_GBSEditor_ReadOnly_Title}"
+                Description="{x:Static resources:Strings.Menu_GBSEditor_ReadOnly_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding ReadOnly}" />
+            </controls:OptionControl>
+        </controls:SettingsGroup>
     </StackPanel>
 </ui:UiPage>
