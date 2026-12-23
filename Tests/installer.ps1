@@ -1,6 +1,6 @@
 #requires -Version 7
 <#
-Installs, uninstalls and updates a built VuneStrap.exe next to a made-up Fishstrap, then starts the real Roblox with it.
+Installs, uninstalls and updates a built VuneStrap.exe next to a made-up Fishstrap, then starts the real Roblox with it, and a stand-in that acts out a game.
 Usage (GitHub Actions only): ./Tests/installer.ps1 -Exe path\to\VuneStrap.exe -OlderExe path\to\older\VuneStrap.exe
 #>
 param([Parameter(Mandatory)][string]$Exe, [Parameter(Mandatory)][string]$OlderExe)
@@ -226,9 +226,53 @@ $github.Stop()
 
 Write-Host '--- start Roblox, with GitHub out of reach'
 Start-Process $app '-player'
-# Roblox closes itself on these machines, when Fishstrap starts it too, so everything after this point has to be tried by hand
 Wait-For { Select-String "$base\Logs\*.log" -Pattern 'Started Roblox \(PID' -Quiet } 120 'VuneStrap started Roblox'
 Wait-For { -not (Get-Process VuneStrap*) } 60 'VuneStrap closed after that'
+
+Write-Host '--- a game'
+# Roblox closes itself on these machines, when Fishstrap starts it too. This takes its place: a window, and the log lines of someone who joins and leaves.
+$game = Join-Path $env:RUNNER_TEMP 'game.cs'
+Set-Content $game @'
+using System;
+using System.IO;
+using System.Threading;
+using System.Windows.Forms;
+
+static class Game
+{
+    static void Play()
+    {
+        string log = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Roblox\logs\0.1.0.1_20260101T000000Z_Player_TEST_last.log");
+
+        foreach (string line in new[] {
+            "[FLog::Output] ! Joining game '11111111-2222-3333-4444-555555555555' place 1818 at 10.0.0.1",
+            "[FLog::GameJoinLoadTime] Report game_join_loadtime: placeid:1818, universeid:13058, userid:1",
+            "[FLog::Network] serverId: 10.0.0.1|5000",
+            "[FLog::Network] Time to disconnect replication data: 1" })
+        {
+            File.AppendAllText(log, "2026-01-01T00:00:00.000Z,0.1,1,6 " + line + "\n");
+            Thread.Sleep(4000);
+        }
+
+        Environment.Exit(0);
+    }
+
+    static void Main()
+    {
+        var window = new Form { Text = "Roblox" };
+        window.Shown += delegate { new Thread(Play).Start(); };
+        Application.Run(window);
+    }
+}
+'@
+& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$($roblox.FullName)" $game
+Assert ($LASTEXITCODE -eq 0) 'the stand-in for Roblox is in place'
+
+Start-Process $app '-player'
+Wait-For { (Get-CimInstance Win32_Process -Filter "Name = 'VuneStrap.exe'").CommandLine -like '*-watcher*' } 60 'VuneStrap watches the game'
+Wait-For { Select-String "$base\Logs\*.log" -Pattern 'Joined Game \(1818/' -Quiet } 60 'it sees the player join'
+Wait-For { Select-String "$base\Logs\*.log" -Pattern 'Disconnected from Game' -Quiet } 60 'it sees the player leave'
+Wait-For { -not (Get-Process VuneStrap*) } 60 'it closes after the game'
 
 Uninstall-App
 Assert-OthersUntouched
