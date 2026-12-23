@@ -84,8 +84,8 @@ The launch screens in `UI/Elements/Bootstrapper` copy old Roblox launchers on pu
 | Server | Used for |
 | --- | --- |
 | Roblox (`roblox.com`, `rbxcdn.com`, `setup.roblox.com` on Amazon S3) | versions, downloads, game names and pictures |
-| GitHub (`0vrc/VuneStrap`, `bloxstraplabs/rbxcustom-fontemojis`) | VuneStrap updates, emoji fonts |
-| Fishstrap (`config.fishstrap.app`, `fishstrap.app/joingame`) | package lists, alerts, game invite links |
+| GitHub (`0vrc/VuneStrap`, `selvoxel/rbxcustom-fontemojis`) | VuneStrap updates, emoji fonts |
+| Fishstrap (`config.fishstrap.app`, `www.fishstrap.app/v1/joingame`) | package lists, alerts, game invite links |
 | RoValra (`apis.rovalra.com`) | server location, if **Query server details** or better matchmaking is on |
 | ipinfo.io | your region, if better matchmaking is on (it is off by default) |
 | Discord, through the Discord app on the PC | game status and invites, if they are turned on |

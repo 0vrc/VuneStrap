@@ -85,9 +85,16 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 ReloadList();
         }
 
-        private void ShowAddDialog()
+        private void ShowAddDialog(string? json = null)
         {
             var dialog = new AddFastFlagDialog();
+
+            if (json is not null)
+            {
+                dialog.Tabs.SelectedIndex = 1;
+                dialog.JsonTextBox.Text = json;
+            }
+
             dialog.ShowDialog();
 
             if (dialog.Result != MessageBoxResult.OK)
@@ -112,7 +119,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                     Value = value
                 };
 
-                if (!name.Contains(_searchFilter))
+                if (!name.Contains(_searchFilter, StringComparison.OrdinalIgnoreCase))
                     ClearSearch();
 
                 _fastFlagList.Add(entry);
@@ -132,7 +139,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                     refresh = true;
                 }
 
-                if (!name.Contains(_searchFilter))
+                if (!name.Contains(_searchFilter, StringComparison.OrdinalIgnoreCase))
                 {
                     ClearSearch(false);
                     refresh = true;
@@ -151,6 +158,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         private void ImportJSON(string json)
         {
             Dictionary<string, object>? list = null;
+            string typed = json;
 
             json = json.Trim();
 
@@ -188,7 +196,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                     MessageBoxImage.Error
                 );
 
-                ShowAddDialog();
+                ShowAddDialog(typed);
 
                 return;
             }

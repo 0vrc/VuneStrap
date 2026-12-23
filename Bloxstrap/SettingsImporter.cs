@@ -13,7 +13,7 @@ namespace Bloxstrap
     public record ImportProgress(string Step, double Fraction);
 
     /// <summary>
-    /// Copies the settings of a Fishstrap or Bloxstrap install. The source folder is only ever read.
+    /// Copies the settings of a Fishstrap, Bloxstrap or Corestrap install. The source folder is only ever read.
     /// </summary>
     public static class SettingsImporter
     {
@@ -32,13 +32,18 @@ namespace Bloxstrap
         {
             var sources = new List<ImportSource>();
 
-            foreach (var (name, newest) in new[] { ("Fishstrap", new Version(3, 3, 1)), ("Bloxstrap", new Version(2, 12, 0)) })
+            foreach (string app in new[] { "Fishstrap", "Bloxstrap", "Corestrap" })
             {
-                var (location, displayVersion) = ReadUninstallKey(name);
-                string folder = String.IsNullOrEmpty(location) ? Path.Combine(Paths.LocalAppData, name) : location;
+                // Corestrap is Bloxstrap's new name: it kept the uninstall entry, but new installs get their own folder
+                var (location, displayVersion) = ReadUninstallKey(app == "Corestrap" ? "Bloxstrap" : app);
+                string folder = String.IsNullOrEmpty(location) ? Path.Combine(Paths.LocalAppData, app) : location;
 
-                if (!File.Exists(Path.Combine(folder, "Settings.json")) || (Paths.Initialized && SameFolder(folder, Paths.Base)))
+                if (!File.Exists(Path.Combine(folder, "Settings.json"))
+                    || (Paths.Initialized && SameFolder(folder, Paths.Base))
+                    || sources.Any(x => SameFolder(x.Folder, folder)))
                     continue;
+
+                string name = File.Exists(Path.Combine(folder, "Corestrap.exe")) ? "Corestrap" : app;
 
                 if (!Version.TryParse(displayVersion, out Version? version))
                 {
@@ -46,7 +51,7 @@ namespace Bloxstrap
                     string? fileVersion = File.Exists(exe) ? FileVersionInfo.GetVersionInfo(exe).FileVersion : null;
 
                     if (!Version.TryParse(fileVersion, out version))
-                        version = newest;
+                        version = app == "Fishstrap" ? new Version(3, 3, 1) : new Version(2, 12, 0);
                 }
 
                 sources.Add(new ImportSource(name, folder, version));
@@ -289,7 +294,7 @@ namespace Bloxstrap
                 return;
             }
 
-            if (key == nameof(Settings.BootstrapperTitle) && (string)imported! == source.Name)
+            if (key == nameof(Settings.BootstrapperTitle) && (string)imported! is "Fishstrap" or "Bloxstrap" or "Corestrap")
             {
                 imported = App.ProjectName;
                 converted = String.Format(Strings.Import_Title, App.ProjectName);
@@ -327,7 +332,7 @@ namespace Bloxstrap
         /// </summary>
         private static string[]? OldNames(ImportSource source, Type type)
         {
-            bool bloxstrap = source.Name == "Bloxstrap";
+            bool bloxstrap = source.Name != "Fishstrap"; // or Corestrap
             bool before310 = bloxstrap || source.Version < new Version(3, 1, 0);
 
             if (type == typeof(BootstrapperStyle) && before310)

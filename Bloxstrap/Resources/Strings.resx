@@ -781,6 +781,9 @@ Do NOT use this to import large "flag lists" made by other people that promise t
   <data name="Menu.Mods.Groups.Font" xml:space="preserve">
     <value>Font</value>
   </data>
+  <data name="Common.LearnMore" xml:space="preserve">
+    <value>Learn more</value>
+  </data>
   <data name="Menu.MoreInfo" xml:space="preserve">
     <value>Click for more information on this option.</value>
   </data>
@@ -1686,7 +1689,7 @@ Defaulting to {1}.</value>
     <value>Source code and downloads</value>
   </data>
   <data name="About.HelpInformation.Description" xml:space="preserve">
-    <value>Guides and answers on the Bloxstrap wiki</value>
+    <value>Guides and answers on the wiki of Bloxstrap, now called Corestrap</value>
   </data>
   <data name="About.ReportIssue.Description" xml:space="preserve">
     <value>Tell us about a bug or suggest a feature</value>
@@ -2106,7 +2109,7 @@ Press cancel to go back.</value>
     <value>Nothing to import</value>
   </data>
   <data name="Menu.Import.NotFound.Description" xml:space="preserve">
-    <value>VuneStrap looked for Fishstrap and Bloxstrap in %LOCALAPPDATA%\Fishstrap, %LOCALAPPDATA%\Bloxstrap and the folders they registered with Windows.</value>
+    <value>VuneStrap looked for Fishstrap, Bloxstrap and Corestrap in %LOCALAPPDATA% and in the folders they registered with Windows.</value>
   </data>
   <data name="Menu.Import.Summary" xml:space="preserve">
     <value>{0} imported, {1} changed, {2} skipped, {3} failed</value>

@@ -22,7 +22,7 @@
         <ui:InfoBar Margin="0,0,0,16" Title="{x:Static resources:Strings.Common_Warning}" Message="{x:Static resources:Strings.Menu_FastFlags_EditorInfo}" Severity="Warning" IsOpen="True" IsClosable="False">
             <ui:InfoBar.Tag>
                 <TextBlock VerticalAlignment="Center">
-                    <Hyperlink NavigateUri="https://devforum.roblox.com/t/allowlist-for-local-client-configuration-via-fast-flags/3966569" RequestNavigate="Hyperlink_RequestNavigate">Learn more</Hyperlink>
+                    <Hyperlink NavigateUri="https://devforum.roblox.com/t/allowlist-for-local-client-configuration-via-fast-flags/3966569" RequestNavigate="Hyperlink_RequestNavigate"><Run Text="{x:Static resources:Strings.Common_LearnMore}" /></Hyperlink>
                 </TextBlock>
             </ui:InfoBar.Tag>
         </ui:InfoBar>
@@ -88,7 +88,7 @@
             <controls:OptionControl
                 Header="{x:Static resources:Strings.Menu_FastFlags_Presets_FixDisplayScaling_Title}"
                 Description="{x:Static resources:Strings.Menu_FastFlags_Presets_FixDisplayScaling_Description}"
-                HelpLink="https://github.com/bloxstraplabs/bloxstrap/wiki/A-guide-to-FastFlags#dpi-scaling-fixes">
+                HelpLink="https://github.com/selvoxel/corestrap/wiki/A-guide-to-FastFlags#dpi-scaling-fixes">
                 <ui:ToggleSwitch IsChecked="{Binding FixDisplayScaling, Mode=TwoWay}" />
             </controls:OptionControl>
 

@@ -847,7 +847,8 @@ namespace Bloxstrap
                     if (integration?.AutoClose == true && pid != 0)
                         autoclosePids.Add(pid);
 
-                    if (integration?.Delay != null)
+                    // a negative delay in the settings file would wait forever
+                    if (integration?.Delay > 0)
                         Thread.Sleep(integration.Delay);
                 }
             }
@@ -1813,7 +1814,7 @@ namespace Bloxstrap
                     {
                         Frontend.ShowConnectivityDialog(
                             Strings.Dialog_Connectivity_UnableToDownload,
-                            String.Format(Strings.Dialog_Connectivity_UnableToDownloadReason, "[https://github.com/bloxstraplabs/bloxstrap/wiki/Bloxstrap-is-unable-to-download-Roblox](https://github.com/bloxstraplabs/bloxstrap/wiki/Bloxstrap-is-unable-to-download-Roblox)"),
+                            String.Format(Strings.Dialog_Connectivity_UnableToDownloadReason, "[https://github.com/selvoxel/corestrap/wiki/Bloxstrap-is-unable-to-download-Roblox](https://github.com/selvoxel/corestrap/wiki/Bloxstrap-is-unable-to-download-Roblox)"),
                             MessageBoxImage.Error,
                             ex
                         );

@@ -215,11 +215,32 @@ namespace Bloxstrap.UI.Elements.Settings
             if (item.IsVisible)
                 _searchIndex.Add(new SearchBarItem { DisplayName = (string)item.Content, PageType = item.PageType });
 
-            foreach (var option in FindLogicalChildren<OptionControl>(GetPage(item.PageType)!))
+            foreach (var (title, _) in FindRows(GetPage(item.PageType)!))
             {
-                if (!String.IsNullOrWhiteSpace(option.Header))
-                    _searchIndex.Add(new SearchBarItem { DisplayName = option.Header, PageType = item.PageType });
+                if (!String.IsNullOrWhiteSpace(title))
+                    _searchIndex.Add(new SearchBarItem { DisplayName = title, PageType = item.PageType });
             }
+        }
+
+        // the settings, and the rows that open something
+        private static IEnumerable<(string? Title, Control Row)> FindRows(DependencyObject page)
+        {
+            foreach (var control in FindLogicalChildren<Control>(page))
+            {
+                if (control is OptionControl option)
+                    yield return (option.Header, option);
+                else if (control is CardAction)
+                    yield return (FindLogicalChildren<TextBlock>(control).FirstOrDefault()?.Text, control);
+            }
+        }
+
+        private static void Reveal(Control row)
+        {
+            row.UpdateLayout();
+            row.BringIntoView(new Rect(0, -120, row.ActualWidth, row.ActualHeight + 240)); // with some room, not right at the edge
+
+            var flash = row is OptionControl option ? option.Flash : row.Template.FindName("Flash", row) as Border;
+            flash?.BeginAnimation(OpacityProperty, new DoubleAnimation(0.22, 0, TimeSpan.FromSeconds(1.4)));
         }
 
         private static IEnumerable<T> FindLogicalChildren<T>(DependencyObject depObj) where T : DependencyObject
@@ -291,10 +312,18 @@ namespace Bloxstrap.UI.Elements.Settings
             Navigate(result.PageType);
 
             // the page has to be on screen before it can scroll
-            Dispatcher.InvokeAsync(
-                () => FindLogicalChildren<OptionControl>(GetPage(result.PageType)!).FirstOrDefault(x => x.Header == name)?.Reveal(),
-                DispatcherPriority.Loaded
-            );
+            Dispatcher.InvokeAsync(() =>
+            {
+                var rows = FindRows(GetPage(result.PageType)!).ToList();
+                int index = rows.FindIndex(x => x.Title == name);
+
+                // some rows are hidden until the switch above them is on
+                while (index > 0 && rows[index].Row.Visibility == Visibility.Collapsed)
+                    index--;
+
+                if (index >= 0)
+                    Reveal(rows[index].Row);
+            }, DispatcherPriority.Loaded);
         }
     }
 }

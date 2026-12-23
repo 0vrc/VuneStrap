@@ -9,7 +9,11 @@ namespace Bloxstrap.UI.ViewModels.Settings
         public bool ReadOnly
         {
             get => App.GlobalSettings.GetReadOnly();
-            set => App.GlobalSettings.SetReadOnly(value);
+            set
+            {
+                App.GlobalSettings.SetReadOnly(value);
+                OnPropertyChanged(nameof(ReadOnly)); // switches back if Windows refused
+            }
         }
 
         // text boxes: a value that doesn't parse is not saved, and the change notification puts the last good one back

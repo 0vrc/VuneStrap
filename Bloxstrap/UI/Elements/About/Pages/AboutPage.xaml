@@ -43,7 +43,7 @@
                     <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.About_GithubRepository_Description}" />
                 </StackPanel>
             </ui:CardAction>
-            <ui:CardAction Icon="BookQuestionMark24" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/bloxstraplabs/bloxstrap/wiki">
+            <ui:CardAction Icon="BookQuestionMark24" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/selvoxel/corestrap/wiki">
                 <StackPanel>
                     <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.Menu_About_HelpInformation}" />
                     <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.About_HelpInformation_Description}" />

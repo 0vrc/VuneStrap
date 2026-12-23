@@ -63,22 +63,5 @@ namespace Bloxstrap.UI.Elements.Controls
         {
             InitializeComponent();
         }
-
-        /// <summary>
-        /// Scrolls to this option and flashes it, for when it was found through search
-        /// </summary>
-        public void Reveal()
-        {
-            for (DependencyObject? parent = this; parent is not null; parent = LogicalTreeHelper.GetParent(parent))
-            {
-                if (parent is System.Windows.Controls.Expander expander)
-                    expander.IsExpanded = true;
-            }
-
-            UpdateLayout();
-            BringIntoView(new Rect(0, -120, ActualWidth, ActualHeight + 240)); // with some room, not right at the edge
-
-            Flash.BeginAnimation(OpacityProperty, new DoubleAnimation(0.22, 0, TimeSpan.FromSeconds(1.4)));
-        }
     }
 }

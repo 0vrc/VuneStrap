@@ -60,6 +60,7 @@ namespace VuneStrap.Tests
         [InlineData("Fishstrap", "3.0.3", 7, BootstrapperStyle.FluentDialog, CleanerOptions.OneMonth)]
         [InlineData("Fishstrap", "3.3.1", 7, BootstrapperStyle.ByfronDialog, CleanerOptions.TwoWeeks)]
         [InlineData("Bloxstrap", "2.12.0", 6, BootstrapperStyle.FluentDialog, CleanerOptions.OneMonth)]
+        [InlineData("Corestrap", "2.12.0", 6, BootstrapperStyle.FluentDialog, CleanerOptions.OneMonth)]
         public void EnumsAreMatchedByName(string name, string version, int style, BootstrapperStyle expected, CleanerOptions cleaner)
         {
             Import($"{{\"BootstrapperStyle\":{style},\"CleanerOptions\":3}}", version, name);
@@ -96,6 +97,7 @@ namespace VuneStrap.Tests
 
         [Theory]
         [InlineData("Fishstrap", "VuneStrap")]
+        [InlineData("Corestrap", "VuneStrap")]
         [InlineData("My launcher", "My launcher")]
         public void OnlyTheSourceAppsOwnTitleIsRenamed(string title, string expected)
         {

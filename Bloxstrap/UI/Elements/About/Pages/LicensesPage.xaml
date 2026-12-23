@@ -27,7 +27,7 @@
                     <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />
                 </StackPanel>
             </ui:CardAction>
-            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/bloxstraplabs/bloxstrap/blob/main/LICENSE">
+            <ui:CardAction Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/selvoxel/corestrap/blob/main/LICENSE">
                 <StackPanel>
                     <TextBlock Style="{StaticResource RowTitle}" Text="Bloxstrap" />
                     <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_About_Licenses_MIT}" />

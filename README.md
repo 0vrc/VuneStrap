@@ -66,7 +66,7 @@ dotnet test VuneStrap.sln
 VuneStrap exists because of other people's work:
 
 - [Fishstrap](https://github.com/fishstrap/fishstrap) by returnrqt and contributors, MIT licence, in [LICENSE](LICENSE). VuneStrap also uses Fishstrap's servers for package lists, alerts and game invites, and Fishstrap's Discord app for your Discord status.
-- [Bloxstrap](https://github.com/bloxstraplabs/bloxstrap) by pizzaboxer and contributors, MIT licence, in [LICENSE.Bloxstrap](LICENSE.Bloxstrap). The help pages that VuneStrap links to are Bloxstrap's wiki.
+- [Bloxstrap](https://github.com/selvoxel/corestrap), now called Corestrap, by pizzaboxer and contributors, MIT licence, in [LICENSE.Bloxstrap](LICENSE.Bloxstrap). VuneStrap's help links lead to the wikis of Bloxstrap and Fishstrap.
 - [WPF-UI](https://github.com/lepoco/wpfui) by Leszek Pomianowski and contributors, in the version that Fishstrap maintains, MIT licence, in [wpfui/LICENSE](wpfui/LICENSE).
 - [RoValra](https://www.rovalra.com) by Valra, whose service tells VuneStrap where a game server is.
 

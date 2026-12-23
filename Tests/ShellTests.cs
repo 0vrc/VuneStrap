@@ -76,6 +76,28 @@ namespace VuneStrap.Tests
             window.Hide();
         });
 
+        [Fact]
+        public void Search_finds_links_and_shows_the_switch_above_a_hidden_setting() => Ui.Run(() =>
+        {
+            var window = Open(Theme.Dark);
+
+            Search(window, Strings.Menu_Mods_OpenModsFolder_Title);
+            var link = Ui.Descendants<Wpf.Ui.Controls.CardAction>(Assert.IsType<ModsPage>(window.RootFrame.Content)).First();
+            Assert.True(((Border)link.Template.FindName("Flash", link)).HasAnimatedProperties);
+
+            Search(window, Strings.Menu_FastFlags_MeshDetail_Level);
+            var rows = Ui.Descendants<OptionControl>(Assert.IsType<FastFlagsPage>(window.RootFrame.Content));
+            Assert.True(rows.Single(x => x.Header == Strings.Menu_FastFlags_MeshDetail_Header).Flash.HasAnimatedProperties);
+        });
+
+        private static void Search(SettingsWindow window, string text)
+        {
+            window.SearchBox.Text = text;
+            Assert.Equal(text, window.SearchBox.ItemsSource.First());
+            window.SearchBox.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(window)!, 0, Key.Enter) { RoutedEvent = Keyboard.PreviewKeyDownEvent });
+            Ui.Settle();
+        }
+
         [Theory, InlineData(Theme.Dark), InlineData(Theme.Light)]
         public void Popups_render(Theme theme) => Ui.Run(() =>
         {

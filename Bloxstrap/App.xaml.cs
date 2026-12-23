@@ -21,7 +21,7 @@ namespace Bloxstrap
         public const string ProjectOwner = "0vrc";
         public const string ProjectRepository = "0vrc/VuneStrap";
         public const string ProjectDownloadLink = "https://github.com/0vrc/VuneStrap/releases";
-        public const string ProjectHelpLink = "https://github.com/bloxstraplabs/bloxstrap/wiki";
+        public const string ProjectHelpLink = "https://github.com/selvoxel/corestrap/wiki";
         public const string ProjectSupportLink = "https://github.com/0vrc/VuneStrap/issues/new";
         // Fishstrap's own feed: it carries the Roblox package maps that keep installs working when Roblox changes
         public const string ProjectRemoteDataLink = "https://config.fishstrap.app/v1/Data.json";

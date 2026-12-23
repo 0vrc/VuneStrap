@@ -511,6 +511,7 @@
                     <Grid MinHeight="52" Background="Transparent">
                         <Border Height="1" Margin="16,0,0,0" VerticalAlignment="Top" Background="{DynamicResource RowDividerBrush}" />
                         <Border x:Name="Hover" Margin="4" Background="{DynamicResource RowHoverBrush}" CornerRadius="7" Opacity="0" />
+                        <Border x:Name="Flash" Margin="4" Background="{DynamicResource AccentTextFillColorPrimaryBrush}" CornerRadius="7" Opacity="0" />
                         <DockPanel x:Name="Body" Margin="16,9,14,9">
                             <ui:SymbolIcon x:Name="Icon" Margin="0,0,14,0" VerticalAlignment="Center" FontSize="20" Foreground="{TemplateBinding IconForeground}" Symbol="{TemplateBinding Icon}" />
                             <ui:SymbolIcon x:Name="Chevron" Margin="12,0,0,0" VerticalAlignment="Center" DockPanel.Dock="Right" FontSize="14" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Symbol="ChevronRight24" />

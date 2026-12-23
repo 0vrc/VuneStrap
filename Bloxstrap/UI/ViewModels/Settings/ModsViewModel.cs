@@ -42,9 +42,20 @@ namespace Bloxstrap.UI.ViewModels.Settings
                     return;
 
                 string type = dialog.FileName.Substring(dialog.FileName.Length-3, 3).ToLowerInvariant();
+                byte[] contents;
 
-                if (!FontHeaders.ContainsKey(type) 
-                    || !FontHeaders.Any(x => File.ReadAllBytes(dialog.FileName).Take(4).SequenceEqual(x.Value)))
+                try
+                {
+                    contents = File.ReadAllBytes(dialog.FileName);
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteException("ModsViewModel::ManageCustomFont", ex);
+                    Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Error);
+                    return;
+                }
+
+                if (!FontHeaders.ContainsKey(type) || !FontHeaders.Any(x => contents.Take(4).SequenceEqual(x.Value)))
                 {
                     Frontend.ShowMessageBox(Strings.Menu_Mods_Misc_CustomFont_Invalid, MessageBoxImage.Error);
                     return;

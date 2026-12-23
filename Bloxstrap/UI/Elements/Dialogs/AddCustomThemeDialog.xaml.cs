@@ -224,18 +224,18 @@ namespace Bloxstrap.UI.Elements.Dialogs
 
             finalDir = full;
 
-            if (Directory.Exists(finalDir))
-                Directory.Delete(finalDir, true);
-            Directory.CreateDirectory(finalDir);
-
             string staging = Path.Combine(Path.GetTempPath(), "theme-import-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(staging);
 
-            var fastZip = new FastZip();
-            fastZip.ExtractZip(_viewModel.FilePath, staging, null);
-
             try
             {
+                var fastZip = new FastZip();
+                fastZip.ExtractZip(_viewModel.FilePath, staging, null);
+
+                if (Directory.Exists(finalDir))
+                    Directory.Delete(finalDir, true);
+                Directory.CreateDirectory(finalDir);
+
                 var entries = Directory.GetFileSystemEntries(staging);
 
                 if (entries.Length == 1 && Directory.Exists(entries[0]))
