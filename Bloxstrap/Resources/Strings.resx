@@ -1929,4 +1929,88 @@ Press cancel to go back.</value>
   <data name="Menu.Shortcuts.Game.Failed" xml:space="preserve">
     <value>Couldn't create the shortcut.</value>
   </data>
+  <data name="Import.Group.Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Import.Group.Mods" xml:space="preserve">
+    <value>Mods</value>
+  </data>
+  <data name="Import.Group.Themes" xml:space="preserve">
+    <value>Custom themes</value>
+  </data>
+  <data name="Import.Group.FastFlags" xml:space="preserve">
+    <value>Fast flags</value>
+  </data>
+  <data name="Import.Group.Backup" xml:space="preserve">
+    <value>Backup</value>
+  </data>
+  <data name="Import.Step.Backup" xml:space="preserve">
+    <value>Backing up your current settings</value>
+  </data>
+  <data name="Import.Step.Settings" xml:space="preserve">
+    <value>Importing settings</value>
+  </data>
+  <data name="Import.Step.Files" xml:space="preserve">
+    <value>Copying mods and themes</value>
+  </data>
+  <data name="Import.Step.Saving" xml:space="preserve">
+    <value>Saving</value>
+  </data>
+  <data name="Import.Step.Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Import.SameFolder" xml:space="preserve">
+    <value>This is the folder that is already in use.</value>
+  </data>
+  <data name="Import.SettingsUnreadable" xml:space="preserve">
+    <value>Couldn't read the settings. Nothing was changed. {0}</value>
+  </data>
+  <data name="Import.BackupFailed" xml:space="preserve">
+    <value>Couldn't back up your current settings. Nothing was changed. {0}</value>
+  </data>
+  <data name="Import.BackupInSource" xml:space="preserve">
+    <value>Choose a place outside the folder you're importing from.</value>
+  </data>
+  <data name="Import.SaveFailed" xml:space="preserve">
+    <value>Couldn't save the imported settings.</value>
+  </data>
+  <data name="Import.Removed" xml:space="preserve">
+    <value>Fishstrap removed this in {0}.</value>
+  </data>
+  <data name="Import.ServerUptime" xml:space="preserve">
+    <value>Server uptime is now part of the server details setting.</value>
+  </data>
+  <data name="Import.Unknown" xml:space="preserve">
+    <value>VuneStrap doesn't have this setting.</value>
+  </data>
+  <data name="Import.BadValue" xml:space="preserve">
+    <value>The saved value isn't valid, so your current one was kept.</value>
+  </data>
+  <data name="Import.Renumbered" xml:space="preserve">
+    <value>Matched by name to {0}.</value>
+  </data>
+  <data name="Import.Title" xml:space="preserve">
+    <value>Changed to {0}.</value>
+  </data>
+  <data name="Import.Moved" xml:space="preserve">
+    <value>The file was copied and the setting points to the copy.</value>
+  </data>
+  <data name="Import.FileNotCopied" xml:space="preserve">
+    <value>This file wasn't copied, so the setting still points to {0}</value>
+  </data>
+  <data name="Import.ProfilesUnused" xml:space="preserve">
+    <value>Flag profiles aren't used anymore.</value>
+  </data>
+  <data name="Import.Link" xml:space="preserve">
+    <value>Links to other folders aren't followed.</value>
+  </data>
+  <data name="Import.FileCount" xml:space="preserve">
+    <value>{0} files</value>
+  </data>
+  <data name="Import.Font" xml:space="preserve">
+    <value>Custom font</value>
+  </data>
+  <data name="Import.FlagCount" xml:space="preserve">
+    <value>{0} flags</value>
+  </data>
 </root>
