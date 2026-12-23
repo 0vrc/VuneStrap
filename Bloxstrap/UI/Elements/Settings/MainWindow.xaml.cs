@@ -69,7 +69,7 @@ namespace Bloxstrap.UI.Elements.Settings
             RootNavigation.Navigated += (_, _) =>
             {
                 App.State.Prop.LastPage = RootNavigation.Current?.PageType.FullName!;
-                MoveSelection();
+                Motion.MoveSelection(RootNavigation, fastflags); // the flag editor belongs to FastFlags
             };
 
             // the navigation only knows its items once it has loaded
@@ -85,26 +85,6 @@ namespace Bloxstrap.UI.Elements.Settings
                 foreach (var item in items)
                     Dispatcher.InvokeAsync(() => AddToSearchIndex(item), DispatcherPriority.ApplicationIdle);
             };
-        }
-
-        /// <summary>
-        /// Slides the highlight behind the current sidebar item
-        /// </summary>
-        private void MoveSelection()
-        {
-            if (RootNavigation.Template.FindName("PART_Selection", RootNavigation) is not Border { Parent: Grid list } selection)
-                return;
-
-            // the flag editor has no item of its own, it belongs to FastFlags
-            var item = RootNavigation.Items.OfType<NavigationItem>().FirstOrDefault(x => x.IsActive && x.IsVisible) ?? fastflags;
-            double top = item.TranslatePoint(new Point(), list).Y;
-
-            if (selection.RenderTransform is TranslateTransform transform)
-                transform.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(top, Motion.Normal) { EasingFunction = new CubicEase() });
-            else
-                selection.RenderTransform = new TranslateTransform(0, top); // the first time it just appears
-
-            selection.Opacity = 1;
         }
 
         public void LoadState()
