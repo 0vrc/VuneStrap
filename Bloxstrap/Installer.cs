@@ -14,12 +14,13 @@ namespace Bloxstrap
         /// </summary>
         private const bool OpenReleaseNotes = true;
 
+        // the bootstrappers we share this PC with, in the order they get the Roblox links back
+        private static readonly string[] OtherBootstrappers = { "Fishstrap", "Bloxstrap" };
+
         private static string DesktopShortcut => Path.Combine(Paths.Desktop, $"{App.ProjectName}.lnk");
 
         private static string StartMenuShortcut => Path.Combine(Paths.WindowsStartMenu, $"{App.ProjectName}.lnk");
 
-        public string BloxstrapInstallDirectory = Path.Combine(Paths.LocalAppData, "Bloxstrap"); // default directory for bloxstrap
-                                                                                                 // TODO dynamically fetch from uninstall/player registry keys
         public string InstallLocation = Path.Combine(Paths.LocalAppData, App.ProjectName);
 
         public bool ExistingDataPresent => File.Exists(Path.Combine(InstallLocation, "Settings.json"));
@@ -28,20 +29,9 @@ namespace Bloxstrap
 
         public bool CreateStartMenuShortcuts = true;
 
-        public bool ImportSettings = Directory.Exists(Path.Combine(Paths.LocalAppData, "Bloxstrap")); // if bloxstrap isnt detected this will be set to false
-                                                                                                      // another scenerio is user simply toggling it off
-
         public bool IsImplicitInstall = false;
 
         public string InstallLocationError { get; set; } = "";
-
-        // anything we want copied should be put in here
-        // root directory only
-        public string[] FilesForImporting = {
-            "CustomThemes", // from feature/custom-bootstrappers
-            "Modifications",
-            "Settings.json"
-        };
 
         public void DoInstall()
         {
@@ -106,25 +96,7 @@ namespace Bloxstrap
             if (CreateStartMenuShortcuts)
                 Shortcut.Create(Paths.Application, "", StartMenuShortcut);
 
-            if (ImportSettings)
-            {
-                // we dont have to worry about directories messing up
-                // if something doenst exist fishstrap will recreate the file/directory
-                try
-                {
-                    ImportSettingsFromBloxstrap();
-                } catch (Exception ex)
-                {
-                    Frontend.ShowMessageBox(
-                        String.Format(Strings.Installer_FailedToImportSettings, ex.Message),
-                        MessageBoxImage.Error,
-                        MessageBoxButton.OK
-                    );
-                }
-            }
-
             // existing configuration persisting from an earlier install
-            // or from importing settings
             App.Settings.Load(false);
             App.State.Load(false);
             App.FastFlags.Load(false);
@@ -164,8 +136,10 @@ namespace Bloxstrap
             if (InstallLocation.Contains("Program Files"))
                 return false;
 
-            // prevent issues with settings importing
-            if (InstallLocation.Contains("Local\\Bloxstrap"))
+            // our files and uninstaller must never mix with another bootstrapper's
+            var otherFolders = OtherBootstrappers.SelectMany(name => new[] { Path.Combine(Paths.LocalAppData, name), GetInstallLocation(name) });
+
+            if (IsInside(InstallLocation, otherFolders))
                 return false;
 
             if (InstallLocation.Contains("WindowsApps"))
@@ -195,15 +169,16 @@ namespace Bloxstrap
 
                     MessageBoxResult result = Frontend.ShowMessageBox(
                         String.Format(Strings.Menu_InstallLocation_NotEmpty, suggestedChange),
-                        MessageBoxImage.Warning,
-                        MessageBoxButton.YesNoCancel,
-                        MessageBoxResult.Yes
+                        MessageBoxImage.Information,
+                        MessageBoxButton.OKCancel,
+                        MessageBoxResult.OK
                     );
 
-                    if (result == MessageBoxResult.Yes)
-                        InstallLocation = suggestedChange;
-                    else if (result == MessageBoxResult.Cancel || result == MessageBoxResult.None)
+                    // uninstalling deletes folders by name (Downloads, Logs, ...), so never share one with the user's own files
+                    if (result != MessageBoxResult.OK)
                         return false;
+
+                    InstallLocation = suggestedChange;
                 }
 
                 try
@@ -228,6 +203,163 @@ namespace Bloxstrap
             return String.IsNullOrEmpty(InstallLocationError);
         }
 
+        internal static bool IsInside(string path, IEnumerable<string?> folders)
+        {
+            static string Normalise(string value) => Path.TrimEndingDirectorySeparator(Path.GetFullPath(value)) + Path.DirectorySeparatorChar;
+
+            string target = Normalise(path);
+
+            return folders.Any(folder => !String.IsNullOrWhiteSpace(folder) && target.StartsWith(Normalise(folder), StringComparison.OrdinalIgnoreCase));
+        }
+
+        private static string? GetInstallLocation(string uninstallName)
+        {
+            using var key = Registry.CurrentUser.OpenSubKey($@"Software\Microsoft\Windows\CurrentVersion\Uninstall\{uninstallName}");
+            return key?.GetValue("InstallLocation") as string;
+        }
+
+        internal static bool OwnsLink(string? command, string application) =>
+            command is not null && command.StartsWith($"\"{application}\"", StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// Who gets a Roblox link that we're giving up. Null means nobody.
+        /// </summary>
+        internal static (string Handler, string Args)? NextLinkOwner(string? stockExe, string stockArgs, string mode, IEnumerable<string> bootstrappers)
+        {
+            if (stockExe is not null)
+                return (stockExe, stockArgs);
+
+            string? other = bootstrappers.FirstOrDefault();
+
+            return other is null ? null : (other, $"-{mode} \"%1\"");
+        }
+
+        private static string? GetClassValue(string subKey)
+        {
+            using var key = Registry.CurrentUser.OpenSubKey($@"Software\Classes\{subKey}");
+            return key?.GetValue("") as string;
+        }
+
+        private static void HandOverRobloxLinks()
+        {
+            const string LOG_IDENT = "Installer::HandOverRobloxLinks";
+
+            string? player = GetInstallLocation("roblox-player") is string playerFolder ? Path.Combine(playerFolder, App.RobloxPlayerAppName) : null;
+            string? studio = GetInstallLocation("roblox-studio") is string studioFolder ? Path.Combine(studioFolder, App.RobloxStudioAppName) : null;
+
+            var bootstrappers = new List<string>();
+
+            foreach (string name in OtherBootstrappers)
+            {
+                if (GetInstallLocation(name) is string folder && File.Exists(Path.Combine(folder, $"{name}.exe")))
+                    bootstrappers.Add(Path.Combine(folder, $"{name}.exe"));
+            }
+
+            const string placeClass = "Roblox.Place";
+
+            var links = new (string Key, string? Stock, string StockArgs, string Mode)[]
+            {
+                ("roblox", player, "%1", "player"),
+                ("roblox-player", player, "%1", "player"),
+                ("roblox-studio", studio, "%1", "studio"),
+                ("roblox-studio-auth", studio, "%1", "studio"),
+                (placeClass, studio, "-ide \"%1\"", "studio")
+            };
+
+            foreach (var link in links)
+            {
+                try
+                {
+                    // another app may have taken the link since we registered it
+                    if (!OwnsLink(GetClassValue($@"{link.Key}\shell\open\command"), Paths.Application))
+                        continue;
+
+                    var next = NextLinkOwner(link.Stock, link.StockArgs, link.Mode, bootstrappers);
+
+                    if (next is null)
+                    {
+                        WindowsRegistry.Unregister(link.Key);
+
+                        if (link.Key != placeClass)
+                            continue;
+
+                        foreach (string extension in new[] { ".rbxl", ".rbxlx" })
+                        {
+                            if (GetClassValue(extension) == placeClass)
+                                WindowsRegistry.Unregister(extension);
+                        }
+                    }
+                    else if (link.Key == placeClass)
+                    {
+                        WindowsRegistry.RegisterStudioFileClass(next.Value.Handler, next.Value.Args);
+                    }
+                    else
+                    {
+                        WindowsRegistry.RegisterProtocol(link.Key, "Roblox", next.Value.Handler, next.Value.Args);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"Failed to hand over {link.Key}");
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                }
+            }
+        }
+
+        /// <summary>
+        /// What uninstalling removes. Anything not listed here is the user's and stays.
+        /// The executable is deleted separately, once it has exited.
+        /// </summary>
+        internal static List<string> PathsToDelete(string baseDirectory, bool keepData, string sharedRobloxFolder)
+        {
+            var names = new List<string>
+            {
+                "Versions", "Downloads", "Updates", "ModManifest.txt",
+                "State.json", "State.json.bak", "RobloxState.json", "RobloxState.json.bak", "Data.json"
+            };
+
+            if (!keepData)
+            {
+                names.AddRange(new[]
+                {
+                    "Settings.json", "Settings.json.bak", "Modifications", "CustomThemes", "Profiles", "Profiles.json",
+                    "Backups", "GameIcons", Strings.Paths_Icons, "Integrations", "Logs", "Roblox"
+                });
+            }
+
+            // the shared Roblox folder holds the login and settings of every bootstrapper, never delete it
+            return names.Select(name => Path.Combine(baseDirectory, name))
+                .Where(path => !String.Equals(path, sharedRobloxFolder, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+
+        internal static void DeletePath(string path)
+        {
+            if (Directory.Exists(path))
+            {
+                Filesystem.AssertReadOnlyDirectory(path);
+                Directory.Delete(path, true);
+            }
+            else if (File.Exists(path))
+            {
+                Filesystem.AssertReadOnly(path);
+                File.Delete(path);
+            }
+        }
+
+        /// <summary>
+        /// cmd.exe arguments that delete the executable once it has exited, then the folder only if it's empty
+        /// </summary>
+        internal static string DeleteAfterExitArguments(string application, string baseDirectory)
+        {
+            // Data.json goes again because the background fetch can write it while we're uninstalling
+            string dataFile = Path.Combine(baseDirectory, "Data.json");
+
+            // shortcut: gives up after about 2 minutes, wait on our process id if the final message box is left open longer than that
+            return $"/c for /l %i in (1,1,120) do @(ping -n 2 127.0.0.1 >nul & del /f /q \"{application}\" \"{dataFile}\" >nul 2>&1 & " +
+                $"if not exist \"{application}\" (rmdir \"{baseDirectory}\" >nul 2>&1 & exit))";
+        }
+
         public static void DoUninstall(bool keepData)
         {
             const string LOG_IDENT = "Installer::DoUninstall";
@@ -235,10 +367,10 @@ namespace Bloxstrap
             var processes = new List<Process>();
             
             if (!String.IsNullOrEmpty(App.RobloxState.Prop.Player.VersionGuid))
-                processes.AddRange(Process.GetProcessesByName(App.RobloxPlayerAppName));
+                processes.AddRange(Process.GetProcessesByName(Path.GetFileNameWithoutExtension(App.RobloxPlayerAppName)));
 
             if (App.IsStudioVisible)
-                processes.AddRange(Process.GetProcessesByName(App.RobloxStudioAppName));
+                processes.AddRange(Process.GetProcessesByName(Path.GetFileNameWithoutExtension(App.RobloxStudioAppName)));
 
             // prompt to shutdown roblox if its currently running
             if (processes.Any())
@@ -270,52 +402,7 @@ namespace Bloxstrap
                 }
             }
 
-            string robloxFolder = Path.Combine(Paths.LocalAppData, "Roblox");
-            bool playerStillInstalled = true;
-            bool studioStillInstalled = true;
-
-            // check if stock bootstrapper is still installed
-            using var playerKey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\roblox-player");
-            var playerFolder = playerKey?.GetValue("InstallLocation");
-
-            if (playerKey is null || playerFolder is not string)
-            {
-                playerStillInstalled = false;
-
-                WindowsRegistry.Unregister("roblox");
-                WindowsRegistry.Unregister("roblox-player");
-            }
-            else
-            {
-                string playerPath = Path.Combine((string)playerFolder, App.RobloxPlayerAppName);
-
-                WindowsRegistry.RegisterPlayer(playerPath, "%1");
-            }
-
-            using var studioKey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\roblox-studio");
-            var studioFolder = studioKey?.GetValue("InstallLocation");
-
-            if (studioKey is null || studioFolder is not string)
-            {
-                studioStillInstalled = false;
-
-                WindowsRegistry.Unregister("roblox-studio");
-                WindowsRegistry.Unregister("roblox-studio-auth");
-
-                WindowsRegistry.Unregister("Roblox.Place");
-                WindowsRegistry.Unregister(".rbxl");
-                WindowsRegistry.Unregister(".rbxlx");
-            }
-            else
-            {
-                string studioPath = Path.Combine((string)studioFolder, App.RobloxStudioAppName);
-                string studioLauncherPath = Path.Combine((string)studioFolder, "RobloxStudioLauncherBeta.exe");
-
-                WindowsRegistry.RegisterStudioProtocol(studioPath, "%1");
-                WindowsRegistry.RegisterStudioFileClass(studioPath, "-ide \"%1\"");
-            }
-
-            Registry.CurrentUser.DeleteSubKey(App.ApisKey);
+            HandOverRobloxLinks();
 
             var cleanupSequence = new List<Action>
             {
@@ -330,43 +417,15 @@ namespace Bloxstrap
                     }
                 },
 
-                () => File.Delete(StartMenuShortcut),
-
-                () => Directory.Delete(Paths.Versions, true),
-
-                () => Directory.Delete(Paths.Downloads, true),
-
-                () => File.Delete(App.State.FileLocation),
-
-                () =>
-                {
-                string rbxPath = Paths.Roblox;
-
-                if (rbxPath == Path.Combine(Paths.Base, "Roblox")) // checking if roblox is installed in base directory
-                    Directory.Delete(rbxPath, true);               // made that to prevent accidental removals of different builds
-                }
+                () => File.Delete(StartMenuShortcut)
             };
 
+            string sharedRobloxFolder = Path.Combine(Paths.LocalAppData, "Roblox");
 
-            if (!keepData)
-            {
-                cleanupSequence.AddRange(new List<Action>
-                {
-                    () => Directory.Delete(Paths.Modifications, true),
-                    () => Directory.Delete(Paths.Logs, true),
+            foreach (string path in PathsToDelete(Paths.Base, keepData, sharedRobloxFolder))
+                cleanupSequence.Add(() => DeletePath(path));
 
-                    () => File.Delete(App.Settings.FileLocation)
-                });
-            }
-
-            bool deleteFolder = Directory.GetFiles(Paths.Base).Length <= 3;
-
-            if (deleteFolder)
-                cleanupSequence.Add(() => Directory.Delete(Paths.Base, true));
-
-            if (!playerStillInstalled && !studioStillInstalled && Directory.Exists(robloxFolder))
-                cleanupSequence.Add(() => Directory.Delete(robloxFolder, true));
-
+            cleanupSequence.Add(() => Registry.CurrentUser.DeleteSubKeyTree(App.ApisKey, false));
             cleanupSequence.Add(() => Registry.CurrentUser.DeleteSubKey(App.UninstallKey));
 
             foreach (var process in cleanupSequence)
@@ -385,18 +444,11 @@ namespace Bloxstrap
             if (Directory.Exists(Paths.Base))
             {
                 // this is definitely one of the workaround hacks of all time
-
-                string deleteCommand;
-
-                if (deleteFolder)
-                    deleteCommand = $"del /Q \"{Paths.Base}\\*\" && rmdir \"{Paths.Base}\"";
-                else
-                    deleteCommand = $"del /Q \"{Paths.Application}\"";
-
                 Process.Start(new ProcessStartInfo()
                 {
                     FileName = "cmd.exe",
-                    Arguments = $"/c timeout 5 && {deleteCommand}",
+                    Arguments = DeleteAfterExitArguments(Paths.Application, Paths.Base),
+                    WorkingDirectory = Path.GetTempPath(), // a folder that's some process's working directory can't be removed
                     UseShellExecute = true,
                     WindowStyle = ProcessWindowStyle.Hidden
                 });
@@ -514,73 +566,6 @@ namespace Bloxstrap
                     MessageBoxButton.OK
                 );
             }
-        }
-
-        public void ImportSettingsFromBloxstrap()
-        {
-            const string LOG_IDENT = "Installer::ImportSettings";
-
-            if (!Directory.Exists(BloxstrapInstallDirectory))
-            {
-                Frontend.ShowMessageBox(Strings.Installer_InstallationNotFound, MessageBoxImage.Exclamation);
-                return;
-            } // bloxstrap default directory is not present
-
-            foreach (string FileName in FilesForImporting)
-            {
-                string Source = Path.Combine(BloxstrapInstallDirectory, FileName);
-                if (!Directory.Exists(Source) && !File.Exists(Source))
-                    continue; // customthemes
-
-                FileAttributes Attributes = File.GetAttributes(Source);
-                bool IsDirectory = Attributes.HasFlag(FileAttributes.Directory);
-
-                App.Logger.WriteLine(LOG_IDENT, $"Found file {Source}, IsDirectory: {IsDirectory}");
-
-                if (IsDirectory)
-                {
-                    // delete existing file from fishstrap folder
-                    string ExistingFile = Path.Combine(InstallLocation, FileName);
-                    if (Directory.Exists(ExistingFile))
-                    {
-                        App.Logger.WriteLine(LOG_IDENT, $"Deleting existing {FileName}...");
-                        Directory.Delete(ExistingFile, true);
-                    }
-
-                    // https://stackoverflow.com/questions/58744/copy-the-entire-contents-of-a-directory-in-c-sharp
-                    // we could use Directory.Move but that deletes the directory from bloxstrap folder
-                    // instead we will use this
-
-                    // create the directory
-                    Directory.CreateDirectory(ExistingFile);
-
-                    // Now Create all of the directories
-                    foreach (string dirPath in Directory.GetDirectories(Source, "*", SearchOption.AllDirectories))
-                    {
-                        Directory.CreateDirectory(dirPath.Replace(Source, ExistingFile));
-                    }
-
-                    // Copy all the files & Replaces any files with the same name
-                    foreach (string newPath in Directory.GetFiles(Source, "*.*", SearchOption.AllDirectories))
-                    {
-                        File.Copy(newPath, newPath.Replace(Source, ExistingFile), true);
-                    }
-                } else
-                {
-                    string FileLocation = Path.Combine(InstallLocation, FileName);
-                    // we dont have to delete the file here
-                    // we can simply override it
-                    File.Copy(Source, FileLocation, true);
-                    App.Logger.WriteLine(LOG_IDENT, $"Overridding {FileName} in InstallLocation");
-                }
-            }
-
-            App.Logger.WriteLine(LOG_IDENT, $"Importing succeded");
-
-            // these happen later on in installation process
-            // App.Settings.Load(false);
-            // App.State.Load(false);
-            // App.FastFlags.Load(false);
         }
     }
 }

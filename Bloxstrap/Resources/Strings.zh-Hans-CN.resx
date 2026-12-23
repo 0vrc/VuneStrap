@@ -638,16 +638,6 @@
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>VuneStrap 无法在此处安装；请选择在其他位置安装，或点击 “重置” 按钮来使用其默认安装路径。</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>您选择安装 VuneStrap 的文件夹已经存在且不为空文件夹；强烈建议将 VuneStrap 安装到其自己的独立文件夹中。
-
-建议更改为以下位置：
-「{0}」
-
-是否更改为建议的位置？
-选择 “否” 将忽略此警告并继续安装。</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>您必须选择一个安装位置</value>
   </data>

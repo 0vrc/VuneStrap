@@ -629,16 +629,6 @@
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>لا يمكن تثبيت VuneStrap هنا. يرجى اختيار موقع مختلف، أو اللجوء إلى استخدام الموقع الأصلي عن طريق النقر على زر إعادة الضبط.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>المجلد الذي اخترته لتثبيت VuneStrap موجود فعلًا وليس فارغًا. يوصى بشدة بتثبيت VuneStrap في المجلد المستقل الخاص به.
-
-يقترح التغيير إلى الموقع التالي:
-{0}
-
-هل ترغب في التغيير إلى الموقع المقترح؟
-سيؤدي تحديد "لا" إلى تجاهل هذا التحذير ومتابعة التثبيت.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>يجب عليك اختيار موقع للتثبيت</value>
   </data>

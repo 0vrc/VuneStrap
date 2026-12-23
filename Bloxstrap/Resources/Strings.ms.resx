@@ -628,16 +628,6 @@ JANGAN mengimport sebarang senarai "Fast Flags" yang dibuat oleh pengguna lain y
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>VuneStrap tidak dapat dimuat turun disini. Sila ubah lokasinya atau menggunakan lokasi asal dengan menekan butang tetapan semula.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>Fail yang anda pilih untuk memasang VuneStrap sudah wujud dan TIDAK kosong. Sangat disarankan untuk VuneStrap dipasang ke dalam Fail tersendiri.
-
-Dicadangkan untuk menukar ke lokasi berikut:
-{0}
-
-Adakah anda ingin menukar ke lokasi yang dicadangkan?
-Memilih 'Tidak' akan mengabaikan amaran ini dan pemasangan akan diteruskan.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Anda perlu menetapkan lokasi muat turun</value>
   </data>

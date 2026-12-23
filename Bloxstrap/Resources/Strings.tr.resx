@@ -630,16 +630,6 @@ Bunu, diğer insanlar tarafından yapılan ve performansı artırmayı vaat eden
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>VuneStrap buraya kurulamaz. Lütfen farklı bir konum seçin veya sıfırla düğmesine tıklayarak varsayılan konumu kullanmaya devam edin.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>VuneStrap'i kurmak için seçtiğiniz klasör zaten var ve boş DEĞİL. VuneStrap'in kendi bağımsız klasörüne kurulması şiddetle tavsiye edilir.
-
-Aşağıdaki konuma değiştirilmesi önerilir:
-{0}
-
-Önerilen konuma geçmek ister misiniz?
-'Hayır' seçeneğinin seçilmesi bu uyarıyı yok sayacak ve kuruluma devam edecektir.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Bir kurulum konumu seçmelisin</value>
   </data>

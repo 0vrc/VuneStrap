@@ -631,16 +631,6 @@ Haluatko varmasti jatkaa?</value>
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>VuneStrapia ei voi asentaa tänne. Valitse toinen kansio, tai käytä oletuskansiota painamalla 'nollaa' nappia.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>Kansio jonka valitsit asentaaksesi VuneStrapin on jo olemassa ja EI ole tyhjä. On hyvin suositeltua VuneStrapin olla asennettuna omaan kansioonsa
-
-Vaihtaminen tähän kansioon on suositeltua:
-{0}
-
-Haluatko vaihtaa suositeltuun kansioon?
-Vastaus 'Ei' ohittaa tämän varoituksen ja jatkaa asentamista.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Sinun täytyy asettaa asennussijainti</value>
   </data>

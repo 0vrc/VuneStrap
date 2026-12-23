@@ -638,16 +638,6 @@
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>VuneStrapをこの場所にインストールすることはできません。他の場所を選択するか、リセットボタンを押してデフォルトの場所に変更してください。</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>選択したVuneStrapのインストール場所には中身が含まれています。独立したフォルダにインストールすることを強く推奨します。
-
-この場所に変更することをおすすめします。
-{0}
-
-おすすめの場所に変更しますか？
-「いいえ」を選択するとこの警告を無視し、インストールが続行されます。</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>インストール場所を指定する必要があります。</value>
   </data>

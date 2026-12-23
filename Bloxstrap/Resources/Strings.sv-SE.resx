@@ -631,16 +631,6 @@ Använd INTE detta för att importera stora "flagglistor" gjorda av andra person
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>VuneStrap kan inte installeras här. Välj en annan plats eller använd standardplatsen genom att klicka på återställningsknappen.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>Mappen du har valt att installera VuneStrap i finns redan och är INTE tom. Det rekommenderas starkt att VuneStrap installeras i sin egen mapp.
-
-Att byta till följande plats rekommenderas:
-{0}
-
-Vill du byta till den föreslagna platsen?
-Om du väljer "Nej" ignoreras denna varning och installationen fortsätter.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Du måste välja en installationsplats</value>
   </data>

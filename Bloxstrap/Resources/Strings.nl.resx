@@ -631,16 +631,6 @@ Gebruik dit NIET om grote "vlaggenlijsten" te importeren die gemaakt zijn door a
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>VuneStrap kan hier niet geïnstalleerd worden. Kies een andere locatie of gebruik de standaardlocatie door op de resetknop te klikken.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>De map waarin je VuneStrap wilt installeren bestaat al en is NIET leeg. Het wordt sterk aangeraden om VuneStrap in zijn eigen onafhankelijke map te installeren.
-
-De volgende locatie wordt aanbevolen:
-{0}
-
-Wil je de voorgestelde locatie gebruiken?
-Als je 'Nee' selecteert, wordt deze waarschuwing genegeerd en wordt de installatie voortgezet.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Je moet een installatielocatie instellen</value>
   </data>

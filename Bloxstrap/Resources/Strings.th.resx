@@ -629,16 +629,6 @@
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>VuneStrap ไม่สามารถติดตั้งได้ โปรดเลือกพื้นที่การติดตั้งอื่น หรือสามารถใช้พื้นที่การติดตั้งที่เป็นค่าเริ่มต้นได้โดยการกดปุ่ม reset</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>โฟล์เดอร์ที่คุณเลือกในการติดตั้ง VuneStrap นั้นมีอยู่แล้วและโฟล์เดอร์นั้นไม่ว่าง ค่อนข้างแนะนำว่าให้ติดตั้ง VuneStrap ในโฟล์เดอร์ที่ยังว่างอยู่
-
-เปลี่ยนเป็นโฟล์เดอร์ที่แนะนำ:
-{0}
-
-คุณต้องการเปลี่ยนเป็นพื้นที่การติดตั้งที่แนะนำมั้ย?
-เลือก 'ไม่' จะไม่สนใจคำเตือนนี้และทำการติดตั้งต่อไป</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>คุณจะต้องเลือกตำแหน่งในการติดตั้ง</value>
   </data>

@@ -631,16 +631,6 @@
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>VuneStrap не может быть установлен здесь. Пожалуйста, выберите другой путь, или используйте стандартный путь нажав на кнопку Сброса.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>Папка, в которую вы решили установить VuneStrap, уже существует и НЕ пуста. Настоятельно рекомендуется, чтобы VuneStrap был установлен в отдельную папку.
-
-Предлагается изменить местоположение на следующее:
-{0}
-
-Вы хотите поменять место установки на предложенное?
-Выбор «Нет» проигнорирует это предупреждение и продолжит установку.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Вы должны выбрать место установки</value>
   </data>

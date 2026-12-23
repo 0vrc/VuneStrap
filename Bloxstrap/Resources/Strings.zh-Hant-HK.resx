@@ -631,16 +631,6 @@
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>Bloxstrap 無法在此路徑安裝。請選擇其他路徑，或透過點擊重設按鈕來使用預設路徑。</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>你所選擇用來安裝 Bloxstrap 的資料夾已經存在而且不是空的。強烈建議你將 Bloxstrap 安裝到自己的獨立資料夾中。
-
-建議變更為以下路徑：
-{0}
-
-請問你是否變更為建議路徑？
-選擇「不」會無視此警告並繼續安裝。</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>你必須設定一個安裝路徑</value>
   </data>

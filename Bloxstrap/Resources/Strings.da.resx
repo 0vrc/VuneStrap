@@ -631,16 +631,6 @@ Brug IKKE dette til at importere store "flag lister" lavet af andre mennesker, d
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>Bloxstrap kan ikke blive installeret her. Vælg venlight en anden placering eller brug standard placeringen ved at klikke nulstil knappen.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>Mappen som du har valgt at installere Bloxstrap eksistere alleredde og er ikke tom. Det anbefales kraftigt, at Bloxstrap installeres i en selvstændig mappe.
-
-Ændring til følgende placering er foreslået: 
-{0}
-
-Vil du ændre den til foreslåede placering?
-Hvis du vælger 'Nej', vil denne advarsel blive ignoreret, og installationen fortsætter.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Du skal angive en installering placering</value>
   </data>

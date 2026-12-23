@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # 10 builds (global.json), 6 runs the app and tests
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            10.0.x
+            6.0.x
+
+      - name: Restore
+        run: dotnet restore VuneStrap.sln
+
+      - name: Build
+        run: dotnet build VuneStrap.sln -c Release --no-restore
+
+      - name: Test
+        run: dotnet test VuneStrap.sln -c Release --no-build --blame-hang --blame-hang-timeout 2m --blame-hang-dump-type none
+        env:
+          VUNE_SHOTS: ${{ github.workspace }}\shots
+
+      - name: Publish
+        env:
+          COMMIT_HASH: ${{ github.sha }}
+          COMMIT_REF: ${{ github.ref_type }}/${{ github.ref_name }}
+        run: dotnet publish Bloxstrap/Bloxstrap.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true "-p:CommitHash=$env:COMMIT_HASH" "-p:CommitRef=$env:COMMIT_REF"
+
+      - name: Test install and uninstall
+        timeout-minutes: 10
+        shell: pwsh
+        run: ./Tests/installer.ps1 -Exe Bloxstrap/bin/Release/net6.0-windows/win-x64/publish/VuneStrap.exe
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: VuneStrap
+          path: Bloxstrap/bin/Release/net6.0-windows/win-x64/publish/VuneStrap.exe
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots
+          path: shots
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the tag matches the app version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Bloxstrap/Bloxstrap.csproj)
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Tag $TAG does not match <Version> $version in Bloxstrap.csproj"
+            exit 1
+          fi
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: VuneStrap
+          path: dist
+
+      # exactly one asset: the in-app updater downloads the first one (Assets[0] in Bootstrapper.cs)
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/VuneStrap.exe --draft --verify-tag --title "VuneStrap $TAG" --generate-notes

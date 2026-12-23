@@ -631,16 +631,6 @@ NEPOUŽÍVEJTE tohle aby jste importovali velké "Fast flags" listy udělané os
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>VuneStrap zde nelze nainstalovat. Zvolte prosím jiné umístění nebo se uchylte k použití výchozího umístění kliknutím na tlačítko reset.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>Složka do které jste se rozhodli nainstalovat VuneStrap již existuje a NENÍ prázdná. Je důrazně doporučeno aby byl VuneStrap nainstalován do své vlastní nezávislé složky.
-
-Je navrhováno změnit umístění do následujícího umístění:
-{0}
-
-Chcete změnit umístění do navrhovaného umístění?
-Při výběru 'Ne' bude toto varování ignorováno a bude pokračovat v instalaci.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Musíš si nastavit lokaci pro instalaci</value>
   </data>

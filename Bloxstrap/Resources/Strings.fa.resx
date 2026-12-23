@@ -630,16 +630,6 @@
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>بلاکسترپ نمیتواند در اینجا نصب شود. لطفا محل دیگری را انتخاب کنید، و یا از محل پیش فرض با کلیک بر روی دکمه ریست استفاده نمایید.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>پوشه ای که برای نصب بلاکسترپ انتخاب کرده اید از قبل وجود دارد و خالی نیست. اکیداً توصیه می شود که بلاکسترپ در پوشه مستقل خود نصب شود.
-
-تغییر به مکان زیر پیشنهاد می شود:
-{0}
-
-آیا می خواهید به مکان پیشنهادی تغییر دهید؟
-با انتخاب "نه" این هشدار نادیده گرفته می شود و نصب ادامه می یابد.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>شما باید یک محل نصب انتخاب کنید</value>
   </data>

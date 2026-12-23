@@ -631,14 +631,6 @@ NE koristite ovo da biste uvozili velike "flag liste" od drugi ljudi koje obeća
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>VuneStrap ne može biti instaliran ovdje. Molimo, odaberite drugu lokaciju, ili koristite zadanu lokaciju tako da kliknete gumb za resetiranje.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>Mapa koju ste odabrali za instalaciju VuneStrapa već postoji i NIJE prazna. Toplo se preporučuje da se VuneStrap instalira u nezavisnoj mapi.
-
-Promjena na iduću lokaciju je preporučena: {0}
-
-Želite li promjeniti na preporučenu lokaciju? Odabirom "Ne" ćete ignorirati ovo upozorenje i nastaviti instalaciju.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Morate postaviti lokaciju instalacije</value>
   </data>

@@ -632,16 +632,6 @@ JANGAN gunakan ini untuk mengimpor kumpulan "flag lists" yang dibuat orang lain 
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>VuneStrap tidak bisa di instal di sini. Mohon untuk memilih lokasi pemasangan yang berbeda, atau gunakan lokasi instal bawaan dengan memilih tombol Reset.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>Folder yang Anda pilih untuk menginstal VuneStrap sudah ada dan TIDAK kosong. Sangat disarankan agar VuneStrap diinstal ke folder independennya sendiri.
-
-Disarankan untuk pindah ke lokasi ini:
-{0}
-
-Apakah Anda ingin mengubah ke lokasi yang disarankan?
-Memilih 'Tidak' akan mengabaikan peringatan ini dan melanjutkan instalasi.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Kamu harus memilih lokasi instalasi</value>
   </data>

@@ -629,16 +629,6 @@ Biztosan folytatja?</value>
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>A VuneStrap nem telepíthető ide. Kérjük, válasszon másik helyet, vagy térjen vissza az alapértelmezett helyre a visszaállítás gombra kattintva.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>A mappa, amelybe a VuneStrap telepítését választotta, már létezik, és NEM üres. Erősen ajánlott a VuneStrap-et saját, független mappába telepíteni.
-
-A következő helyre történő váltás javasolt:
-{0}
-
-Szeretne a javasolt helyre váltani?
-A 'Nem' választása figyelmen kívül hagyja ezt a figyelmeztetést, és folytatja a telepítést.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Először be kell állítania egy telepítési helyet</value>
   </data>

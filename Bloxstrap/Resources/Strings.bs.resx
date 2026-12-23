@@ -630,16 +630,6 @@ NE koristite ovo za uvoz velikih "popisa zastava" koje su napravili drugi ljudi 
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>Bloxstrap se ne može instalirati ovdje. Molimo vas izaberite drugu lokaciju ili koristite zadanu lokaciju pritiskom na dugme za resetiranje.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>Folder koji ste izabrali za instalaciju Bloxstrap-a već postoji i NIJE prazan. Preporučuje se da se Bloxstrap instalira u vlastiti, zasebni folder.
-
-Preporučuje se promjena na sljedeću lokaciju:
-{0}
-
-Želiš li promijeniti na preporučenu lokaciju?
-Odabirom 'Ne' će ignorisati ovo upozorenje i nastaviti instalaciju.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Morate postaviti lokaciju instalacije</value>
   </data>

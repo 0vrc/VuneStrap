@@ -632,16 +632,6 @@ NELIETOJIET to, lai importētu lielus citu personu izveidotus “karogu sarakstu
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>Bloxstrap nevar tikt instalēts šajā vietā. Lūdzu izvēlēties citu vietu, vai izmantojat noklusēja vietu, spiežot atiestatīšanas pogu.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>Mape, kurā jūs esat izvēlējies instalēt Bloxstrap jau kaut kas eksistē un tā NAV tukša. Ir stipri ieteicams Bloxstrap instalēt savā patstāvīgajā mapē.
-
-Mainīt ir ieteicams uz šo vietu:
-{0}
-
-Vai jūs vēlaties mainīt mapi uz šo ieteikto vietu?
-Izvēloties 'Nē' šis brīdinājums tiks ignorēts un instalēšana tiks turpināta.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Jums ir nepieciešams izvēlēties instalēšanas vietu</value>
   </data>

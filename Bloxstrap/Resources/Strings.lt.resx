@@ -631,16 +631,6 @@ Nenaudokite jo importuoti didelių kitų žmonių sudarytų „gairelių sąraš
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>Čia negalima įdiegti „VuneStrap“. Pasirinkite kitą vietą arba naudokite numatytąją vietą spustelėdami mygtuką Atkurti.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>Aplankas, į kurį pasirinkote įdiegti „VuneStrap“, jau egzistuoja ir nėra tuščias. Labai rekomenduojama „VuneStrap“ įdiegti į atskirą aplanką.
-
-Siūloma pakeisti šią vietą:
-{0}
-
-Ar norite pakeisti į siūlomą vietą?
-Pasirinkus Ne, šis įspėjimas bus ignoruojamas ir diegimas bus tęsiamas.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Turite nustatyti diegimo vietą.</value>
   </data>

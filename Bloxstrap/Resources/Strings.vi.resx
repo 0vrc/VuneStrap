@@ -631,16 +631,6 @@ Bạn có chắc chắn muốn tiếp tục không?</value>
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>VuneStrap không thể được cài đặt ở đây. Vui lòng chọn một vị trí khác, hoặc sử dụng vị trí mặc định bằng cách nhấp vào nút đặt lại.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>Thư mục bạn chọn cài đặt VuneStrap đã tồn tại và KHÔNG trống rỗng. Chúng tôi đặc biệt khuyến khích cài đặt VuneStrap vào thư mục độc lập của riêng nó.
-
-Đề xuất thay đổi sang vị trí như này:
-{0}
-
-Bạn có muốn thay đổi đến vị trí được đề xuất không?
-Chọn 'Không' sẽ bỏ qua cảnh báo này và tiếp tục cài đặt.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Bạn phải chọn địa điểm cài đặt</value>
   </data>

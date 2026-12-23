@@ -643,13 +643,8 @@ Do NOT use this to import large "flag lists" made by other people that promise t
     <value>VuneStrap cannot be installed here. Please choose a different location, or resort to using the default location by clicking the reset button.</value>
   </data>
   <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>The folder you've chosen to install VuneStrap to already exists and is NOT empty. It is strongly recommended for VuneStrap to be installed to its own independent folder.
-
-Changing to the following location is suggested:
-{0}
-
-Would you like to change to the suggested location?
-Selecting 'No' will ignore this warning and continue installation.</value>
+    <value>That folder isn't empty, so VuneStrap will get its own folder inside it:
+{0}</value>
     <comment>{0} is a file path</comment>
   </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
@@ -1358,17 +1353,6 @@ Would you like to switch your preferred channel to {0}?</value>
   </data>
   <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
     <value>The specified channel either doesn't exist or is private</value>
-  </data>
-  <data name="Installer.FailedToImportSettings" xml:space="preserve">
-    <value>Failed to import Bloxstrap settings.
-
-{0}</value>
-  </data>
-  <data name="Installer.ImportSettings" xml:space="preserve">
-    <value>Import settings from Bloxstrap</value>
-  </data>
-  <data name="Installer.InstallationNotFound" xml:space="preserve">
-    <value>Bloxstrap installation was not found.</value>
   </data>
   <data name="Bootstrapper.Status.UpgradingBloxstrap" xml:space="preserve">
     <value>Getting the latest VuneStrap...</value>

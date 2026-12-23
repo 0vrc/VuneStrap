@@ -631,16 +631,6 @@ NON usare questo editor per importare lunghi ‘elenchi di flag’ creati da alt
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>VuneStrap non può essere installato qui. Seleziona una cartella diversa, oppure utilizza la posizione predefinita cliccando il tasto reset.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>La cartella che hai scelto per l'installazione di VuneStrap esiste già e NON è vuota. È consigliato installare VuneStrap in una nuova cartella indipendente.
-
-È consigiabile proseguire l'installazione nella posizione suggerita:
-{0}
-
-Vuoi utilizzare questa posizione per procedere con l'installazione?
-Selezionando 'No' si ignorerà questo avvertimento procedendo con l'installazione.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Devi impostare una posizione d'installazione</value>
   </data>

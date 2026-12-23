@@ -631,16 +631,6 @@ NÃO USE o editor para importar grandes "flag lists" feitas por outras pessoas q
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
     <value>O VuneStrap não pode ser instalado aqui. Por favor, escolha um local diferente para a instalação, ou use o local padrão clicando no botão de reinicialização.</value>
   </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>A pasta que você escolheu para instalar o VuneStrap já existe e NÃO está vazia. É altamente recomendado que o VuneStrap seja instalado na sua própria pasta independente.
-
-Mudar para o seguinte local é recomendado:
-{0}
-
-Gostaria de mudar para o local sugerido?
-Selecionar 'Não' vai ignorar este aviso e prosseguir com a instalação.</value>
-    <comment>{0} is a file path</comment>
-  </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Você deve escolher um local de instalação</value>
   </data>
