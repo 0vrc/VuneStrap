@@ -1,81 +1,75 @@
-> [!CAUTION]
-> The only official places to download Fishstrap are this GitHub repository and
-> our website <https://www.fishstrap.app>. Any other websites offering downloads
-> or claiming to be us are not controlled by us, do not download from them.
-
 <div align="center">
 
-![][banner-light]
-![][banner-dark]
+<img src="Images/VuneStrap.png" alt="" width="96">
 
-![][badge-license]
-![][badge-actions]
-![][badge-downloads]
-[![][badge-latest]][repo-latest]
-[![][badge-discord]][discord-invite]
-![][badge-stars]
+# VuneStrap
+
+A Roblox bootstrapper for Windows 10 and 11.
 
 </div>
 
-Fishstrap (pronounced fish-strap) is a custom bootstrapper for Roblox based on
-[Bloxstrap][bloxstrap] (pronounced blox-strap). It provides additional features
-to enhance your experience.
-
-If you found any bugs, please [open an issue here][repo-new-issue] or make a new
-post in [our Discord server][discord-invite]'s `#support-and-bugs` channel.
+VuneStrap installs Roblox, keeps it up to date and starts it. One settings window covers fast flags, mods, launch screens, Roblox's own settings, Discord status and server details.
 
 > [!NOTE]
-> Fishstrap is an application for **Windows 10 and above.** For other operating
-> systems, such as Mac OS and various Linux distributions, you can try
-> [AppleBlox][appleblox] and [Sober][sober] respectively.
+> This project is an independent copy and modification of the open-source FISHSTRAP GitHub repository. It was created without using GitHub's official Fork feature. Original project authors and applicable license information are acknowledged in accordance with the original project's license.
 
-## Features
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Images/settings-dark.png">
+  <img src="Images/settings-light.png" alt="The VuneStrap settings window with the Bootstrapper page open">
+</picture>
 
-- Detailed server information using [RoValra][rovalra]'s API
-- Support for Roblox Studio
-- Unhidden FastFlags editor
-  - You cannot apply FastFlags not present in the allowlist. This does not
-    affect Roblox Studio. [Learn more][devforum-fflags]
-- Global Basic Settings editor
-  - Ability to increase frame rate cap, toggle quality levels and more
-- Fishstrap's own game invites
-  - Try it out now — this link will lead you to Crossroads (don't turn left!):
-    <https://www.fishstrap.app/v1/joingame?placeId=1818>
-- Cache cleaner, channel switcher and many more
+## What is different from Fishstrap
 
-## Special thanks
+VuneStrap starts from Fishstrap 3.3.1 and keeps its features. These parts changed:
 
-- [Valra](https://github.com/NotValra) for providing their API
-- Other independent contributors
+- **The settings window.** Every page is now a set of grouped lists next to a sidebar, in light and dark. Press Ctrl+F to find a setting and Ctrl+S to save.
+- **Moving in.** VuneStrap reads your Fishstrap or Bloxstrap settings, mods, fonts, fast flags and custom themes, and tells you what it couldn't take over. It never writes to the other app's folder.
+- **Living side by side.** VuneStrap has its own folder, registry entries and updates. You can keep Fishstrap installed.
+- **Uninstalling.** VuneStrap leaves Roblox's shared data folder alone and gives the Roblox links back to the app that had them.
 
-<div align="center">
+[CHANGELOG.md](CHANGELOG.md) has the full list.
 
-![][repo-showcase-light]
-![][repo-showcase-dark]
+## Install
 
-</div>
+1. Download `VuneStrap.exe` from [this repository's releases](https://github.com/0vrc/VuneStrap/releases).
+2. Open it. The file isn't signed, so Windows may show a SmartScreen warning. To continue, click **More info**, then **Run anyway**.
+3. If Windows says that .NET is missing, install the [.NET 6 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/6.0) and open the file again.
+4. Follow the wizard. If it finds Fishstrap or Bloxstrap, it offers to import your settings.
 
-[banner-light]: https://github.com/fishstrap/fishstrap/raw/main/Images/Fishstrap-Light.png#gh-light-mode-only
-[banner-dark]:  https://github.com/fishstrap/fishstrap/raw/main/Images/Fishstrap-Dark.png#gh-dark-mode-only
+VuneStrap downloads its own copy of Roblox the first time you play, so keep about 1 GB free.
 
-[badge-license]:   https://img.shields.io/github/license/fishstrap/fishstrap?style=flat-square
-[badge-actions]:   https://img.shields.io/github/actions/workflow/status/fishstrap/fishstrap/ci-release.yml?branch=main&style=flat-square&label=builds
-[badge-downloads]: https://img.shields.io/github/downloads/fishstrap/fishstrap/latest/total?style=flat-square&color=981bfe
-[badge-latest]:    https://img.shields.io/github/v/release/fishstrap/fishstrap?style=flat-square&color=7a39fb
-[badge-discord]:   https://img.shields.io/discord/1299397064165429360?style=flat-square&logo=discord&logoColor=white&logoSize=auto&label=discord&color=4d3dff
-[badge-stars]:     https://img.shields.io/github/stars/fishstrap/fishstrap?style=flat-square&color=dd9900
+## Import your settings later
 
-[repo-latest]:    https://github.com/fishstrap/fishstrap/releases/latest
-[repo-new-issue]: https://github.com/fishstrap/fishstrap/issues/new/choose
+1. Open VuneStrap's settings and select **Import and backup**.
+2. Choose the app to import from, then click **Import**.
+3. Read the results. VuneStrap lists every setting that it skipped or changed, with the reason.
 
-[repo-showcase-dark]:  https://github.com/fishstrap/fishstrap/raw/main/Images/Showcase-Dark.png#gh-dark-mode-only
-[repo-showcase-light]:  https://github.com/fishstrap/fishstrap/raw/main/Images/Showcase-Light.png#gh-light-mode-only
+Before it changes anything, VuneStrap saves your current settings as a zip file in `%LocalAppData%\VuneStrap\Backups`. To go back, close VuneStrap and extract that zip into `%LocalAppData%\VuneStrap`.
 
-[discord-invite]: https://discord.gg/SRs5zb9BJd
+## Which app starts Roblox
 
-[bloxstrap]: https://bloxstraplabs.com
-[appleblox]: https://github.com/AppleBlox/appleblox
-[sober]:     https://sober.vinegarhq.org
-[rovalra]:   https://www.rovalra.com
+Windows sends Roblox links to one app at a time. VuneStrap takes the links over when you install it, and again each time it starts Roblox. Fishstrap does the same, so the app that started Roblox last owns the links.
 
-[devforum-fflags]: https://devforum.roblox.com/t/allowlist-for-local-client-configuration-via-fast-flags/3966569
+## Build it yourself
+
+You need Windows and the [.NET 10 SDK](https://dotnet.microsoft.com/download). To run the app or its tests, you also need the .NET 6 Desktop Runtime.
+
+```
+dotnet build VuneStrap.sln
+dotnet test VuneStrap.sln
+```
+
+[docs/architecture.md](docs/architecture.md) explains how the app is put together, and [docs/testing.md](docs/testing.md) explains the tests. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules for changes.
+
+## Credits and licences
+
+VuneStrap exists because of other people's work:
+
+- [Fishstrap](https://github.com/fishstrap/fishstrap) by returnrqt and contributors, MIT licence, in [LICENSE](LICENSE). VuneStrap also uses Fishstrap's servers for package lists, alerts and game invites, and Fishstrap's Discord app for your Discord status.
+- [Bloxstrap](https://github.com/bloxstraplabs/bloxstrap) by pizzaboxer and contributors, MIT licence, in [LICENSE.Bloxstrap](LICENSE.Bloxstrap). The help pages that VuneStrap links to are Bloxstrap's wiki.
+- [WPF-UI](https://github.com/lepoco/wpfui) by Leszek Pomianowski and contributors, in the version that Fishstrap maintains, MIT licence, in [wpfui/LICENSE](wpfui/LICENSE).
+- [RoValra](https://www.rovalra.com) by Valra, whose service tells VuneStrap where a game server is.
+
+The app lists every library it uses under **About**, then **Licenses**. VuneStrap's own changes are available under the same MIT licence as Fishstrap.
+
+VuneStrap isn't made or endorsed by Roblox, Fishstrap or Bloxstrap. Please report VuneStrap's problems [in this repository](https://github.com/0vrc/VuneStrap/issues), not to those projects.

@@ -1,0 +1,91 @@
+# How VuneStrap is put together
+
+VuneStrap is one Windows program, `VuneStrap.exe`, written in C# with WPF on .NET 6. The same file is the installer, the launcher, the settings window and the background helper. The command line decides which of them runs.
+
+## Why the code still says Bloxstrap
+
+Fishstrap is built on Bloxstrap and never renamed the source folder or the `Bloxstrap` namespace. VuneStrap keeps both. Renaming them would touch almost every file, hide VuneStrap's own changes in the history, and make it hard to bring over a fix from Fishstrap. Everything that a user, Windows or GitHub sees says VuneStrap: `App.ProjectName` supplies the name for folders, registry keys and mutexes.
+
+The first commit is Fishstrap 3.3.1 as published, so `git diff 10a9f8f` shows everything that VuneStrap changed.
+
+## From start to Roblox
+
+1. `App.OnStartup` reads the uninstall entry in the registry to find the install folder. If there is none, `LaunchHandler.LaunchInstaller` opens the install wizard.
+2. If VuneStrap is installed, `App.OnStartup` loads the settings files and passes the command line to `LaunchHandler.ProcessLaunchArgs`.
+3. `ProcessLaunchArgs` starts the first mode that matches:
+
+| Argument | What runs |
+| --- | --- |
+| `-uninstall` | the uninstaller |
+| `-settings`, `-menu` or `-preferences` | the settings window |
+| `-watcher` | the helper that follows a running game |
+| `-backgroundupdater` | a Roblox update without a window |
+| `-discordjoin` | joining a friend's game from Discord |
+| `-player` or `-studio`, or a Roblox link | the bootstrapper |
+| `-bloxshade` | a notice that Bloxshade isn't supported anymore |
+| none | the launch menu |
+
+4. `Bootstrapper.Run` checks for a VuneStrap update, asks Roblox which version is current, downloads and extracts missing packages, applies mods and fast flags, and starts Roblox.
+5. If a feature needs it, the bootstrapper starts a second VuneStrap with `-watcher`. `ActivityWatcher` reads Roblox's log file to learn which game is running. `DiscordRichPresence`, the tray menu and `WindowManipulation` use that information.
+
+## Where data lives
+
+Everything is in the install folder, by default `%LocalAppData%\VuneStrap`.
+
+| Path | Contents | Class |
+| --- | --- | --- |
+| `Settings.json` | the settings | `Models/Persistable/Settings` |
+| `State.json` | window position, last page, answers to one-time questions | `Models/Persistable/State` |
+| `RobloxState.json` | installed Roblox versions and package hashes | `Models/Persistable/RobloxState` |
+| `Data.json` | the last alerts and package lists from Fishstrap's server | `RemoteDataManager` |
+| `Modifications` | files that replace Roblox's own, including `ClientSettings\ClientAppSettings.json` with the fast flags | `Bootstrapper.ApplyModifications`, `FastFlagManager` |
+| `CustomThemes` | launch screens made by users | `CustomDialog` |
+| `Backups` | zip files made before an import or a reset | `SettingsImporter` |
+| `Versions`, `Downloads`, `Logs` | Roblox itself, downloaded packages, log files | `Bootstrapper`, `Logger` |
+
+`JsonManager<T>` loads and saves the JSON files. It stores enums as numbers, so the order of an enum's members is part of the file format. Add new members at the end.
+
+The **Global Settings** page is different. It edits Roblox's own `GlobalBasicSettings_13.xml` through `GlobalSettingsManager`.
+
+## Import
+
+`SettingsImporter` finds Fishstrap and Bloxstrap through their uninstall entries. It opens their files for reading only.
+
+Fishstrap renumbered its launch styles in 3.0.3 and 3.1.0, so number 7 means something else in each version. The importer therefore converts enums by the version that wrote the file and matches them by name. It reports each setting as imported, converted, skipped or failed. A setting that VuneStrap doesn't know is reported as skipped, with the reason.
+
+Files that a setting points to, such as a custom icon, are copied when they are inside the other app's folder. The setting then points to the copy.
+
+## Installing next to other bootstrappers
+
+`Installer` has three rules that Fishstrap doesn't have:
+
+- It refuses the folder of another bootstrapper, and creates a `VuneStrap` folder if the chosen one isn't empty.
+- When it uninstalls, it gives the `roblox:` and `roblox-player:` links back. The order is the official Roblox app, then Fishstrap, then Bloxstrap. It leaves links alone that another app has taken over since.
+- It never deletes `%LocalAppData%\Roblox`, because the official app and other bootstrappers share it.
+
+## The interface
+
+`App.xaml` merges the style files in a fixed order: WPF-UI's theme, WPF-UI's controls, VuneStrap's colours (`UI/Style/Dark.xaml` or `Light.xaml`), `Default.xaml`, and `Controls.xaml` last. `WpfUiWindow.ApplyTheme` swaps the colour file when the theme changes, so pages refer to colours with `DynamicResource`.
+
+The building blocks of a settings page are in `UI/Elements/Controls`:
+
+- `SettingsGroup` is a titled, rounded list.
+- `OptionControl` is one setting in that list: a title, a description, an optional help link and the control itself. The search box indexes these.
+- `CardAction` and `CardExpander` become rows inside a `SettingsGroup`. `ContentControl` with the `RowContent` style holds anything else.
+
+`UI/Elements/Settings/MainWindow` creates each page once and shares it between the sidebar and the search. `Motion` holds the two animation times, 120 ms and 180 ms. Both are zero when animations are turned off in Windows.
+
+The launch screens in `UI/Elements/Bootstrapper` copy old Roblox launchers on purpose, so VuneStrap doesn't restyle them. Users' own themes are laid out around WPF-UI's original styles, so `CustomDialog` loads those styles again for its own window.
+
+`wpfui` is a copy of Fishstrap's version of WPF-UI. VuneStrap changed two files in it: `AutoSuggestBox.xaml`, so search results aren't wider than the box, and `UiWindow.xaml`, so a maximized window can be dragged back down.
+
+## Servers that VuneStrap contacts
+
+| Server | Used for |
+| --- | --- |
+| Roblox (`roblox.com`, `rbxcdn.com`, `setup.roblox.com` on Amazon S3) | versions, downloads, game names and pictures |
+| GitHub (`0vrc/VuneStrap`, `bloxstraplabs/rbxcustom-fontemojis`) | VuneStrap updates, emoji fonts |
+| Fishstrap (`config.fishstrap.app`, `fishstrap.app/joingame`) | package lists, alerts, game invite links |
+| RoValra (`apis.rovalra.com`) | server location, if **Query server details** or better matchmaking is on |
+| ipinfo.io | your region, if better matchmaking is on (it is off by default) |
+| Discord, through the Discord app on the PC | game status and invites, if they are turned on |
