@@ -1,4 +1,4 @@
-<!--
+﻿<!--
     VuneStrap's look, layered over WPF-UI's styles. Colours come from Dark.xaml and Light.xaml.
 
     Pages are built from three pieces:
@@ -652,6 +652,48 @@
             <Style BasedOn="{StaticResource RowAction}" TargetType="ui:CardAction" />
             <Style BasedOn="{StaticResource RowExpander}" TargetType="ui:CardExpander" />
         </Style.Resources>
+    </Style>
+
+    <!--  The list on the left of a list-and-details row. Keyed, so the editor's completion list keeps its own look.  -->
+    <Style x:Key="RowListItem" TargetType="ListBoxItem">
+        <Setter Property="Margin" Value="0,0,0,2" />
+        <Setter Property="Padding" Value="10,6" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource DefaultControlFocusVisualStyle}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="Root" Padding="{TemplateBinding Padding}" Background="Transparent" CornerRadius="7">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource RowHoverBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SelectionFillBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="RowList" TargetType="ListBox">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource RowListItem}" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBox">
+                    <ScrollViewer Focusable="False">
+                        <ItemsPresenter />
+                    </ScrollViewer>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
 </ResourceDictionary>

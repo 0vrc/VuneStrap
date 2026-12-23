@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Win32;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Windows.Input;
 using Wpf.Ui.Common.Interfaces;
 
@@ -192,7 +193,52 @@ namespace Bloxstrap.UI.ViewModels.Settings
             set => App.Settings.Prop.FakeBorderlessFullscreen = VulkanFullscreenAllowed && value;
         }
 
-        public CustomIntegration? SelectedCustomIntegration { get; set; }
+        private CustomIntegration? _selectedCustomIntegration;
+
+        public CustomIntegration? SelectedCustomIntegration
+        {
+            get => _selectedCustomIntegration;
+            set
+            {
+                _selectedCustomIntegration = value;
+                _delayText = value?.Delay.ToString(CultureInfo.InvariantCulture) ?? "";
+                DelayError = "";
+
+                OnPropertyChanged(nameof(IsCustomIntegrationSelected));
+                OnPropertyChanged(nameof(SelectedCustomIntegrationDelay));
+                OnPropertyChanged(nameof(DelayError));
+            }
+        }
+
+        private string _delayText = "";
+
+        // text, so that a bad value can be explained instead of the binding silently dropping it
+        public string SelectedCustomIntegrationDelay
+        {
+            get => _delayText;
+            set
+            {
+                _delayText = value;
+
+                if (SelectedCustomIntegration is null)
+                    return;
+
+                if (int.TryParse(value.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out int delay))
+                {
+                    SelectedCustomIntegration.Delay = delay;
+                    DelayError = "";
+                }
+                else
+                {
+                    DelayError = String.Format(Strings.Menu_Integrations_Custom_LaunchDelay_Invalid, SelectedCustomIntegration.Delay);
+                }
+
+                OnPropertyChanged(nameof(DelayError));
+            }
+        }
+
+        public string DelayError { get; private set; } = "";
+
         public int SelectedCustomIntegrationIndex { get; set; }
         public bool IsCustomIntegrationSelected => SelectedCustomIntegration is not null;
     }

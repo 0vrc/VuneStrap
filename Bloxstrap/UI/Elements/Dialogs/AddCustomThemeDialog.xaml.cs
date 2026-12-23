@@ -29,6 +29,12 @@ namespace Bloxstrap.UI.Elements.Dialogs
             DataContext = _viewModel;
 
             InitializeComponent();
+
+            Loaded += (_, _) =>
+            {
+                NameBox.Focus();
+                NameBox.SelectAll();
+            };
         }
 
         private static string GetThemePath(string name)
@@ -281,6 +287,7 @@ namespace Bloxstrap.UI.Elements.Dialogs
                 return;
 
             _viewModel.FilePath = dialog.FileName;
+            _viewModel.FileError = "";
         }
     }
 }

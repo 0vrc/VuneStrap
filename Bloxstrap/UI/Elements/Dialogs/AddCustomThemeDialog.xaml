@@ -9,7 +9,7 @@
     xmlns:resources="clr-namespace:Bloxstrap.Resources"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:viewmodels="clr-namespace:Bloxstrap.UI.ViewModels.Dialogs"
-    Title="Add Custom Theme"
+    Title="{x:Static resources:Strings.CustomTheme_Add_Title}"
     Width="480"
     MinHeight="0"
     d:DataContext="{d:DesignInstance viewmodels:AddCustomThemeViewModel,
@@ -41,63 +41,43 @@
             <TabControl
                 x:Name="Tabs"
                 Grid.Row="1"
-                Margin="16"
+                Margin="16,0,16,16"
                 SelectedIndex="{Binding Path=SelectedTab, Mode=TwoWay}">
                 <TabItem Header="{x:Static resources:Strings.Common_CreateNew}">
-                    <Grid Grid.Row="1" Margin="16">
+                    <Grid Margin="16">
                         <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" MinWidth="88" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
 
-                        <Grid
-                            Grid.Row="0"
-                            Grid.ColumnSpan="2"
-                            Margin="0,0,0,12">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-
-                            <TextBlock
-                                Grid.Row="0"
-                                Grid.Column="0"
-                                MinWidth="100"
-                                VerticalAlignment="Center"
-                                Text="{x:Static resources:Strings.Common_Name}" />
-                            <TextBox
-                                Grid.Row="0"
-                                Grid.Column="1"
-                                Text="{Binding Path=Name, Mode=TwoWay}" />
-
-                            <TextBlock
-                                Grid.Row="1"
-                                Grid.Column="1"
-                                Foreground="{DynamicResource SystemFillColorCriticalBrush}"
-                                Text="{Binding Path=NameError, Mode=OneWay}"
-                                TextAlignment="Center"
-                                TextWrapping="Wrap"
-                                Visibility="{Binding Path=NameErrorVisibility, Mode=OneWay}" />
-                        </Grid>
+                        <TextBlock VerticalAlignment="Center" Margin="0,0,12,0" Text="{x:Static resources:Strings.Common_Name}" />
+                        <TextBox
+                            x:Name="NameBox"
+                            Grid.Column="1"
+                            AutomationProperties.Name="{x:Static resources:Strings.Common_Name}"
+                            Text="{Binding Path=Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                         <TextBlock
                             Grid.Row="1"
-                            Grid.Column="0"
-                            MinWidth="100"
-                            VerticalAlignment="Center"
-                            Text="{x:Static resources:Strings.Common_Template}" />
-
-                        <ComboBox
-                            Grid.Row="1"
                             Grid.Column="1"
+                            Margin="0,4,0,0"
+                            FontSize="12"
+                            Foreground="{DynamicResource NoticeErrorBrush}"
+                            Text="{Binding Path=NameError, Mode=OneWay}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding Path=NameErrorVisibility, Mode=OneWay}" />
+
+                        <TextBlock Grid.Row="2" VerticalAlignment="Center" Margin="0,12,12,0" Text="{x:Static resources:Strings.Common_Template}" />
+                        <ComboBox
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Margin="0,12,0,0"
+                            AutomationProperties.Name="{x:Static resources:Strings.Common_Template}"
                             ItemsSource="{Binding Path=Templates, Mode=OneTime}"
                             Text="{Binding Path=Template, Mode=TwoWay}">
                             <ComboBox.ItemTemplate>
@@ -109,55 +89,34 @@
                     </Grid>
                 </TabItem>
                 <TabItem Header="{x:Static resources:Strings.Common_Import}">
-                    <Grid Margin="11">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="*" />
-                            <RowDefinition Height="*" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
-                        <TextBlock
-                            Grid.Row="0"
-                            FontSize="14"
-                            Text="{Binding Path=FilePath}"
-                            TextAlignment="Center"
-                            TextWrapping="Wrap"
-                            Visibility="{Binding Path=FilePathVisibility}" />
+                    <StackPanel Margin="16">
                         <ui:Button
-                            Grid.Row="1"
-                            Margin="4"
                             HorizontalAlignment="Stretch"
                             Click="OnImportButtonClicked"
                             Content="{x:Static resources:Strings.Common_ImportFromFile}"
                             Icon="DocumentArrowUp16" />
                         <TextBlock
-                            Grid.Row="2"
-                            Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                            Margin="0,8,0,0"
+                            FontSize="12"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="{Binding Path=FilePath}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding Path=FilePathVisibility}" />
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            FontSize="12"
+                            Foreground="{DynamicResource NoticeErrorBrush}"
                             Text="{Binding Path=FileError}"
-                            TextAlignment="Center"
                             TextWrapping="Wrap"
                             Visibility="{Binding Path=FileErrorVisibility}" />
-                    </Grid>
+                    </StackPanel>
                 </TabItem>
             </TabControl>
 
-            <Border
-                Grid.Row="2"
-                Margin="0,10,0,0"
-                Padding="15"
-                Background="{ui:ThemeResource SolidBackgroundFillColorSecondaryBrush}">
-                <StackPanel
-                    HorizontalAlignment="Right"
-                    FlowDirection="LeftToRight"
-                    Orientation="Horizontal">
-                    <Button
-                        MinWidth="100"
-                        Click="OnOkButtonClicked"
-                        Content="{x:Static resources:Strings.Common_OK}" />
-                    <Button
-                        MinWidth="100"
-                        Margin="12,0,0,0"
-                        Content="{x:Static resources:Strings.Common_Cancel}"
-                        IsCancel="True" />
+            <Border Grid.Row="2" Padding="16,12" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="0,1,0,0">
+                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                    <ui:Button MinWidth="88" Appearance="Primary" Click="OnOkButtonClicked" Content="{x:Static resources:Strings.Common_OK}" IsDefault="True" />
+                    <ui:Button MinWidth="88" Margin="8,0,0,0" Content="{x:Static resources:Strings.Common_Cancel}" IsCancel="True" />
                 </StackPanel>
             </Border>
         </Grid>

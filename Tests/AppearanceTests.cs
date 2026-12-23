@@ -1,0 +1,187 @@
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+
+using Bloxstrap;
+using Bloxstrap.Enums;
+using Bloxstrap.Models;
+using Bloxstrap.UI.Elements.Dialogs;
+using Bloxstrap.UI.Elements.Settings.Pages;
+using Bloxstrap.UI.ViewModels.Settings;
+using Xunit;
+
+using SettingsWindow = Bloxstrap.UI.Elements.Settings.MainWindow;
+
+namespace VuneStrap.Tests
+{
+    /// <summary>The states of Appearance and Integrations that the default render doesn't show.</summary>
+    public class AppearanceTests
+    {
+        private static (SettingsWindow, T) Open<T>(Theme theme) where T : class
+        {
+            App.Settings.Prop.Theme = theme;
+            App.State.Prop.SettingsWindow = new() { Width = 1000, Height = 1500 };
+
+            var window = new SettingsWindow(false);
+            Ui.Show(window);
+            window.Navigate(typeof(T));
+            Ui.Settle(600);
+            return (window, (T)window.RootFrame.Content);
+        }
+
+        private static void Shot(SettingsWindow window, string name) => Assert.Empty(Ui.Capture(window, name));
+
+        // the custom integrations are at the bottom, and the window can't be taller than the screen
+        private static void ShotBottom(SettingsWindow window, IntegrationsPage page, string name)
+        {
+            ((FrameworkElement)page.Content).BringIntoView(new Rect(0, ((FrameworkElement)page.Content).ActualHeight - 1, 1, 1));
+            Shot(window, name);
+        }
+
+        [Theory, InlineData(Theme.Dark), InlineData(Theme.Light)]
+        public void Appearance_states(Theme theme) => Ui.Run(() =>
+        {
+            var style = App.Settings.Prop.BootstrapperStyle;
+            var selected = App.Settings.Prop.SelectedCustomTheme;
+            bool manipulation = App.Settings.Prop.EnableWindowManipulation;
+            var themes = new[] { "Made up theme", "Second made up theme with a much longer name that has to wrap" }.Select(x => Path.Combine(Paths.CustomThemes, x)).ToArray();
+
+            try
+            {
+                foreach (string directory in themes)
+                {
+                    Directory.CreateDirectory(directory);
+                    File.WriteAllText(Path.Combine(directory, "Theme.xml"), "<BloxstrapCustomBootstrapper />");
+                }
+
+                App.Settings.Prop.BootstrapperStyle = BootstrapperStyle.CustomDialog;
+                App.Settings.Prop.SelectedCustomTheme = "Made up theme";
+
+                foreach (bool enabled in new[] { false, true })
+                {
+                    App.Settings.Prop.EnableWindowManipulation = enabled;
+                    var (window, page) = Open<AppearancePage>(theme);
+
+                    var list = (ListBox)page.FindName("CustomThemesListBox");
+                    Assert.True(list.IsVisible);
+                    Assert.Equal("Made up theme", list.SelectedItem);
+                    Assert.Equal(enabled, ((TextBox)Find(page, x => x is TextBox box && box.Text == App.Settings.Prop.RobloxTitle && System.Windows.Automation.AutomationProperties.GetName(box) == Bloxstrap.Resources.Strings.Menu_Appearance_RobloxTitle_Title)).IsEnabled);
+                    Shot(window, $"Appearance-Custom-{(enabled ? "on" : "off")}-{theme}");
+
+                    if (enabled)
+                    {
+                        list.SelectedIndex = -1;
+                        Shot(window, $"Appearance-NoneSelected-{theme}");
+                    }
+
+                    window.Hide();
+                }
+            }
+            finally
+            {
+                App.Settings.Prop.BootstrapperStyle = style;
+                App.Settings.Prop.SelectedCustomTheme = selected;
+                App.Settings.Prop.EnableWindowManipulation = manipulation;
+
+                foreach (string directory in themes.Where(Directory.Exists))
+                    Directory.Delete(directory, true);
+            }
+        });
+
+        [Theory, InlineData(Theme.Dark), InlineData(Theme.Light)]
+        public void Integrations_states_and_a_bad_delay_is_refused(Theme theme) => Ui.Run(() =>
+        {
+            var integrations = App.Settings.Prop.CustomIntegrations;
+
+            try
+            {
+                App.Settings.Prop.CustomIntegrations = new()
+                {
+                    new CustomIntegration { Name = "Made up overlay", Location = @"C:\Made\Up\overlay.exe", Delay = 200, PreLaunch = true },
+                    new CustomIntegration { Name = "Another made up tool" }
+                };
+
+                var (window, page) = Open<IntegrationsPage>(theme);
+                var viewModel = (IntegrationsViewModel)page.DataContext;
+                var delay = (TextBox)page.FindName("DelayBox");
+                var error = (TextBlock)page.FindName("DelayError");
+
+                Assert.Equal("200", delay.Text);
+                Assert.False(error.IsVisible);
+                ShotBottom(window, page, $"Integrations-Selected-{theme}");
+
+                foreach (string bad in new[] { "abc", "-1", "1.5", "", "99999999999" })
+                {
+                    delay.Text = bad;
+                    Ui.Settle(50);
+
+                    Assert.True(error.IsVisible, bad);
+                }
+
+                delay.Text = "abc";
+                Assert.Equal(200, viewModel.SelectedCustomIntegration!.Delay);
+                ShotBottom(window, page, $"Integrations-BadDelay-{theme}");
+
+                delay.Text = "750";
+                Ui.Settle(50);
+                Assert.Equal(750, viewModel.SelectedCustomIntegration.Delay);
+                Assert.False(error.IsVisible);
+
+                var list = (ListBox)page.FindName("CustomIntegrationsListBox");
+                list.SelectedIndex = 1;
+                Ui.Settle(50);
+                Assert.Equal("0", delay.Text);
+
+                list.SelectedIndex = -1;
+                Ui.Settle(50);
+                Assert.False(delay.IsVisible);
+                ShotBottom(window, page, $"Integrations-NoneSelected-{theme}");
+
+                window.Hide();
+            }
+            finally
+            {
+                App.Settings.Prop.CustomIntegrations = integrations;
+            }
+        });
+
+        [Theory, InlineData(Theme.Dark), InlineData(Theme.Light)]
+        public void Add_theme_dialog_explains_a_bad_name(Theme theme) => Ui.Run(() =>
+        {
+            App.Settings.Prop.Theme = theme;
+            Directory.CreateDirectory(Paths.CustomThemes);
+
+            var dialog = new AddCustomThemeDialog();
+            Ui.Show(dialog);
+
+            var name = (TextBox)dialog.FindName("NameBox");
+            Assert.Same(name, System.Windows.Input.FocusManager.GetFocusedElement(dialog));
+
+            name.Text = "bad:name?";
+            var ok = (System.Windows.Controls.Primitives.ButtonBase)Find(dialog, x => x is Wpf.Ui.Controls.Button button && button.IsDefault);
+            ok.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+
+            Assert.False(dialog.Created);
+            Assert.Empty(Ui.Capture(dialog, $"AddTheme-BadName-{theme}"));
+            dialog.Hide();
+        });
+
+        private static DependencyObject Find(DependencyObject root, Func<DependencyObject, bool> match)
+        {
+            var queue = new Queue<DependencyObject>(new[] { root });
+
+            while (queue.Count > 0)
+            {
+                var current = queue.Dequeue();
+
+                if (match(current))
+                    return current;
+
+                foreach (var child in LogicalTreeHelper.GetChildren(current).OfType<DependencyObject>())
+                    queue.Enqueue(child);
+            }
+
+            throw new InvalidOperationException("Not found");
+        }
+    }
+}

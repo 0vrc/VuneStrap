@@ -460,10 +460,10 @@ Would you like to upgrade your currently installed version?</value>
     <value>VuneStrap is already running</value>
   </data>
   <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>You can make it look different, retro, or even just like Roblox.</value>
+    <value>What you see while Roblox starts.</value>
   </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
+    <value>Launch screen</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Configure other miscellaneous customisable options.</value>
@@ -487,7 +487,7 @@ Would you like to upgrade your currently installed version?</value>
     <value>Configure how VuneStrap should look.</value>
   </data>
   <data name="Menu.Appearance.Global.Theme.Title" xml:space="preserve">
-    <value>Global Theme</value>
+    <value>Theme</value>
   </data>
   <data name="Menu.Appearance.Icon.Description" xml:space="preserve">
     <value>Choose what icon the bootstrapper should use.</value>
@@ -1850,13 +1850,31 @@ Please don't change this setting unless you know what you're doing.</value>
     <value>Enable Borderless Fullscreen for Vulkan</value>
   </data>
   <data name="Menu.Integrations.FakeVulkanBorderless.Description" xml:space="preserve">
-    <value>Let's you use a fake version of borderless fullscreen while using Vulkan.</value>
+    <value>Lets you use a fake version of borderless fullscreen while using Vulkan.</value>
   </data>
   <data name="Common.WindowManipulation" xml:space="preserve">
     <value>Window Manipulation</value>
   </data>
   <data name="Menu.Appearance.WindowManipulationAlert" xml:space="preserve">
-    <value>This feature requires window manipulation</value>
+    <value>Turn on window manipulation on the Integrations page to change the Roblox window.</value>
+  </data>
+  <data name="Menu.Appearance.App.Title" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="Menu.Appearance.RobloxWindow.Title" xml:space="preserve">
+    <value>Roblox window</value>
+  </data>
+  <data name="Menu.Appearance.RobloxWindow.Description" xml:space="preserve">
+    <value>How the Roblox window looks.</value>
+  </data>
+  <data name="Menu.Appearance.Preview.Description" xml:space="preserve">
+    <value>Open the launch screen to see how it looks.</value>
+  </data>
+  <data name="Menu.Appearance.ChooseIcon" xml:space="preserve">
+    <value>Choose an icon file</value>
+  </data>
+  <data name="Menu.Appearance.CustomThemes.Title" xml:space="preserve">
+    <value>Custom themes</value>
   </data>
   <data name="Enums.RobloxTheme.Default" xml:space="preserve">
     <value>Default</value>
@@ -1868,7 +1886,7 @@ Please don't change this setting unless you know what you're doing.</value>
     <value>Dark</value>
   </data>
   <data name="Menu.Integrations.RobloxApp" xml:space="preserve">
-    <value>App Settings (Roblox)</value>
+    <value>Roblox app</value>
   </data>
   <data name="Menu.Integrations.EnableRobloxBackgroundApp.Title" xml:space="preserve">
     <value>Let Roblox run in the background</value>
@@ -1881,6 +1899,18 @@ Please don't change this setting unless you know what you're doing.</value>
   </data>
   <data name="Menu.Integrations.RobloxTheme.Description" xml:space="preserve">
     <value>The theme used by the Roblox app.</value>
+  </data>
+  <data name="Menu.Integrations.Custom.PreLaunch" xml:space="preserve">
+    <value>Start before Roblox</value>
+  </data>
+  <data name="Menu.Integrations.Custom.LaunchDelay" xml:space="preserve">
+    <value>Launch delay (milliseconds)</value>
+  </data>
+  <data name="Menu.Integrations.Custom.LaunchDelay.Description" xml:space="preserve">
+    <value>How long to wait after starting this program before starting Roblox. Only used with "Start before Roblox".</value>
+  </data>
+  <data name="Menu.Integrations.Custom.LaunchDelay.Invalid" xml:space="preserve">
+    <value>Enter a whole number, 0 or more. The delay stays at {0}.</value>
   </data>
   <data name="Dialog.DistributorSelector.Header" xml:space="preserve">
     <value>Choose Roblox version</value>
