@@ -349,7 +349,7 @@ namespace Bloxstrap
         /// Will throw whatever HttpClient can throw
         /// </summary>
         /// <returns></returns>
-        private async Task GetLatestVersionInfo()
+        private async Task GetLatestVersionInfo(bool canKeepInstalled = true)
         {
             const string LOG_IDENT = "Bootstrapper::GetLatestVersionInfo";
 
@@ -368,7 +368,7 @@ namespace Bloxstrap
             bool ChannelFlag = App.LaunchSettings.ChannelFlag.Active && !string.IsNullOrEmpty(App.LaunchSettings.ChannelFlag.Data);
 
             bool versionFromArguments = App.LaunchSettings.VersionFlag.Active && !string.IsNullOrEmpty(App.LaunchSettings.VersionFlag.Data);
-            bool keepInstalledVersion = !versionFromArguments && !App.Settings.Prop.UpdateRoblox && !string.IsNullOrEmpty(AppData.State.VersionGuid);
+            bool keepInstalledVersion = canKeepInstalled && !versionFromArguments && !App.Settings.Prop.UpdateRoblox && !string.IsNullOrEmpty(AppData.State.VersionGuid);
 
             // CHANNEL CHANGE MODE
 
@@ -554,8 +554,7 @@ namespace Bloxstrap
                 if (!File.Exists(AppData.ExecutablePath))
                 {
                     // nothing is left to keep, so the newest version has to do
-                    AppData.State.VersionGuid = "";
-                    await GetLatestVersionInfo();
+                    await GetLatestVersionInfo(false);
                     return;
                 }
 
