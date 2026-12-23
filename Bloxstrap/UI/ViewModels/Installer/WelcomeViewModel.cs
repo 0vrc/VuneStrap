@@ -5,8 +5,8 @@
         // formatting is done here instead of in xaml, it's just a bit easier
         public string MainText => String.Format(
             Strings.Installer_Welcome_MainText,
-            "[github.com/fishstrap/fishstrap](https://github.com/fishstrap/fishstrap)",
-            "[fishstrap.app](https://fishstrap.app)"
+            $"[github.com/{App.ProjectRepository}](https://github.com/{App.ProjectRepository})",
+            $"[its releases page]({App.ProjectDownloadLink})"
         );
 
         public bool CanContinue { get; set; } = false;

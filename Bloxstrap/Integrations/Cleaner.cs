@@ -5,6 +5,7 @@
         private const int MaxFiles = 200;
 
         public static Dictionary<string, string?> Directories = new Dictionary<string, string?> {
+            // these two keys keep Fishstrap's names so imported settings still match
             { "FishstrapLogs", Paths.Logs },
             { "FishstrapCache", Paths.Downloads },
             { "RobloxLogs", Paths.RobloxLogs },

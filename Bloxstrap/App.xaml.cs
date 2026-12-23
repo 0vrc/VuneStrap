@@ -14,15 +14,16 @@ namespace Bloxstrap
     public partial class App : Application
     {
 #if QA_BUILD
-        public const string ProjectName = "Fishstrap-QA";
+        public const string ProjectName = "VuneStrap-QA";
 #else
-        public const string ProjectName = "Fishstrap";
+        public const string ProjectName = "VuneStrap";
 #endif
-        public const string ProjectOwner = "returnrqt";
-        public const string ProjectRepository = "returnrqt/fishstrap";
-        public const string ProjectDownloadLink = "https://github.com/returnrqt/fishstrap/releases";
+        public const string ProjectOwner = "0vrc";
+        public const string ProjectRepository = "0vrc/VuneStrap";
+        public const string ProjectDownloadLink = "https://github.com/0vrc/VuneStrap/releases";
         public const string ProjectHelpLink = "https://github.com/bloxstraplabs/bloxstrap/wiki";
-        public const string ProjectSupportLink = "https://github.com/returnrqt/fishstrap/issues/new";
+        public const string ProjectSupportLink = "https://github.com/0vrc/VuneStrap/issues/new";
+        // Fishstrap's own feed: it carries the Roblox package maps that keep installs working when Roblox changes
         public const string ProjectRemoteDataLink = "https://config.fishstrap.app/v1/Data.json";
 
         public const string RobloxPlayerAppName = "RobloxPlayerBeta.exe";
@@ -206,12 +207,12 @@ namespace Bloxstrap
             }
             else
             {
-                Logger.WriteLine(LOG_IDENT, $"Compiled {BuildMetadata.Timestamp.ToFriendlyString()} from {BuildMetadata.Machine}");
+                Logger.WriteLine(LOG_IDENT, $"Compiled {BuildMetadata.Timestamp.ToFriendlyString()} locally");
 
 #if QA_BUILD
                 userAgent += " (QA)";
 #else
-                userAgent += $" (Build {Convert.ToBase64String(Encoding.UTF8.GetBytes(BuildMetadata.Machine))})";
+                userAgent += $" (Local build)";
 #endif
             }
 
