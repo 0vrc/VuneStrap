@@ -72,13 +72,14 @@
                 </ContentControl.Style>
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="220" />
+                        <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
                     <DockPanel Grid.Column="0">
-                        <Grid DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                        <!--  the buttons decide how wide the list is  -->
+                        <Grid x:Name="ThemeButtons" MinWidth="220" DockPanel.Dock="Bottom" Margin="0,8,0,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="*" />
@@ -86,7 +87,7 @@
                             <ui:Button Grid.Column="0" Margin="0,0,4,0" HorizontalAlignment="Stretch" Command="{Binding AddCustomThemeCommand, Mode=OneTime}" Content="{x:Static resources:Strings.Common_New}" Icon="Add16" />
                             <ui:Button Grid.Column="1" Margin="4,0,0,0" HorizontalAlignment="Stretch" Appearance="Danger" Command="{Binding DeleteCustomThemeCommand, Mode=OneTime}" Content="{x:Static resources:Strings.Common_Delete}" Icon="Delete16" IsEnabled="{Binding IsCustomThemeSelected, Mode=OneWay}" />
                         </Grid>
-                        <ListBox x:Name="CustomThemesListBox" Height="180" AutomationProperties.Name="{x:Static resources:Strings.Menu_Appearance_CustomThemes_Title}" ItemsSource="{Binding CustomThemes, Mode=OneWay}" SelectedIndex="{Binding SelectedCustomThemeIndex, Mode=TwoWay}" SelectionChanged="CustomThemeSelection" Style="{StaticResource RowList}">
+                        <ListBox x:Name="CustomThemesListBox" Width="{Binding ActualWidth, ElementName=ThemeButtons}" Height="180" AutomationProperties.Name="{x:Static resources:Strings.Menu_Appearance_CustomThemes_Title}" ItemsSource="{Binding CustomThemes, Mode=OneWay}" SelectedIndex="{Binding SelectedCustomThemeIndex, Mode=TwoWay}" SelectionChanged="CustomThemeSelection" Style="{StaticResource RowList}">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding}" TextWrapping="Wrap" />

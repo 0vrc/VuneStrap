@@ -24,10 +24,6 @@
              PreviewKeyDown="Window_PreviewKeyDown"
              PreviewMouseDown="Window_PreviewMouseDown"
              Closed="WpfUiWindow_Closed">
-    <Window.InputBindings>
-        <KeyBinding Key="S" Modifiers="Control" Command="{Binding SaveSettingsCommand}" />
-    </Window.InputBindings>
-
     <Grid Background="{DynamicResource MainWindowBackgroundBrush}">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="232" />
@@ -86,7 +82,7 @@
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <ui:Button Content="{x:Static resources:Strings.Common_Close}" Command="{Binding CloseWindowCommand, Mode=OneWay}" />
                     <ui:Button Margin="8,0,0,0" Content="{x:Static resources:Strings.Menu_SaveAndLaunch}" Command="{Binding SaveAndLaunchSettingsCommand, Mode=OneWay}" />
-                    <ui:Button Margin="8,0,0,0" Content="{x:Static resources:Strings.Menu_Save}" ToolTip="Ctrl+S" Appearance="Primary" Command="{Binding SaveSettingsCommand, Mode=OneWay}" />
+                    <ui:Button x:Name="SaveButton" Margin="8,0,0,0" Content="{x:Static resources:Strings.Menu_Save}" ToolTip="Ctrl+S" Appearance="Primary" Command="{Binding SaveSettingsCommand, Mode=OneWay}" />
                 </StackPanel>
                 <ui:ToggleSwitch Content="{x:Static resources:Strings.Menu_TestMode}" IsChecked="{Binding TestModeEnabled, Mode=TwoWay}" />
             </DockPanel>

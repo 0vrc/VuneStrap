@@ -12,6 +12,7 @@ using System.Windows.Navigation;
 using System.Windows.Threading;
 
 using Bloxstrap;
+using Bloxstrap.AppData;
 using Bloxstrap.Extensions;
 
 [assembly: Xunit.CollectionBehavior(DisableTestParallelization = true)] // App keeps its settings in statics
@@ -20,7 +21,7 @@ namespace VuneStrap.Tests
 {
     /// <summary>
     /// Hosts the real app resources on one STA thread, pointed at an empty temp folder.
-    /// Nothing here reads or writes the registry or an installed copy, or reaches the network.
+    /// Nothing here reads or writes the registry, an installed copy or Roblox's files, or reaches the network.
     /// </summary>
     internal static class Ui
     {
@@ -46,6 +47,8 @@ namespace VuneStrap.Tests
             try
             {
                 test();
+                Settle(50);
+                Xunit.Assert.Equal("", string.Join("\n", _bindingErrors.Distinct()));
             }
             finally
             {
@@ -61,6 +64,7 @@ namespace VuneStrap.Tests
                 }
 
                 _bindingErrors.Clear();
+                _unhandled = null;
             }
         });
 
@@ -91,6 +95,7 @@ namespace VuneStrap.Tests
 
                     // what the app prepares there for its windows
                     Locale.Initialize();
+                    Locale.Set(Environment.GetEnvironmentVariable("VUNE_LOCALE") ?? "nil"); // to look at another language
                     ApplicationConfiguration.Initialize();
 
                     typeof(HttpMessageInvoker).GetField("_handler", BindingFlags.NonPublic | BindingFlags.Instance)!.SetValue(App.HttpClient, new Offline());
@@ -103,11 +108,13 @@ namespace VuneStrap.Tests
                     app.DispatcherUnhandledException -= (DispatcherUnhandledExceptionEventHandler)Delegate.CreateDelegate(typeof(DispatcherUnhandledExceptionEventHandler), app, "GlobalExceptionHandler");
                     app.DispatcherUnhandledException += (_, e) => { e.Handled = true; _unhandled ??= e.Exception; };
 
-                    // the Global Settings page edits Roblox's own file, so give it the built-in template instead of this PC's
-                    using (var template = Application.GetResourceStream(new Uri("pack://application:,,,/Resources/GlobalBasicSettings_Template.xml")).Stream)
-                        App.GlobalSettings.Document = System.Xml.Linq.XDocument.Load(template);
-
-                    App.GlobalSettings.Loaded = true;
+                    // saving writes to Roblox's own files, so give it an empty folder instead of this PC's
+                    string roblox = Directory.CreateDirectory(Path.Combine(Folder, "Roblox")).FullName;
+                    var field = typeof(CommonAppData).GetField("<AppDataDirectory>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance)!;
+                    field.SetValue(App.Distribution.RobloxPlayerData, roblox);
+                    field.SetValue(App.Distribution.RobloxStudioData, roblox);
+                    App.GlobalSettings.Load(); // makes a file from the built-in template
+                    Xunit.Assert.True(App.GlobalSettings.Loaded && App.GlobalSettings.FileLocation.StartsWith(roblox));
 
                     PresentationTraceSources.Refresh();
                     PresentationTraceSources.DataBindingSource.Switch.Level = SourceLevels.Error;

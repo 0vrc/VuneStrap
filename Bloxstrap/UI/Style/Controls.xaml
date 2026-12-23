@@ -295,6 +295,22 @@
     <Style BasedOn="{StaticResource DefaultUiButtonStyle}" TargetType="ui:Button">
         <Setter Property="Padding" Value="14,0" />
         <Setter Property="MinHeight" Value="30" />
+        <Style.Triggers>
+            <!--  darker on hover and press. WPF-UI makes the fill fainter, and then the white text is hard to read.  -->
+            <Trigger Property="Appearance" Value="Primary">
+                <Setter Property="MouseOverBackground" Value="#FF126B69" />
+                <Setter Property="PressedBackground" Value="#FF0E5856" />
+                <Setter Property="PressedForeground" Value="White" />
+            </Trigger>
+            <Trigger Property="Appearance" Value="Danger">
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="IconForeground" Value="White" />
+                <Setter Property="Background" Value="#FFC42B1C" />
+                <Setter Property="MouseOverBackground" Value="#FFA92518" />
+                <Setter Property="PressedBackground" Value="#FF8F1F14" />
+                <Setter Property="PressedForeground" Value="White" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style BasedOn="{StaticResource DefaultButtonStyle}" TargetType="Button">
@@ -350,16 +366,21 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ui:NavigationFluent">
-                    <DockPanel>
-                        <ItemsControl DockPanel.Dock="Bottom" Focusable="False" ItemsSource="{TemplateBinding Footer}" KeyboardNavigation.DirectionalNavigation="Contained" />
-                        <ui:DynamicScrollViewer HorizontalScrollBarVisibility="Disabled">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <!--  the pages come first, so Tab lands on them  -->
+                        <ui:DynamicScrollViewer Focusable="False" HorizontalScrollBarVisibility="Disabled">
                             <Grid VerticalAlignment="Top">
-                                <!--  moved by MainWindow, so the selection slides between items  -->
+                                <!--  moved by Motion.MoveSelection, so the selection slides between items  -->
                                 <Border x:Name="PART_Selection" Height="32" VerticalAlignment="Top" Background="{DynamicResource SelectionFillBrush}" CornerRadius="7" Opacity="0" />
-                                <ItemsControl Focusable="False" ItemsSource="{TemplateBinding Items}" KeyboardNavigation.DirectionalNavigation="Contained" />
+                                <ItemsControl Focusable="False" ItemsSource="{TemplateBinding Items}" />
                             </Grid>
                         </ui:DynamicScrollViewer>
-                    </DockPanel>
+                        <ItemsControl Grid.Row="1" Focusable="False" ItemsSource="{TemplateBinding Footer}" />
+                    </Grid>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

@@ -380,7 +380,7 @@ namespace Bloxstrap
                     Strings.Bootstrapper_Uninstall_RobloxRunning,
                     MessageBoxImage.Information,
                     MessageBoxButton.OKCancel,
-                    MessageBoxResult.OK
+                    MessageBoxResult.Cancel // a quiet uninstall must not close Studio with unsaved work
                 );
 
                 if (result != MessageBoxResult.OK)

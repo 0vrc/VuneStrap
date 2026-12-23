@@ -96,6 +96,7 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
 
         public TwentyFiveDialog()
         {
+            UseOriginalLook(FinalTheme);
             InitializeComponent();
 
             _viewModel = new TwentyFiveDialogViewModel(this);

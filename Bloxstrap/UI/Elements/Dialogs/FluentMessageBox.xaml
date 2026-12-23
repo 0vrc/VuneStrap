@@ -35,7 +35,7 @@
 
         <Border Grid.Row="2" Padding="16,8" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="0,1,0,0">
             <WrapPanel HorizontalAlignment="Right">
-                <ui:Button x:Name="ButtonOne" MinWidth="100" Margin="4" Appearance="Primary" IsDefault="True" Content="Button 1" />
+                <ui:Button x:Name="ButtonOne" MinWidth="100" Margin="4" Appearance="Primary" Content="Button 1" />
                 <ui:Button x:Name="ButtonTwo" MinWidth="100" Margin="4" Content="Button 2" />
                 <ui:Button x:Name="ButtonThree" MinWidth="100" Margin="4" Content="Button 3" />
             </WrapPanel>

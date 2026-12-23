@@ -127,7 +127,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public string SelectedLanguage
         {
-            get => Locale.SupportedLocales[App.Settings.Prop.Locale];
+            get => App.Settings.Prop.Locale == "nil" ? Strings.Common_SystemDefault : Locale.SupportedLocales[App.Settings.Prop.Locale];
             set => App.Settings.Prop.Locale = Locale.GetIdentifierFromName(value);
         }
 

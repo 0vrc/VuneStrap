@@ -267,15 +267,29 @@ namespace Bloxstrap.UI.Elements.Settings
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control)
+            if (Keyboard.Modifiers != ModifierKeys.Control)
+                return;
+
+            if (e.Key == Key.F)
                 SearchBox.Focus();
+            else if (e.Key == Key.S)
+                Save();
+        }
+
+        internal void Save()
+        {
+            var focused = Keyboard.FocusedElement;
+
+            SaveButton.Focus(); // like a click: text boxes hand over their value when they lose the focus
+            SaveButton.Command.Execute(null);
+            focused?.Focus();
         }
 
         private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            string query = SearchBox.Text.Trim();
+            string query = SearchBox.Text;
 
-            if (query.Length == 0)
+            if (String.IsNullOrWhiteSpace(query))
             {
                 SearchBox.ItemsSource = null;
                 SearchBox.IsSuggestionListOpen = false;

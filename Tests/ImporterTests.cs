@@ -111,6 +111,7 @@ namespace VuneStrap.Tests
         {
             Write(_source, @"Icons\a.ico", "icon");
             Write(_source, @"Tools\tool.exe", "tool");
+            Write(_source, @"Tools\bin\needed.dll", "library");
             string outside = Path.Combine(_root, "outside.exe");
 
             Import(Json(new
@@ -123,6 +124,7 @@ namespace VuneStrap.Tests
             Assert.Equal("icon", File.ReadAllText(App.Settings.Prop.BootstrapperIconCustomLocation));
             Assert.Equal(Path.Combine(_target, @"Tools\tool.exe"), App.Settings.Prop.CustomIntegrations[0].Location);
             Assert.True(File.Exists(Path.Combine(_target, @"Tools\tool.exe")));
+            Assert.True(File.Exists(Path.Combine(_target, @"Tools\bin\needed.dll")));
             Assert.Equal(outside, App.Settings.Prop.CustomIntegrations[1].Location);
         }
 
@@ -172,13 +174,29 @@ namespace VuneStrap.Tests
         public void TheBackupHoldsTheOldValues()
         {
             Write(_target, "Settings.json", "{\"RobloxTitle\":\"old\"}");
+            Write(_target, @"Icons\a.ico", "mine");
+            Write(_source, @"Icons\a.ico", "theirs");
+            Write(_root, @"Elsewhere\mod.txt", "a mod on another drive");
+            Link(Path.Combine(_target, "Modifications"), Path.Combine(_root, "Elsewhere"));
 
-            Import("{\"RobloxTitle\":\"new\"}");
+            Import(Json(new { RobloxTitle = "new", RobloxIconCustomLocation = Path.Combine(_source, @"Icons\a.ico") }));
 
             using var zip = ZipFile.OpenRead(Directory.GetFiles(Path.Combine(_target, "Backups"), "before-import-*.zip").Single());
-            using var reader = new StreamReader(zip.GetEntry("Settings.json")!.Open());
-            Assert.Contains("old", reader.ReadToEnd());
+
+            string Backup(string name)
+            {
+                using var reader = new StreamReader(zip.GetEntry(name)!.Open());
+                return reader.ReadToEnd();
+            }
+
+            Assert.Contains("old", Backup("Settings.json"));
+            Assert.Equal("mine", Backup("Icons/a.ico"));
+            Assert.Equal("a mod on another drive", Backup("Modifications/mod.txt"));
             Assert.Contains("new", File.ReadAllText(Path.Combine(_target, "Settings.json")));
+            Assert.Equal("theirs", File.ReadAllText(Path.Combine(_target, @"Icons\a.ico")));
+
+            // .NET 6 can't delete a folder tree that has a junction in it
+            Directory.Delete(Path.Combine(_target, "Modifications"));
         }
 
         [Fact]
@@ -214,8 +232,7 @@ namespace VuneStrap.Tests
         {
             Write(_root, @"Elsewhere\secret.txt", "x");
             Directory.CreateDirectory(Path.Combine(_source, "Modifications"));
-            var start = new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{Path.Combine(_source, @"Modifications\link")}\" \"{Path.Combine(_root, "Elsewhere")}\"") { CreateNoWindow = true };
-            System.Diagnostics.Process.Start(start)!.WaitForExit();
+            Link(Path.Combine(_source, @"Modifications\link"), Path.Combine(_root, "Elsewhere"));
 
             var results = Import("{}");
 
@@ -224,6 +241,12 @@ namespace VuneStrap.Tests
 
             // .NET 6 can't delete a folder tree that has a junction in it
             Directory.Delete(Path.Combine(_source, @"Modifications\link"));
+        }
+
+        private static void Link(string link, string target)
+        {
+            var start = new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{link}\" \"{target}\"") { CreateNoWindow = true };
+            System.Diagnostics.Process.Start(start)!.WaitForExit();
         }
 
         [Fact]
@@ -240,16 +263,21 @@ namespace VuneStrap.Tests
         }
 
         [Fact]
-        public void BackupHoldsConfigOnly()
+        public void BackupHoldsEverythingButTheAppAndRoblox()
         {
-            foreach (string name in new[] { "Settings.json", @"Modifications\a.txt", @"CustomThemes\Neon\Theme.xml", "State.json", "Fishstrap.exe", @"Versions\v\Roblox.exe", @"Logs\l.log" })
+            foreach (string name in new[] { "Settings.json", @"Modifications\a.txt", @"CustomThemes\Neon\Theme.xml", @"Icons\a.ico", "State.json", "Fishstrap.exe", @"Versions\v\Roblox.exe", @"Logs\l.log" })
                 Write(_source, name, "x");
+
+            string circle = Path.Combine(_source, @"Modifications\circle");
+            Link(circle, Path.Combine(_source, "Modifications"));
 
             string path = Path.Combine(_root, "backup.zip");
             SettingsImporter.Backup(new("Fishstrap", _source, new(3, 3, 1)), path);
 
             using var zip = ZipFile.OpenRead(path);
-            Assert.Equal(new[] { "CustomThemes/Neon/Theme.xml", "Modifications/a.txt", "Settings.json" }, zip.Entries.Select(x => x.FullName).OrderBy(x => x));
+            Assert.Equal(new[] { "CustomThemes/Neon/Theme.xml", "Icons/a.ico", "Modifications/a.txt", "Modifications/circle/a.txt", "Settings.json" }, zip.Entries.Select(x => x.FullName).OrderBy(x => x));
+
+            Directory.Delete(circle);
         }
     }
 }

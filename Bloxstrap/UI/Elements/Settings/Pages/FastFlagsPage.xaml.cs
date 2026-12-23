@@ -11,7 +11,6 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
     /// </summary>
     public partial class FastFlagsPage
     {
-        private bool _initialLoad = false;
 
         private FastFlagsViewModel _viewModel = null!;
 
@@ -40,14 +39,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            // refresh datacontext on page load to synchronize with editor page
-            
-            if (!_initialLoad)
-            {
-                _initialLoad = true;
-                return;
-            }
-
+            // the editor may have changed them, even before this page was first shown
             SetupViewModel();
         }
 

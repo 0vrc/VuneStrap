@@ -10,6 +10,7 @@ using Windows.Win32;
 
 using Wpf.Ui.Appearance;
 using Wpf.Ui.Controls;
+using Wpf.Ui.Markup;
 using Wpf.Ui.Mvvm.Contracts;
 using Wpf.Ui.Mvvm.Services;
 
@@ -36,16 +37,37 @@ namespace Bloxstrap.UI.Elements.Base
             ApplyTheme();
         }
 
+        protected static ThemeType FinalTheme => App.Settings.Prop.Theme.GetFinal() == Enums.Theme.Dark ? ThemeType.Dark : ThemeType.Light;
+
+        /// <summary>
+        /// For launch screens and themes that were made around WPF-UI's own look and the Windows accent colour: keeps VuneStrap's out.
+        /// </summary>
+        protected void UseOriginalLook(ThemeType theme)
+        {
+            var app = Application.Current.Resources;
+
+            Resources.MergedDictionaries.Clear();
+            Resources.MergedDictionaries.Add(new ThemesDictionary { Theme = theme });
+            Resources.MergedDictionaries.Add(new ControlsDictionary());
+            Resources["AppFont"] = new System.Windows.Media.FontFamily("Segoe UI");
+
+            Accent.ApplySystemAccent();
+
+            foreach (string key in app.Keys.OfType<string>().Where(x => x.Contains("Accent")).ToList())
+                Resources[key] = app[key];
+
+            ApplyTheme(); // gives the rest of the app its own accent back
+        }
+
         public void ApplyTheme(bool useAcrylic = true)
         {
             const int customThemeIndex = 2; // index for CustomTheme merged dictionary
 
-            _themeService.SetTheme(App.Settings.Prop.Theme.GetFinal() == Enums.Theme.Dark ? ThemeType.Dark : ThemeType.Light);
+            _themeService.SetTheme(FinalTheme);
 
             // WPF-UI wants four shades: system, primary, secondary (fills) and tertiary (text and icons)
-            bool dark = App.Settings.Prop.Theme.GetFinal() == Enums.Theme.Dark;
             Color fill = Color.FromRgb(0x17, 0x80, 0x7D);
-            Accent.Apply(fill, fill, fill, dark ? Color.FromRgb(0x5C, 0xCB, 0xC4) : Color.FromRgb(0x0B, 0x6E, 0x6D));
+            Accent.Apply(fill, fill, fill, FinalTheme == ThemeType.Dark ? Color.FromRgb(0x5C, 0xCB, 0xC4) : Color.FromRgb(0x0B, 0x6E, 0x6D));
 
             // there doesn't seem to be a way to query the name for merged dictionaries
             var dict = new ResourceDictionary { Source = new Uri($"pack://application:,,,/UI/Style/{Enum.GetName(App.Settings.Prop.Theme.GetFinal())}.xaml") };

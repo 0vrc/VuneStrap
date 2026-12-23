@@ -1076,7 +1076,8 @@ namespace Bloxstrap
 #else
                 var asset = releaseInfo.Assets![0];
 
-                string downloadLocation = Path.Combine(Paths.TempUpdates, asset.Name);
+                // the release file always has the same name, so without the version an old download would be started again
+                string downloadLocation = Path.Combine(Paths.TempUpdates, $"{App.ProjectName}-{releaseInfo.TagName}.exe");
 
                 Directory.CreateDirectory(Paths.TempUpdates);
 
@@ -1084,10 +1085,16 @@ namespace Bloxstrap
 
                 if (!File.Exists(downloadLocation))
                 {
-                    var response = await App.HttpClient.GetAsync(asset.BrowserDownloadUrl);
+                    using var response = await App.HttpClient.GetAsync(asset.BrowserDownloadUrl);
+                    response.EnsureSuccessStatusCode();
 
-                    await using var fileStream = new FileStream(downloadLocation, FileMode.OpenOrCreate, FileAccess.Write);
-                    await response.Content.CopyToAsync(fileStream);
+                    // renamed at the end, so half a download never looks finished
+                    string partial = downloadLocation + ".tmp";
+
+                    await using (var fileStream = File.Create(partial))
+                        await response.Content.CopyToAsync(fileStream);
+
+                    File.Move(partial, downloadLocation, true);
                 }
 #endif
 

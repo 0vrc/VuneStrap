@@ -94,7 +94,7 @@ namespace VuneStrap.Tests
         public void Title_bar_moves_resizes_maximizes_restores_minimizes_and_closes() => Ui.Run(() =>
         {
             App.Settings.Prop.Theme = Theme.Dark;
-            App.State.Prop.SettingsWindow = new() { Left = 60, Top = 60, Width = 940, Height = 560 };
+            App.State.Prop.SettingsWindow = new() { Left = 10, Top = 60, Width = 900, Height = 560 }; // has to fit on GitHub's 1024 x 768 screen
 
             _window = new SettingsWindow(false) { Topmost = true };
             _window.Show();
@@ -104,12 +104,12 @@ namespace VuneStrap.Tests
             var title = new Point(500, 12);
             Point Button(int fromRight) => new(_window.ActualWidth - 46 * fromRight + 23, 16);
 
-            Mouse(title, new Vector(80, 50));
-            Assert.InRange(_window.Left, 135, 145);
+            Mouse(title, new Vector(60, 50));
+            Assert.InRange(_window.Left, 65, 75);
             Assert.InRange(_window.Top, 105, 115);
 
             Mouse(new Point(_window.ActualWidth - 2, 300), new Vector(40, 0));
-            Assert.InRange(_window.ActualWidth, 975, 985);
+            Assert.InRange(_window.ActualWidth, 935, 945);
 
             Mouse(title, clicks: 2);
             Assert.Equal(WindowState.Maximized, _window.WindowState);

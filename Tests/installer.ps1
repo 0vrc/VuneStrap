@@ -8,7 +8,7 @@ param([Parameter(Mandatory)][string]$Exe)
 $ErrorActionPreference = 'Stop'
 
 # this installs, uninstalls and edits the Roblox links in the registry, so it must only ever run on a throwaway machine
-if ($env:GITHUB_ACTIONS -ne 'true') { throw 'installer.ps1 only runs on GitHub Actions: it installs, uninstalls and edits registry links.' }
+if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted') { throw 'installer.ps1 only runs on GitHub''s own machines: it installs, uninstalls and edits registry links.' }
 
 $Exe = (Resolve-Path $Exe).Path
 
@@ -20,6 +20,8 @@ $marker = Join-Path $env:LOCALAPPDATA 'Roblox\vunestrap-test-marker.txt'
 $uninstall = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall'
 $startMenu = Join-Path ([Environment]::GetFolderPath('StartMenu')) 'Programs\VuneStrap.lnk'
 $desktop = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'VuneStrap.lnk'
+
+if ((Test-Path $base) -or (Test-Path $fishstrap)) { throw 'VuneStrap or Fishstrap is already here, so this is not a clean machine.' }
 
 function Assert([bool]$Condition, [string]$What) {
     if (-not $Condition) { throw "FAIL: $What" }
@@ -96,7 +98,9 @@ function Assert-OthersUntouched {
     Assert ((Get-Content $marker -Raw) -eq 'login and settings') 'the shared Roblox folder is untouched'
 }
 
-function Assert-Uninstalled {
+function Uninstall-App {
+    New-Item -Force "$base\Versions\version-made-up\RobloxPlayerBeta.exe" -Value 'not a real program' | Out-Null
+    Invoke-App $app '-uninstall', '-quiet'
     Wait-SelfDelete
     Assert (-not (Test-Path "$uninstall\VuneStrap")) 'the uninstall key is gone'
     Assert (-not (Test-Path 'HKCU:\Software\VuneStrap')) 'the API key is gone'
@@ -113,7 +117,7 @@ Assert (-not (Test-Path "$uninstall\roblox-player") -and -not (Test-Path "$unins
 
 New-Item -ItemType Directory -Force "$fishstrap\Modifications\content", (Split-Path $marker) | Out-Null
 Set-Content $fishstrapExe 'not a real program'
-Set-Content "$fishstrap\Settings.json" '{"made":"up"}'
+Set-Content "$fishstrap\Settings.json" '{"ConfirmLaunches":false,"BootstrapperTitle":"Fishstrap","MadeUpSetting":1}'
 Set-Content "$fishstrap\Modifications\content\mod.txt" 'a mod'
 Set-Content $marker 'login and settings' -NoNewline
 
@@ -131,7 +135,11 @@ Invoke-App $Exe '-quiet'
 
 Assert (Test-Path $app) 'the exe is installed'
 Assert ((Get-FileHash $app).Hash -eq (Get-FileHash $Exe).Hash) 'the installed exe is the built one'
-Assert (Test-Path "$base\Settings.json") 'Settings.json exists'
+
+$settings = Get-Content "$base\Settings.json" -Raw | ConvertFrom-Json
+Assert ($settings.ConfirmLaunches -eq $false) 'a setting came along from Fishstrap'
+Assert ($settings.BootstrapperTitle -eq 'VuneStrap') 'the title was renamed'
+Assert ((Get-Content "$base\Modifications\content\mod.txt" -Raw) -eq (Get-Content "$fishstrap\Modifications\content\mod.txt" -Raw)) 'the mod came along from Fishstrap'
 
 $key = Get-ItemProperty "$uninstall\VuneStrap"
 Assert ($key.DisplayName -eq 'VuneStrap') 'DisplayName'
@@ -150,22 +158,23 @@ Assert-OthersUntouched
 Write-Host '--- uninstall: links go back to Fishstrap'
 # a quiet install only takes the player links, take the Studio ones as the first Studio launch would
 Set-Links $app $studioLinks
-Invoke-App $app '-uninstall', '-quiet'
-Assert-Uninstalled
+Uninstall-App
 
 foreach ($link in $playerLinks) { Assert ((Get-LinkCommand $link) -eq "`"$fishstrapExe`" -player `"%1`"") "$link is back at Fishstrap" }
 foreach ($link in $studioLinks) { Assert ((Get-LinkCommand $link) -eq "`"$fishstrapExe`" -studio `"%1`"") "$link is back at Fishstrap" }
 Assert ((Get-Value 'Software\Classes\.rbxl') -eq 'Roblox.Place') '.rbxl still opens Roblox places'
 Assert-OthersUntouched
 
-Write-Host '--- reinstall, then uninstall while another app owns the links'
+Write-Host '--- reinstall over the settings that were kept, then uninstall while another app owns the links'
+$settings.BootstrapperTitle = 'My own title'
+$settings | ConvertTo-Json -Depth 10 | Set-Content "$base\Settings.json"
 Invoke-App $Exe '-quiet'
 Assert (Test-Path $app) 'the exe is installed again'
+Assert ((Get-Content "$base\Settings.json" -Raw | ConvertFrom-Json).BootstrapperTitle -eq 'My own title') 'a reinstall keeps the settings instead of importing again'
 
 $other = 'C:\Other\Other.exe'
 Set-Links $other ($playerLinks + $studioLinks)
-Invoke-App $app '-uninstall', '-quiet'
-Assert-Uninstalled
+Uninstall-App
 
 foreach ($link in $playerLinks) { Assert ((Get-LinkCommand $link) -eq "`"$other`" -player `"%1`"") "$link is left alone" }
 foreach ($link in $studioLinks) { Assert ((Get-LinkCommand $link) -eq "`"$other`" -studio `"%1`"") "$link is left alone" }

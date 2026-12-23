@@ -15,7 +15,7 @@
     <Color x:Key="SelectionFill">#1AFFFFFF</Color>
     <SolidColorBrush x:Key="SelectionFillBrush" Color="{StaticResource SelectionFill}" />
     <SolidColorBrush x:Key="SwitchOnBrush" Color="#FF27A39D" />
-    <Color x:Key="SwitchOff">#33FFFFFF</Color>
+    <Color x:Key="SwitchOff">#5CFFFFFF</Color>
     <SolidColorBrush x:Key="SwitchOffBrush" Color="{StaticResource SwitchOff}" />
     <Color x:Key="SwitchOffStroke">#26FFFFFF</Color>
     <SolidColorBrush x:Key="SwitchOffStrokeBrush" Color="{StaticResource SwitchOffStroke}" />
@@ -51,8 +51,6 @@
     <SolidColorBrush x:Key="SubtleFillColorSecondaryBrush" Color="{StaticResource SubtleFillColorSecondary}" />
     <Color x:Key="SubtleFillColorTertiary">#0DFFFFFF</Color>
     <SolidColorBrush x:Key="SubtleFillColorTertiaryBrush" Color="{StaticResource SubtleFillColorTertiary}" />
-    <Color x:Key="ControlStrongStrokeColorDefault">#14FFFFFF</Color>
-    <SolidColorBrush x:Key="ControlStrongStrokeColorDefaultBrush" Color="{StaticResource ControlStrongStrokeColorDefault}" />
     <Color x:Key="SystemFillColorSolidNeutralBackground">#FF2C2C2E</Color>
     <SolidColorBrush x:Key="SystemFillColorSolidNeutralBackgroundBrush" Color="{StaticResource SystemFillColorSolidNeutralBackground}" />
     <Color x:Key="SolidBackgroundFillColorBase">#FF2C2C2E</Color>

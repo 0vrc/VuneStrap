@@ -264,6 +264,9 @@ namespace VuneStrap.Tests
                 dialog.ProgressValue = value;
                 capture(state);
             }
+
+            dialog.Message = "A status message that is long enough to need a second line, as some translations are";
+            capture("long");
         }
 
         private static void Render(Theme theme, Action<List<string>> test) => Ui.Run(() =>

@@ -61,7 +61,9 @@ namespace Bloxstrap.UI.ViewModels.Installer
         {
             if (!installer.CheckInstallLocation())
             {
-                SetCanContinueEvent?.Invoke(this, false);
+                // without an error the user only answered no, so they can try again
+                if (!String.IsNullOrEmpty(ErrorMessage))
+                    SetCanContinueEvent?.Invoke(this, false);
 
                 OnPropertyChanged(nameof(ErrorMessage));
                 return false;

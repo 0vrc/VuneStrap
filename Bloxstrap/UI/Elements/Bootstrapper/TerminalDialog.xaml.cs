@@ -126,6 +126,7 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
 
         public TerminalDialog()
         {
+            UseOriginalLook(FinalTheme);
             InitializeComponent();
 
             _viewModel = new TerminalDialogViewModel(this);

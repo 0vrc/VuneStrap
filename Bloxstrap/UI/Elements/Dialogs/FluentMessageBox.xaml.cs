@@ -86,7 +86,7 @@ namespace Bloxstrap.UI.Elements.Dialogs
                 case MessageBoxButton.OK:
                 default:
                     SetButton(ButtonOne, MessageBoxResult.OK);
-                    ButtonOne.IsCancel = true;
+                    ButtonOne.IsDefault = ButtonOne.IsCancel = true;
                     break;
             }
 

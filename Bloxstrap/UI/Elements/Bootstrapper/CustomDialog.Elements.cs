@@ -508,8 +508,7 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
 
             var wpfUiTheme = theme.GetFinal() == Bloxstrap.Enums.Theme.Dark ? Wpf.Ui.Appearance.ThemeType.Dark : Wpf.Ui.Appearance.ThemeType.Light;
 
-            dialog.Resources.MergedDictionaries.Clear();
-            dialog.Resources.MergedDictionaries.Add(new ThemesDictionary() { Theme = wpfUiTheme });
+            dialog.UseOriginalLook(wpfUiTheme);
             dialog.DefaultBorderThemeOverwrite = wpfUiTheme;
 
             // disable default window border if border is modified

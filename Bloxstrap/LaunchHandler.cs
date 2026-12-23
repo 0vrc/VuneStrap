@@ -116,7 +116,13 @@ namespace Bloxstrap
                 if (!installer.CheckInstallLocation())
                     App.Terminate(ErrorCode.ERROR_INSTALL_FAILURE);
 
+                bool firstInstall = !installer.ExistingDataPresent;
+
                 installer.DoInstall();
+
+                // there's no wizard to ask, so bring the old settings along unless VuneStrap already has its own
+                if (firstInstall && SettingsImporter.FindSources().FirstOrDefault() is ImportSource source)
+                    SettingsImporter.Import(source);
 
                 interlock.Dispose();
 

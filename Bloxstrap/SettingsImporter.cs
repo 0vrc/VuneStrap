@@ -19,11 +19,12 @@ namespace Bloxstrap
     {
         private const string FlagsFile = @"Modifications\ClientSettings\ClientAppSettings.json";
 
-        // everything that counts as the user's config, for both backups
-        private static readonly string[] ConfigItems = { "Settings.json", "Modifications", "CustomThemes", "Profiles" };
-
-        // never copied out of a source folder, even when a setting points into them
-        private static readonly string[] NeverCopied = { "State.json", "RobloxState.json", "Data.json", "Versions", "Downloads", "Logs", "Roblox" };
+        // the app itself, Roblox, and what gets made again: left out of backups, and never copied even when a setting points there
+        private static readonly string[] NotTheUsers =
+        {
+            "State.json", "RobloxState.json", "Data.json", "Versions", "Downloads", "Logs", "Roblox", "Backups",
+            "Fishstrap.exe", "Bloxstrap.exe", "Corestrap.exe", "VuneStrap.exe"
+        };
 
         /// <summary>The backup the last import made, or null if there was nothing to back up.</summary>
         public static string? LastBackup { get; private set; }
@@ -159,7 +160,7 @@ namespace Bloxstrap
 
         internal static string? BackupCurrent(string reason)
         {
-            if (!ConfigItems.Any(x => File.Exists(Path.Combine(Paths.Base, x)) || ConfigFiles(Path.Combine(Paths.Base, x)).Any()))
+            if (!UserFiles(Paths.Base).Any())
                 return null;
 
             string name = $"before-{reason}-{DateTime.Now:yyyyMMdd-HHmmss}";
@@ -184,16 +185,11 @@ namespace Bloxstrap
             {
                 using (var zip = new ZipArchive(File.Create(temp), ZipArchiveMode.Create))
                 {
-                    foreach (string item in ConfigItems)
+                    foreach (string file in UserFiles(folder))
                     {
-                        string path = Path.Combine(folder, item);
-
-                        foreach (string file in File.Exists(path) ? new[] { path } : ConfigFiles(path))
-                        {
-                            using var input = OpenShared(file);
-                            using var output = zip.CreateEntry(Path.GetRelativePath(folder, file).Replace('\\', '/')).Open();
-                            input.CopyTo(output);
-                        }
+                        using var input = OpenShared(file);
+                        using var output = zip.CreateEntry(Path.GetRelativePath(folder, file).Replace('\\', '/')).Open();
+                        input.CopyTo(output);
                     }
                 }
 
@@ -206,30 +202,43 @@ namespace Bloxstrap
         }
 
         /// <summary>
-        /// Every file under a folder. Junctions and symlinks are reported and not followed.
+        /// Everything an import can overwrite is in here, so a backup of it is complete
         /// </summary>
-        private static IEnumerable<string> ConfigFiles(string folder, Action<string>? onLink = null)
+        private static IEnumerable<string> UserFiles(string folder) => new DirectoryInfo(folder).GetFileSystemInfos()
+            .Where(x => !NotTheUsers.Contains(x.Name, StringComparer.OrdinalIgnoreCase))
+            .SelectMany(x => x is FileInfo ? new[] { x.FullName } : Files(x.FullName));
+
+        /// <summary>
+        /// Every file under a folder. Junctions and symlinks are followed, unless onLink is there to report them.
+        /// </summary>
+        private static IEnumerable<string> Files(string folder, Action<string>? onLink = null, HashSet<string>? followed = null)
         {
             var directory = new DirectoryInfo(folder);
+            followed ??= new();
 
             if (!directory.Exists)
                 yield break;
 
-            if (directory.LinkTarget is not null)
+            if (directory.ResolveLinkTarget(true) is FileSystemInfo target)
             {
                 onLink?.Invoke(folder);
-                yield break;
+
+                // every place only once, because links can go in circles
+                if (onLink is not null || !target.Exists || !followed.Add(target.FullName))
+                    yield break;
             }
 
             foreach (var info in directory.GetFileSystemInfos())
             {
-                if (info.LinkTarget is not null)
-                    onLink?.Invoke(info.FullName);
-                else if (info is FileInfo)
-                    yield return info.FullName;
-                else
-                    foreach (string file in ConfigFiles(info.FullName, onLink))
+                if (info is DirectoryInfo)
+                {
+                    foreach (string file in Files(info.FullName, onLink, followed))
                         yield return file;
+                }
+                else if (onLink is not null && info.LinkTarget is not null)
+                    onLink(info.FullName);
+                else
+                    yield return info.FullName;
             }
         }
 
@@ -313,7 +322,7 @@ namespace Bloxstrap
             {
                 foreach (var integration in integrations)
                 {
-                    string path = BringAlong(source, key, integration.Location, results);
+                    string path = BringAlong(source, key, integration.Location, results, isProgram: true);
 
                     if (path != integration.Location)
                     {
@@ -358,7 +367,7 @@ namespace Bloxstrap
         /// <summary>
         /// A file inside the source folder goes away with the old app, so copy it and point at the copy.
         /// </summary>
-        private static string BringAlong(ImportSource source, string key, string path, List<ImportResult> results)
+        private static string BringAlong(ImportSource source, string key, string path, List<ImportResult> results, bool isProgram = false)
         {
             if (!Path.IsPathFullyQualified(path) || !IsInside(Path.GetFullPath(path), source.Folder))
                 return path;
@@ -366,8 +375,7 @@ namespace Bloxstrap
             string relative = Path.GetRelativePath(source.Folder, Path.GetFullPath(path));
             string[] parts = relative.Split(Path.DirectorySeparatorChar);
 
-            bool excluded = NeverCopied.Contains(parts[0], StringComparer.OrdinalIgnoreCase)
-                || relative.Equals($"{source.Name}.exe", StringComparison.OrdinalIgnoreCase);
+            bool excluded = NotTheUsers.Contains(parts[0], StringComparer.OrdinalIgnoreCase);
 
             bool linked = Enumerable.Range(1, parts.Length)
                 .Any(i => new FileInfo(Path.Combine(source.Folder, Path.Combine(parts[..i]))).LinkTarget is not null);
@@ -375,11 +383,17 @@ namespace Bloxstrap
             string destination = Path.Combine(Paths.Base, relative);
 
             if (excluded || linked)
+            {
                 results.Add(new(Strings.Import_Group_Settings, key, ImportOutcome.Failed, String.Format(Strings.Import_FileNotCopied, path)));
-            else if (CopyFile(Path.Combine(source.Folder, relative), destination, Strings.Import_Group_Settings, key, results))
-                return destination;
+                return path;
+            }
 
-            return path;
+            // a program needs the files next to it
+            bool copied = isProgram && parts.Length > 1
+                ? CopyFolder(source, Path.GetDirectoryName(relative)!, Strings.Import_Group_Settings, results).Contains(relative, StringComparer.OrdinalIgnoreCase)
+                : CopyFile(Path.Combine(source.Folder, relative), destination, Strings.Import_Group_Settings, key, results);
+
+            return copied ? destination : path;
         }
 
         private static bool CopyFile(string from, string to, string group, string name, List<ImportResult> results)
@@ -418,7 +432,7 @@ namespace Bloxstrap
 
             try
             {
-                var files = ConfigFiles(Path.Combine(source.Folder, folder),
+                var files = Files(Path.Combine(source.Folder, folder),
                     link => results.Add(new(group, Path.GetRelativePath(source.Folder, link), ImportOutcome.Skipped, Strings.Import_Link)));
 
                 foreach (string file in files)

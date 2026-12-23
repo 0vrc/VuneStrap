@@ -4,7 +4,6 @@ using System.ComponentModel;
 using System.Windows.Forms;
 using System.Windows.Shell;
 
-using Wpf.Ui.Appearance;
 
 namespace Bloxstrap.UI.Elements.Bootstrapper
 {
@@ -93,25 +92,9 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
         }
         #endregion
 
-        /// <summary>
-        /// Themes were made around the Windows accent colour, so this window keeps it instead of VuneStrap's
-        /// </summary>
-        private void UseWindowsAccent()
-        {
-            var app = System.Windows.Application.Current.Resources;
-
-            Accent.ApplySystemAccent();
-
-            foreach (string key in app.Keys.OfType<string>().Where(x => x.Contains("Accent")).ToList())
-                Resources[key] = app[key];
-
-            ApplyTheme();
-        }
-
         public CustomDialog()
         {
             InitializeComponent();
-            UseWindowsAccent();
 
             _viewModel = new BootstrapperDialogViewModel(this);
             DataContext = _viewModel;
