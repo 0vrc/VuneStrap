@@ -603,6 +603,22 @@
         </Setter>
     </Style>
 
+    <!--  a row for anything that isn't a setting, like a list or a form  -->
+    <Style x:Key="RowContent" TargetType="ContentControl">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Padding" Value="16,12" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Border Height="1" Margin="16,0,0,0" VerticalAlignment="Top" Background="{DynamicResource RowDividerBrush}" />
+                        <ContentPresenter Margin="{TemplateBinding Padding}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style TargetType="controls:SettingsGroup">
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Margin" Value="0,0,0,24" />
