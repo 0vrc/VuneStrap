@@ -5,6 +5,10 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
+using System.Windows.Threading;
 
 using Wpf.Ui.Controls.Interfaces;
 using Wpf.Ui.Mvvm.Contracts;
@@ -14,18 +18,20 @@ using Wpf.Ui.Controls;
 using Bloxstrap.UI.ViewModels.Settings;
 using Bloxstrap.UI.Elements.Settings.Pages;
 using Bloxstrap.UI.Elements.Controls;
+using Bloxstrap.UI.Utility;
 
 namespace Bloxstrap.UI.Elements.Settings
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
-    public partial class MainWindow : INavigationWindow
+    public partial class MainWindow : INavigationWindow, IPageService
     {
         private Models.Persistable.WindowState _state => App.State.Prop.SettingsWindow;
 
-        // we should cache this
-        private List<SearchBarItem>? _searchIndex;
+        private readonly Dictionary<Type, FrameworkElement> _pages = new();
+
+        private readonly List<SearchBarItem> _searchIndex = new();
 
         public MainWindow(bool showAlreadyRunningWarning)
         {
@@ -43,13 +49,9 @@ namespace Bloxstrap.UI.Elements.Settings
             if (showAlreadyRunningWarning)
                 ShowAlreadyRunningSnackbar();
 
-            gbs.Opacity = viewModel.GBSEnabled ? 1 : 0.5;
             gbs.IsEnabled = viewModel.GBSEnabled; // binding doesnt work as expected so we are setting it in here instead
 
             LoadState();
-
-            string? lastPageName = App.State.Prop.LastPage;
-            Type? lastPage = lastPageName is null ? null : Type.GetType(lastPageName);
 
             App.RemoteData.Subscribe((object? sender, EventArgs e) => {
                 RemoteDataBase Data = App.RemoteData.Prop;
@@ -62,26 +64,47 @@ namespace Bloxstrap.UI.Elements.Settings
                     fastflags.PageType = typeof(FastFlagsDisabled);
             });
 
-            if (lastPage != null)
-                SafeNavigate(lastPage);
+            SetPageService(this);
 
-            RootNavigation.Navigated += OnNavigation!;
-
-            void OnNavigation(object? sender, RoutedNavigationEventArgs e)
+            RootNavigation.Navigated += (_, _) =>
             {
-                INavigationItem? currentPage = RootNavigation.Current;
-
-                App.State.Prop.LastPage = currentPage?.PageType.FullName!;
-            }
-
-            // run scraper
-            this.Loaded += (s, e) =>
-            {
-                Dispatcher.InvokeAsync(() =>
-                {
-                    BuildSearchIndexAutomatically();
-                }, System.Windows.Threading.DispatcherPriority.Background);
+                App.State.Prop.LastPage = RootNavigation.Current?.PageType.FullName!;
+                MoveSelection();
             };
+
+            // the navigation only knows its items once it has loaded
+            RootNavigation.Loaded += (_, _) =>
+            {
+                string? lastPageName = App.State.Prop.LastPage;
+                Type? lastPage = lastPageName is null ? null : Type.GetType(lastPageName);
+                var items = RootNavigation.Items.OfType<NavigationItem>().Where(x => x.IsEnabled);
+
+                Navigate(items.Any(x => x.PageType == lastPage) ? lastPage! : typeof(BehaviourPage));
+
+                // one page at a time, so the window stays responsive
+                foreach (var item in items)
+                    Dispatcher.InvokeAsync(() => AddToSearchIndex(item), DispatcherPriority.ApplicationIdle);
+            };
+        }
+
+        /// <summary>
+        /// Slides the highlight behind the current sidebar item
+        /// </summary>
+        private void MoveSelection()
+        {
+            if (RootNavigation.Template.FindName("PART_Selection", RootNavigation) is not Border { Parent: Grid list } selection)
+                return;
+
+            // the flag editor has no item of its own, it belongs to FastFlags
+            var item = RootNavigation.Items.OfType<NavigationItem>().FirstOrDefault(x => x.IsActive && x.IsVisible) ?? fastflags;
+            double top = item.TranslatePoint(new Point(), list).Y;
+
+            if (selection.RenderTransform is TranslateTransform transform)
+                transform.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(top, Motion.Normal) { EasingFunction = new CubicEase() });
+            else
+                selection.RenderTransform = new TranslateTransform(0, top); // the first time it just appears
+
+            selection.Opacity = 1;
         }
 
         public void LoadState()
@@ -106,16 +129,6 @@ namespace Bloxstrap.UI.Elements.Settings
             }
         }
 
-        private async void SafeNavigate(Type page)
-        {
-            await Task.Delay(500); // same as below
-
-            if (page == typeof(GlobalSettingsPage) && !App.GlobalSettings.Loaded)
-                return; // prevent from navigating onto disabled page
-
-            Navigate(page);
-        }
-
         private async void ShowAlreadyRunningSnackbar()
         {
             await Task.Delay(500); // wait for everything to finish loading
@@ -138,6 +151,21 @@ namespace Bloxstrap.UI.Elements.Settings
 
         #endregion INavigationWindow methods
 
+        #region IPageService methods
+
+        public T? GetPage<T>() where T : class => GetPage(typeof(T)) as T;
+
+        // the sidebar and the search share the same pages
+        public FrameworkElement? GetPage(Type pageType)
+        {
+            if (!_pages.TryGetValue(pageType, out var page))
+                _pages[pageType] = page = (FrameworkElement)Activator.CreateInstance(pageType)!;
+
+            return page;
+        }
+
+        #endregion IPageService methods
+
         private void WpfUiWindow_Closing(object sender, CancelEventArgs e)
         {
             if (App.FastFlags.Changed || App.PendingSettingTasks.Any())
@@ -148,11 +176,12 @@ namespace Bloxstrap.UI.Elements.Settings
                     e.Cancel = true;
             }
 
-            _state.Width = this.Width;
-            _state.Height = this.Height;
+            // unlike Width and Left, these don't change when the window is maximized or minimized
+            _state.Width = RestoreBounds.Width;
+            _state.Height = RestoreBounds.Height;
 
-            _state.Top = this.Top;
-            _state.Left = this.Left;
+            _state.Top = RestoreBounds.Top;
+            _state.Left = RestoreBounds.Left;
 
             App.State.Save();
         }
@@ -165,33 +194,15 @@ namespace Bloxstrap.UI.Elements.Settings
                 App.SoftTerminate();
         }
 
-        private void BuildSearchIndexAutomatically()
+        private void AddToSearchIndex(NavigationItem item)
         {
-            _searchIndex = new List<SearchBarItem>();
+            if (item.IsVisible)
+                _searchIndex.Add(new SearchBarItem { DisplayName = (string)item.Content, PageType = item.PageType });
 
-            var navItems = RootNavigation.Items.OfType<NavigationItem>();
-
-            foreach (var item in navItems)
+            foreach (var option in FindLogicalChildren<OptionControl>(GetPage(item.PageType)!))
             {
-                if (item.PageType == null)
-                    continue;
-
-                if (Activator.CreateInstance(item.PageType) is Page pageInstance)
-                {
-                    var optionControls = FindLogicalChildren<OptionControl>(pageInstance);
-
-                    foreach (var optionControl in optionControls)
-                    {
-                        if (optionControl.Header is string headerText && !string.IsNullOrWhiteSpace(headerText))
-                        {
-                            _searchIndex.Add(new SearchBarItem
-                            {
-                                DisplayName = headerText,
-                                PageType = item.PageType
-                            });
-                        }
-                    }
-                }
+                if (!String.IsNullOrWhiteSpace(option.Header))
+                    _searchIndex.Add(new SearchBarItem { DisplayName = option.Header, PageType = item.PageType });
             }
         }
 
@@ -217,33 +228,57 @@ namespace Bloxstrap.UI.Elements.Settings
             }
         }
 
-        // should move to viewmodels but uhhh im kinda lazy
-        private void AutoSuggestBoxTextChanged(object sender, TextChangedEventArgs e)
+        private void Window_KeyDown(object sender, KeyEventArgs e)
         {
-            if (sender is AutoSuggestBox autoSuggestBox)
+            if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control)
+                SearchBox.Focus();
+        }
+
+        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            string query = SearchBox.Text.Trim();
+
+            if (query.Length == 0)
             {
-                var currentText = autoSuggestBox.Text;
-
-                if (string.IsNullOrWhiteSpace(currentText))
-                {
-                    autoSuggestBox.ItemsSource = null;
-                    return;
-                }
-
-                var selectedSetting = _searchIndex?.FirstOrDefault(x => x.DisplayName.Equals(currentText, StringComparison.OrdinalIgnoreCase));
-
-                if (selectedSetting is not null)
-                {
-                    Navigate(selectedSetting.PageType);
-                    return;
-                }
-
-                var query = currentText.ToLower();
-                autoSuggestBox.ItemsSource = _searchIndex?
-                    .Where(x => x.DisplayName.ToLower().Contains(query))
-                    .Select(x => x.DisplayName)
-                    .ToList();
+                SearchBox.ItemsSource = null;
+                SearchBox.IsSuggestionListOpen = false;
+                return;
             }
+
+            var results = _searchIndex.Select(x => x.DisplayName)
+                .Where(x => x.Contains(query, StringComparison.CurrentCultureIgnoreCase))
+                .Distinct()
+                .ToList();
+
+            SearchBox.ItemsSource = results.Any() ? results : new() { String.Format(Strings.Menu_Search_NoResults, query) };
+        }
+
+        private void SearchBox_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter && SearchBox.ItemsSource?.FirstOrDefault() is string first)
+                OpenSearchResult(first);
+            else if (e.Key == Key.Escape)
+                SearchBox.Clear();
+        }
+
+        private void SearchBox_SuggestionChosen(object sender, RoutedEventArgs e) => OpenSearchResult(SearchBox.Text);
+
+        private void OpenSearchResult(string name)
+        {
+            SearchBox.Clear();
+
+            var result = _searchIndex.FirstOrDefault(x => x.DisplayName == name);
+
+            if (result is null)
+                return;
+
+            Navigate(result.PageType);
+
+            // the page has to be on screen before it can scroll
+            Dispatcher.InvokeAsync(
+                () => FindLogicalChildren<OptionControl>(GetPage(result.PageType)!).FirstOrDefault(x => x.Header == name)?.Reveal(),
+                DispatcherPriority.Loaded
+            );
         }
     }
 }

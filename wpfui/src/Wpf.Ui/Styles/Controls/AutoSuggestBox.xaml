@@ -265,7 +265,8 @@
                             VerticalOffset="2">
                             <Border
                                 x:Name="PopupBorder"
-                                Width="{TemplateBinding ActualWidth}"
+                                MinWidth="{TemplateBinding ActualWidth}"
+                                MaxWidth="420"
                                 Margin="0"
                                 Padding="0,6,0,6"
                                 BorderBrush="{DynamicResource ControlElevationBorderBrush}"

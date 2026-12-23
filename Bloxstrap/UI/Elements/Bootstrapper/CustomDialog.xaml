@@ -31,7 +31,10 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ui:ThemesDictionary Theme="Dark" />
+                <!--  themes are laid out around WPF-UI's own sizes and font, so VuneStrap's look stays out of them  -->
+                <ui:ControlsDictionary />
             </ResourceDictionary.MergedDictionaries>
+            <FontFamily x:Key="AppFont">Segoe UI</FontFamily>
         </ResourceDictionary>
     </Window.Resources>
 

@@ -3,6 +3,7 @@ using System.IO;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
@@ -28,6 +29,8 @@ namespace VuneStrap.Tests
 
         private static readonly List<string> _bindingErrors = new();
 
+        private static Exception? _unhandled;
+
         // lazy, because the UI thread uses this class and would wait for its own static initialiser
         private static readonly Lazy<Dispatcher> _dispatcher = new(Start);
 
@@ -49,7 +52,13 @@ namespace VuneStrap.Tests
                     typeof(BaseUriHelper).GetProperty("ResourceAssembly", BindingFlags.NonPublic | BindingFlags.Static)!.SetValue(null, typeof(App).Assembly);
 
                     typeof(App).GetProperty(nameof(App.LaunchSettings))!.SetValue(null, new LaunchSettings(Array.Empty<string>()));
-                    new App().InitializeComponent();
+
+                    var app = new App();
+                    app.InitializeComponent();
+
+                    // the app's own handler opens a dialog and waits for a click
+                    app.DispatcherUnhandledException -= (DispatcherUnhandledExceptionEventHandler)Delegate.CreateDelegate(typeof(DispatcherUnhandledExceptionEventHandler), app, "GlobalExceptionHandler");
+                    app.DispatcherUnhandledException += (_, e) => { e.Handled = true; _unhandled ??= e.Exception; };
 
                     // the Global Settings page edits Roblox's own file, so give it the built-in template instead of this PC's
                     using (var template = Application.GetResourceStream(new Uri("pack://application:,,,/Resources/GlobalBasicSettings_Template.xml")).Stream)
@@ -86,6 +95,12 @@ namespace VuneStrap.Tests
             timer.Tick += (_, _) => { timer.Stop(); frame.Continue = false; };
             timer.Start();
             Dispatcher.PushFrame(frame);
+
+            if (_unhandled is Exception exception)
+            {
+                _unhandled = null;
+                throw new Exception("Unhandled exception in the app", exception);
+            }
         }
 
         /// <summary>Shows a window where nobody sees it.</summary>
@@ -109,6 +124,21 @@ namespace VuneStrap.Tests
             var errors = _bindingErrors.Distinct().ToList();
             _bindingErrors.Clear();
             return errors;
+        }
+
+        /// <summary>Renders what a popup would show without opening it, because Windows moves real popups onto the screen.</summary>
+        public static void SavePopup(Popup popup, string name)
+        {
+            var content = (FrameworkElement)popup.Child;
+            popup.Child = null;
+
+            var host = new Window { Content = content, SizeToContent = SizeToContent.WidthAndHeight, WindowStyle = WindowStyle.None, DataContext = popup.DataContext };
+            Show(host);
+            Save(content, name);
+
+            host.Content = null;
+            host.Close();
+            popup.Child = content;
         }
 
         public static void Save(FrameworkElement element, string name)

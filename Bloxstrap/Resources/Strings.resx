@@ -1062,13 +1062,6 @@ Check if Roblox works with [the original launcher]({1}). If it doesn't, then thi
   <data name="Common.Loading" xml:space="preserve">
     <value>Loading, please wait...</value>
   </data>
-  <data name="About.Supporters.Title" xml:space="preserve">
-    <value>Fishstrap supporters</value>
-  </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>These are the people who've supported Fishstrap through Ko-fi. A massive thank you to everyone here!
-Every person here is ranked by their overall pledge.</value>
-  </data>
   <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
     <value>Your Settings could not be loaded. They have been reset to the default configuration.</value>
   </data>
@@ -1136,12 +1129,6 @@ Please manually delete VuneStrap.exe from the install location or try restarting
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>VuneStrap is unable to write to the Windows Registry. An antivirus is likely interfering and causing issues. Please check to make sure there isn't anything that would restrict VuneStrap's operation.</value>
-  </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Monthly</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>One-off</value>
   </data>
   <data name="Common.Analytics" xml:space="preserve">
     <value>Analytics</value>
@@ -1996,5 +1983,20 @@ Press cancel to go back.</value>
   </data>
   <data name="Import.FlagCount" xml:space="preserve">
     <value>{0} flags</value>
+  </data>
+  <data name="Menu.Search.Placeholder" xml:space="preserve">
+    <value>Search settings</value>
+  </data>
+  <data name="Menu.Search.NoResults" xml:space="preserve">
+    <value>No settings match "{0}"</value>
+  </data>
+  <data name="Menu.Group.Launching" xml:space="preserve">
+    <value>Launching</value>
+  </data>
+  <data name="Menu.Bootstrapper.Experimental.Title" xml:space="preserve">
+    <value>Experimental</value>
+  </data>
+  <data name="Menu.Bootstrapper.Experimental.Description" xml:space="preserve">
+    <value>These are still being worked on and may not always do what they say.</value>
   </data>
 </root>

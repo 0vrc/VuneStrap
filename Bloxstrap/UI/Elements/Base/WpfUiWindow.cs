@@ -3,6 +3,8 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 
+using Bloxstrap.UI.Utility;
+
 using Windows.Win32.Foundation;
 using Windows.Win32;
 
@@ -23,10 +25,14 @@ namespace Bloxstrap.UI.Elements.Base
         private readonly int _dragDelay = 10;
         #endregion
 
+        /// <summary>Milliseconds, 0 when animations are switched off in Windows</summary>
+        public static int PageTransition => (int)Motion.Normal.TimeSpan.TotalMilliseconds;
+
         private readonly IThemeService _themeService = new ThemeService();
 
         public WpfUiWindow()
         {
+            SetResourceReference(FontFamilyProperty, "AppFont");
             ApplyTheme();
         }
 
@@ -35,7 +41,11 @@ namespace Bloxstrap.UI.Elements.Base
             const int customThemeIndex = 2; // index for CustomTheme merged dictionary
 
             _themeService.SetTheme(App.Settings.Prop.Theme.GetFinal() == Enums.Theme.Dark ? ThemeType.Dark : ThemeType.Light);
-            _themeService.SetSystemAccent();
+
+            // WPF-UI wants four shades: system, primary, secondary (fills) and tertiary (text and icons)
+            bool dark = App.Settings.Prop.Theme.GetFinal() == Enums.Theme.Dark;
+            Color fill = Color.FromRgb(0x17, 0x80, 0x7D);
+            Accent.Apply(fill, fill, fill, dark ? Color.FromRgb(0x5C, 0xCB, 0xC4) : Color.FromRgb(0x0B, 0x6E, 0x6D));
 
             // there doesn't seem to be a way to query the name for merged dictionaries
             var dict = new ResourceDictionary { Source = new Uri($"pack://application:,,,/UI/Style/{Enum.GetName(App.Settings.Prop.Theme.GetFinal())}.xaml") };
@@ -94,8 +104,8 @@ namespace Bloxstrap.UI.Elements.Base
         // 5 should not cause that much lag but i'm going to keep it at that for now
         protected override void OnPreviewMouseLeftButtonDown(MouseButtonEventArgs e)
         {
-            // skip if acrylic is not on
-            if (!App.Settings.Prop.UseAcrylicBackground)
+            // skip if acrylic is not on, or can't be because the window isn't transparent: Windows' own dragging is smooth and can snap
+            if (!App.Settings.Prop.UseAcrylicBackground || !AllowsTransparency)
             {
                 base.OnPreviewMouseLeftButtonDown(e);
                 return;
