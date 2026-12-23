@@ -882,9 +882,6 @@ Jedina službena web stranica za preuzimanju Bloxstrap su {0} i {1}, zato molimo
 Ovaj proces instalacije će biti brz i jednostavan, i moći ćete konfigurisati bilo koju Bloxstrapovu postavku nakon instalacije.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Molimo vas kliknite 'Naprijed' da nastavite.</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>Pokušavate instalirati verziju {0} Bloxstrapa, ali najnovija verzija {1} je dostupna. Bi li ju željeli preuzeti?</value>
   </data>

@@ -893,9 +893,6 @@ VuneStrapの公式サイトは{0}または{1}です。
 インストールは簡単かつ短時間で終了します。またインストール後からVuneStrapの設定を変更することが出来ます。</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>続けるには「次へ」‪を押してください。</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>現在VuneStrap {0}をインストールしようとしていますが、最新版は{1}です。最新版をダウンロードしますか？</value>
   </data>

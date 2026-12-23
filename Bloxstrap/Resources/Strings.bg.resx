@@ -884,9 +884,6 @@
 Този процес на инсталиране ще бъде бърз и лесен и ще можете да конфигурирате всяка от настройките на VuneStrap след инсталирането.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Моля, натиснете „Напред“, за да продължите.</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>Опитвате се да инсталирате версия {0} на VuneStrap, но последната налична версия е {1}. Искате ли да го изтеглите?</value>
   </data>

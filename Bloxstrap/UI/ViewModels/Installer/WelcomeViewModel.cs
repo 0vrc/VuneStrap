@@ -8,7 +8,5 @@
             $"[github.com/{App.ProjectRepository}](https://github.com/{App.ProjectRepository})",
             $"[its releases page]({App.ProjectDownloadLink})"
         );
-
-        public bool CanContinue { get; set; } = false;
     }
 }

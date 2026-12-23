@@ -582,7 +582,7 @@
                 <ControlTemplate TargetType="ui:CardExpander">
                     <StackPanel>
                         <Border Height="1" Margin="16,0,0,0" Background="{DynamicResource RowDividerBrush}" />
-                        <ToggleButton FocusVisualStyle="{StaticResource DefaultControlFocusVisualStyle}" Content="{TemplateBinding Header}" Foreground="{TemplateBinding Foreground}" IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Template="{StaticResource RowExpanderHeader}" />
+                        <ToggleButton HorizontalAlignment="Stretch" FocusVisualStyle="{StaticResource DefaultControlFocusVisualStyle}" Content="{TemplateBinding Header}" Foreground="{TemplateBinding Foreground}" IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Template="{StaticResource RowExpanderHeader}" />
                         <!--  nested rows are indented so they read as part of the row above  -->
                         <ContentPresenter x:Name="Nested" Margin="16,0,0,0" Opacity="0" Visibility="Collapsed" />
                     </StackPanel>

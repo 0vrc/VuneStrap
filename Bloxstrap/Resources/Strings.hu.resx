@@ -883,9 +883,6 @@ A VuneStrap letöltéséhez csak a(z) {0} és a(z) {1} hivatalos oldal áll rend
 A telepítési folyamat gyors és egyszerű lesz, és a telepítés után a VuneStrap bármelyik beállítását konfigurálhatja.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>A folytatáshoz kattintson a 'Tovább' gombra.</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>A VuneStrap {0} verzióját próbálja telepíteni, de a legújabb elérhető verzió {1}. Szeretné letölteni?</value>
   </data>

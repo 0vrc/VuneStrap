@@ -884,9 +884,6 @@ Les seuls sites officiels pour télécharger VuneStrap sont {0} et {1}. Veuillez
 Ce processus d'installation sera rapide et simple, et vous pourrez configurer les paramètres de VuneStrap après l'installation.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Veuillez cliquer sur 'Suivant' pour continuer.</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>Vous essayez d'installer la version {0} de VuneStrap, mais la dernière version disponible est {1}. Souhaitez-vous la télécharger ?</value>
   </data>

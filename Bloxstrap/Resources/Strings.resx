@@ -899,9 +899,6 @@ The only official websites to download VuneStrap from are {0} and {1}, so please
 This installation process will be quick and simple, and you will be able to configure any of VuneStrap's settings after installation.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Please click 'Next' to continue.</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>You are trying to install version {0} of VuneStrap, but the latest version available is {1}. Would you like to download it?</value>
   </data>
@@ -936,7 +933,7 @@ What would you like to do?</value>
     <value>Configure VuneStrap's settings</value>
   </data>
   <data name="Installer.Completion.Settings.Description" xml:space="preserve">
-    <value>Tweak with all the features it has to offer</value>
+    <value>Change how VuneStrap looks and behaves</value>
   </data>
   <data name="Installer.Completion.Launch.Title" xml:space="preserve">
     <value>Install and launch Roblox</value>
@@ -979,6 +976,15 @@ VuneStrap was installed at "{1}".</value>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>These are general shortcuts that bring up a multi-choice launch menu. Shortcuts for specific functions can be created later in the settings.</value>
+  </data>
+  <data name="Installer.Import.Title" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Installer.Import.Description" xml:space="preserve">
+    <value>Bring your setup over from the launcher you use now. You can also do this later in the settings.</value>
+  </data>
+  <data name="Installer.Import.Skip" xml:space="preserve">
+    <value>Skip</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Configure how VuneStrap can be readily launched.</value>
@@ -2022,7 +2028,7 @@ Press cancel to go back.</value>
     <value>Couldn't back up your current settings. Nothing was changed. {0}</value>
   </data>
   <data name="Import.BackupInSource" xml:space="preserve">
-    <value>Choose a place outside the folder you're importing from.</value>
+    <value>Choose a place outside the folder you're backing up.</value>
   </data>
   <data name="Import.SaveFailed" xml:space="preserve">
     <value>Couldn't save the imported settings.</value>
@@ -2065,6 +2071,99 @@ Press cancel to go back.</value>
   </data>
   <data name="Import.FlagCount" xml:space="preserve">
     <value>{0} flags</value>
+  </data>
+  <data name="Menu.Import.Title" xml:space="preserve">
+    <value>Import and backup</value>
+  </data>
+  <data name="Menu.Import.Description" xml:space="preserve">
+    <value>Bring your setup over from Fishstrap or Bloxstrap, back it up or start over.</value>
+  </data>
+  <data name="Menu.Import.Group" xml:space="preserve">
+    <value>From Fishstrap or Bloxstrap</value>
+  </data>
+  <data name="Menu.Import.Contents.Title" xml:space="preserve">
+    <value>What comes over</value>
+  </data>
+  <data name="Menu.Import.Contents.Description" xml:space="preserve">
+    <value>Settings, fast flags, mods, custom themes and custom integrations. {0} is only read, so it stays as it is. Your current settings are backed up first.</value>
+  </data>
+  <data name="Menu.Import.SourceBackup.Title" xml:space="preserve">
+    <value>Save a backup first</value>
+  </data>
+  <data name="Menu.Import.SourceBackup.Description" xml:space="preserve">
+    <value>A zip of the other app's settings, mods, themes and flag profiles.</value>
+  </data>
+  <data name="Menu.Import.Start.Title" xml:space="preserve">
+    <value>Import settings</value>
+  </data>
+  <data name="Menu.Import.Start.Description" xml:space="preserve">
+    <value>Replaces the matching settings in VuneStrap.</value>
+  </data>
+  <data name="Menu.Import.SaveBackup" xml:space="preserve">
+    <value>Save a backup</value>
+  </data>
+  <data name="Menu.Import.NotFound.Title" xml:space="preserve">
+    <value>Nothing to import</value>
+  </data>
+  <data name="Menu.Import.NotFound.Description" xml:space="preserve">
+    <value>VuneStrap looked for Fishstrap and Bloxstrap in %LOCALAPPDATA%\Fishstrap, %LOCALAPPDATA%\Bloxstrap and the folders they registered with Windows.</value>
+  </data>
+  <data name="Menu.Import.Summary" xml:space="preserve">
+    <value>{0} imported, {1} changed, {2} skipped, {3} failed</value>
+  </data>
+  <data name="Menu.Import.Problems" xml:space="preserve">
+    <value>Skipped, changed or failed</value>
+  </data>
+  <data name="Menu.Import.Imported" xml:space="preserve">
+    <value>Imported ({0})</value>
+  </data>
+  <data name="Menu.Import.Outcome.Skipped" xml:space="preserve">
+    <value>Skipped</value>
+  </data>
+  <data name="Menu.Import.Outcome.Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Menu.Import.PreviousSaved" xml:space="preserve">
+    <value>Your previous settings were saved as {0}</value>
+  </data>
+  <data name="Menu.Import.OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="Menu.Import.Question" xml:space="preserve">
+    <value>Import settings from {0}? This replaces your current settings. Changes you haven't saved are dropped.</value>
+  </data>
+  <data name="Menu.Import.Failed" xml:space="preserve">
+    <value>The import stopped</value>
+  </data>
+  <data name="Menu.Import.BackupSaved" xml:space="preserve">
+    <value>Backup saved</value>
+  </data>
+  <data name="Menu.Import.BackupFailed" xml:space="preserve">
+    <value>Couldn't save the backup</value>
+  </data>
+  <data name="Menu.Import.Reset.Group" xml:space="preserve">
+    <value>Backup and reset</value>
+  </data>
+  <data name="Menu.Import.OwnBackup.Title" xml:space="preserve">
+    <value>Save a backup of VuneStrap's settings</value>
+  </data>
+  <data name="Menu.Import.OwnBackup.Description" xml:space="preserve">
+    <value>A zip of your settings, mods, themes and flag profiles.</value>
+  </data>
+  <data name="Menu.Import.Reset.Title" xml:space="preserve">
+    <value>Reset settings to defaults</value>
+  </data>
+  <data name="Menu.Import.Reset.Description" xml:space="preserve">
+    <value>Mods, fast flags and custom themes stay. Your current settings are backed up first.</value>
+  </data>
+  <data name="Menu.Import.Reset.Question" xml:space="preserve">
+    <value>Reset all settings to their defaults? Mods, fast flags and custom themes stay. Changes you haven't saved are dropped.</value>
+  </data>
+  <data name="Menu.Import.Reset.Done" xml:space="preserve">
+    <value>Settings were reset</value>
+  </data>
+  <data name="Menu.Import.Reset.Failed" xml:space="preserve">
+    <value>Couldn't reset the settings</value>
   </data>
   <data name="Menu.Search.Placeholder" xml:space="preserve">
     <value>Search settings</value>

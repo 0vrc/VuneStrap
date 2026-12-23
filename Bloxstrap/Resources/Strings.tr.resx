@@ -884,9 +884,6 @@ VuneStrap'ı indirebileceğiniz tek resmî web siteleri {0} ve {1}'dur, bu yüzd
 Bu yükleme işlemi hızlı ve basit olacaktır, ve yükleme işlemi bittikten sonra VuneStrap'ın her ayarını yapılandırabileceksiniz.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Devam etmek için lütfen "İleri" butonuna tıklayın.</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>VuneStrap'ın {0} sürümünü yüklemeye çalışıyorsunuz, fakat mevcut olan en son sürüm {1}. En son sürümü yüklemek ister misiniz?</value>
   </data>

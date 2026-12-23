@@ -1,14 +1,15 @@
 ﻿using System.Windows.Controls;
-using Wpf.Ui.Controls.Interfaces;
-using Wpf.Ui.Mvvm.Contracts;
 using System.ComponentModel;
 using System.Windows;
 
+using Wpf.Ui.Animations;
+
 using Bloxstrap.UI.ViewModels.Installer;
+using Bloxstrap.UI.ViewModels.Settings;
+
+using MainWindowViewModel = Bloxstrap.UI.ViewModels.Installer.MainWindowViewModel;
 using Bloxstrap.UI.Elements.Installer.Pages;
 using Bloxstrap.UI.Elements.Base;
-using System.Windows.Media.Animation;
-using System.Reflection.Metadata.Ecma335;
 using Bloxstrap.Resources;
 
 namespace Bloxstrap.UI.Elements.Installer
@@ -33,13 +34,16 @@ namespace Bloxstrap.UI.Elements.Installer
     /// - Page CodeBehind gets MainWindow and sets the callback to its own local function on page load
     /// - CodeBehind's local function then directly calls its ViewModel to do whatever it needs to do
 
-    public partial class MainWindow : WpfUiWindow, INavigationWindow
+    public partial class MainWindow : WpfUiWindow
     {
         internal readonly MainWindowViewModel _viewModel = new();
 
         private Type _currentPage = typeof(WelcomePage);
 
-        private List<Type> _pages = new() { typeof(WelcomePage), typeof(InstallPage), typeof(CompletionPage) };
+        private readonly List<Type> _pages = new() { typeof(WelcomePage), typeof(InstallPage), typeof(CompletionPage) };
+
+        // going back shows the page as it was left
+        private readonly Dictionary<Type, FrameworkElement> _instances = new();
 
         private DateTimeOffset _lastNavigation = DateTimeOffset.Now;
 
@@ -47,7 +51,8 @@ namespace Bloxstrap.UI.Elements.Installer
 
         public NextAction CloseAction = NextAction.Terminate;
 
-        public bool Finished => _currentPage == _pages.Last();
+        /// <summary>Whether the install happened. Closing after that cancels nothing.</summary>
+        public bool Finished { get; private set; }
 
         public MainWindow()
         {
@@ -67,10 +72,23 @@ namespace Bloxstrap.UI.Elements.Installer
                 _lastNavigation = DateTimeOffset.Now;
             };
 
+            // there's only an import step when there is something to import
+            if (ImportViewModel.FindSources().Count > 0)
+                _pages.Insert(2, typeof(ImportPage));
+
             DataContext = _viewModel;
             InitializeComponent();
 
             App.Logger.WriteLine("MainWindow", "Initializing installer window");
+
+            // Alt+Left and Backspace must not walk back to an earlier page
+            RootFrame.Navigated += (_, _) =>
+            {
+                while (RootFrame.CanGoBack)
+                    RootFrame.RemoveBackEntry();
+            };
+
+            Navigate(typeof(WelcomePage));
 
             Closing += new CancelEventHandler(MainWindow_Closing);
         }
@@ -83,29 +101,37 @@ namespace Bloxstrap.UI.Elements.Installer
             if (_currentPage == _pages.Last())
                 return;
 
+            if (_currentPage == typeof(InstallPage))
+                Finished = true;
+
             var page = _pages[_pages.IndexOf(_currentPage) + 1];
 
-            Navigate(page);
-
             SetButtonEnabled("next", page != _pages.Last());
-            SetButtonEnabled("back", true);
+            SetButtonEnabled("back", !Finished);
+            Navigate(page);
         }
 
         void BackPage()
         {
-            if (_currentPage == _pages.First())
+            if (Finished || _currentPage == _pages.First())
                 return;
 
             var page = _pages[_pages.IndexOf(_currentPage) - 1];
 
-            Navigate(page);
-
             SetButtonEnabled("next", true);
             SetButtonEnabled("back", page != _pages.First());
+            Navigate(page);
         }
 
         void MainWindow_Closing(object? sender, CancelEventArgs e)
         {
+            // an import can't be interrupted
+            if (!_viewModel.IsIdle)
+            {
+                e.Cancel = true;
+                return;
+            }
+
             if (Finished)
                 return;
 
@@ -118,26 +144,22 @@ namespace Bloxstrap.UI.Elements.Installer
         public void SetNextButtonText(string text) => _viewModel.SetNextButtonText(text);
 
         public void SetButtonEnabled(string type, bool state) => _viewModel.SetButtonEnabled(type, state);
-        
-        #region INavigationWindow methods
 
         public Frame GetFrame() => RootFrame;
 
-        public INavigation GetNavigation() => RootNavigation;
-
-        public bool Navigate(Type pageType)
+        public void Navigate(Type pageType)
         {
             _currentPage = pageType;
             NextPageCallback = null;
-            return RootNavigation.Navigate(pageType);
+
+            if (!_instances.TryGetValue(pageType, out var page))
+                _instances[pageType] = page = (FrameworkElement)Activator.CreateInstance(pageType)!;
+
+            _viewModel.SetStep(_pages, pageType);
+            RootFrame.Navigate(page);
+            Transitions.ApplyTransition(page, TransitionType.FadeIn, PageTransition);
         }
 
-        public void SetPageService(IPageService pageService) => RootNavigation.PageService = pageService;
-
-        public void ShowWindow() => Show();
-
         public void CloseWindow() => Close();
-
-        #endregion INavigationWindow methods
     }
 }

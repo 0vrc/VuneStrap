@@ -886,9 +886,6 @@ Các trang web chính thức duy nhất để tải VuneStrap là {0} và {1}, v
 Quá trình cài đặt này sẽ nhanh chóng và đơn giản, và sau khi cài đặt, bạn sẽ có thể cấu hình bất kỳ cài đặt nào của VuneStrap.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Bấm 'Tiếp' để tiếp tục.</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>Bạn đang cố cài đặt phiên bản {0} của VuneStrap, nhưng phiên bản mới nhất hiện tại là {1}. Bạn có muốn tải về không?</value>
   </data>

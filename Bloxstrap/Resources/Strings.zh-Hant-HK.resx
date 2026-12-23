@@ -885,9 +885,6 @@
 此安裝過程是快速和簡單的，而你可以在完成安裝後配置任何 Bloxstrap 的設定。</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>請按「下一步」來繼續。</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>正在嘗試安裝 Bloxstrap 版本 {0}，但是最新版本是 {1}。請問你要不要下載最新版本？</value>
   </data>

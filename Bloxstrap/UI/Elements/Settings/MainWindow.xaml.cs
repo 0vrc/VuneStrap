@@ -81,11 +81,41 @@ namespace Bloxstrap.UI.Elements.Settings
 
                 Navigate(items.Any(x => x.PageType == lastPage) ? lastPage! : typeof(BehaviourPage));
 
-                // one page at a time, so the window stays responsive
-                foreach (var item in items)
-                    Dispatcher.InvokeAsync(() => AddToSearchIndex(item), DispatcherPriority.ApplicationIdle);
+                BuildSearchIndex();
             };
         }
+
+        private bool IsIdle => ((MainWindowViewModel)DataContext).IsIdle;
+
+        private void BuildSearchIndex()
+        {
+            _searchIndex.Clear();
+
+            // one page at a time, so the window stays responsive
+            foreach (var item in RootNavigation.Items.OfType<NavigationItem>().Where(x => x.IsEnabled))
+                Dispatcher.InvokeAsync(() => AddToSearchIndex(item), DispatcherPriority.ApplicationIdle);
+        }
+
+        /// <summary>
+        /// For when the settings were replaced: every other page is rebuilt from the new values.
+        /// </summary>
+        public void ReloadPages(Type keep)
+        {
+            foreach (var type in _pages.Keys.Where(x => x != keep).ToList())
+                _pages.Remove(type);
+
+            // the journal would bring an old page back
+            while (RootFrame.CanGoBack)
+                RootFrame.RemoveBackEntry();
+
+            BuildSearchIndex();
+            ApplyTheme();
+        }
+
+        // nothing may be clicked, saved or navigated while settings are being replaced
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e) => e.Handled = !IsIdle;
+
+        private void Window_PreviewMouseDown(object sender, MouseButtonEventArgs e) => e.Handled = !IsIdle && e.ChangedButton is MouseButton.XButton1 or MouseButton.XButton2;
 
         public void LoadState()
         {
@@ -148,6 +178,12 @@ namespace Bloxstrap.UI.Elements.Settings
 
         private void WpfUiWindow_Closing(object sender, CancelEventArgs e)
         {
+            if (!IsIdle)
+            {
+                e.Cancel = true;
+                return;
+            }
+
             if (App.FastFlags.Changed || App.PendingSettingTasks.Any())
             {
                 var result = Frontend.ShowMessageBox(Strings.Menu_UnsavedChanges, MessageBoxImage.Warning, MessageBoxButton.YesNo);

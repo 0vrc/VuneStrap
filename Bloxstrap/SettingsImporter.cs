@@ -25,6 +25,9 @@ namespace Bloxstrap
         // never copied out of a source folder, even when a setting points into them
         private static readonly string[] NeverCopied = { "State.json", "RobloxState.json", "Data.json", "Versions", "Downloads", "Logs", "Roblox" };
 
+        /// <summary>The backup the last import made, or null if there was nothing to back up.</summary>
+        public static string? LastBackup { get; private set; }
+
         public static List<ImportSource> FindSources()
         {
             var sources = new List<ImportSource>();
@@ -63,6 +66,7 @@ namespace Bloxstrap
             const string LOG_IDENT = "SettingsImporter::Import";
 
             var results = new List<ImportResult>();
+            LastBackup = null;
 
             App.Logger.WriteLine(LOG_IDENT, $"Importing from {source.Name} {source.Version} at {source.Folder}");
 
@@ -95,7 +99,7 @@ namespace Bloxstrap
 
             try
             {
-                BackupCurrent();
+                LastBackup = BackupCurrent("import");
             }
             catch (Exception ex)
             {
@@ -121,8 +125,7 @@ namespace Bloxstrap
 
             App.Settings.Save();
 
-            // Save() only logs and shows a message when it can't write, so the results have to say it too
-            if (App.Settings.LastFileHash != MD5Hash.FromString(JsonSerializer.Serialize(App.Settings.Prop, new JsonSerializerOptions { WriteIndented = true })))
+            if (!SettingsSaved())
                 results.Add(new(Strings.Import_Group_Settings, "Settings.json", ImportOutcome.Failed, Strings.Import_SaveFailed));
 
             // loading a missing file would write the old flags back
@@ -145,19 +148,24 @@ namespace Bloxstrap
             Zip(source.Folder, zipPath);
         }
 
-        private static void BackupCurrent()
+        // Save() only logs and shows a message when it can't write, so callers have to check
+        internal static bool SettingsSaved() =>
+            App.Settings.LastFileHash == MD5Hash.FromString(JsonSerializer.Serialize(App.Settings.Prop, new JsonSerializerOptions { WriteIndented = true }));
+
+        internal static string? BackupCurrent(string reason)
         {
             if (!ConfigItems.Any(x => File.Exists(Path.Combine(Paths.Base, x)) || ConfigFiles(Path.Combine(Paths.Base, x)).Any()))
-                return;
+                return null;
 
-            string name = $"before-import-{DateTime.Now:yyyyMMdd-HHmmss}";
+            string name = $"before-{reason}-{DateTime.Now:yyyyMMdd-HHmmss}";
             string path = Path.Combine(Paths.Base, "Backups", $"{name}.zip");
 
-            // two imports in one second must not replace the older backup
+            // two backups in one second must not replace the older backup
             for (int i = 2; File.Exists(path); i++)
                 path = Path.Combine(Paths.Base, "Backups", $"{name}-{i}.zip");
 
             Zip(Paths.Base, path);
+            return path;
         }
 
         private static void Zip(string folder, string zipPath)

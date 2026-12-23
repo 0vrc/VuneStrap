@@ -885,9 +885,6 @@ De enda officiella sidorna att ladda ner VuneStrap ifrån är {0} och {1}, så v
 Installationsprocessen kommer att vara snabb och enkel, och du kommer att kunna konfigurera andra inställningar efter installationen.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Klicka på "Nästa" för att fortsätta.</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>Du försöker installera version {0} av VuneStrap, men den senaste tillgängliga versionen är {1}. Vill du ladda ner den istället?</value>
   </data>

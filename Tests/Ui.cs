@@ -97,6 +97,8 @@ namespace VuneStrap.Tests
 
                     app.InitializeComponent();
 
+                    Bloxstrap.UI.ViewModels.Settings.ImportViewModel.FindSources = () => new(); // not this PC's real installs
+
                     // the app's own handler opens a dialog and waits for a click
                     app.DispatcherUnhandledException -= (DispatcherUnhandledExceptionEventHandler)Delegate.CreateDelegate(typeof(DispatcherUnhandledExceptionEventHandler), app, "GlobalExceptionHandler");
                     app.DispatcherUnhandledException += (_, e) => { e.Handled = true; _unhandled ??= e.Exception; };

@@ -885,9 +885,6 @@ Ainoat viralliset sivustot, joista VuneStrapin voi ladata, ovat {0} ja {1}, jote
 Tämä asennusprosessi tulee olemaan nopea ja yksinkertainen, ja voit konfiguroida kaikkia VuneStrapin asetuksia asennuksen jälkeen.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Klikkaa 'Seuraava' jatkaaksesi.</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>Yrität asentaa VuneStrapin versiota {0}, mutta viimeisin versio on {1}. Haluaisitko ladata sen?</value>
   </data>

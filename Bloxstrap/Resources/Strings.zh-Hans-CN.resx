@@ -895,9 +895,6 @@
 安装过程简单明了；安装完成后，您将可以对 VuneStrap 的任何设置进行配置。</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>请点击 “下一步” 以继续。</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>您正在尝试安装 VuneStrap v{0}；目前最新版本是 VuneStrap v{1}。
 您想下载最新版本吗？</value>

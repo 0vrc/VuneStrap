@@ -21,6 +21,8 @@
              WindowStartupLocation="CenterScreen"
              KeyDown="Window_KeyDown"
              Closing="WpfUiWindow_Closing"
+             PreviewKeyDown="Window_PreviewKeyDown"
+             PreviewMouseDown="Window_PreviewMouseDown"
              Closed="WpfUiWindow_Closed">
     <Window.InputBindings>
         <KeyBinding Key="S" Modifiers="Control" Command="{Binding SaveSettingsCommand}" />
@@ -44,7 +46,7 @@
         <ui:TitleBar x:Name="RootTitleBar" Grid.ColumnSpan="2" Height="52" Padding="22,0,0,0" ForceShutdown="False" MinimizeToTray="False" UseSnapLayout="True" Title="VuneStrap" Icon="pack://application:,,,/VuneStrap.ico" />
 
         <!--  Sidebar  -->
-        <DockPanel Grid.Row="1" Grid.RowSpan="3" Margin="12,0,12,12">
+        <DockPanel Grid.Row="1" Grid.RowSpan="3" Margin="12,0,12,12" IsEnabled="{Binding IsIdle}">
             <ui:AutoSuggestBox x:Name="SearchBox" DockPanel.Dock="Top" Margin="0,0,0,4" IconPlacement="Left" PlaceholderText="{x:Static resources:Strings.Menu_Search_Placeholder}" ToolTip="Ctrl+F" TextChanged="SearchBox_TextChanged" SuggestionChosen="SearchBox_SuggestionChosen" PreviewKeyDown="SearchBox_PreviewKeyDown" />
             <ui:NavigationFluent x:Name="RootNavigation" Frame="{Binding ElementName=RootFrame}" TransitionType="FadeIn" TransitionDuration="{x:Static base:WpfUiWindow.PageTransition}">
                 <ui:NavigationFluent.Items>
@@ -61,6 +63,7 @@
                     <ui:NavigationHeader Text="VuneStrap" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Appearance_Title}" PageType="{x:Type pages:AppearancePage}" Icon="PaintBrush24" Tag="appearance" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Integrations_Title}" PageType="{x:Type pages:IntegrationsPage}" Icon="PuzzlePiece24" Tag="integrations" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Import_Title}" PageType="{x:Type pages:ImportPage}" Icon="ArrowImport24" Tag="import" />
 
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_FastFlagEditor_Title}" PageType="{x:Type pages:FastFlagEditorPage}" Tag="fastflageditor" Visibility="Collapsed" />
                 </ui:NavigationFluent.Items>
@@ -78,7 +81,7 @@
         <Frame x:Name="RootFrame" Grid.Row="2" Grid.Column="1" />
 
         <!--  Bottom bar  -->
-        <Border x:Name="RootStatusBar" Grid.Row="3" Grid.Column="1" Margin="1,0,0,0" Padding="32,12" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="0,1,0,0">
+        <Border x:Name="RootStatusBar" Grid.Row="3" Grid.Column="1" Margin="1,0,0,0" Padding="32,12" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="0,1,0,0" IsEnabled="{Binding IsIdle}">
             <DockPanel MaxWidth="860">
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <ui:Button Content="{x:Static resources:Strings.Common_Close}" Command="{Binding CloseWindowCommand, Mode=OneWay}" />

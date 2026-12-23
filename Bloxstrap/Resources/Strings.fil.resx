@@ -883,9 +883,6 @@ Ang mga opisyal na websites na makukuha para ma-download ang VuneStrap ay nandit
 Ang proseso ng installation ay mabilis at simple lang, at ikaw ang magaayos ng kahit anong mga settings ng VuneStrap pagkatapos ng installation.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Paki click ang 'Next' upang magpatuloy.</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>Sinubukan mong i-install ang version {0} ng VuneStrap, pero ang latest version ay {1}. Gusto mo ba itong i-download?</value>
   </data>

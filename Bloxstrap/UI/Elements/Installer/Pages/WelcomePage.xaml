@@ -17,20 +17,7 @@
       Scrollable="True"
       Loaded="UiPage_Loaded">
 
-    <StackPanel Margin="0,0,14,14">
-        <controls:MarkdownTextBlock FontSize="14" MarkdownText="{Binding MainText, Mode=OneWay}" TextWrapping="Wrap" />
-        <StackPanel>
-            <StackPanel.Style>
-                <Style TargetType="StackPanel">
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding CanContinue, Mode=OneWay}" Value="False">
-                            <Setter Property="Visibility" Value="Collapsed" />
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </StackPanel.Style>
-
-            <TextBlock Margin="0,24,0,0" FontSize="14" Text="{x:Static resources:Strings.Installer_Welcome_NextToContinue}" TextWrapping="Wrap" />
-        </StackPanel>
+    <StackPanel Margin="32,0,32,8">
+        <controls:MarkdownTextBlock FontSize="13" MarkdownText="{Binding MainText, Mode=OneWay}" TextWrapping="Wrap" />
     </StackPanel>
 </ui:UiPage>

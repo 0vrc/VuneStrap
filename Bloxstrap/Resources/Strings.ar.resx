@@ -883,9 +883,6 @@
 ستكون عملية التثبيت هذه سريعة وبسيطة، وستتمكن من تضبيط أي من إعدادات VuneStrap بعد التثبيت.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>الرجاء النقر فوق 'التالي' للمتابعة.</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>أنت تحاول تثبيت الإصدار {0} من VuneStrap، ولكن أحدث إصدار متاح هو {1}. هل ترغب في تحميله؟</value>
   </data>

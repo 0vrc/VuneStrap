@@ -885,9 +885,6 @@ Jedine službene web-stranice za preuzimanje VuneStrapa su {0} i {1}, molimo Vas
 Proces instalacije će biti brz i jednostavan, i moći ćete konfigurirati bilo koje VuneStrap postavke nakon instalacije.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Molimo kliknite 'Dalje' da biste nastavili.</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>Pokušavate instalirati verziju {0} VuneStrapa, ali najnovija dostupna verzija je {1}. Želite li ju preuzeti?</value>
   </data>

@@ -20,6 +20,19 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public EventHandler? RequestCloseWindowEvent;
 
+        private bool _isIdle = true;
+
+        /// <summary>False while settings are being imported or reset</summary>
+        public bool IsIdle
+        {
+            get => _isIdle;
+            set
+            {
+                _isIdle = value;
+                OnPropertyChanged(nameof(IsIdle));
+            }
+        }
+
         public bool GBSEnabled = App.GlobalSettings.Loaded;
 
         public bool TestModeEnabled

@@ -886,9 +886,6 @@ Situs resmi untuk mengunduh VuneStrap ada di {0} dan {1}, Jadi tolong diverifika
 Proses pemasangan akan cepat dan mudah, Anda dapat mengatur setelan VuneStrap setelah pemasangan selesai.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Mohon klik 'Lanjut' untuk melanjutkan.</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>Anda sedang mencoba memasang VuneStrap versi {0}, tetapi versi yang terbaru adalah {1}. Apakah Anda ingin memasangnya?</value>
   </data>

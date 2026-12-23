@@ -882,9 +882,6 @@ Satu-satunya laman web rasmi untuk memuat turun VuneStrap adalah {0} dan {1}, ja
 Proses pemasangan ini akan cepat dan mudah, dan anda boleh mengkonfigurasi tetapan VuneStrap selepas pemasangan ini.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Sila klik 'Seterusnya' untuk meneruskan.</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
     <value>Anda cuba memasang VuneStrap versi {0}, akan tetapi versi terbaru yang tersedia ialah {1}. Adakah anda ingin memuat turunnya?</value>
   </data>
