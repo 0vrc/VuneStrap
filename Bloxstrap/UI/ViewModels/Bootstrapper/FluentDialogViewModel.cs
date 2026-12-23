@@ -3,6 +3,7 @@ using Bloxstrap.RobloxInterfaces;
 using System;
 using System.Threading.Channels;
 using System.Windows.Media;
+using Microsoft.Win32;
 using Wpf.Ui.Appearance;
 
 namespace Bloxstrap.UI.ViewModels.Bootstrapper
@@ -25,8 +26,6 @@ namespace Bloxstrap.UI.ViewModels.Bootstrapper
         private string _channelText = string.Empty;
         public FluentDialogViewModel(IBootstrapperDialog dialog, bool aero, string version) : base(dialog)
         {
-            const int alpha = 128;
-
             WindowBackdropType = aero ? BackgroundType.Aero : BackgroundType.Mica;
 
             if (App.Settings.Prop.UseAcrylicBackground)
@@ -40,6 +39,10 @@ namespace Bloxstrap.UI.ViewModels.Bootstrapper
 
             if (aero)
             {
+                // solid if transparency effects are switched off in Windows
+                bool transparent = Registry.GetValue(@"HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize", "EnableTransparency", 1) is not 0;
+                byte alpha = (byte)(transparent ? 205 : 255); // keeps the text readable over a white and over a black window
+
                 MainWindowBackgroundBrush = App.Settings.Prop.Theme.GetFinal() == Enums.Theme.Light ?
                     new SolidColorBrush(Color.FromArgb(alpha, 225, 225, 225)) :
                     new SolidColorBrush(Color.FromArgb(alpha, 30, 30, 30));
