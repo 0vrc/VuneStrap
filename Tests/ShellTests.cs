@@ -1,4 +1,5 @@
 using System.IO;
+using System.Security.Cryptography;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -139,6 +140,36 @@ namespace VuneStrap.Tests
                 App.FastFlags.SetValue("FFlagMadeUp", null);
                 File.Delete(App.Settings.FileLocation);
                 Directory.Delete(Paths.Modifications, true);
+            }
+        });
+
+        [Fact]
+        public void The_latest_cursor_is_written_recognised_and_removed() => Ui.Run(() =>
+        {
+            string folder = Path.Combine(Paths.Modifications, @"content\textures\Cursors\KeyboardMouse");
+            string near = Path.Combine(folder, "ArrowCursor.png"), far = Path.Combine(folder, "ArrowFarCursor.png");
+            string Hash(string file) => Convert.ToHexString(MD5.HashData(File.ReadAllBytes(file))).ToLowerInvariant();
+
+            try
+            {
+                var task = new ModsViewModel().CursorTypeTask;
+                task.NewState = Bloxstrap.Enums.CursorType.From2021;
+                task.Execute();
+                Assert.Equal("6a3368facabbe91e955a5ad23a19d929", Hash(near));
+                Assert.Equal("2a9157492e98adc0e869f68adc7f3110", Hash(far));
+
+                task = new ModsViewModel().CursorTypeTask;
+                Assert.Equal(Bloxstrap.Enums.CursorType.From2021, task.NewState);
+
+                task.NewState = Bloxstrap.Enums.CursorType.Default;
+                task.Execute();
+                Assert.False(File.Exists(near));
+                Assert.False(File.Exists(far));
+            }
+            finally
+            {
+                if (Directory.Exists(Paths.Modifications))
+                    Directory.Delete(Paths.Modifications, true);
             }
         });
 

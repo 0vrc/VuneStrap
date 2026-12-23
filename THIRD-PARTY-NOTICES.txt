@@ -1,8 +1,8 @@
 THIRD-PARTY NOTICES
 
-VuneStrap.exe contains the software and fonts below. Each one keeps its own
-license. The licenses of Fishstrap and Bloxstrap, which VuneStrap is built on,
-are in the files LICENSE and LICENSE.Bloxstrap.
+VuneStrap.exe contains the software, fonts, pictures and sounds below. Each one
+keeps its own license or owner. The licenses of Fishstrap and Bloxstrap, which
+VuneStrap is built on, are in the files LICENSE and LICENSE.Bloxstrap.
 
 ==============================================================================
 WPF-UI, in the version that Fishstrap maintains, with changes for VuneStrap
@@ -587,6 +587,16 @@ Apache License
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+==============================================================================
+Roblox pictures and sounds
+https://www.roblox.com
+==============================================================================
+
+The Roblox icons from 2008 to 2022, the Roblox, Roblox Studio and Byfron logos
+on the launch screens, the mouse cursors from 2006, 2013 and 2021, the old
+character sounds and the old avatar editor background come from Roblox and
+belong to Roblox Corporation.
 
 ==============================================================================
 Fonts: Cascadia Code, Fira Code, Noto Sans Thai and Rubik
