@@ -57,7 +57,8 @@ namespace VuneStrap.Tests
                     for (int step = 1; step <= 10 && move != default; step++)
                     {
                         Thread.Sleep(20);
-                        SetCursorPos((int)(start.X + delta.X * step / 10), (int)(start.Y + delta.Y * step / 10));
+                        double way = step * step / 100.0; // starts slowly, like a hand: the window doesn't follow the very first movement
+                        SetCursorPos((int)(start.X + delta.X * way), (int)(start.Y + delta.Y * way));
                     }
 
                     Thread.Sleep(30);

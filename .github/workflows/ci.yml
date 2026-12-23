@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  test:
     runs-on: windows-latest
     timeout-minutes: 30
 
@@ -24,33 +24,10 @@ jobs:
             10.0.x
             6.0.x
 
-      - name: Restore
-        run: dotnet restore VuneStrap.sln
-
-      - name: Build
-        run: dotnet build VuneStrap.sln -c Release --no-restore
-
       - name: Test
-        run: dotnet test VuneStrap.sln -c Release --no-build --blame-hang --blame-hang-timeout 2m --blame-hang-dump-type none
+        run: dotnet test VuneStrap.sln -c Release --logger "console;verbosity=normal" --blame-hang --blame-hang-timeout 2m --blame-hang-dump-type none
         env:
           VUNE_SHOTS: ${{ github.workspace }}\shots
-
-      - name: Publish
-        env:
-          COMMIT_HASH: ${{ github.sha }}
-          COMMIT_REF: ${{ github.ref_type }}/${{ github.ref_name }}
-        run: dotnet publish Bloxstrap/Bloxstrap.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true "-p:CommitHash=$env:COMMIT_HASH" "-p:CommitRef=$env:COMMIT_REF"
-
-      - name: Test install and uninstall
-        timeout-minutes: 10
-        shell: pwsh
-        run: ./Tests/installer.ps1 -Exe Bloxstrap/bin/Release/net6.0-windows/win-x64/publish/VuneStrap.exe
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: VuneStrap
-          path: Bloxstrap/bin/Release/net6.0-windows/win-x64/publish/VuneStrap.exe
-          if-no-files-found: error
 
       - uses: actions/upload-artifact@v7
         if: always()
@@ -58,8 +35,41 @@ jobs:
           name: screenshots
           path: shots
 
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            10.0.x
+            6.0.x
+
+      - name: Publish
+        env:
+          COMMIT_HASH: ${{ github.sha }}
+          COMMIT_REF: ${{ github.ref_type }}/${{ github.ref_name }}
+        run: dotnet publish Bloxstrap/Bloxstrap.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true "-p:CommitHash=$env:COMMIT_HASH" "-p:CommitRef=$env:COMMIT_REF"
+
+      - name: Publish an older version for the update test
+        run: dotnet publish Bloxstrap/Bloxstrap.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:Version=0.9.0 -p:FileVersion=0.9.0 -o older
+
+      - name: Test install, uninstall, update and a Roblox start
+        timeout-minutes: 15
+        shell: pwsh
+        run: ./Tests/installer.ps1 -Exe Bloxstrap/bin/Release/net6.0-windows/win-x64/publish/VuneStrap.exe -OlderExe older/VuneStrap.exe
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: VuneStrap
+          path: Bloxstrap/bin/Release/net6.0-windows/win-x64/publish/VuneStrap.exe
+          if-no-files-found: error
+
   release:
-    needs: build
+    needs: [test, build]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
@@ -88,4 +98,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" dist/VuneStrap.exe --draft --verify-tag --title "VuneStrap $TAG" --generate-notes
+        run: |
+          # the changelog's part about this version
+          awk -v version="${TAG#v}" '/^## / { found = ($2 == version); next } found' CHANGELOG.md > notes.md
+          test -s notes.md
+          gh release create "$TAG" dist/VuneStrap.exe --draft --verify-tag --title "VuneStrap $TAG" --notes-file notes.md

@@ -1,9 +1,9 @@
 #requires -Version 7
 <#
-Installs and uninstalls a built VuneStrap.exe next to a made-up Fishstrap.
-Usage (GitHub Actions only): ./Tests/installer.ps1 -Exe path\to\VuneStrap.exe
+Installs, uninstalls and updates a built VuneStrap.exe next to a made-up Fishstrap, then starts the real Roblox with it.
+Usage (GitHub Actions only): ./Tests/installer.ps1 -Exe path\to\VuneStrap.exe -OlderExe path\to\older\VuneStrap.exe
 #>
-param([Parameter(Mandatory)][string]$Exe)
+param([Parameter(Mandatory)][string]$Exe, [Parameter(Mandatory)][string]$OlderExe)
 
 $ErrorActionPreference = 'Stop'
 
@@ -11,6 +11,7 @@ $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted') { throw 'installer.ps1 only runs on GitHub''s own machines: it installs, uninstalls and edits registry links.' }
 
 $Exe = (Resolve-Path $Exe).Path
+$OlderExe = (Resolve-Path $OlderExe).Path
 
 $base = Join-Path $env:LOCALAPPDATA 'VuneStrap'
 $app = Join-Path $base 'VuneStrap.exe'
@@ -52,14 +53,16 @@ function Invoke-App([string]$Path, [string[]]$Arguments) {
     Assert ($process.ExitCode -eq 0) "'$Arguments' exited with 0 (got $($process.ExitCode))"
 }
 
-# the exe deletes itself after it has exited
-function Wait-SelfDelete {
-    $deadline = (Get-Date).AddSeconds(60)
-    while ((Test-Path $app) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 500 }
+function Wait-For([scriptblock]$Condition, [int]$Seconds, [string]$What) {
+    $deadline = (Get-Date).AddSeconds($Seconds)
+    while (-not ($met = [bool](& $Condition)) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 500 }
 
-    if (Test-Path $app) { Show-Log }
-    Assert (-not (Test-Path $app)) 'the installed exe is gone'
+    if (-not $met) { Show-Log }
+    Assert $met $What
 }
+
+# the exe deletes itself after it has exited
+function Wait-SelfDelete { Wait-For { -not (Test-Path $app) } 60 'the installed exe is gone' }
 
 function Set-Value([string]$SubKey, [string]$Value, [string]$Name = '') {
     $key = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($SubKey)
@@ -178,6 +181,56 @@ Uninstall-App
 
 foreach ($link in $playerLinks) { Assert ((Get-LinkCommand $link) -eq "`"$other`" -player `"%1`"") "$link is left alone" }
 foreach ($link in $studioLinks) { Assert ((Get-LinkCommand $link) -eq "`"$other`" -studio `"%1`"") "$link is left alone" }
+Assert-OthersUntouched
+
+Write-Host '--- an older version updates itself and installs Roblox'
+# the updater asks GitHub for the latest release, and this one isn't published yet: so this machine answers as api.github.com
+$certificate = New-SelfSignedCertificate -DnsName api.github.com -CertStoreLocation Cert:\LocalMachine\My
+$trusted = [Security.Cryptography.X509Certificates.X509Store]::new('Root', 'LocalMachine')
+$trusted.Open('ReadWrite')
+$trusted.Add($certificate)
+$trusted.Close()
+netsh http add sslcert ipport=0.0.0.0:443 certhash=$($certificate.Thumbprint) "appid={$(New-Guid)}"
+Add-Content "$env:SystemRoot\System32\drivers\etc\hosts" "`r`n127.0.0.1 api.github.com"
+
+$github = [Net.HttpListener]::new()
+$github.Prefixes.Add('https://api.github.com/')
+$github.Start()
+$null = Start-ThreadJob -ArgumentList $github, $Exe, "v$($key.DisplayVersion)" {
+    param($GitHub, $Exe, $Tag)
+
+    while ($true) {
+        $context = $GitHub.GetContext()
+
+        if ($context.Request.Url.AbsolutePath -eq '/VuneStrap.exe') { $body = [IO.File]::ReadAllBytes($Exe) }
+        else { $body = [Text.Encoding]::UTF8.GetBytes((@{ tag_name = $Tag; assets = @(@{ browser_download_url = 'https://api.github.com/VuneStrap.exe' }) } | ConvertTo-Json -Depth 5)) }
+
+        $context.Response.OutputStream.Write($body, 0, $body.Length)
+        $context.Response.Close()
+    }
+}
+
+Invoke-App $OlderExe '-quiet'
+Assert ((Get-ItemPropertyValue "$uninstall\VuneStrap" DisplayVersion) -eq '0.9.0') 'version 0.9.0 is installed'
+
+Invoke-App $app '-player', '-quiet', '-nolaunch'
+Wait-For { -not (Get-Process VuneStrap*) } 300 'the new version is done'
+Assert ((Get-FileHash $app).Hash -eq (Get-FileHash $Exe).Hash) 'the new version took the place of the old one'
+Assert ((Get-ItemPropertyValue "$uninstall\VuneStrap" DisplayVersion) -eq $key.DisplayVersion) "DisplayVersion went up to $($key.DisplayVersion)"
+Assert ((Get-Content "$base\Settings.json" -Raw | ConvertFrom-Json).BootstrapperTitle -eq 'My own title') 'an update keeps the settings'
+
+$roblox = Get-ChildItem "$base\Versions\*\RobloxPlayerBeta.exe"
+Assert (@($roblox).Count -eq 1) "Roblox is installed in $($roblox.Directory.Name)"
+Assert ((Get-AuthenticodeSignature $roblox).SignerCertificate.Subject -like '*Roblox Corporation*') 'its exe is signed by Roblox'
+$github.Stop()
+
+Write-Host '--- start Roblox, with GitHub out of reach'
+Start-Process $app '-player'
+# Roblox closes itself on these machines, when Fishstrap starts it too, so everything after this point has to be tried by hand
+Wait-For { Select-String "$base\Logs\*.log" -Pattern 'Started Roblox \(PID' -Quiet } 120 'VuneStrap started Roblox'
+Wait-For { -not (Get-Process VuneStrap*) } 60 'VuneStrap closed after that'
+
+Uninstall-App
 Assert-OthersUntouched
 
 Write-Host 'All installer checks passed.'

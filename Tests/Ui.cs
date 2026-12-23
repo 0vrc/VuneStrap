@@ -22,7 +22,7 @@ namespace VuneStrap.Tests
 {
     /// <summary>
     /// Hosts the real app resources on one STA thread, pointed at an empty temp folder.
-    /// Nothing here reads or writes the registry, an installed copy or Roblox's files, or reaches the network.
+    /// Nothing here changes the registry, an installed copy or Roblox's files, or reaches the network.
     /// </summary>
     internal static class Ui
     {

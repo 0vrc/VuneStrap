@@ -39,18 +39,20 @@ A binding error or an unhandled exception fails the test that caused it.
 
 `WindowControlTests` moves the real mouse pointer, so it runs only on GitHub Actions or when you set `VUNE_SCREEN` to `1`. Don't touch the mouse while it runs.
 
-## Test installing and uninstalling
+## Test installing, uninstalling and updating
 
 `Tests/installer.ps1` installs the built exe next to a made-up Fishstrap and checks the files, shortcuts, registry entries and imported settings. Then it uninstalls VuneStrap in different ways and checks that Fishstrap is unchanged and has its links back.
+
+After that, it installs an older version, which has to download the built exe, replace itself with it and install Roblox. The script answers the update check itself, because the new release isn't published at that point. At the end it starts Roblox. Roblox closes itself on GitHub's machines, no matter which app starts it, so the script can't check what happens in a game.
 
 > [!WARNING]
 > This script changes the Roblox links in the registry. It refuses to run anywhere but on GitHub's own machines. Don't work around that on a PC that you use.
 
 ## What GitHub Actions does
 
-`.github/workflows/ci.yml` builds the Release version, runs all tests, publishes the exe, and runs `Tests/installer.ps1` with that exe. Each run keeps the exe and the screenshots as downloads.
+`.github/workflows/ci.yml` has two jobs that run at the same time. One runs all tests and keeps their screenshots as a download. The other publishes the exe, runs `Tests/installer.ps1` with it, and keeps the exe as a download.
 
-When a tag such as `v1.0.0` is pushed, a second job checks that the tag matches the version in `Bloxstrap.csproj` and creates a draft release with the exe. The release needs exactly one file, because the updater in `Bootstrapper.CheckForUpdates` downloads the first one.
+When a tag such as `v1.0.0` is pushed, a third job checks that the tag matches the version in `Bloxstrap.csproj` and creates a draft release with the exe. The release needs exactly one file, because the updater in `Bootstrapper.CheckForUpdates` downloads the first one.
 
 ## Check by hand before a release
 
