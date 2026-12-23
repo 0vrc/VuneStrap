@@ -49,6 +49,7 @@ namespace VuneStrap.Tests
         public static void Run(Action test) => _dispatcher.Value.Invoke(() =>
         {
             Requests.Clear();
+            Bloxstrap.UI.ViewModels.Settings.ImportViewModel.FindSources = () => new(); // not this PC's real installs
 
             // with another test's unsaved changes, closing the settings window asks a question and waits for a click
             App.PendingSettingTasks.Clear();
@@ -113,8 +114,6 @@ namespace VuneStrap.Tests
                     App.RemoteData.LoadedState = Bloxstrap.Enums.GenericTriState.Failed; // or every settings window would wait for it, and stay in memory
 
                     app.InitializeComponent();
-
-                    Bloxstrap.UI.ViewModels.Settings.ImportViewModel.FindSources = () => new(); // not this PC's real installs
 
                     // the app's own handler opens a dialog and waits for a click
                     app.DispatcherUnhandledException -= (DispatcherUnhandledExceptionEventHandler)Delegate.CreateDelegate(typeof(DispatcherUnhandledExceptionEventHandler), app, "GlobalExceptionHandler");

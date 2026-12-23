@@ -202,7 +202,6 @@ namespace VuneStrap.Tests
 
             var source = new ImportSource("Fishstrap", folder, new Version(3, 3, 1));
             var settings = App.Settings.Prop;
-            var finder = ImportViewModel.FindSources;
             bool quiet = App.LaunchSettings.QuietFlag.Active;
 
             App.Settings.Prop = new() { Theme = theme };
@@ -216,7 +215,6 @@ namespace VuneStrap.Tests
             }
             finally
             {
-                ImportViewModel.FindSources = finder;
                 App.LaunchSettings.QuietFlag.Active = quiet;
                 App.Settings.Prop = settings;
                 File.Delete(App.Settings.FileLocation);
