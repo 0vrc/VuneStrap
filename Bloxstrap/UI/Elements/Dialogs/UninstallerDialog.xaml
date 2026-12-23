@@ -35,13 +35,14 @@
             <CheckBox IsChecked="{Binding KeepData, Mode=TwoWay}">
                 <TextBlock Text="{x:Static resources:Strings.Uninstaller_KeepData_Label}" TextWrapping="Wrap" />
             </CheckBox>
-            <TextBlock Margin="0,4,0,0" FontSize="12" Text="{x:Static resources:Strings.Uninstaller_KeepData_Description}" TextWrapping="Wrap">
+            <TextBlock MinHeight="32" Margin="0,4,0,0" FontSize="12" TextWrapping="Wrap">
                 <TextBlock.Style>
                     <Style TargetType="TextBlock">
+                        <Setter Property="Text" Value="{x:Static resources:Strings.Uninstaller_KeepData_Description}" />
                         <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding KeepData, Mode=OneWay}" Value="False">
-                                <Setter Property="Visibility" Value="Hidden" />
+                                <Setter Property="Text" Value="{x:Static resources:Strings.Uninstaller_KeepData_Off}" />
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>

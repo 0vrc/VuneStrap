@@ -161,12 +161,12 @@ namespace Bloxstrap
             }
             else
             {
-                if (!IsImplicitInstall 
-                    && !InstallLocation.EndsWith(App.ProjectName, StringComparison.InvariantCultureIgnoreCase)
-                    && Directory.Exists(InstallLocation)
-                    && Directory.EnumerateFileSystemEntries(InstallLocation).Any())
+                if (!IsImplicitInstall && !IsFreeOrOurs(InstallLocation))
                 {
-                    string suggestedChange = Path.Combine(InstallLocation, App.ProjectName);
+                    string suggestedChange = InstallLocation;
+
+                    while (!IsFreeOrOurs(suggestedChange))
+                        suggestedChange = Path.Combine(suggestedChange, App.ProjectName);
 
                     MessageBoxResult result = Frontend.ShowMessageBox(
                         String.Format(Strings.Menu_InstallLocation_NotEmpty, suggestedChange),
@@ -175,7 +175,6 @@ namespace Bloxstrap
                         MessageBoxResult.OK
                     );
 
-                    // uninstalling deletes folders by name (Downloads, Logs, ...), so never share one with the user's own files
                     if (result != MessageBoxResult.OK)
                         return false;
 
@@ -203,6 +202,17 @@ namespace Bloxstrap
 
             return String.IsNullOrEmpty(InstallLocationError);
         }
+
+        /// <summary>
+        /// Uninstalling deletes folders by name (Downloads, Logs, ...), so we never share a folder with the user's own files.
+        /// Our name alone doesn't make a folder ours, it also has to hold our settings or be the default one.
+        /// </summary>
+        internal static bool IsFreeOrOurs(string folder) =>
+            !Directory.Exists(folder)
+            || !Directory.EnumerateFileSystemEntries(folder).Any()
+            || folder.EndsWith(App.ProjectName, StringComparison.InvariantCultureIgnoreCase)
+                && (File.Exists(Path.Combine(folder, "Settings.json"))
+                    || folder.Equals(Path.Combine(Paths.LocalAppData, App.ProjectName), StringComparison.OrdinalIgnoreCase));
 
         internal static bool IsInside(string path, IEnumerable<string?> folders)
         {

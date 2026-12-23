@@ -962,6 +962,9 @@ VuneStrap was installed at "{1}".</value>
   <data name="Uninstaller.KeepData.Description" xml:space="preserve">
     <value>They'll be kept where VuneStrap was installed, and will automatically be restored on a reinstall.</value>
   </data>
+  <data name="Uninstaller.KeepData.Off" xml:space="preserve">
+    <value>Your settings, mods, themes and backups will be deleted.</value>
+  </data>
   <data name="Uninstaller.Uninstall" xml:space="preserve">
     <value>Uninstall</value>
   </data>

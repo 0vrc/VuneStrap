@@ -27,6 +27,20 @@ namespace VuneStrap.Tests
             Assert.Equal(refused, Installer.IsInside(Local + path, others));
         }
 
+        [Fact]
+        public void Only_free_folders_and_earlier_installs_are_used() => Ui.Run(() =>
+        {
+            string games = NewFolder();
+            string folder = Path.Combine(games, "VuneStrap");
+
+            Assert.True(Installer.IsFreeOrOurs(folder)); // doesn't exist yet
+            Assert.False(Installer.IsFreeOrOurs(Directory.CreateDirectory(Path.Combine(folder, "Downloads")).Parent!.FullName)); // the user's, with our name
+            Assert.False(Installer.IsFreeOrOurs(games));
+
+            File.WriteAllText(Path.Combine(folder, "Settings.json"), "{}");
+            Assert.True(Installer.IsFreeOrOurs(folder));
+        });
+
         [Theory]
         [InlineData("\"C:\\Vune\\VuneStrap.exe\" -player \"%1\"", true)]
         [InlineData("\"c:\\vune\\vunestrap.exe\" \"%1\"", true)]

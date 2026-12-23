@@ -33,7 +33,7 @@ VuneStrap starts from Fishstrap 3.3.1 and keeps its features. These parts change
 
 1. Download `VuneStrap.exe` from [this repository's releases](https://github.com/0vrc/VuneStrap/releases).
 2. Open it. The file isn't signed, so Windows may show a SmartScreen warning. To continue, click **More info**, then **Run anyway**.
-3. If Windows says that .NET is missing, install the [.NET 6 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/6.0) and open the file again.
+3. If Windows says that .NET is missing, install the [.NET 6 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/6.0) and open the file again. VuneStrap needs this version, as Fishstrap does, although Microsoft stopped updating it in November 2024.
 4. Follow the wizard. If it finds Fishstrap or Bloxstrap, it offers to import your settings.
 
 VuneStrap downloads its own copy of Roblox the first time you play, so keep about 1 GB free.
@@ -44,11 +44,11 @@ VuneStrap downloads its own copy of Roblox the first time you play, so keep abou
 2. Choose the app to import from, then click **Import**.
 3. Read the results. VuneStrap lists every setting that it skipped or changed, with the reason.
 
-Before it changes anything, VuneStrap saves your current settings, mods and themes as a zip file in `%LocalAppData%\VuneStrap\Backups`. To go back:
+Before it changes anything, VuneStrap saves your current settings, mods and themes as a zip file in `Backups`, inside VuneStrap's folder. That is `%LocalAppData%\VuneStrap`, unless you chose another folder when you installed it. To go back:
 
 1. Close VuneStrap.
-2. In `%LocalAppData%\VuneStrap`, delete `Settings.json`, `Modifications` and `CustomThemes`.
-3. Extract the zip into the same folder.
+2. In VuneStrap's folder, delete `Settings.json`, `Modifications` and `CustomThemes`.
+3. Extract the zip into VuneStrap's folder.
 
 ## Which app starts Roblox
 
