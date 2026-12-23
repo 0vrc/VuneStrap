@@ -5,6 +5,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Bloxstrap.UI.Elements.Bootstrapper"
+        xmlns:resources="clr-namespace:Bloxstrap.Resources"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         mc:Ignorable="d" Height="520" Width="800" MaxHeight="520" MaxWidth="800"
         ExtendsContentIntoTitleBar="True"
@@ -57,7 +58,7 @@
 
                             <TextBlock Grid.Column="1" Foreground="White" Text="Windows Powershell" VerticalAlignment="Center" FontSize="12" Margin="0,0,8,1" TextTrimming="CharacterEllipsis" />
 
-                            <ui:Button Grid.Column="2" Appearance="Transparent" Padding="4" BorderThickness="0" VerticalAlignment="Center" Margin="0,0,2,0" Click="UiWindow_Closing">
+                            <ui:Button Grid.Column="2" AutomationProperties.Name="{x:Static resources:Strings.Common_Cancel}" Appearance="Transparent" Padding="4" BorderThickness="0" VerticalAlignment="Center" Margin="0,0,2,0" Click="UiWindow_Closing">
                                 <ui:SymbolIcon Symbol="Dismiss20" FontSize="14" Foreground="White" />
                             </ui:Button>
                         </Grid>

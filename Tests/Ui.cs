@@ -4,6 +4,7 @@ using System.IO;
 using System.Net.Http;
 using System.Reflection;
 using System.Windows;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
@@ -179,16 +180,23 @@ namespace VuneStrap.Tests
             }
         }
 
-        /// <summary>Renders a window's content and returns the binding errors since the last capture.</summary>
+        /// <summary>Renders a window's content. Returns the binding errors since the last capture and the controls that a screen reader can't name.</summary>
         public static List<string> Capture(Window window, string name)
         {
             Settle();
             Save((FrameworkElement)window.Content, name);
 
-            var errors = _bindingErrors.Distinct().ToList();
+            var errors = _bindingErrors.Distinct().Concat(Unnamed(window)).ToList();
             _bindingErrors.Clear();
             return errors;
         }
+
+        private static IEnumerable<string> Unnamed(Window window) =>
+            from control in Descendants<Control>(window)
+            where control.IsVisible && control.Focusable && control.IsTabStop && control.TemplatedParent is null && control is ButtonBase or TextBoxBase or Selector or RangeBase or ListBoxItem
+            let spoken = UIElementAutomationPeer.CreatePeerForElement(control)?.GetName()
+            where spoken == "" || spoken?.StartsWith(nameof(Bloxstrap)) == true // a class name
+            select $"{control.GetType().Name} '{control.Name}' has no name for screen readers, it says '{spoken}'";
 
         /// <summary>Renders what a popup would show without opening it, because Windows moves real popups onto the screen.</summary>
         public static void SavePopup(Popup popup, string name)

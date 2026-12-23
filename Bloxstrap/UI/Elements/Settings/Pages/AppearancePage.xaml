@@ -134,7 +134,7 @@
             <controls:OptionControl
                 Header="{x:Static resources:Strings.Menu_Appearance_CustomisationTitle_Title}"
                 Description="{x:Static resources:Strings.Menu_Appearance_CustomisationTitle_Description}">
-                <ui:TextBox Width="200" AutomationProperties.Name="{x:Static resources:Strings.Menu_Appearance_CustomisationTitle_Title}" PlaceholderText="VuneStrap" Text="{Binding Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <ui:TextBox Width="200" PlaceholderText="VuneStrap" Text="{Binding Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             </controls:OptionControl>
 
             <controls:OptionControl
@@ -191,7 +191,7 @@
             <controls:OptionControl
                 Header="{x:Static resources:Strings.Menu_Appearance_RobloxTitle_Title}"
                 Description="{x:Static resources:Strings.Menu_Appearance_RobloxTitle_Description}">
-                <ui:TextBox Width="200" AutomationProperties.Name="{x:Static resources:Strings.Menu_Appearance_RobloxTitle_Title}" PlaceholderText="Roblox" Text="{Binding WindowTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <ui:TextBox Width="200" PlaceholderText="Roblox" Text="{Binding WindowTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             </controls:OptionControl>
 
             <controls:OptionControl

@@ -1,0 +1,33 @@
+# Changelog
+
+## 1.0.0 (not released yet)
+
+The first version of VuneStrap. It is based on Fishstrap 3.3.1, and this list shows what is different.
+
+### New
+
+- A new settings window with grouped lists, a sidebar and a search box, in light and dark. Ctrl+F opens the search and Ctrl+S saves.
+- Import of settings, mods, fonts, fast flags and custom themes from Fishstrap or Bloxstrap, in the install wizard and under **Import and backup**. VuneStrap makes a backup first and lists everything that it changed or skipped. It never writes to the other app's folder.
+- A backup of the other app's settings as a zip file, and a reset to VuneStrap's default settings.
+- The licence texts of everything in the exe, under **About**, then **Licenses**.
+
+### Changed
+
+- VuneStrap has its own name, icon, folder, registry entries and updates, so you can keep Fishstrap installed.
+- Uninstalling leaves Roblox's shared data folder alone. The Roblox links go to the official Roblox app, Fishstrap or Bloxstrap, whichever is found first.
+- An invalid Roblox domain is explained next to the field instead of in a message box.
+- An install with `-quiet` imports your old settings too.
+- A quiet uninstall stops if Roblox is still running, instead of closing it.
+- Help links for Bloxstrap lead to its new address.
+
+### Fixed
+
+- A downloaded app update has its version in the file name, so an older download is never installed again.
+- A downloaded emoji font is checked before it is installed.
+- Decimal numbers in **Global Settings** are saved correctly on a PC that uses a decimal comma.
+
+### Removed
+
+- The supporters page, and upgrade steps for old Bloxstrap versions.
+
+Launching several Roblox windows at once isn't included, because Fishstrap removed it in 3.1.0. The import lists that setting as skipped.

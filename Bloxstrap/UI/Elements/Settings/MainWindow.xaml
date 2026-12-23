@@ -43,7 +43,7 @@
 
         <!--  Sidebar  -->
         <DockPanel Grid.Row="1" Grid.RowSpan="3" Margin="12,0,12,12" IsEnabled="{Binding IsIdle}">
-            <ui:AutoSuggestBox x:Name="SearchBox" DockPanel.Dock="Top" Margin="0,0,0,4" IconPlacement="Left" PlaceholderText="{x:Static resources:Strings.Menu_Search_Placeholder}" ToolTip="Ctrl+F" TextChanged="SearchBox_TextChanged" SuggestionChosen="SearchBox_SuggestionChosen" PreviewKeyDown="SearchBox_PreviewKeyDown" />
+            <ui:AutoSuggestBox x:Name="SearchBox" AutomationProperties.Name="{x:Static resources:Strings.Menu_Search_Placeholder}" DockPanel.Dock="Top" Margin="0,0,0,4" IconPlacement="Left" PlaceholderText="{x:Static resources:Strings.Menu_Search_Placeholder}" ToolTip="Ctrl+F" TextChanged="SearchBox_TextChanged" SuggestionChosen="SearchBox_SuggestionChosen" PreviewKeyDown="SearchBox_PreviewKeyDown" />
             <ui:NavigationFluent x:Name="RootNavigation" Frame="{Binding ElementName=RootFrame}" TransitionType="FadeIn" TransitionDuration="{x:Static base:WpfUiWindow.PageTransition}">
                 <ui:NavigationFluent.Items>
                     <ui:NavigationHeader Text="{x:Static resources:Strings.Menu_Group_Launching}" />

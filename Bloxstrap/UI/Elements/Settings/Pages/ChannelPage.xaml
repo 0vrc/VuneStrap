@@ -77,7 +77,7 @@
             <controls:OptionControl
                 Header="{x:Static resources:Strings.Common_Channel}"
                 Description="{x:Static resources:Strings.Menu_ChannelChanger_Description}">
-                <ui:TextBox Width="200" AutomationProperties.Name="{x:Static resources:Strings.Common_Channel}" Text="{Binding ViewChannel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=250}" />
+                <ui:TextBox Width="200" Text="{Binding ViewChannel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=250}" />
             </controls:OptionControl>
 
             <ContentControl Style="{StaticResource RowContent}">

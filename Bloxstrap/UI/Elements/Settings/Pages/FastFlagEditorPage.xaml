@@ -48,6 +48,7 @@
                 <Grid.Resources>
                     <!--  an explicit style, or WPF puts its plain white box in the cell  -->
                     <Style x:Key="CellEditor" TargetType="TextBox">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Column.Header, RelativeSource={RelativeSource AncestorType=DataGridCell}}" />
                         <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
                         <Setter Property="CaretBrush" Value="{DynamicResource TextFillColorPrimaryBrush}" />
                         <Setter Property="FontSize" Value="13" />
@@ -72,7 +73,7 @@
                     </Style>
                 </Grid.Resources>
 
-                <DataGrid x:Name="DataGrid" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserResizeRows="False" CellEditEnding="DataGrid_CellEditEnding" HeadersVisibility="Column" GridLinesVisibility="None" RowHeight="32" HorizontalScrollBarVisibility="Disabled" Background="Transparent" BorderThickness="0">
+                <DataGrid x:Name="DataGrid" AutomationProperties.Name="{x:Static resources:Strings.Menu_FastFlagEditor_Title}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserResizeRows="False" CellEditEnding="DataGrid_CellEditEnding" HeadersVisibility="Column" GridLinesVisibility="None" RowHeight="32" HorizontalScrollBarVisibility="Disabled" Background="Transparent" BorderThickness="0">
                     <DataGrid.ColumnHeaderStyle>
                         <Style TargetType="DataGridColumnHeader">
                             <Setter Property="Template">

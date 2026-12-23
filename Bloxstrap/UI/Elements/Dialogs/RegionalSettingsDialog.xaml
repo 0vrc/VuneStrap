@@ -29,11 +29,11 @@
 
         <controls:SettingsGroup Grid.Row="1" Margin="20,4,20,20">
             <controls:OptionControl Header="{x:Static resources:Strings.Dialog_LanguageSelector_Header}" Description="{x:Static resources:Strings.Dialog_LanguageSelector_Subtext}">
-                <ComboBox Width="200" AutomationProperties.Name="{x:Static resources:Strings.Dialog_LanguageSelector_Header}" ItemsSource="{Binding Languages, Mode=OneTime}" Text="{Binding SelectedLanguage, Mode=TwoWay}" />
+                <ComboBox Width="200" ItemsSource="{Binding Languages, Mode=OneTime}" Text="{Binding SelectedLanguage, Mode=TwoWay}" />
             </controls:OptionControl>
 
             <controls:OptionControl Header="{x:Static resources:Strings.Dialog_DistributorSelector_Header}" Description="{x:Static resources:Strings.Dialog_DistributorSelector_Subtext}">
-                <ComboBox Width="200" AutomationProperties.Name="{x:Static resources:Strings.Dialog_DistributorSelector_Header}" ItemsSource="{Binding ClientDistributions, Mode=OneTime}" Text="{Binding SelectedDistribution, Mode=TwoWay}" />
+                <ComboBox Width="200" ItemsSource="{Binding ClientDistributions, Mode=OneTime}" Text="{Binding SelectedDistribution, Mode=TwoWay}" />
             </controls:OptionControl>
         </controls:SettingsGroup>
 
