@@ -3,10 +3,12 @@ using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
@@ -41,6 +43,9 @@ namespace VuneStrap.Tests
         // lazy, because the UI thread uses this class and would wait for its own static initialiser
         private static readonly Lazy<Dispatcher> _dispatcher = new(Start);
 
+        [DllImport("user32")]
+        private static extern bool DestroyWindow(IntPtr window);
+
         public static void Run(Action test) => _dispatcher.Value.Invoke(() =>
         {
             Requests.Clear();
@@ -57,16 +62,16 @@ namespace VuneStrap.Tests
             }
             finally
             {
-                // hidden windows are still restyled with every theme change, so without this each test is slower than the one before
+                // WPF searches everything that it has styled and is still in memory with every theme change, so a window that stays makes each later test slower.
+                // Close() could ask a question first, and the settings window would shut the shared App down.
+                var shuttingDown = typeof(Application).GetProperty("IsShuttingDown", BindingFlags.NonPublic | BindingFlags.Static)!;
+                shuttingDown.SetValue(null, true);
+
                 foreach (Window window in Application.Current.Windows)
-                {
-                    window.Hide();
+                    DestroyWindow(new WindowInteropHelper(window).Handle);
 
-                    if (window.Content is FrameworkElement content)
-                        content.DataContext = window.DataContext; // or every binding would complain about losing it
-
-                    window.Content = null;
-                }
+                shuttingDown.SetValue(null, false);
+                typeof(Wpf.Ui.Appearance.Theme).GetField("Changed", BindingFlags.NonPublic | BindingFlags.Static)!.SetValue(null, null); // title bars never stop listening
 
                 _bindingErrors.Clear();
                 _unhandled = null;
@@ -104,6 +109,8 @@ namespace VuneStrap.Tests
                     ApplicationConfiguration.Initialize();
 
                     typeof(HttpMessageInvoker).GetField("_handler", BindingFlags.NonPublic | BindingFlags.Instance)!.SetValue(App.HttpClient, new Offline());
+
+                    App.RemoteData.LoadedState = Bloxstrap.Enums.GenericTriState.Failed; // or every settings window would wait for it, and stay in memory
 
                     app.InitializeComponent();
 

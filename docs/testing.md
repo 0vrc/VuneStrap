@@ -50,7 +50,7 @@ After that, it installs an older version, which has to download the built exe, r
 
 ## What GitHub Actions does
 
-`.github/workflows/ci.yml` has two jobs that run at the same time. One runs all tests, in three parts at once, and keeps their screenshots as downloads. The other publishes the exe, runs `Tests/installer.ps1` with it, and keeps the exe as a download.
+`.github/workflows/ci.yml` has two jobs that run at the same time. One runs all tests and keeps their screenshots as a download. The other publishes the exe, runs `Tests/installer.ps1` with it, and keeps the exe as a download.
 
 When a tag such as `v1.0.0` is pushed, a third job checks that the tag matches the version in `Bloxstrap.csproj` and creates a draft release with the exe. The release needs exactly one file, because the updater in `Bootstrapper.CheckForUpdates` downloads the first one.
 
