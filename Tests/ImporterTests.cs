@@ -95,6 +95,15 @@ namespace VuneStrap.Tests
             Assert.False(App.Settings.Prop.ConfirmLaunches);
         }
 
+        [Fact]
+        public void TurnedOffRobloxUpgradesAreCarriedOver()
+        {
+            var results = Import("{\"UpdateRoblox\":false}");
+
+            Assert.Equal(ImportOutcome.Imported, results.Single(x => x.Name == "UpdateRoblox").Outcome);
+            Assert.False(App.Settings.Prop.UpdateRoblox);
+        }
+
         [Theory]
         [InlineData("Fishstrap", "VuneStrap")]
         [InlineData("Corestrap", "VuneStrap")]

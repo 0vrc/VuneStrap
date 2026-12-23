@@ -33,6 +33,7 @@ namespace Bloxstrap.Models.Persistable
         public bool WPFSoftwareRender { get; set; } = false;
         public bool EnableAnalytics { get; set; } = false;
         public bool StaticDirectory { get; set; } = false;
+        public bool UpdateRoblox { get; set; } = true;
         public string Channel { get; set; } = RobloxInterfaces.Deployment.DefaultChannel;
         public string RobloxDomain { get; set; } = RobloxInterfaces.Deployment.DefaultRobloxDomain;
         public ChannelChangeMode ChannelChangeMode { get; set; } = ChannelChangeMode.Automatic;

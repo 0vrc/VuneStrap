@@ -1165,9 +1165,6 @@ Would you like to enable test mode?</value>
   <data name="Menu.Load" xml:space="preserve">
     <value>Load</value>
   </data>
-  <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
-    <value>Cancelling Roblox upgrade.</value>
-  </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Channel</value>
   </data>
@@ -1226,6 +1223,12 @@ Please close any applications that may be using Roblox's files, and relaunch.</v
   <data name="Menu.Channel.StaticDirectory.Description" xml:space="preserve">
     <value>Switch from version-xxx to BinaryType based install directories.</value>
   </data>
+  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
+    <value>Roblox upgrades</value>
+  </data>
+  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
+    <value>Turn this off to stay on the Roblox version you have. Roblox can stop old versions from joining games.</value>
+  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Downloading</value>
   </data>
@@ -1273,10 +1276,6 @@ Please close any applications that may be using Roblox's files, and relaunch.</v
   </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Save and Launch</value>
-  </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Upgrades were disabled with missing client.
-	To prevent issues upgrading will continue.</value>
   </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Player logs</value>

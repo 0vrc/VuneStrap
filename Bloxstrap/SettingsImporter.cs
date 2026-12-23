@@ -261,7 +261,7 @@ namespace Bloxstrap
             {
                 string reason = key switch
                 {
-                    "MultiInstanceLaunching" or "UpdateRoblox" or "ChannelHash" or "DownloadingStringFormat" => String.Format(Strings.Import_Removed, "3.1.0"),
+                    "MultiInstanceLaunching" or "ChannelHash" or "DownloadingStringFormat" => String.Format(Strings.Import_Removed, "3.1.0"),
                     "ShowServerUptime" => Strings.Import_ServerUptime,
                     _ => Strings.Import_Unknown
                 };

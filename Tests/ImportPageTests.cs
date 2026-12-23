@@ -47,7 +47,7 @@ namespace VuneStrap.Tests
             Assert.Equal(1, viewModel.Fraction);
             Assert.False(App.FastFlags.Prop.ContainsKey("DFIntUnsaved"));
             Assert.Equal(String.Format(Strings.Menu_Import_Summary, viewModel.Imported.Count, 1, 1, 1), viewModel.Notice!.Title);
-            Assert.Contains(viewModel.Problems, x => x.Title == "Update Roblox");
+            Assert.Contains(viewModel.Problems, x => x.Title == "Multi Instance Launching");
             Assert.Contains(viewModel.Imported, x => x.Title == "Confirm Launches");
             Assert.True(File.Exists(viewModel.Notice.File));
             Capture(window, $"Import-results-{theme}");
@@ -198,7 +198,7 @@ namespace VuneStrap.Tests
             string folder = Path.Combine(Path.GetTempPath(), "VuneStrap.Tests", Path.GetRandomFileName(), "Fishstrap");
             Directory.CreateDirectory(folder);
             File.WriteAllText(Path.Combine(folder, "Settings.json"),
-                "{\"Theme\":" + (int)theme + ",\"ConfirmLaunches\":false,\"BootstrapperTitle\":\"Fishstrap\",\"UpdateRoblox\":true,\"Channel\":5}");
+                "{\"Theme\":" + (int)theme + ",\"ConfirmLaunches\":false,\"BootstrapperTitle\":\"Fishstrap\",\"MultiInstanceLaunching\":true,\"Channel\":5}");
 
             var source = new ImportSource("Fishstrap", folder, new Version(3, 3, 1));
             var settings = App.Settings.Prop;

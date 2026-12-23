@@ -449,7 +449,10 @@ namespace Bloxstrap
                 }
             }
 
-            if (!App.LaunchSettings.VersionFlag.Active || string.IsNullOrEmpty(App.LaunchSettings.VersionFlag.Data))
+            bool versionFromArguments = App.LaunchSettings.VersionFlag.Active && !string.IsNullOrEmpty(App.LaunchSettings.VersionFlag.Data);
+            bool keepInstalledVersion = !versionFromArguments && !App.Settings.Prop.UpdateRoblox && !string.IsNullOrEmpty(AppData.State.VersionGuid);
+
+            if (!versionFromArguments && !keepInstalledVersion)
             {
                 ClientVersion clientVersion;
 
@@ -519,10 +522,15 @@ namespace Bloxstrap
                 _latestVersionGuid = clientVersion.VersionGuid;
                 _latestVersion = Utilities.ParseVersionSafe(clientVersion.Version);
             }
+            else if (keepInstalledVersion)
+            {
+                App.Logger.WriteLine(LOG_IDENT, $"Roblox upgrades are off, keeping installed version {AppData.State.VersionGuid}");
+                _latestVersionGuid = AppData.State.VersionGuid;
+            }
             else
             {
                 App.Logger.WriteLine(LOG_IDENT, $"Version set to {App.LaunchSettings.VersionFlag.Data} from arguments");
-                _latestVersionGuid = App.LaunchSettings.VersionFlag.Data;
+                _latestVersionGuid = App.LaunchSettings.VersionFlag.Data!;
                 // we can't determine the version
             }
 
@@ -532,7 +540,18 @@ namespace Bloxstrap
                 _latestVersionDirectory = Path.Combine(Paths.Versions, _latestVersionGuid);
 
             string pkgManifestUrl = Deployment.GetLocation($"{AppData.CdnExtension}/{_latestVersionGuid}-rbxPkgManifest.txt");
-            var pkgManifestData = await App.HttpClient.GetStringAsync(pkgManifestUrl);
+            string pkgManifestData;
+
+            try
+            {
+                pkgManifestData = await App.HttpClient.GetStringAsync(pkgManifestUrl);
+            }
+            catch (HttpRequestException ex) when (keepInstalledVersion && !_mustUpgrade && ex.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.NotFound)
+            {
+                // nothing has to be installed, so an empty list still lets mods apply and Roblox start
+                App.Logger.WriteLine(LOG_IDENT, $"No package list for the kept version ({(int)ex.StatusCode!}), going on without it");
+                pkgManifestData = "v0";
+            }
 
             _versionPackageManifest = new(pkgManifestData);
 

@@ -94,6 +94,39 @@ namespace VuneStrap.Tests
         });
 
         [Theory, InlineData(Theme.Dark), InlineData(Theme.Light)]
+        public void Roblox_upgrades_switch_locks_version_choices(Theme theme) => Ui.Run(() =>
+        {
+            App.Settings.Prop.UpdateRoblox = true;
+            var (window, page) = Open<ChannelPage>(theme);
+
+            // skips the constructor, which asks Roblox for the deploy info
+            var model = (ChannelViewModel)RuntimeHelpers.GetUninitializedObject(typeof(ChannelViewModel));
+            Set(model, nameof(model.ChannelDeployInfo), new DeployInfo { Version = "0.700.0.7000000", VersionGuid = "version-0123456789abcdef", Timestamp = "12/23/2026 10:00:00 AM" });
+            page.DataContext = model;
+            Ui.Settle(300);
+
+            var rows = LogicalDescendants(page).OfType<OptionControl>().ToList();
+            var toggle = (Wpf.Ui.Controls.ToggleSwitch)rows.Single(x => x.Header == Strings.Menu_Channel_RobloxUpgrades).InnerContent;
+            string[] Disabled() => rows.Where(x => !x.IsEnabled).Select(x => x.Header).ToArray();
+
+            // the reinstall row can be disabled for its own reason
+            string[] before = Disabled();
+
+            toggle.IsChecked = false;
+            Ui.Settle(300);
+            Assert.False(App.Settings.Prop.UpdateRoblox);
+            Assert.Equal(new[] { Strings.Menu_Channel_ClientDistribution_Title, Strings.Common_Channel }, Disabled().Except(before));
+            Assert.Empty(Ui.Capture(window, $"Deployment-UpgradesOff-{theme}"));
+
+            toggle.IsChecked = true;
+            Ui.Settle(300);
+            Assert.True(App.Settings.Prop.UpdateRoblox);
+            Assert.Equal(before, Disabled());
+
+            window.Hide();
+        });
+
+        [Theory, InlineData(Theme.Dark), InlineData(Theme.Light)]
         public void Studio_shortcut_shows_and_hides(Theme theme) => Ui.Run(() =>
         {
             string guid = App.RobloxState.Prop.Studio.VersionGuid;

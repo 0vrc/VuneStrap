@@ -27,6 +27,13 @@
 
         <controls:SettingsGroup Header="Roblox">
             <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Channel_RobloxUpgrades}"
+                Description="{x:Static resources:Strings.Menu_Channel_RobloxUpgrades_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding UpdateRoblox, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                IsEnabled="{Binding UpdateRoblox}"
                 Header="{x:Static resources:Strings.Menu_Channel_ClientDistribution_Title}"
                 Description="{x:Static resources:Strings.Menu_Channel_ClientDistribution_Description}">
                 <ComboBox Width="200" ItemsSource="{Binding ClientDistributions, Mode=OneTime}" Text="{Binding SelectedDistribution, Mode=TwoWay}" />
@@ -75,6 +82,7 @@
 
         <controls:SettingsGroup Header="{x:Static resources:Strings.Common_Channel}">
             <controls:OptionControl
+                IsEnabled="{Binding UpdateRoblox}"
                 Header="{x:Static resources:Strings.Common_Channel}"
                 Description="{x:Static resources:Strings.Menu_ChannelChanger_Description}">
                 <ui:TextBox Width="200" Text="{Binding ViewChannel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=250}" />

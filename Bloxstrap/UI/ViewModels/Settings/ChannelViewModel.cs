@@ -129,6 +129,16 @@ namespace Bloxstrap.UI.ViewModels.Settings
             set => App.Settings.Prop.StaticDirectory = value;
         }
 
+        public bool UpdateRoblox
+        {
+            get => App.Settings.Prop.UpdateRoblox;
+            set
+            {
+                App.Settings.Prop.UpdateRoblox = value;
+                OnPropertyChanged(nameof(UpdateRoblox));
+            }
+        }
+
         public static List<string> ClientDistributions => Distributions.GetDistributions();
 
         public string SelectedDistribution
