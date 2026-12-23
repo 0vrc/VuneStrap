@@ -65,12 +65,12 @@ namespace Bloxstrap.UI.Elements.Base
 
             _themeService.SetTheme(FinalTheme);
 
-            // WPF-UI wants four shades: system, primary, secondary (fills) and tertiary (text and icons)
-            Color fill = Color.FromRgb(0x17, 0x80, 0x7D);
-            Accent.Apply(fill, fill, fill, FinalTheme == ThemeType.Dark ? Color.FromRgb(0x5C, 0xCB, 0xC4) : Color.FromRgb(0x0B, 0x6E, 0x6D));
-
             // there doesn't seem to be a way to query the name for merged dictionaries
             var dict = new ResourceDictionary { Source = new Uri($"pack://application:,,,/UI/Style/{Enum.GetName(App.Settings.Prop.Theme.GetFinal())}.xaml") };
+
+            // WPF-UI can take four shades
+            var accent = (Color)dict["AccentColor"];
+            Accent.Apply(accent, accent, accent, accent);
 
             this.Resources["MainWindowBackgroundBrush"] = new SolidColorBrush(Color.FromArgb(1, 0, 0, 0));
 

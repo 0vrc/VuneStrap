@@ -16,6 +16,7 @@ The first version of VuneStrap. It is based on Fishstrap 3.3.1, and this list sh
 - VuneStrap has its own name, icon, folder, registry entries and updates, so you can keep Fishstrap installed.
 - Uninstalling leaves Roblox's shared data folder alone. The Roblox links go to the official Roblox app, Fishstrap or Bloxstrap, whichever is found first.
 - The default launch screen is less see-through, so you can read it over a light and over a dark window. It is solid if you switched off transparency effects in Windows.
+- Links are underlined, so colour isn't the only thing that sets them apart from text.
 - An invalid Roblox domain is explained next to the field instead of in a message box.
 - If the folder that you choose for the install holds other files, VuneStrap suggests a new one inside it, even if the folder is called VuneStrap.
 - The uninstaller says what it deletes if you don't keep your settings.

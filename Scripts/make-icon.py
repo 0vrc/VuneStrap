@@ -1,49 +1,62 @@
-"""Draws the VuneStrap icon (a V shaped like a tail fin) and writes the .ico files and README logo. Needs Pillow."""
+"""Draws the VuneStrap icon, a V plaited from two straps, and writes the .ico files and README logo. Needs Pillow."""
+import re
+from math import cos, radians, sin
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
-TOP, BOTTOM = (45, 178, 170), (10, 92, 94)
+THEME = (ROOT / "Bloxstrap/UI/Style/Dark.xaml").read_text("utf-8-sig")
+TILE, MARK = ("#" + re.search(rf'"{key}">#FF(\w{{6}})', THEME)[1] for key in ("AccentColor", "ContentBackground"))
+COS, SIN = cos(radians(60)), sin(radians(60))
 
 
-def curve(p0, c1, c2, p1, n=60):
-    return [tuple((1-t)**3*a + 3*(1-t)**2*t*b + 3*(1-t)*t*t*c + t**3*d for a, b, c, d in zip(p0, c1, c2, p1))
-            for t in (i / n for i in range(n + 1))]
-
-
-def fin(small):
-    # 100x100 box. The small version is wider and blunter so the V survives at 16px.
-    tip, base, notch = ((14, 22), (50, 84), (50, 53)) if not small else ((10, 18), (50, 90), (50, 52))
-    left = curve(tip, (17, 50), (32, 74), base) + curve(base, base, notch, notch, 2)
-    inner = curve(notch, (43, 38), (31, 27), tip)
-    half = left + inner
-    return [half, [(100 - x, y) for x, y in half]]
+def strands(width, lengths):
+    """Yields the arms of each strap as (polygon, in front). The V's point is at (0, 0), and y goes up."""
+    for i, length in enumerate(lengths):
+        low, high = i * width / COS, (i + 1) * width / COS  # where the strap's edges cross the middle
+        outer = (-length * COS, low + length * SIN)
+        end = [outer, (outer[0] + width * SIN, outer[1] + width * COS)]
+        fold = (width / SIN / 2, (low + high) / 2)  # the front arm runs on to the outer edge of the back arm
+        side = (-1) ** i  # left and right take turns in front
+        yield [(side * x, y) for x, y in (*end, fold, (0, low))], True
+        yield [(-side * x, y) for x, y in (*end, (0, high), (-fold[0], fold[1]))], False
 
 
 def render(size):
-    k = 8 if size <= 64 else 4
-    s, small = size * k, size <= 32
-    pad = 0 if small else round(s * 0.045)
-    box, r = (pad, pad, s - pad - 1, s - pad - 1), (s - 2 * pad) * (0.20 if small else 0.235)
-    grad = Image.linear_gradient("L").resize((s, s))
-    body = Image.composite(Image.new("RGB", (s, s), BOTTOM), Image.new("RGB", (s, s), TOP), grad).convert("RGBA")
-    mask = Image.new("L", (s, s)); ImageDraw.Draw(mask).rounded_rectangle(box, r, fill=255)
-    out = Image.new("RGBA", (s, s)); out.paste(body, mask=mask)
-    mark = Image.new("L", (s, s)); d = ImageDraw.Draw(mark); inset = 0.0 if small else 0.09
-    for poly in fin(small):
-        d.polygon([(s * (inset + (1 - 2 * inset) * x / 100), s * (inset + (1 - 2 * inset) * y / 100)) for x, y in poly], fill=255)
-    if not small:
-        shade = mark.filter(ImageFilter.GaussianBlur(s * 0.018))
-        dark = Image.new("RGBA", (s, s), (0, 40, 42, 0)); dark.putalpha(shade.point(lambda v: v * 70 // 255))
-        shifted = Image.new("RGBA", (s, s)); shifted.paste(dark, (0, round(s * 0.014)))
-        out = Image.composite(Image.alpha_composite(out, shifted), out, mask)
-    white = Image.composite(Image.new("RGB", (s, s), (205, 240, 237)), Image.new("RGB", (s, s), (255, 255, 255)), grad).convert("RGBA")
-    out.paste(white, mask=mark)
-    return out.resize((size, size), Image.LANCZOS)
+    # fewer details in small sizes: first the back arms are no longer open, then the inner strap goes
+    if size >= 48:
+        width, lengths, gap, line, share = 14.4, (86, 54), 3.6, 3.6, 0.66
+    elif size >= 20:
+        width, lengths, gap, line, share = 16, (86, 50), 5.4, None, 0.76
+    else:
+        width, lengths, gap, line, share = 24, (86,), 7, None, 0.76
+
+    s = size * max(4, 512 // size)
+    icon = Image.new("RGBA", (s, s))
+    ImageDraw.Draw(icon).rounded_rectangle((0, 0, s - 1, s - 1), s * 0.22, fill=TILE)
+
+    arms = list(strands(width, lengths))
+    unit = share * s / (2 * lengths[0] * COS)
+    middle = s * 0.527 + max(y for arm, _ in arms for _, y in arm) / 2 * unit  # a V looks centred a little below the centre
+
+    def fill(arm, inset, colour):
+        points = [(s / 2 + x * unit, middle - y * unit) for x, y in arm]
+        mask = Image.new("L", (s, s))
+        draw = ImageDraw.Draw(mask)
+        draw.polygon(points, fill=255)
+        draw.line(points + points[:2], fill=0, width=round(2 * inset * unit))
+        icon.paste(colour, mask=mask)
+
+    for arm, in_front in arms:
+        fill(arm, gap / 2, MARK)
+        if line and not in_front:
+            fill(arm, gap / 2 + line, TILE)
+
+    return icon.resize((size, size), Image.BOX if size < 64 else Image.LANCZOS)
 
 
 if __name__ == "__main__":
-    sizes = [16, 20, 24, 32, 40, 48, 64, 128, 256]
+    sizes = [16, 20, 24, 30, 32, 36, 40, 48, 64, 128, 256]
     frames = [render(n) for n in sizes]
     for target in ("Bloxstrap/VuneStrap.ico", "Bloxstrap/Resources/IconBloxstrap.ico"):
         frames[-1].save(ROOT / target, sizes=[(n, n) for n in sizes], append_images=frames[:-1], bitmap_format="bmp")

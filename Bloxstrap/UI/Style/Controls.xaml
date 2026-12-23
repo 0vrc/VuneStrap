@@ -79,7 +79,7 @@
         <Grid>
             <!--  cheap shadow: a blur effect per switch would cost a render pass each  -->
             <Ellipse Fill="#38000000" Margin="0.5,1.5,0.5,-0.5" />
-            <Ellipse Fill="White" Margin="1" />
+            <Ellipse Fill="{TemplateBinding Foreground}" Margin="1" />
         </Grid>
     </ControlTemplate>
 
@@ -94,9 +94,9 @@
                     <StackPanel Background="Transparent" Orientation="Horizontal">
                         <Grid x:Name="Switch" Width="38" Height="22">
                             <Border x:Name="Off" Background="{DynamicResource SwitchOffBrush}" BorderBrush="{DynamicResource SwitchOffStrokeBrush}" BorderThickness="1" CornerRadius="11" />
-                            <Border x:Name="On" Background="{DynamicResource SwitchOnBrush}" CornerRadius="11" Opacity="0" />
+                            <Border x:Name="On" Background="{DynamicResource AccentFillColorDefaultBrush}" CornerRadius="11" Opacity="0" />
                             <Border x:Name="Hover" Background="{DynamicResource RowHoverBrush}" CornerRadius="11" Opacity="0" />
-                            <Control x:Name="Knob" Width="20" Height="20" Margin="1,0,0,0" HorizontalAlignment="Left" Focusable="False" Template="{StaticResource Knob}">
+                            <Control x:Name="Knob" Width="20" Height="20" Margin="1,0,0,0" HorizontalAlignment="Left" Focusable="False" Foreground="White" Template="{StaticResource Knob}">
                                 <Control.RenderTransform>
                                     <TranslateTransform />
                                 </Control.RenderTransform>
@@ -112,6 +112,11 @@
                             <Setter TargetName="Hover" Property="Opacity" Value="1" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Knob" Property="Foreground">
+                                <Setter.Value>
+                                    <SolidColorBrush Color="{DynamicResource TextOnAccentFillColorPrimary}" />
+                                </Setter.Value>
+                            </Setter>
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
                                     <Storyboard>
@@ -155,13 +160,13 @@
                     <!--  the sides reach under the knob so there's no gap around it  -->
                     <Track x:Name="PART_Track">
                         <Track.DecreaseRepeatButton>
-                            <RepeatButton Padding="0,0,-10,0" Background="{DynamicResource SwitchOnBrush}" Command="Slider.DecreaseLarge" Focusable="False" Template="{StaticResource SliderSide}" />
+                            <RepeatButton Padding="0,0,-10,0" Background="{DynamicResource AccentFillColorDefaultBrush}" Command="Slider.DecreaseLarge" Focusable="False" Template="{StaticResource SliderSide}" />
                         </Track.DecreaseRepeatButton>
                         <Track.IncreaseRepeatButton>
                             <RepeatButton Padding="-10,0,0,0" Background="{DynamicResource SwitchOffBrush}" Command="Slider.IncreaseLarge" Focusable="False" Template="{StaticResource SliderSide}" />
                         </Track.IncreaseRepeatButton>
                         <Track.Thumb>
-                            <Thumb Width="20" Height="20" Template="{StaticResource Knob}" />
+                            <Thumb Width="20" Height="20" Foreground="White" Template="{StaticResource Knob}" />
                         </Track.Thumb>
                     </Track>
                     <ControlTemplate.Triggers>
@@ -296,11 +301,18 @@
         <Setter Property="Padding" Value="14,0" />
         <Setter Property="MinHeight" Value="30" />
         <Style.Triggers>
-            <!--  darker on hover and press. WPF-UI makes the fill fainter, and then the white text is hard to read.  -->
+            <!--  WPF-UI makes both fainter, and then the text is hard to read  -->
             <Trigger Property="Appearance" Value="Primary">
-                <Setter Property="MouseOverBackground" Value="#FF126B69" />
-                <Setter Property="PressedBackground" Value="#FF0E5856" />
-                <Setter Property="PressedForeground" Value="White" />
+                <Setter Property="PressedBackground">
+                    <Setter.Value>
+                        <SolidColorBrush Opacity="0.85" Color="{DynamicResource SystemAccentColorSecondary}" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="PressedForeground">
+                    <Setter.Value>
+                        <SolidColorBrush Color="{DynamicResource TextOnAccentFillColorPrimary}" />
+                    </Setter.Value>
+                </Setter>
             </Trigger>
             <Trigger Property="Appearance" Value="Danger">
                 <Setter Property="Foreground" Value="White" />

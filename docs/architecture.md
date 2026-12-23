@@ -73,6 +73,10 @@ Before an import or a reset, `BackupCurrent` puts everything in VuneStrap's fold
 
 `App.xaml` merges the style files in a fixed order: WPF-UI's theme, WPF-UI's controls, VuneStrap's colours (`UI/Style/Dark.xaml` or `Light.xaml`), `Default.xaml`, and `Controls.xaml` last. `WpfUiWindow.ApplyTheme` swaps the colour file when the theme changes, so pages refer to colours with `DynamicResource`.
 
+Each colour file has one accent, `AccentColor`. `ApplyTheme` gives it to WPF-UI, which uses it for switches, main buttons, links, icons and focus rings, and writes on it in black or white. A test checks that text and the accent have enough contrast.
+
+The icon is a V plaited from two straps. The strand in front is solid, and the strand behind it is open. `Scripts/make-icon.py` draws every size, with fewer details in small ones, and takes both colours from `Dark.xaml`. Run it again after you change `AccentColor` or `ContentBackground` there.
+
 The building blocks of a settings page are in `UI/Elements/Controls`:
 
 - `SettingsGroup` is a titled, rounded list.

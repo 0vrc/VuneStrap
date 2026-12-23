@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 using Bloxstrap;
 using Bloxstrap.Enums;
@@ -164,6 +165,26 @@ namespace VuneStrap.Tests
             Assert.False(dialog.Created);
             Assert.Empty(Ui.Capture(dialog, $"AddTheme-BadName-{theme}"));
             dialog.Hide();
+        });
+
+        /// <summary>The accent is the colour of links as well as the background of buttons, so it has to be readable as both.</summary>
+        [Theory, InlineData(Theme.Dark), InlineData(Theme.Light)]
+        public void Text_stands_out_from_its_background(Theme theme) => Ui.Run(() =>
+        {
+            App.Settings.Prop.Theme = theme;
+            new LaunchMenuDialog().ApplyTheme();
+
+            void Check(string text, string background)
+            {
+                var light = new[] { text, background }.Select(x => (Color)Application.Current.Resources[x]).Select(x => 0.2126 * x.ScR + 0.7152 * x.ScG + 0.0722 * x.ScB + 0.05).OrderBy(x => x).ToArray();
+                Assert.True(light[1] / light[0] >= 4.5, $"{text} on {background} has a contrast of {light[1] / light[0]:0.0}, not 4.5");
+            }
+
+            foreach (string background in new[] { "ContentBackground", "GroupBackground", "PopupBackground" })
+                foreach (string text in new[] { "TextFillColorPrimary", "TextFillColorSecondary", "TextFillColorTertiary", "AccentColor" })
+                    Check(text, background);
+
+            Check("TextOnAccentFillColorPrimary", "AccentColor");
         });
 
         private static DependencyObject Find(DependencyObject root, Func<DependencyObject, bool> match)
