@@ -37,14 +37,13 @@ namespace Bloxstrap.Models.SettingTasks
             {
                 try
                 {
-                    var response = await App.HttpClient.GetAsync(NewState.GetUrl());
+                    byte[] font = await App.HttpClient.GetByteArrayAsync(NewState.GetUrl());
 
-                    response.EnsureSuccessStatusCode();
+                    if (MD5Hash.FromBytes(font) != NewState.GetHash())
+                        throw new InvalidDataException("The downloaded font is not the expected file");
 
                     Directory.CreateDirectory(Path.GetDirectoryName(_filePath)!);
-
-                    await using var fileStream = new FileStream(_filePath, FileMode.Create);
-                    await response.Content.CopyToAsync(fileStream);
+                    await File.WriteAllBytesAsync(_filePath, font);
 
                     OriginalState = NewState;
                 }

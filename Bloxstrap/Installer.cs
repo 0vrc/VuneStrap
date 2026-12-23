@@ -15,7 +15,8 @@ namespace Bloxstrap
         private const bool OpenReleaseNotes = true;
 
         // the bootstrappers we share this PC with, in the order they get the Roblox links back
-        private static readonly string[] OtherBootstrappers = { "Fishstrap", "Bloxstrap" };
+        // Bloxstrap was renamed to Corestrap in 2.12.0, but kept its uninstall entry
+        private static readonly (string UninstallName, string Exe)[] OtherBootstrappers = { ("Fishstrap", "Fishstrap"), ("Bloxstrap", "Corestrap"), ("Bloxstrap", "Bloxstrap") };
 
         private static string DesktopShortcut => Path.Combine(Paths.Desktop, $"{App.ProjectName}.lnk");
 
@@ -137,7 +138,7 @@ namespace Bloxstrap
                 return false;
 
             // our files and uninstaller must never mix with another bootstrapper's
-            var otherFolders = OtherBootstrappers.SelectMany(name => new[] { Path.Combine(Paths.LocalAppData, name), GetInstallLocation(name) });
+            var otherFolders = OtherBootstrappers.SelectMany(x => new[] { Path.Combine(Paths.LocalAppData, x.Exe), GetInstallLocation(x.UninstallName) });
 
             if (IsInside(InstallLocation, otherFolders))
                 return false;
@@ -249,10 +250,10 @@ namespace Bloxstrap
 
             var bootstrappers = new List<string>();
 
-            foreach (string name in OtherBootstrappers)
+            foreach (var (uninstallName, exe) in OtherBootstrappers)
             {
-                if (GetInstallLocation(name) is string folder && File.Exists(Path.Combine(folder, $"{name}.exe")))
-                    bootstrappers.Add(Path.Combine(folder, $"{name}.exe"));
+                if (GetInstallLocation(uninstallName) is string folder && File.Exists(Path.Combine(folder, $"{exe}.exe")))
+                    bootstrappers.Add(Path.Combine(folder, $"{exe}.exe"));
             }
 
             const string placeClass = "Roblox.Place";
