@@ -1068,13 +1068,6 @@ VuneStrap 的安装路径是：
   <data name="Common.Loading" xml:space="preserve">
     <value>正在加载，请稍后...</value>
   </data>
-  <data name="About.Supporters.Title" xml:space="preserve">
-    <value>赞助者</value>
-  </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>这些目前是通过 Ko-fi 来支持 Fishstrap 的赞助者；在此衷心感谢协助 Fishstrap 发展的赞助者们！
-（在此处的每一个人都按其总认捐额来排名）</value>
-  </data>
   <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
     <value>由于无法加载您的设置；因此它们已被重置为默认值。</value>
   </data>
@@ -1145,12 +1138,6 @@ VuneStrap 的安装路径是：
     <value>VuneStrap 目前无法写入 Windows 注册表；可能是杀毒软件的干扰导致了问题。
 
 请检查以确保没有任何东西会限制 VuneStrap 的运行。</value>
-  </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>月度捐赠者</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>单次捐赠者</value>
   </data>
   <data name="Common.Analytics" xml:space="preserve">
     <value>分析数据</value>

@@ -1050,13 +1050,6 @@ Vérifiez si Roblox fonctionne avec [le lanceur de base]({1}). S'il ne fonctionn
   <data name="Common.Loading" xml:space="preserve">
     <value>Chargement, veuillez patienter...</value>
   </data>
-  <data name="About.Supporters.Title" xml:space="preserve">
-    <value>Supporters</value>
-  </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Voici les personnes qui ont soutenu Fishstrap via Ko-fi. Un grand merci à tout le monde ici !
-Chaque personne ici est classée par sa contribution globale.</value>
-  </data>
   <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
     <value>Vos paramètres n'ont pas pu être chargés. Ils ont été réinitialisés.</value>
   </data>
@@ -1124,12 +1117,6 @@ Veuillez supprimer manuellement VuneStrap.exe de l'emplacement d'installation ou
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>VuneStrap n'est pas en mesure d'écrire dans le registre Windows. Un antivirus interfère probablement et cause des problèmes. Veuillez vérifier qu'il n'y a rien qui restreigne le fonctionnement de VuneStrap.</value>
-  </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Mensuel</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Unique</value>
   </data>
   <data name="Common.Analytics" xml:space="preserve">
     <value>Analytics</value>

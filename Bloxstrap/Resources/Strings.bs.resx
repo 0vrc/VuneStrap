@@ -1048,13 +1048,6 @@ Provjerite radi li Roblox s [originalnim pokretačem]({1}). Ako nije, onda ovo n
   <data name="Common.Loading" xml:space="preserve">
     <value>Učitavanje, molimo vas pričekajte...</value>
   </data>
-  <data name="About.Supporters.Title" xml:space="preserve">
-    <value>Pristalice</value>
-  </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Ovo su ljudi koji su podržali Bloxstrap preko Ko-fi. Veliko hvala svima ovdje!
-Svaka osoba ovdje je rangirana prema ukupnom obećanju.</value>
-  </data>
   <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
     <value>Vaše postavke se ne mogu učitati. One su vraćene na zadanu konfiguraciju.</value>
   </data>
@@ -1122,12 +1115,6 @@ Molimo ručno izbrišite Bloxstrap.exe sa lokacije za instalaciju ili pokušajte
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Bloxstrap ne može pisati u Windows Registry. Antivirus vjerovatno ometa i uzrokuje probleme. Molimo provjerite da ne postoji ništa što bi ograničilo rad Bloxstrapa.</value>
-  </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Mjesečno</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Jednokratno</value>
   </data>
   <data name="Common.Analytics" xml:space="preserve">
     <value>Analitika</value>

@@ -1044,13 +1044,6 @@ Periksa sama ada Roblox berfungsi dengan [pelancar asal] ({1}). Jika tidak, ini 
   <data name="Common.Loading" xml:space="preserve">
     <value>Memuat, sila tunggu...</value>
   </data>
-  <data name="About.Supporters.Title" xml:space="preserve">
-    <value>Sokongan</value>
-  </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Ini adalah individu yang telah menyokong Fishstrap melalui Ko-fi. Terima kasih yang tidak terhingga kepada semua di sini!
-Setiap yang disenaraikan disini adalah mengikut jumlah sumbangan keseluruhan mereka.</value>
-  </data>
   <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
     <value>Terdapat masalah dalam memuat tetapan anda. Ia telah di set semula kepada konfigurasi asal.</value>
   </data>
@@ -1116,12 +1109,6 @@ Sila buang fail VuneStrap.exe secara manual dari lokasi pemasangan atau cuba mul
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>VuneStrap tidak dapat menulis ke Windows Registry, berkemungkinan antivirus sedang mengganggu dan menyebabkan masalah. Sila semak dan pastikan tiada apa-apa yang menghalang operasi VuneStrap.</value>
-  </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Bulanan</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Sumbangan sekali</value>
   </data>
   <data name="Common.Analytics" xml:space="preserve">
     <value>Analitik</value>

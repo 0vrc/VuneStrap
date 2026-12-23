@@ -1049,13 +1049,6 @@
   <data name="Common.Loading" xml:space="preserve">
     <value>جاري التحميل، الرجاء الانتظار...</value>
   </data>
-  <data name="About.Supporters.Title" xml:space="preserve">
-    <value>الداعمين</value>
-  </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>هؤلاء هم الأشخاص الذين دعموا Fishstrap من خلال Ko-fi. شكرًا جزيلاً للجميع هنا!
-يتم تصنيف كل شخص هنا حسب تعهده الإجمالي.</value>
-  </data>
   <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
     <value>لا يمكن تحميل الإعدادات الخاصة بك. تم إعادة تعيينها إلى الإعدادات الأصلية.</value>
   </data>
@@ -1123,12 +1116,6 @@
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>VuneStrap غير قادر على الكتابة إلى سجل ويندوز. من المحتمل أن تتدخل مكافحة الفيروسات وتسبب مشكلات. الرجاء التحقق للتأكد من عدم وجود أي شيء من شأنه أن يقيد عملية VuneStrap.</value>
-  </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>شهرياً</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>مرة واحدة</value>
   </data>
   <data name="Common.Analytics" xml:space="preserve">
     <value>تحليلات</value>

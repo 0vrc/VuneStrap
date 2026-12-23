@@ -84,11 +84,11 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
 
-                            <Border Grid.Column="0" Width="107" Height="107" CornerRadius="4">
-                                <Border.Background>
-                                    <ImageBrush ImageSource="{Binding UniverseDetails.Thumbnail.ImageUrl, IsAsync=True}" />
-                                </Border.Background>
-                            </Border>
+                            <Image Grid.Column="0" Width="107" Height="107" Source="{Binding UniverseDetails.Thumbnail.ImageUrl, IsAsync=True}">
+                                <Image.Clip>
+                                    <RectangleGeometry Rect="0,0,107,107" RadiusX="6" RadiusY="6" />
+                                </Image.Clip>
+                            </Image>
 
                             <StackPanel Grid.Column="1" Margin="16,12,12,12" VerticalAlignment="Center">
                                 <TextBlock Text="{Binding UniverseDetails.Data.Name}" FontSize="18" FontWeight="Medium" />

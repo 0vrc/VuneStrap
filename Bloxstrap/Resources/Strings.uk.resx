@@ -1048,13 +1048,6 @@ VuneStrap встановлено на "{1}".</value>
   <data name="Common.Loading" xml:space="preserve">
     <value>Завантаження, будь ласка, зачекайте...</value>
   </data>
-  <data name="About.Supporters.Title" xml:space="preserve">
-    <value>Підтримка</value>
-  </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Це люди, які підтримали Fishstrap грошима через сервіс Ko-fi. Велике вам всім дякую!
-Кожна людина тут аранжована за загальною сумою донатів.</value>
-  </data>
   <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
     <value>Ваші налаштування не вдалося завантажити. Вони були скинуті до стандартної конфігурації.</value>
   </data>
@@ -1122,12 +1115,6 @@ VuneStrap встановлено на "{1}".</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>VuneStrap не може записати до реєстру Windows. Ймовірно, антивірус заважає і викликає проблеми. Будь ласка, перевірте, щоб переконатися, що немає нічого, що обмежує роботу VuneStrap.</value>
-  </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Щомісячно</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Одноразово</value>
   </data>
   <data name="Common.Analytics" xml:space="preserve">
     <value>Аналітика</value>

@@ -1050,13 +1050,6 @@ VuneStrap е инсталиран на „{1}“.</value>
   <data name="Common.Loading" xml:space="preserve">
     <value>Зареждане, моля изчакайте...</value>
   </data>
-  <data name="About.Supporters.Title" xml:space="preserve">
-    <value>Поддръжници</value>
-  </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Това са хората, които са подкрепили Fishstrap чрез Ko-fi. Огромни благодарности на всички тук! 
-Всеки тук е класиран според общия им принос.</value>
-  </data>
   <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
     <value>Вашите настройки не могат да бъдат заредени. Те бяха нулирани до настройките по подразбиране.</value>
   </data>
@@ -1124,12 +1117,6 @@ VuneStrap е инсталиран на „{1}“.</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>VuneStrap не може да редактира регистъра на Windows. Най вероятно антивирусна програма пречи и причинява проблеми. Моля, проверете дали няма нещо, което би ограничило правата на VuneStrap.</value>
-  </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Месечно</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Еднократно</value>
   </data>
   <data name="Common.Analytics" xml:space="preserve">
     <value>Анализи</value>
