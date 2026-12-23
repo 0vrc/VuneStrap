@@ -13,6 +13,14 @@ jobs:
   test:
     runs-on: windows-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # separate processes, because one gets slower with every window that it has shown
+        include:
+          - { part: windows, filter: 'FullyQualifiedName~.Window' }
+          - { part: pages, filter: 'FullyQualifiedName~.RenderTests|FullyQualifiedName~.ShellTests' }
+          - { part: rest, filter: 'FullyQualifiedName!~.Window&FullyQualifiedName!~.RenderTests&FullyQualifiedName!~.ShellTests' }
 
     steps:
       - uses: actions/checkout@v7
@@ -25,14 +33,14 @@ jobs:
             6.0.x
 
       - name: Test
-        run: dotnet test VuneStrap.sln -c Release --logger "console;verbosity=normal" --blame-hang --blame-hang-timeout 2m --blame-hang-dump-type none
+        run: dotnet test VuneStrap.sln -c Release --filter "${{ matrix.filter }}" --logger "console;verbosity=normal" --blame-hang --blame-hang-timeout 2m --blame-hang-dump-type none
         env:
           VUNE_SHOTS: ${{ github.workspace }}\shots
 
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: screenshots
+          name: screenshots-${{ matrix.part }}
           path: shots
 
   build:
