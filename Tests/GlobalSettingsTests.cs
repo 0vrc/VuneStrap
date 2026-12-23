@@ -143,7 +143,6 @@ namespace VuneStrap.Tests
             }
             finally
             {
-                App.PendingSettingTasks.Clear();
                 File.Delete(Paths.CustomFont);
             }
         });

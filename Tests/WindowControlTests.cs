@@ -34,6 +34,9 @@ namespace VuneStrap.Tests
 
         private static SettingsWindow _window = null!;
 
+        /// <summary>Set once Windows moves or resizes the window with the mouse.</summary>
+        private static readonly ManualResetEventSlim _held = new();
+
         /// <summary>Clicks and drags from another thread, because the window has to keep handling messages.</summary>
         private static void Mouse(Point from, Vector move = default, int clicks = 1)
         {
@@ -52,6 +55,7 @@ namespace VuneStrap.Tests
 
                 for (int i = 0; i < clicks; i++)
                 {
+                    _held.Reset();
                     mouse_event(LeftDown, 0, 0, 0, UIntPtr.Zero);
 
                     for (int step = 1; step <= 10 && move != default; step++)
@@ -59,6 +63,9 @@ namespace VuneStrap.Tests
                         Thread.Sleep(20);
                         double way = step * step / 100.0; // starts slowly, like a hand: the window doesn't follow the very first movement
                         SetCursorPos((int)(start.X + delta.X * way), (int)(start.Y + delta.Y * way));
+
+                        if (step == 2)
+                            _held.Wait(10000); // a slow window would only take hold once the mouse has let go
                     }
 
                     Thread.Sleep(30);
@@ -99,6 +106,13 @@ namespace VuneStrap.Tests
 
             _window = new SettingsWindow(false) { Topmost = true };
             _window.Show();
+            HwndSource.FromHwnd(new WindowInteropHelper(_window).Handle)!.AddHook((IntPtr _, int message, IntPtr _, IntPtr _, ref bool _) =>
+            {
+                if (message == 0x0231) // WM_ENTERSIZEMOVE
+                    _held.Set();
+
+                return IntPtr.Zero;
+            });
             Ui.Settle(1500);
             Screenshot("Normal");
 

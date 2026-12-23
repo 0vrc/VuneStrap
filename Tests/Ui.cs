@@ -45,6 +45,10 @@ namespace VuneStrap.Tests
         {
             Requests.Clear();
 
+            // with another test's unsaved changes, closing the settings window asks a question and waits for a click
+            App.PendingSettingTasks.Clear();
+            App.FastFlags.OriginalProp = new(App.FastFlags.Prop);
+
             try
             {
                 test();

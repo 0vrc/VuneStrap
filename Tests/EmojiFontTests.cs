@@ -27,7 +27,6 @@ namespace VuneStrap.Tests
             finally
             {
                 App.LaunchSettings.QuietFlag.Active = false;
-                App.PendingSettingTasks.Clear();
             }
         });
     }
