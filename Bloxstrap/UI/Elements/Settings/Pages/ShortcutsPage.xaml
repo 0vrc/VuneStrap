@@ -14,91 +14,91 @@
       Title="ShortcutsPage"
       Scrollable="True">
 
-    <StackPanel Margin="0,0,14,14">
-        <TextBlock Margin="0,0,0,16" Text="{x:Static resources:Strings.Menu_Shortcuts_Description}" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+    <StackPanel Style="{StaticResource SettingsPage}">
+        <TextBlock Style="{StaticResource PageDescription}" Text="{x:Static resources:Strings.Menu_Shortcuts_Description}" />
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_Shortcuts_ExtractIcons_Title}" 
-            Description="{Binding Source={x:Static resources:Strings.Menu_Shortcuts_ExtractIcons_Description}, Converter={StaticResource StringFormatConverter},ConverterParameter='https://github.com/bloxstraplabs/bloxstrap/wiki/Using-Roblox-icons-for-your-shortcuts'}"
-            HelpLink="https://github.com/bloxstraplabs/bloxstrap/wiki/Using-Roblox-icons-for-your-shortcuts"
-            Margin="0,0,0,16">
-            <ui:ToggleSwitch IsChecked="{Binding ExtractIconsTask.NewState, Mode=TwoWay}" />
-        </controls:OptionControl>
-
-        <TextBlock Text="{x:Static resources:Strings.Menu_Shortcuts_General_Title}" FontSize="20" FontWeight="Medium" />
-        <TextBlock Text="{x:Static resources:Strings.Menu_Shortcuts_General_Description}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <controls:OptionControl Grid.Column="0" Margin="0,0,4,0" Header="{x:Static resources:Strings.Common_Shortcuts_Desktop}">
+        <controls:SettingsGroup
+            Header="{x:Static resources:Strings.Menu_Shortcuts_General_Title}"
+            Description="{x:Static resources:Strings.Menu_Shortcuts_General_Description}">
+            <controls:OptionControl Header="{x:Static resources:Strings.Common_Shortcuts_Desktop}">
                 <ui:ToggleSwitch IsChecked="{Binding DesktopIconTask.NewState, Mode=TwoWay}" />
             </controls:OptionControl>
 
-            <controls:OptionControl Grid.Column="1" Margin="4,0,0,0" Header="{x:Static resources:Strings.Common_Shortcuts_StartMenu}">
+            <controls:OptionControl Header="{x:Static resources:Strings.Common_Shortcuts_StartMenu}">
                 <ui:ToggleSwitch IsChecked="{Binding StartMenuIconTask.NewState, Mode=TwoWay}" />
             </controls:OptionControl>
-        </Grid>
+        </controls:SettingsGroup>
 
-        <TextBlock Text="{x:Static resources:Strings.Menu_Shortcuts_Function_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
-        <TextBlock Text="{x:Static resources:Strings.Menu_Shortcuts_Function_Description}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <!-- https://stackoverflow.com/a/51967350 -->
-                <ColumnDefinition>
-                    <ColumnDefinition.Style>
-                        <Style TargetType="ColumnDefinition">
-                        <Setter Property="Width" Value="*" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding IsStudioOptionVisible}" Value="False">
-                                <Setter Property="Width" Value="0" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </ColumnDefinition.Style>
-                </ColumnDefinition>
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <controls:OptionControl Grid.Column="0" Margin="0,0,2,0" Header="{x:Static resources:Strings.LaunchMenu_LaunchRoblox}">
+        <controls:SettingsGroup
+            Header="{x:Static resources:Strings.Menu_Shortcuts_Function_Title}"
+            Description="{x:Static resources:Strings.Menu_Shortcuts_Function_Description}">
+            <controls:OptionControl Header="{x:Static resources:Strings.LaunchMenu_LaunchRoblox}">
                 <ui:ToggleSwitch IsChecked="{Binding PlayerIconTask.NewState, Mode=TwoWay}" />
             </controls:OptionControl>
 
-            <controls:OptionControl Grid.Column="1" Margin="2,0,2,0" Header="{x:Static resources:Strings.LaunchMenu_LaunchRobloxStudio}">
+            <controls:OptionControl Header="{x:Static resources:Strings.LaunchMenu_LaunchRobloxStudio}">
+                <controls:OptionControl.Style>
+                    <Style TargetType="controls:OptionControl">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsStudioOptionVisible}" Value="False">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </controls:OptionControl.Style>
                 <ui:ToggleSwitch IsChecked="{Binding StudioIconTask.NewState, Mode=TwoWay}" />
             </controls:OptionControl>
 
-            <controls:OptionControl Grid.Column="2" Margin="2,0,0,0" Header="{x:Static resources:Strings.Menu_Title}">
+            <controls:OptionControl Header="{x:Static resources:Strings.Menu_Title}">
                 <ui:ToggleSwitch IsChecked="{Binding SettingsIconTask.NewState, Mode=TwoWay}" />
             </controls:OptionControl>
-        </Grid>
+        </controls:SettingsGroup>
 
-        <TextBlock Text="{x:Static resources:Strings.Menu_Shortcuts_Game_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
-        <TextBlock Text="{x:Static resources:Strings.Menu_Shortcuts_Game_Description}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <controls:SettingsGroup
+            Header="{x:Static resources:Strings.Menu_Shortcuts_Game_Title}"
+            Description="{x:Static resources:Strings.Menu_Shortcuts_Game_Description}">
+            <ContentControl Style="{StaticResource RowContent}">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
 
-        <Grid Margin="0,8,0,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
+                        <ui:TextBox Grid.Column="0" PlaceholderText="https://www.roblox.com/games/..." AutomationProperties.Name="{x:Static resources:Strings.Menu_Shortcuts_Game_Title}" Text="{Binding GameLink, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                            <ui:TextBox.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding CreateGameShortcutCommand}" />
+                            </ui:TextBox.InputBindings>
+                        </ui:TextBox>
 
-            <ui:TextBox Grid.Column="0" PlaceholderText="https://www.roblox.com/games/..." Text="{Binding GameLink, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                <ui:TextBox.InputBindings>
-                    <KeyBinding Key="Enter" Command="{Binding CreateGameShortcutCommand}" />
-                </ui:TextBox.InputBindings>
-            </ui:TextBox>
+                        <ui:Button Grid.Column="1" Margin="8,0,0,0" Appearance="Primary" VerticalAlignment="Stretch"
+                                   Content="{x:Static resources:Strings.Menu_Shortcuts_Game_Create}"
+                                   Command="{Binding CreateGameShortcutCommand}"
+                                   IsEnabled="{Binding CanCreateGameShortcut}" />
+                    </Grid>
 
-            <ui:Button Grid.Column="1" Margin="8,0,0,0" Appearance="Primary" VerticalAlignment="Stretch"
-                       Content="{x:Static resources:Strings.Menu_Shortcuts_Game_Create}"
-                       Command="{Binding CreateGameShortcutCommand}"
-                       IsEnabled="{Binding CanCreateGameShortcut}" />
-        </Grid>
+                    <TextBlock Margin="0,8,0,0" FontSize="12" Text="{Binding GameShortcutStatus}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <Trigger Property="Text" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </ContentControl>
+        </controls:SettingsGroup>
 
-        <TextBlock Margin="0,8,0,0" Text="{Binding GameShortcutStatus}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <controls:SettingsGroup>
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Shortcuts_ExtractIcons_Title}"
+                Description="{Binding Source={x:Static resources:Strings.Menu_Shortcuts_ExtractIcons_Description}, Converter={StaticResource StringFormatConverter},ConverterParameter='https://github.com/bloxstraplabs/bloxstrap/wiki/Using-Roblox-icons-for-your-shortcuts'}"
+                HelpLink="https://github.com/bloxstraplabs/bloxstrap/wiki/Using-Roblox-icons-for-your-shortcuts">
+                <ui:ToggleSwitch IsChecked="{Binding ExtractIconsTask.NewState, Mode=TwoWay}" />
+            </controls:OptionControl>
+        </controls:SettingsGroup>
     </StackPanel>
 </ui:UiPage>

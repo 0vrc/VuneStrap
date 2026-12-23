@@ -2,7 +2,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
-using System.Windows.Media;
 
 using Bloxstrap;
 using Bloxstrap.Enums;
@@ -18,6 +17,24 @@ namespace VuneStrap.Tests
     /// <summary>Everything around the settings pages: search, dropdowns, the saved message.</summary>
     public class ShellTests
     {
+        /// <summary>It would look for an installed copy, use its settings, or open the installer on the real screen.</summary>
+        [Fact]
+        public void The_real_startup_never_runs_in_tests() => Ui.Run(() =>
+        {
+            Ui.Settle();
+            Assert.Empty(App.HttpClient.DefaultRequestHeaders.UserAgent); // OnStartup sets it
+        });
+
+        [Fact]
+        public void An_empty_markdown_text_shows_nothing() => Ui.Run(() =>
+        {
+            var block = new MarkdownTextBlock { MarkdownText = "text" };
+            Assert.NotEmpty(block.Inlines);
+
+            block.MarkdownText = "";
+            Assert.Empty(block.Inlines);
+        });
+
         private static SettingsWindow Open(Theme theme)
         {
             App.Settings.Prop.Theme = theme;
@@ -28,20 +45,6 @@ namespace VuneStrap.Tests
             Ui.Show(window);
             Ui.Settle(1000); // the search index fills up while the app is idle
             return window;
-        }
-
-        private static IEnumerable<T> Descendants<T>(DependencyObject parent) where T : DependencyObject
-        {
-            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
-            {
-                var child = VisualTreeHelper.GetChild(parent, i);
-
-                if (child is T match)
-                    yield return match;
-
-                foreach (T nested in Descendants<T>(child))
-                    yield return nested;
-            }
         }
 
         [Fact]
@@ -61,7 +64,7 @@ namespace VuneStrap.Tests
             Ui.Settle();
 
             var page = Assert.IsType<BehaviourPage>(window.RootFrame.Content);
-            var option = Descendants<OptionControl>(page).Single(x => x.Header == Strings.Menu_Bootstrapper_Cleaner_IncludeBloxstrap_Title);
+            var option = Ui.Descendants<OptionControl>(page).Single(x => x.Header == Strings.Menu_Bootstrapper_Cleaner_IncludeBloxstrap_Title);
             var position = option.TranslatePoint(new Point(), window.RootFrame);
 
             Assert.InRange(position.Y, 0, window.RootFrame.ActualHeight - option.ActualHeight);
@@ -82,7 +85,7 @@ namespace VuneStrap.Tests
             window.SearchBox.ItemsSource = new[] { "Framerate Limit", "Preserve rendering quality with display scaling", "Mouse cursor" };
             Ui.SavePopup(suggestions, $"Popup-Search-{theme}");
 
-            var combo = Descendants<ComboBox>((DependencyObject)window.RootFrame.Content).First();
+            var combo = Ui.Descendants<ComboBox>((DependencyObject)window.RootFrame.Content).First();
             Ui.SavePopup((Popup)combo.Template.FindName("Popup", combo), $"Popup-Dropdown-{theme}");
 
             window.SettingsSavedSnackbar.Show();

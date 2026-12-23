@@ -2,7 +2,6 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
-using System.Windows.Media;
 
 using Bloxstrap;
 using Bloxstrap.Enums;
@@ -48,27 +47,13 @@ namespace VuneStrap.Tests
             return Assert.IsType<T>(window.RootFrame.Content);
         }
 
-        private static IEnumerable<T> Descendants<T>(DependencyObject parent) where T : DependencyObject
-        {
-            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
-            {
-                var child = VisualTreeHelper.GetChild(parent, i);
-
-                if (child is T match)
-                    yield return match;
-
-                foreach (T nested in Descendants<T>(child))
-                    yield return nested;
-            }
-        }
-
         private static void Call(object target, string method, params object?[] args) =>
             target.GetType().GetMethod(method, BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(target, args);
 
         private static void Shot(SettingsWindow window, string name) => Assert.Empty(Ui.Capture(window, name));
 
         private static bool Shows(Page page, string text) =>
-            Descendants<TextBlock>(page).Any(x => x.IsVisible && x.Text == text);
+            Ui.Descendants<TextBlock>(page).Any(x => x.IsVisible && x.Text == text);
 
         [Theory, InlineData(Theme.Dark, 1000), InlineData(Theme.Light, 900)]
         public void Editor_lists_adds_deletes_and_explains_an_empty_table(Theme theme, int width) => Run(theme, width, window =>
@@ -99,14 +84,14 @@ namespace VuneStrap.Tests
             grid.SelectedIndex = 2;
             grid.ScrollIntoView(grid.Items[0]);
             Ui.Settle();
-            Assert.Equal(Visibility.Collapsed, Descendants<ScrollViewer>(grid).First().ComputedHorizontalScrollBarVisibility);
+            Assert.Equal(Visibility.Collapsed, Ui.Descendants<ScrollViewer>(grid).First().ComputedHorizontalScrollBarVisibility);
             Shot(window, $"Flags-Full-{theme}");
 
             // typing and then pressing Escape must not keep the text
             grid.CurrentCell = new DataGridCellInfo(grid.Items[2], grid.Columns[1]);
             Assert.True(grid.BeginEdit());
             Ui.Settle();
-            var editor = Descendants<TextBox>(grid).Single();
+            var editor = Ui.Descendants<TextBox>(grid).Single();
             var name = ((Bloxstrap.Models.FastFlag)grid.Items[2]).Name;
             var value = App.FastFlags.GetValue(name);
             editor.Text = "typed then cancelled";
@@ -126,8 +111,8 @@ namespace VuneStrap.Tests
         {
             var page = Open<FastFlagsPage>(window);
 
-            OptionControl Row(string header) => Descendants<OptionControl>(page).Single(x => x.Header == header);
-            ToggleButton Switch(string header) => Descendants<ToggleButton>(Row(header)).Single();
+            OptionControl Row(string header) => Ui.Descendants<OptionControl>(page).Single(x => x.Header == header);
+            ToggleButton Switch(string header) => Ui.Descendants<ToggleButton>(Row(header)).Single();
 
             foreach (var (parent, nested) in new[]
             {

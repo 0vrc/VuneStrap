@@ -16,11 +16,15 @@ namespace Bloxstrap.UI.ViewModels.Settings
         {
             const string domainPattern = @"^([a-zA-Z0-9.-]+)\.([a-zA-Z0-9]+)$";
 
-            return Regex.IsMatch(domain, domainPattern);
+            return Regex.IsMatch(domain, domainPattern) && Uri.CheckHostName(domain) == UriHostNameType.Dns;
         }
+
+        private string? _loadingChannel;
 
         private async Task LoadChannelDeployInfo(string channel)
         {
+            _loadingChannel = channel;
+
             ShowLoadingError = false;
             OnPropertyChanged(nameof(ShowLoadingError));
 
@@ -43,6 +47,9 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
                 ClientVersion info = await Deployment.GetInfo(channel, true, true);
 
+                if (channel != _loadingChannel)
+                    return; // another channel was typed in the meantime
+
                 ShowChannelWarning = info.IsBehindDefaultChannel;
                 OnPropertyChanged(nameof(ShowChannelWarning));
 
@@ -57,6 +64,9 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
                 OnPropertyChanged(nameof(ChannelDeployInfo));
             }
+            catch (Exception) when (channel != _loadingChannel)
+            {
+            }
             catch (InvalidChannelException ex)
             {
                 ShowLoadingError = true;
@@ -66,8 +76,19 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 if (ex.StatusCode == HttpStatusCode.Unauthorized)
                     ChannelInfoLoadingText = Strings.Menu_Channel_Switcher_Unauthorized;
                 else
-                    ChannelInfoLoadingText = $"An http error has occured ({ex.StatusCode})"; // i dont think we need strings for errors
+                    ChannelInfoLoadingText = $"An HTTP error occurred ({ex.StatusCode})"; // i dont think we need strings for errors
 
+                OnPropertyChanged(nameof(ChannelInfoLoadingText));
+            }
+            catch (Exception ex)
+            {
+                // without this a network error leaves the loading ring spinning forever
+                App.Logger.WriteException("ChannelViewModel::LoadChannelDeployInfo", ex);
+
+                ShowLoadingError = true;
+                OnPropertyChanged(nameof(ShowLoadingError));
+
+                ChannelInfoLoadingText = Strings.Menu_Channel_Switcher_Failed;
                 OnPropertyChanged(nameof(ChannelInfoLoadingText));
             }
         }
@@ -118,6 +139,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 DistributorType distributor = Distributions.GetDistributionFromName(value);
 
                 Distributions.Set(distributor);
+                SetRobloxDomainError("");
                 OnPropertyChanged(nameof(RobloxDomain));
             }
         }
@@ -127,14 +149,29 @@ namespace Bloxstrap.UI.ViewModels.Settings
             get => App.Settings.Prop.RobloxDomain;
             set
             {
+                value = value.Trim();
+
                 if (value.Equals("libstanpreg.so", StringComparison.OrdinalIgnoreCase))
                     Frontend.ShowMessageBox("libstanpreg.so is real.", MessageBoxImage.Hand);
 
                 if (ValidateDomain(value))
+                {
                     App.Settings.Prop.RobloxDomain = value;
+                    SetRobloxDomainError("");
+                }
                 else
-                    Frontend.ShowMessageBox(Strings.Menu_Channel_RobloxDomain_InvalidDomain, MessageBoxImage.Warning, MessageBoxButton.OK);
+                {
+                    SetRobloxDomainError(Strings.Menu_Channel_RobloxDomain_InvalidDomain);
+                }
             }
+        }
+
+        public string RobloxDomainError { get; private set; } = "";
+
+        private void SetRobloxDomainError(string error)
+        {
+            RobloxDomainError = error;
+            OnPropertyChanged(nameof(RobloxDomainError));
         }
 
         public IReadOnlyDictionary<string, ChannelChangeMode> ChannelChangeModes => new Dictionary<string, ChannelChangeMode>

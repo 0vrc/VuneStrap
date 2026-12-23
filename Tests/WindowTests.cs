@@ -1,7 +1,4 @@
 using System.IO;
-using System.Net;
-using System.Net.Http;
-using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -277,12 +274,6 @@ namespace VuneStrap.Tests
             bool quiet = App.LaunchSettings.QuietFlag.Active;
             App.LaunchSettings.QuietFlag.Active = true;
 
-            // nothing here may reach the network
-            var handler = typeof(HttpMessageInvoker).GetField("_handler", BindingFlags.NonPublic | BindingFlags.Instance)!;
-            var real = handler.GetValue(App.HttpClient);
-            var offline = new Offline();
-            handler.SetValue(App.HttpClient, offline);
-
             var errors = new List<string>();
 
             try
@@ -291,11 +282,10 @@ namespace VuneStrap.Tests
             }
             finally
             {
-                handler.SetValue(App.HttpClient, real);
                 App.LaunchSettings.QuietFlag.Active = quiet;
             }
 
-            errors.AddRange(offline.Requests.Select(url => $"tried to fetch {url}"));
+            errors.AddRange(Ui.Requests.Select(url => $"tried to fetch {url}"));
 
             Assert.True(errors.Count == 0, string.Join("\n", errors));
         });
@@ -363,16 +353,5 @@ namespace VuneStrap.Tests
                 Thumbnail = new ThumbnailResponse { ImageUrl = "pack://application:,,,/Resources/MessageBox/Information.png" }
             }
         };
-
-        private class Offline : HttpMessageHandler
-        {
-            public readonly List<string> Requests = new();
-
-            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
-            {
-                Requests.Add(request.RequestUri!.ToString());
-                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("{}") });
-            }
-        }
     }
 }

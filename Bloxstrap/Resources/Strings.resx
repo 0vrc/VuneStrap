@@ -1866,8 +1866,10 @@ Defaulting to {1}.</value>
     <value>Select the type of status display you want.</value>
   </data>
   <data name="Menu.Channel.RobloxDomain.InvalidDomain" xml:space="preserve">
-    <value>The domain you've enter appears to be invalid.
-Please don't change this setting unless you know what you're doing.</value>
+    <value>Not saved. Enter a domain like roblox.com.</value>
+  </data>
+  <data name="Menu.Channel.Switcher.Failed" xml:space="preserve">
+    <value>Couldn't get the version details. Check your internet connection.</value>
   </data>
   <data name="Menu.Integrations.EnableWindowManipulation.Title" xml:space="preserve">
     <value>Enable window manipulation</value>

@@ -14,172 +14,185 @@
       Title="ChannelPage"
       Scrollable="True">
 
-    <StackPanel Margin="0,0,14,14">
-        <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_Channel_Description}" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+    <StackPanel Style="{StaticResource SettingsPage}">
+        <TextBlock Style="{StaticResource PageDescription}" Text="{x:Static resources:Strings.Menu_Channel_Description}" />
 
-        <TextBlock Text="VuneStrap" FontSize="16" FontWeight="Medium" Margin="0,16,0,0" />
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_Behaviour_AutoUpdate_Title}"
-            Description="{x:Static resources:Strings.Menu_Behaviour_AutoUpdate_Description}">
-            <ui:ToggleSwitch IsChecked="{Binding UpdateCheckingEnabled, Mode=TwoWay}" />
-        </controls:OptionControl>
+        <controls:SettingsGroup Header="VuneStrap">
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Behaviour_AutoUpdate_Title}"
+                Description="{x:Static resources:Strings.Menu_Behaviour_AutoUpdate_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding UpdateCheckingEnabled, Mode=TwoWay}" />
+            </controls:OptionControl>
+        </controls:SettingsGroup>
 
-        <TextBlock Text="Roblox" FontSize="16" FontWeight="Medium" Margin="0,16,0,0" />
+        <controls:SettingsGroup Header="Roblox">
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Channel_ClientDistribution_Title}"
+                Description="{x:Static resources:Strings.Menu_Channel_ClientDistribution_Description}">
+                <ComboBox Width="200" ItemsSource="{Binding ClientDistributions, Mode=OneTime}" Text="{Binding SelectedDistribution, Mode=TwoWay}" />
+            </controls:OptionControl>
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_Behaviour_ForceRobloxReinstall_Title}"
-            Description="{x:Static resources:Strings.Menu_Behaviour_ForceRobloxReinstall_Description}">
-            <controls:OptionControl.Style>
-                <Style TargetType="controls:OptionControl">
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding ForceRobloxReinstallation, Mode=OneTime}" Value="True">
-                            <Setter Property="IsEnabled" Value="False" />
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </controls:OptionControl.Style>
-            <ui:ToggleSwitch IsChecked="{Binding ForceRobloxReinstallation, Mode=TwoWay}" />
-        </controls:OptionControl>
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Channel_RobloxDomain_Title}"
+                Description="{x:Static resources:Strings.Menu_Channel_RobloxDomain_Description}">
+                <StackPanel Width="200">
+                    <ui:TextBox PlaceholderText="roblox.com" AutomationProperties.Name="{x:Static resources:Strings.Menu_Channel_RobloxDomain_Title}" Text="{Binding RobloxDomain}" />
+                    <TextBlock Margin="0,4,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource NoticeErrorBrush}" Text="{Binding RobloxDomainError}" AutomationProperties.LiveSetting="Assertive">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <Trigger Property="Text" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </controls:OptionControl>
 
-        <controls:OptionControl 
-    Header="{x:Static resources:Strings.Menu_Channel_StaticDirectory_Title}"
-    Description="{x:Static resources:Strings.Menu_Channel_StaticDirectory_Description}">
-            <ui:ToggleSwitch IsChecked="{Binding StaticDirectory, Mode=TwoWay}" />
-        </controls:OptionControl>
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Channel_StaticDirectory_Title}"
+                Description="{x:Static resources:Strings.Menu_Channel_StaticDirectory_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding StaticDirectory, Mode=TwoWay}" />
+            </controls:OptionControl>
 
-        <controls:OptionControl
-            Header="{x:Static resources:Strings.Menu_Channel_ClientDistribution_Title}"
-            Description="{x:Static resources:Strings.Menu_Channel_ClientDistribution_Description}">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding ClientDistributions, Mode=OneTime}" Text="{Binding SelectedDistribution, Mode=TwoWay}" />
-        </controls:OptionControl>
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Behaviour_ForceRobloxReinstall_Title}"
+                Description="{x:Static resources:Strings.Menu_Behaviour_ForceRobloxReinstall_Description}">
+                <controls:OptionControl.Style>
+                    <Style TargetType="controls:OptionControl">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ForceRobloxReinstallation, Mode=OneTime}" Value="True">
+                                <Setter Property="IsEnabled" Value="False" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </controls:OptionControl.Style>
+                <ui:ToggleSwitch IsChecked="{Binding ForceRobloxReinstallation, Mode=TwoWay}" />
+            </controls:OptionControl>
+        </controls:SettingsGroup>
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_Channel_RobloxDomain_Title}"
-            Description="{x:Static resources:Strings.Menu_Channel_RobloxDomain_Description}">
-            <ui:TextBox Grid.Column="1" Margin="8,0,8,0" Padding="10,5,10,5" Width="200" PlaceholderText="roblox.com" Text="{Binding RobloxDomain}" />
-        </controls:OptionControl>
+        <controls:SettingsGroup Header="{x:Static resources:Strings.Common_Channel}">
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Common_Channel}"
+                Description="{x:Static resources:Strings.Menu_ChannelChanger_Description}">
+                <ui:TextBox Width="200" AutomationProperties.Name="{x:Static resources:Strings.Common_Channel}" Text="{Binding ViewChannel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=250}" />
+            </controls:OptionControl>
 
-        <ui:CardExpander Margin="0,8,0,0" IsExpanded="True">
-            <ui:CardExpander.Header>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="0">
-                        <TextBlock FontSize="14" Text="{x:Static resources:Strings.Common_Channel}" />
-                        <TextBlock Margin="0,2,0,0" FontSize="12" Text="{x:Static resources:Strings.Menu_ChannelChanger_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}"  />
-                    </StackPanel>
-                    <ui:TextBox Grid.Column="1" Margin="8,0,8,0" Padding="10,5,10,5" Width="200" Text="{Binding ViewChannel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=250}" />
-                </Grid>
-            </ui:CardExpander.Header>
+            <ContentControl Style="{StaticResource RowContent}">
+                <StackPanel>
+                    <!--  as tall as the three lines, so the page doesn't jump when they arrive  -->
+                    <Grid MinHeight="63">
+                        <Grid x:Name="Details">
+                            <Grid.Style>
+                                <Style TargetType="Grid">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ChannelDeployInfo}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Grid.Style>
+                            <Grid.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontSize" Value="12" />
+                                    <Setter Property="Margin" Value="0,2,0,2" />
+                                </Style>
+                            </Grid.Resources>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" MinWidth="112" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
 
-            <StackPanel>
-                <Grid Margin="0,0,4,0">
-                    <Grid.Style>
-                        <Style TargetType="Grid">
-                            <Setter Property="Visibility" Value="Visible"/>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding ChannelDeployInfo}" Value="{x:Null}">
+                            <TextBlock Grid.Row="0" Margin="0,2,16,2" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{x:Static resources:Strings.Common_Version}" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" TextWrapping="Wrap" Text="{Binding ChannelDeployInfo.Version, Mode=OneWay}" />
+
+                            <TextBlock Grid.Row="1" Margin="0,2,16,2" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{x:Static resources:Strings.Common_VersionGuid}" />
+                            <!--  a read-only box that looks like text, so the GUID can be copied  -->
+                            <TextBox x:Name="VersionGuidBox" Grid.Row="1" Grid.Column="1" Margin="-2,2,0,2" MinHeight="0" MinWidth="0" Padding="0" FontSize="12" IsReadOnly="True" AutomationProperties.Name="{x:Static resources:Strings.Common_VersionGuid}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding ChannelDeployInfo.VersionGuid, Mode=OneWay}">
+                                <TextBox.Template>
+                                    <ControlTemplate TargetType="TextBox">
+                                        <ScrollViewer x:Name="PART_ContentHost" Focusable="False" />
+                                    </ControlTemplate>
+                                </TextBox.Template>
+                            </TextBox>
+
+                            <TextBlock Grid.Row="2" Margin="0,2,16,2" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{x:Static resources:Strings.Common_Timestamp}" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" Text="{Binding ChannelDeployInfo.Timestamp, Mode=OneWay}" />
+                        </Grid>
+
+                        <DockPanel x:Name="Status" VerticalAlignment="Center">
+                            <DockPanel.Style>
+                                <Style TargetType="DockPanel">
                                     <Setter Property="Visibility" Value="Collapsed" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Grid.Style>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ChannelDeployInfo}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DockPanel.Style>
 
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="*" />
-                        <RowDefinition Height="*" />
-                        <RowDefinition Height="*" />
-                        <RowDefinition Height="*" />
-                    </Grid.RowDefinitions>
+                            <ui:ProgressRing Width="20" Height="20" Margin="0,0,10,0" IsIndeterminate="True">
+                                <ui:ProgressRing.Style>
+                                    <Style TargetType="ui:ProgressRing" BasedOn="{StaticResource {x:Type ui:ProgressRing}}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ShowLoadingError, Mode=OneWay}" Value="True">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ui:ProgressRing.Style>
+                            </ui:ProgressRing>
 
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
+                            <ui:SymbolIcon Margin="0,0,8,0" VerticalAlignment="Center" Filled="True" FontSize="18" Foreground="{DynamicResource NoticeErrorBrush}" Symbol="ErrorCircle24">
+                                <ui:SymbolIcon.Style>
+                                    <Style TargetType="ui:SymbolIcon" BasedOn="{StaticResource {x:Type ui:SymbolIcon}}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ShowLoadingError, Mode=OneWay}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ui:SymbolIcon.Style>
+                            </ui:SymbolIcon>
 
-                    <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,0,16,8" VerticalAlignment="Center" Text="{x:Static resources:Strings.Common_Version}" />
-                    <TextBlock Grid.Row="0" Grid.Column="1" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding ChannelDeployInfo.Version, Mode=OneWay}" />
+                            <TextBlock VerticalAlignment="Center" FontSize="12" Text="{Binding ChannelInfoLoadingText, Mode=OneWay}" TextWrapping="Wrap" />
+                        </DockPanel>
+                    </Grid>
 
-                    <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,0,16,8" VerticalAlignment="Center" Text="{x:Static resources:Strings.Common_VersionGuid}" />
-                    <TextBlock Grid.Row="1" Grid.Column="1" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding ChannelDeployInfo.VersionGuid, Mode=OneWay}" />
-
-                    <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,0,16,8" VerticalAlignment="Center" Text="{x:Static resources:Strings.Common_Timestamp}" />
-                    <TextBlock Grid.Row="2" Grid.Column="1" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding ChannelDeployInfo.Timestamp, Mode=OneWay}" />
-
-                    <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Margin="0,16,0,0" Orientation="Horizontal">
-                        <StackPanel.Style>
-                            <Style TargetType="StackPanel">
+                    <DockPanel x:Name="OutOfDate" Margin="0,8,0,0">
+                        <DockPanel.Style>
+                            <Style TargetType="DockPanel">
                                 <Setter Property="Visibility" Value="Collapsed" />
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding ShowChannelWarning, Mode=OneWay}" Value="True">
                                         <Setter Property="Visibility" Value="Visible" />
                                     </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </StackPanel.Style>
-                        <Image Grid.Column="0" Width="24" Height="24" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/MessageBox/Warning.png" />
-                        <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" Text="{x:Static resources:Strings.Menu_Deployment_Channel_OutOfDate}" />
-                    </StackPanel>
-                </Grid>
-
-                <Grid Column="0">
-                    <Grid.Style>
-                        <Style TargetType="Grid">
-                            <Setter Property="Visibility" Value="Collapsed" />
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding ChannelDeployInfo}" Value="{x:Null}">
-                                    <Setter Property="Visibility" Value="Visible" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Grid.Style>
-
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-
-                    <ui:ProgressRing Grid.Column="0" Margin="6" IsIndeterminate="True">
-                        <ui:ProgressRing.Style>
-                            <Style TargetType="ui:ProgressRing" BasedOn="{StaticResource {x:Type ui:ProgressRing}}">
-                                <Setter Property="Visibility" Value="Visible" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding ShowLoadingError, Mode=OneWay}" Value="True">
+                                    <DataTrigger Binding="{Binding ChannelDeployInfo}" Value="{x:Null}">
                                         <Setter Property="Visibility" Value="Collapsed" />
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
-                        </ui:ProgressRing.Style>
-                    </ui:ProgressRing>
-
-                    <Image Grid.Column="0" Margin="6" Width="60" Height="60" Source="pack://application:,,,/Resources/MessageBox/Error.png">
-                        <Image.Style>
-                            <Style TargetType="Image">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding ShowLoadingError, Mode=OneWay}" Value="True">
-                                        <Setter Property="Visibility" Value="Visible" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Image.Style>
-                    </Image>
-
-                    <TextBlock Grid.Column="1" Margin="16" VerticalAlignment="Center" Text="{Binding ChannelInfoLoadingText, Mode=OneWay}" TextWrapping="Wrap" />
-                </Grid>
-            </StackPanel>
-        </ui:CardExpander>
-
-        <ui:CardControl Margin="0,8,0,0">
-            <ui:CardControl.Header>
-                <StackPanel>
-                    <TextBlock FontSize="14" Text="{x:Static resources:Strings.Menu_Channel_ChangeAction_Title}" />
-                    <TextBlock Margin="0,2,0,0" FontSize="12" Text="{x:Static resources:Strings.Menu_Channel_ChangeAction_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                        </DockPanel.Style>
+                        <ui:SymbolIcon Margin="0,0,8,0" VerticalAlignment="Center" Filled="True" FontSize="18" Foreground="{DynamicResource NoticeWarningBrush}" Symbol="Warning24" />
+                        <TextBlock VerticalAlignment="Center" FontSize="12" Text="{x:Static resources:Strings.Menu_Deployment_Channel_OutOfDate}" TextWrapping="Wrap" />
+                    </DockPanel>
                 </StackPanel>
-            </ui:CardControl.Header>
-            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding ChannelChangeModes.Keys, Mode=OneTime}" Text="{Binding SelectedChannelChangeMode, Mode=TwoWay}" />
-        </ui:CardControl>
+            </ContentControl>
+
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Channel_ChangeAction_Title}"
+                Description="{x:Static resources:Strings.Menu_Channel_ChangeAction_Description}">
+                <ComboBox Width="200" ItemsSource="{Binding ChannelChangeModes.Keys, Mode=OneTime}" Text="{Binding SelectedChannelChangeMode, Mode=TwoWay}" />
+            </controls:OptionControl>
+        </controls:SettingsGroup>
     </StackPanel>
 </ui:UiPage>

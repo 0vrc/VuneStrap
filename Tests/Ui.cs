@@ -1,5 +1,7 @@
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.IO;
+using System.Net.Http;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
@@ -18,7 +20,7 @@ namespace VuneStrap.Tests
 {
     /// <summary>
     /// Hosts the real app resources on one STA thread, pointed at an empty temp folder.
-    /// Nothing here reads or writes the registry or an installed copy.
+    /// Nothing here reads or writes the registry or an installed copy, or reaches the network.
     /// </summary>
     internal static class Ui
     {
@@ -27,6 +29,9 @@ namespace VuneStrap.Tests
         /// <summary>Set VUNE_SHOTS to a folder to keep a PNG of everything the tests render.</summary>
         private static readonly string? _shots = Environment.GetEnvironmentVariable("VUNE_SHOTS");
 
+        /// <summary>The addresses the app asked for during the current test.</summary>
+        public static readonly ConcurrentQueue<string> Requests = new();
+
         private static readonly List<string> _bindingErrors = new();
 
         private static Exception? _unhandled;
@@ -34,7 +39,30 @@ namespace VuneStrap.Tests
         // lazy, because the UI thread uses this class and would wait for its own static initialiser
         private static readonly Lazy<Dispatcher> _dispatcher = new(Start);
 
-        public static void Run(Action test) => _dispatcher.Value.Invoke(test);
+        public static void Run(Action test) => _dispatcher.Value.Invoke(() =>
+        {
+            Requests.Clear();
+
+            try
+            {
+                test();
+            }
+            finally
+            {
+                // hidden windows are still restyled with every theme change, so without this each test is slower than the one before
+                foreach (Window window in Application.Current.Windows)
+                {
+                    window.Hide();
+
+                    if (window.Content is FrameworkElement content)
+                        content.DataContext = window.DataContext; // or every binding would complain about losing it
+
+                    window.Content = null;
+                }
+
+                _bindingErrors.Clear();
+            }
+        });
 
         private static Dispatcher Start()
         {
@@ -53,7 +81,20 @@ namespace VuneStrap.Tests
 
                     typeof(App).GetProperty(nameof(App.LaunchSettings))!.SetValue(null, new LaunchSettings(Array.Empty<string>()));
 
+                    // constructing an Application also queues its OnStartup, which looks for an installed copy and opens the installer
+                    var queued = new List<DispatcherOperation>();
+                    DispatcherHookEventHandler collect = (_, e) => queued.Add(e.Operation);
+                    Dispatcher.CurrentDispatcher.Hooks.OperationPosted += collect;
                     var app = new App();
+                    Dispatcher.CurrentDispatcher.Hooks.OperationPosted -= collect;
+                    queued.ForEach(x => x.Abort());
+
+                    // what the app prepares there for its windows
+                    Locale.Initialize();
+                    ApplicationConfiguration.Initialize();
+
+                    typeof(HttpMessageInvoker).GetField("_handler", BindingFlags.NonPublic | BindingFlags.Instance)!.SetValue(App.HttpClient, new Offline());
+
                     app.InitializeComponent();
 
                     // the app's own handler opens a dialog and waits for a click
@@ -115,6 +156,20 @@ namespace VuneStrap.Tests
             Settle();
         }
 
+        public static IEnumerable<T> Descendants<T>(DependencyObject parent) where T : DependencyObject
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+            {
+                var child = VisualTreeHelper.GetChild(parent, i);
+
+                if (child is T match)
+                    yield return match;
+
+                foreach (T nested in Descendants<T>(child))
+                    yield return nested;
+            }
+        }
+
         /// <summary>Renders a window's content and returns the binding errors since the last capture.</summary>
         public static List<string> Capture(Window window, string name)
         {
@@ -168,6 +223,24 @@ namespace VuneStrap.Tests
             encoder.Frames.Add(BitmapFrame.Create(bitmap));
             using var stream = File.Create(Path.Combine(_shots, name + ".png"));
             encoder.Save(stream);
+        }
+
+        /// <summary>Answers instead of the network, with just enough for the Deployment page to show a made-up version.</summary>
+        private class Offline : HttpMessageHandler
+        {
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            {
+                string url = request.RequestUri!.ToString();
+                Requests.Enqueue(url);
+
+                string answer = url.EndsWith("/versionStudio") ? "version-012732894899482c"
+                    : url.Contains("/client-version/") ? "{ \"version\": \"0.700.0.7000000\", \"clientVersionUpload\": \"version-0123456789abcdef\" }"
+                    : "{}";
+
+                var content = new StringContent(answer);
+                content.Headers.LastModified = new DateTimeOffset(2026, 1, 1, 12, 0, 0, TimeSpan.Zero);
+                return Task.FromResult(new HttpResponseMessage { Content = content });
+            }
         }
 
         private class BindingListener : TraceListener

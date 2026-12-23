@@ -3,7 +3,6 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Media;
 
 using Bloxstrap;
 using Bloxstrap.Enums;
@@ -30,22 +29,8 @@ namespace VuneStrap.Tests
             return window;
         }
 
-        private static IEnumerable<T> Descendants<T>(DependencyObject parent) where T : DependencyObject
-        {
-            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
-            {
-                var child = VisualTreeHelper.GetChild(parent, i);
-
-                if (child is T match)
-                    yield return match;
-
-                foreach (T nested in Descendants<T>(child))
-                    yield return nested;
-            }
-        }
-
         private static TextBox Box(SettingsWindow window, string property) =>
-            Descendants<TextBox>((DependencyObject)window.RootFrame.Content).Single(x => x.GetBindingExpression(TextBox.TextProperty)?.ParentBinding.Path.Path == property);
+            Ui.Descendants<TextBox>((DependencyObject)window.RootFrame.Content).Single(x => x.GetBindingExpression(TextBox.TextProperty)?.ParentBinding.Path.Path == property);
 
         /// <summary>What a paste followed by leaving the box does, without touching this PC's clipboard.</summary>
         private static void Enter(TextBox box, string text)
@@ -103,11 +88,11 @@ namespace VuneStrap.Tests
                 Assert.Equal("1.25", App.GlobalSettings.GetPreset("User.MouseSensitivity"));
                 Assert.Equal("1,25", box.Text);
 
-                var slider = Descendants<Slider>((DependencyObject)window.RootFrame.Content).Single(x => x.Maximum == 3);
+                var slider = Ui.Descendants<Slider>((DependencyObject)window.RootFrame.Content).Single(x => x.Maximum == 3);
                 slider.Value = 0.3;
 
                 Assert.Equal("0.3", App.GlobalSettings.GetPreset("UI.Transparency"));
-                Assert.Contains(Descendants<TextBlock>((DependencyObject)window.RootFrame.Content), x => x.Text == "0,3");
+                Assert.Contains(Ui.Descendants<TextBlock>((DependencyObject)window.RootFrame.Content), x => x.Text == "0,3");
 
                 window.Hide();
             }
@@ -125,7 +110,7 @@ namespace VuneStrap.Tests
 
             var window = Open(theme, typeof(GlobalSettingsPage));
 
-            Assert.Contains(Descendants<TextBlock>((DependencyObject)window.RootFrame.Content), x => x.Text == Strings.Menu_GBSEditor_GraphicsQuality_Automatic);
+            Assert.Contains(Ui.Descendants<TextBlock>((DependencyObject)window.RootFrame.Content), x => x.Text == Strings.Menu_GBSEditor_GraphicsQuality_Automatic);
             Assert.Equal("0", App.GlobalSettings.GetPreset("Rendering.SavedQualityLevel")); // opening the page changes nothing
             Assert.Empty(Ui.Capture(window, $"GlobalSettingsAuto-{theme}"));
 
@@ -143,7 +128,7 @@ namespace VuneStrap.Tests
             {
                 var window = Open(theme, typeof(ModsPage));
 
-                Button Visible() => Descendants<Wpf.Ui.Controls.Button>((DependencyObject)window.RootFrame.Content)
+                Button Visible() => Ui.Descendants<Wpf.Ui.Controls.Button>((DependencyObject)window.RootFrame.Content)
                     .Single(x => x.IsVisible && (x.Content as string == Strings.Menu_Mods_Misc_CustomFont_Choose || x.Content as string == Strings.Menu_Mods_Misc_CustomFont_Remove));
 
                 Assert.Equal(Strings.Menu_Mods_Misc_CustomFont_Remove, Visible().Content);
