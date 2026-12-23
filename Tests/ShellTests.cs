@@ -1,3 +1,4 @@
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -6,15 +7,19 @@ using System.Windows.Input;
 using Bloxstrap;
 using Bloxstrap.Enums;
 using Bloxstrap.Resources;
+using Bloxstrap.UI.Elements.About.Pages;
 using Bloxstrap.UI.Elements.Controls;
 using Bloxstrap.UI.Elements.Settings.Pages;
+using Bloxstrap.UI.ViewModels.Settings;
 using Xunit;
 
+using CardAction = Wpf.Ui.Controls.CardAction;
+using NavigationItem = Wpf.Ui.Controls.NavigationItem;
 using SettingsWindow = Bloxstrap.UI.Elements.Settings.MainWindow;
 
 namespace VuneStrap.Tests
 {
-    /// <summary>Everything around the settings pages: search, dropdowns, the saved message.</summary>
+    /// <summary>Everything around the settings pages: search, keyboard, dropdowns, saving.</summary>
     public class ShellTests
     {
         /// <summary>It would look for an installed copy, use its settings, or open the installer on the real screen.</summary>
@@ -82,7 +87,7 @@ namespace VuneStrap.Tests
             var window = Open(Theme.Dark);
 
             Search(window, Strings.Menu_Mods_OpenModsFolder_Title);
-            var link = Ui.Descendants<Wpf.Ui.Controls.CardAction>(Assert.IsType<ModsPage>(window.RootFrame.Content)).First();
+            var link = Ui.Descendants<CardAction>(Assert.IsType<ModsPage>(window.RootFrame.Content)).First();
             Assert.True(((Border)link.Template.FindName("Flash", link)).HasAnimatedProperties);
 
             Search(window, Strings.Menu_FastFlags_MeshDetail_Level);
@@ -98,6 +103,73 @@ namespace VuneStrap.Tests
             Ui.Settle();
         }
 
+        [Fact]
+        public void Saving_writes_every_kind_of_setting_and_what_is_still_being_typed() => Ui.Run(() =>
+        {
+            var window = Open(Theme.Dark);
+            string domain = App.Settings.Prop.RobloxDomain, framerate = App.GlobalSettings.GetPreset("Rendering.FramerateCap")!;
+            string cursor = Path.Combine(Paths.Modifications, @"content\textures\Cursors\KeyboardMouse\ArrowCursor.png");
+
+            try
+            {
+                App.GlobalSettings.SetPreset("Rendering.FramerateCap", "143");
+                App.FastFlags.SetValue("FFlagMadeUp", "True");
+                new ModsViewModel().CursorTypeTask.NewState = Bloxstrap.Enums.CursorType.From2006;
+
+                window.Navigate(typeof(ChannelPage));
+                Ui.Settle();
+
+                var box = Ui.Descendants<TextBox>((DependencyObject)window.RootFrame.Content).First(x => x.Text == domain);
+                Assert.True(box.Focus());
+                box.Text = "typed.example.com";
+                Assert.Equal(domain, App.Settings.Prop.RobloxDomain);
+
+                window.Save();
+                Assert.True(box.IsFocused);
+                Assert.Contains("typed.example.com", File.ReadAllText(App.Settings.FileLocation));
+                Assert.Contains("FFlagMadeUp", File.ReadAllText(App.FastFlags.FileLocation));
+                Assert.Contains(">143<", File.ReadAllText(App.GlobalSettings.FileLocation));
+                Assert.True(File.Exists(cursor));
+                Assert.Empty(App.PendingSettingTasks);
+            }
+            finally
+            {
+                App.Settings.Prop.RobloxDomain = domain;
+                App.GlobalSettings.SetPreset("Rendering.FramerateCap", framerate);
+                App.FastFlags.SetValue("FFlagMadeUp", null);
+                File.Delete(App.Settings.FileLocation);
+                Directory.Delete(Paths.Modifications, true);
+            }
+        });
+
+        [Fact]
+        public void The_app_contains_the_licenses_of_what_it_is_made_of() => Ui.Run(() =>
+        {
+            string texts = new LicensesPage().Texts.Text;
+
+            foreach (string author in new[] { "returnrqt", "0vrc", "pizzaboxer", "Leszek Pomianowski", "SharpZipLib Contributors", "Apache License", "SIL OPEN FONT LICENSE" })
+                Assert.Contains(author, texts);
+        });
+
+        [Fact]
+        public void The_sidebar_can_be_used_with_the_keyboard() => Ui.Run(() =>
+        {
+            var window = Open(Theme.Dark);
+            var pages = window.RootNavigation.Items.OfType<NavigationItem>().Where(x => x.IsVisible).ToList();
+
+            window.SearchBox.Focus();
+            Assert.Same(pages[0], Move(FocusNavigationDirection.Next));
+
+            foreach (var page in pages.Skip(1).Concat(window.RootNavigation.Footer.OfType<NavigationItem>()))
+                Assert.Same(page, Move(FocusNavigationDirection.Down));
+        });
+
+        private static IInputElement Move(FocusNavigationDirection direction)
+        {
+            ((UIElement)Keyboard.FocusedElement).MoveFocus(new TraversalRequest(direction));
+            return Keyboard.FocusedElement;
+        }
+
         [Theory, InlineData(Theme.Dark), InlineData(Theme.Light)]
         public void Popups_render(Theme theme) => Ui.Run(() =>
         {
@@ -111,7 +183,7 @@ namespace VuneStrap.Tests
             Ui.SavePopup((Popup)combo.Template.FindName("Popup", combo), $"Popup-Dropdown-{theme}");
 
             window.SettingsSavedSnackbar.Show();
-            Ui.Capture(window, $"Saved-{theme}");
+            Assert.Empty(Ui.Capture(window, $"Saved-{theme}"));
 
             window.Hide();
         });

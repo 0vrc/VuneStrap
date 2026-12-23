@@ -169,5 +169,17 @@
                 </StackPanel>
             </ui:CardAction>
         </controls:SettingsGroup>
+
+        <controls:SettingsGroup>
+            <ui:CardExpander>
+                <ui:CardExpander.Header>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.About_Licenses_Texts_Title}" />
+                        <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.About_Licenses_Texts_Description}" />
+                    </StackPanel>
+                </ui:CardExpander.Header>
+                <TextBox x:Name="Texts" Padding="0" Background="Transparent" BorderThickness="0" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="12" AutomationProperties.Name="{x:Static resources:Strings.About_Licenses_Texts_Title}" />
+            </ui:CardExpander>
+        </controls:SettingsGroup>
     </StackPanel>
 </ui:UiPage>

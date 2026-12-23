@@ -16,9 +16,9 @@ Open an issue before you start on something large, so nobody does the same work 
 - Never run `Tests/installer.ps1` on a PC that you use. It installs and uninstalls VuneStrap and edits the Roblox links in the registry. GitHub Actions runs it on a machine that is thrown away afterwards.
 - Never write to another bootstrapper's folder or registry entries, except to give Roblox links back.
 - Put text that users see in `Bloxstrap/Resources/Strings.resx`, in English. The translations come from Bloxstrap and Fishstrap, so don't edit the other `.resx` files by hand.
-- Every setting on a page is an `OptionControl`, because the search only finds those.
+- Every setting on a page is an `OptionControl` or a `ui:CardAction`, because the search only finds those.
 - Use the colours and text styles from `Bloxstrap/UI/Style`, not fixed values.
-- Keep copyright and licence notices. If you add code from another project, name the project and its licence in the pull request and on the Licenses page.
+- Keep copyright and licence notices. If you add a library or code from another project, name it in the pull request, add it to the Licenses page, and put its licence text in `THIRD-PARTY-NOTICES.txt`. That file is part of the exe.
 
 ## Bugs that also exist in Fishstrap
 

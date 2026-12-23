@@ -25,7 +25,7 @@ VuneStrap starts from Fishstrap 3.3.1 and keeps its features. These parts change
 - **The settings window.** Every page is now a set of grouped lists next to a sidebar, in light and dark. Press Ctrl+F to find a setting and Ctrl+S to save.
 - **Moving in.** VuneStrap reads your Fishstrap or Bloxstrap settings, mods, fonts, fast flags and custom themes, and tells you what it couldn't take over. It never writes to the other app's folder.
 - **Living side by side.** VuneStrap has its own folder, registry entries and updates. You can keep Fishstrap installed.
-- **Uninstalling.** VuneStrap leaves Roblox's shared data folder alone and gives the Roblox links back to the app that had them.
+- **Uninstalling.** VuneStrap leaves Roblox's shared data folder alone. It gives the Roblox links to the official Roblox app, Fishstrap or Bloxstrap, whichever of them it finds first.
 
 [CHANGELOG.md](CHANGELOG.md) has the full list.
 
@@ -44,7 +44,11 @@ VuneStrap downloads its own copy of Roblox the first time you play, so keep abou
 2. Choose the app to import from, then click **Import**.
 3. Read the results. VuneStrap lists every setting that it skipped or changed, with the reason.
 
-Before it changes anything, VuneStrap saves your current settings as a zip file in `%LocalAppData%\VuneStrap\Backups`. To go back, close VuneStrap and extract that zip into `%LocalAppData%\VuneStrap`.
+Before it changes anything, VuneStrap saves your current settings, mods and themes as a zip file in `%LocalAppData%\VuneStrap\Backups`. To go back:
+
+1. Close VuneStrap.
+2. In `%LocalAppData%\VuneStrap`, delete `Settings.json`, `Modifications` and `CustomThemes`.
+3. Extract the zip into the same folder.
 
 ## Which app starts Roblox
 
@@ -70,6 +74,6 @@ VuneStrap exists because of other people's work:
 - [WPF-UI](https://github.com/lepoco/wpfui) by Leszek Pomianowski and contributors, in the version that Fishstrap maintains, MIT licence, in [wpfui/LICENSE](wpfui/LICENSE).
 - [RoValra](https://www.rovalra.com) by Valra, whose service tells VuneStrap where a game server is.
 
-The app lists every library it uses under **About**, then **Licenses**. VuneStrap's own changes are available under the same MIT licence as Fishstrap.
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) has the licence texts of the libraries, fonts and icons in the exe. The app shows all of them under **About**, then **Licenses**. VuneStrap's own changes are available under the same MIT licence as Fishstrap.
 
 VuneStrap isn't made or endorsed by Roblox, Fishstrap or Bloxstrap. Please report VuneStrap's problems [in this repository](https://github.com/0vrc/VuneStrap/issues), not to those projects.

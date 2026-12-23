@@ -1709,6 +1709,12 @@ Defaulting to {1}.</value>
   <data name="About.Licenses.Description" xml:space="preserve">
     <value>VuneStrap is made with the work of these projects. Select one to read its license.</value>
   </data>
+  <data name="About.Licenses.Texts.Title" xml:space="preserve">
+    <value>All license texts</value>
+  </data>
+  <data name="About.Licenses.Texts.Description" xml:space="preserve">
+    <value>The full text of the licenses that VuneStrap includes.</value>
+  </data>
   <data name="About.Licenses.Group.App" xml:space="preserve">
     <value>VuneStrap and what it is built on</value>
   </data>

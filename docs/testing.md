@@ -7,7 +7,7 @@ dotnet build VuneStrap.sln
 dotnet test VuneStrap.sln --no-build
 ```
 
-The tests host the real `App` with its real windows on a hidden position and give it an empty temporary folder. They don't use your registry entries, your settings or your Roblox files.
+The tests host the real `App` and place its real windows outside the screen. They give the app empty temporary folders for its own files and for Roblox's, and answer its web requests themselves. They don't change your registry, your settings or your Roblox files. `Tests/Ui.cs` does all of this.
 
 To save a picture of every window and page that the tests show, set `VUNE_SHOTS` to a folder first:
 
@@ -16,17 +16,23 @@ $env:VUNE_SHOTS = "$env:TEMP\shots"
 dotnet test VuneStrap.sln --no-build
 ```
 
-`VUNE_HEIGHT` sets the height of the settings window for `RenderTests`. Use 1500 to see a whole page in one picture.
+Two more variables change what you see:
+
+- `VUNE_HEIGHT` sets the height of the settings window for `RenderTests`. Use 1500 to see a whole page in one picture.
+- `VUNE_LOCALE` sets the language, for example `fr`. Tests that look for an English text fail in another language, so use it only for pictures.
 
 ## What the tests cover
 
 | Test class | Checks |
 | --- | --- |
 | `RenderTests` | every settings page in light and dark, without binding errors |
-| `WindowTests` | every other window: dialogs, About, the install wizard, the theme editor, tray windows and launch screens |
-| `ShellTests` | search, popups and notices in the settings window |
+| `AppearanceTests`, `DeploymentTests`, `FastFlagTests`, `GlobalSettingsTests` | states of the settings pages that need some input first, such as errors, warnings and selected items |
+| `WindowTests`, `WindowStateTests` | every other window: dialogs, About, the install wizard, the theme editor, tray windows and launch screens |
+| `ShellTests` | search, keyboard use, popups and saving in the settings window |
 | `WindowControlTests` | dragging, resizing, double-clicking and the three title bar buttons, with real mouse input |
 | `ImporterTests` | converting settings, copying files, backups, and leaving the source untouched |
+| `ImportPageTests` | importing, resetting and exporting a backup in the settings window and the install wizard |
+| `EmojiFontTests` | refusing a downloaded emoji font that isn't the expected file |
 | `InstallerTests` | which folder and which Roblox links the installer and the uninstaller may touch |
 
 A binding error or an unhandled exception fails the test that caused it.
@@ -35,10 +41,10 @@ A binding error or an unhandled exception fails the test that caused it.
 
 ## Test installing and uninstalling
 
-`Tests/installer.ps1` installs the built exe next to a made-up Fishstrap, checks the files, shortcuts and registry entries, uninstalls it in different ways, and checks that Fishstrap still has its links.
+`Tests/installer.ps1` installs the built exe next to a made-up Fishstrap and checks the files, shortcuts, registry entries and imported settings. Then it uninstalls VuneStrap in different ways and checks that Fishstrap is unchanged and has its links back.
 
 > [!WARNING]
-> This script changes the Roblox links in the registry. It refuses to run outside GitHub Actions. Don't work around that on a PC that you use.
+> This script changes the Roblox links in the registry. It refuses to run anywhere but on GitHub's own machines. Don't work around that on a PC that you use.
 
 ## What GitHub Actions does
 

@@ -38,6 +38,12 @@ namespace VuneStrap.Tests
                     scroll.ScrollToEnd();
                     Snap(about, $"End-{page}");
                 }
+
+                foreach (var expander in Ui.Descendants<Wpf.Ui.Controls.CardExpander>(about.RootFrame))
+                {
+                    expander.IsExpanded = true;
+                    Snap(about, $"Open-{page}");
+                }
             }
 
             about.Hide();
@@ -51,7 +57,7 @@ namespace VuneStrap.Tests
             // no icon, so no sound
             var box = new FluentMessageBox("Made up question?", MessageBoxImage.None, MessageBoxButton.YesNoCancel);
             Ui.Show(box);
-            Assert.True(box.ButtonOne.IsDefault);
+            Assert.False(box.ButtonOne.IsDefault); // a stray Enter must not answer Yes
             Assert.True(box.ButtonThree.IsCancel);
             Assert.False(box.ButtonTwo.IsCancel);
             Snap(box, "MessageBox-three");

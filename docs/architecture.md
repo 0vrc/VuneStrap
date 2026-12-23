@@ -10,7 +10,7 @@ The first commit is Fishstrap 3.3.1 as published, so `git diff 10a9f8f` shows ev
 
 ## From start to Roblox
 
-1. `App.OnStartup` reads the uninstall entry in the registry to find the install folder. If there is none, `LaunchHandler.LaunchInstaller` opens the install wizard.
+1. `App.OnStartup` reads the uninstall entry in the registry to find the install folder. If there is none, `LaunchHandler.LaunchInstaller` opens the install wizard. With `-quiet` it installs without the wizard, and imports settings from Fishstrap or Bloxstrap unless VuneStrap already has its own.
 2. If VuneStrap is installed, `App.OnStartup` loads the settings files and passes the command line to `LaunchHandler.ProcessLaunchArgs`.
 3. `ProcessLaunchArgs` starts the first mode that matches:
 
@@ -25,8 +25,12 @@ The first commit is Fishstrap 3.3.1 as published, so `git diff 10a9f8f` shows ev
 | `-bloxshade` | a notice that Bloxshade isn't supported anymore |
 | none | the launch menu |
 
-4. `Bootstrapper.Run` checks for a VuneStrap update, asks Roblox which version is current, downloads and extracts missing packages, applies mods and fast flags, and starts Roblox.
+4. `Bootstrapper.Run` checks for a VuneStrap update (see [Updates](#updates)), asks Roblox which version is current, downloads and extracts missing packages, applies mods and fast flags, and starts Roblox.
 5. If a feature needs it, the bootstrapper starts a second VuneStrap with `-watcher`. `ActivityWatcher` reads Roblox's log file to learn which game is running. `DiscordRichPresence`, the tray menu and `WindowManipulation` use that information.
+
+## Updates
+
+`Bootstrapper.CheckForUpdates` compares the app's version with the latest release of this repository. If the release is newer, it downloads the first file of the release to `%TEMP%\VuneStrap\Updates` and starts it with `-upgrade`. `Installer.HandleUpgrade` then replaces the installed exe. The downloaded file has the version in its name, so an older download is never started again.
 
 ## Where data lives
 
@@ -53,7 +57,9 @@ The **Global Settings** page is different. It edits Roblox's own `GlobalBasicSet
 
 Fishstrap renumbered its launch styles in 3.0.3 and 3.1.0, so number 7 means something else in each version. The importer therefore converts enums by the version that wrote the file and matches them by name. It reports each setting as imported, converted, skipped or failed. A setting that VuneStrap doesn't know is reported as skipped, with the reason.
 
-Files that a setting points to, such as a custom icon, are copied when they are inside the other app's folder. The setting then points to the copy.
+Files that a setting points to, such as a custom icon, are copied when they are inside the other app's folder. The setting then points to the copy. For a custom integration, the importer copies the whole folder that the program is in.
+
+Before an import or a reset, `BackupCurrent` puts everything in VuneStrap's folder into a zip, except Roblox itself, the exe, and files that the app makes again. An import therefore can't overwrite anything that isn't in the zip.
 
 ## Installing next to other bootstrappers
 
@@ -70,12 +76,14 @@ Files that a setting points to, such as a custom icon, are copied when they are 
 The building blocks of a settings page are in `UI/Elements/Controls`:
 
 - `SettingsGroup` is a titled, rounded list.
-- `OptionControl` is one setting in that list: a title, a description, an optional help link and the control itself. The search box indexes these.
+- `OptionControl` is one setting in that list: a title, a description, an optional help link and the control itself.
 - `CardAction` and `CardExpander` become rows inside a `SettingsGroup`. `ContentControl` with the `RowContent` style holds anything else.
+
+The search box finds every `OptionControl` and `CardAction`.
 
 `UI/Elements/Settings/MainWindow` creates each page once and shares it between the sidebar and the search. `Motion` holds the two animation times, 120 ms and 180 ms. Both are zero when animations are turned off in Windows.
 
-The launch screens in `UI/Elements/Bootstrapper` copy old Roblox launchers on purpose, so VuneStrap doesn't restyle them. Users' own themes are laid out around WPF-UI's original styles, so `CustomDialog` loads those styles again for its own window.
+Most launch screens in `UI/Elements/Bootstrapper` copy older launchers on purpose, so VuneStrap doesn't restyle them. `WpfUiWindow.UseOriginalLook` loads WPF-UI's original styles, its font and the Windows accent colour again for those windows. Users' own themes get the same, because they were laid out around that look. Only the default launch screen and its glass version use VuneStrap's styles.
 
 `wpfui` is a copy of Fishstrap's version of WPF-UI. VuneStrap changed two files in it: `AutoSuggestBox.xaml`, so search results aren't wider than the box, and `UiWindow.xaml`, so a maximized window can be dragged back down.
 
