@@ -16,8 +16,6 @@ namespace Bloxstrap.UI.ViewModels.Settings
     {
         private Dictionary<string, object>? _preResetFlags;
 
-        public event EventHandler? RequestPageReloadEvent;
-        
         public event EventHandler? OpenFlagEditorEvent;
 
         private void OpenFastFlagEditor() => OpenFlagEditorEvent?.Invoke(this, EventArgs.Empty);
@@ -147,7 +145,8 @@ namespace Bloxstrap.UI.ViewModels.Settings
                     _preResetFlags = null;
                 }
 
-                RequestPageReloadEvent?.Invoke(this, EventArgs.Empty);
+                // refreshes every row; a new view model would forget what the reset removed
+                OnPropertyChanged(String.Empty);
             }
         }
     }

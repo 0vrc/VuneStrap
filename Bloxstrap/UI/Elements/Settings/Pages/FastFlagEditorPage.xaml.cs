@@ -253,7 +253,8 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             if (e.Row.DataContext is not FastFlag entry)
                 return;
 
-            if (e.EditingElement is not TextBox textbox)
+            // Escape raises this too, with what was typed still in the box
+            if (e.EditAction != DataGridEditAction.Commit || e.EditingElement is not TextBox textbox)
                 return;
 
             switch (e.Column.Header)
@@ -264,6 +265,14 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
                     if (newName == oldName)
                         return;
+
+                    if (!AddFastFlagDialog.IsValidName(newName))
+                    {
+                        Frontend.ShowMessageBox(String.Format(Strings.Menu_FastFlagEditor_InvalidCharacter, newName), MessageBoxImage.Information);
+                        e.Cancel = true;
+                        textbox.Text = oldName;
+                        return;
+                    }
 
                     if (App.FastFlags.GetValue(newName) is not null)
                     {

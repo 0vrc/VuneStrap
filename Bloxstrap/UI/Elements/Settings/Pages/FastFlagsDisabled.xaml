@@ -11,9 +11,9 @@
       Scrollable="True"
       Title="FastFlagsDisabled">
 
-    <StackPanel VerticalAlignment="Center">
-        <Image HorizontalAlignment="Center" Source="pack://application:,,,/Resources/MessageBox/Warning.png" RenderOptions.BitmapScalingMode="HighQuality" Width="96" />
-        <TextBlock HorizontalAlignment="Center" Text="{x:Static resources:Strings.Menu_FastFlagsDisabled_Header}" FontSize="26" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-        <TextBlock HorizontalAlignment="Center" Text="{x:Static resources:Strings.Menu_FastFlagsDisabled_Description}" FontSize="18" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+    <StackPanel MaxWidth="520" Margin="32,0,32,16" VerticalAlignment="Center">
+        <ui:SymbolIcon HorizontalAlignment="Center" Filled="True" FontSize="48" Foreground="{DynamicResource NoticeWarningBrush}" Symbol="Warning24" />
+        <TextBlock Style="{StaticResource PageTitle}" Margin="0,12,0,0" TextAlignment="Center" TextWrapping="Wrap" Text="{x:Static resources:Strings.Menu_FastFlagsDisabled_Header}" />
+        <TextBlock Margin="0,12,0,0" FontSize="13" TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{x:Static resources:Strings.Menu_FastFlagsDisabled_Description}" />
     </StackPanel>
 </ui:UiPage>

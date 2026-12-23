@@ -13,14 +13,13 @@
       Unloaded="Page_Unloaded"
       Title="FastFlagEditorWarningPage">
 
-    <StackPanel VerticalAlignment="Center">
-        <Image HorizontalAlignment="Center" Source="pack://application:,,,/Resources/MessageBox/Warning.png" RenderOptions.BitmapScalingMode="HighQuality" Width="96" />
-        <TextBlock HorizontalAlignment="Center" Text="{x:Static resources:Strings.Common_Warning}" FontSize="48" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-        <TextBlock HorizontalAlignment="Center" Text="{x:Static resources:Strings.Menu_FastFlagEditor_Warning_Header}" FontSize="24" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-        <TextBlock HorizontalAlignment="Center" Text="{x:Static resources:Strings.Menu_FastFlagEditor_Warning_Text}" TextAlignment="Center" Margin="16" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Margin="0,8,0,0">
-            <ui:Button Content="{x:Static resources:Strings.Menu_FastFlagEditor_Warning_Back}" Margin="0,0,8,0" Appearance="Primary" Command="{Binding GoBackCommand, Mode=OneTime}" />
-            <ui:Button Content="{Binding ContinueButtonText, Mode=OneWay}" Appearance="Danger" IsEnabled="{Binding CanContinue, Mode=OneWay}" Command="{Binding ContinueCommand, Mode=OneTime}" />
-        </StackPanel>
+    <StackPanel MaxWidth="520" Margin="32,0,32,16" VerticalAlignment="Center">
+        <ui:SymbolIcon HorizontalAlignment="Center" Filled="True" FontSize="48" Foreground="{DynamicResource NoticeWarningBrush}" Symbol="Warning24" />
+        <TextBlock Style="{StaticResource PageTitle}" Margin="0,12,0,0" TextAlignment="Center" TextWrapping="Wrap" Text="{x:Static resources:Strings.Menu_FastFlagEditor_Warning_Header}" />
+        <TextBlock Margin="0,12,0,0" FontSize="13" TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{x:Static resources:Strings.Menu_FastFlagEditor_Warning_Text}" />
+        <WrapPanel Margin="0,24,0,0" HorizontalAlignment="Center">
+            <ui:Button Margin="4" Content="{x:Static resources:Strings.Menu_FastFlagEditor_Warning_Back}" Appearance="Primary" Command="{Binding GoBackCommand, Mode=OneTime}" />
+            <ui:Button Margin="4" Content="{Binding ContinueButtonText, Mode=OneWay}" Appearance="Danger" IsEnabled="{Binding CanContinue, Mode=OneWay}" Command="{Binding ContinueCommand, Mode=OneTime}" />
+        </WrapPanel>
     </StackPanel>
 </ui:UiPage>

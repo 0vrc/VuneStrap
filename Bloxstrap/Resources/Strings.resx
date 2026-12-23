@@ -558,7 +558,7 @@ There are {0} conflicting flag definitions:
     <value>Delete selected</value>
   </data>
   <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Manage your own Fast Flags. Double click a column to edit.</value>
+    <value>Manage your own Fast Flags. Double click a cell to edit it.</value>
   </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Export JSON</value>
@@ -1332,6 +1332,12 @@ Would you like to switch your preferred channel to {0}?</value>
   <data name="Menu.FastFlagEditor.ExportJson.IncludePresets" xml:space="preserve">
     <value>Would you like to include preset FFlags?</value>
   </data>
+  <data name="Menu.FastFlagEditor.Empty" xml:space="preserve">
+    <value>No Fast Flags of your own yet. Choose Add new to create one.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.NoMatches" xml:space="preserve">
+    <value>No flags match your search.</value>
+  </data>
   <data name="App.OSDeprecation.Win7_81" xml:space="preserve">
     <value>Roblox no longer supports Windows 7 or 8.1. To continue playing Roblox, please upgrade to Windows 10 or newer.</value>
   </data>
@@ -1648,7 +1654,7 @@ Defaulting to {1}.</value>
     <value>FastFlags have been temporarily disabled</value>
   </data>
   <data name="Menu.FastFlagsDisabled.Description" xml:space="preserve">
-    <value>For more information join Fishstrap Discord server</value>
+    <value>This page is unavailable for now. Check back later.</value>
   </data>
   <data name="Bootstrapper.Status.WaitingForData" xml:space="preserve">
     <value>Waiting for data</value>
@@ -1763,6 +1769,15 @@ Defaulting to {1}.</value>
   </data>
   <data name="Menu.FastFlags.FRMQualityOverride.Description" xml:space="preserve">
     <value>Choose the FRM quality that Roblox should use.</value>
+  </data>
+  <data name="Menu.FastFlags.FRMQualityOverride.Level" xml:space="preserve">
+    <value>FRM quality level</value>
+  </data>
+  <data name="Menu.FastFlags.MeshDetail.Level" xml:space="preserve">
+    <value>Mesh detail level</value>
+  </data>
+  <data name="Menu.FastFlags.Reset.Description" xml:space="preserve">
+    <value>Removes every Fast Flag. Switch it off again to undo, before you leave this page.</value>
   </data>
   <data name="Menu.Bootstrapper.AllowCookieAccess.Title" xml:space="preserve">
     <value>Allow VuneStrap to access your Roblox account</value>
