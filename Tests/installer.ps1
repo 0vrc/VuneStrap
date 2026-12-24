@@ -285,8 +285,21 @@ try {
     Close-Window $menu
     Wait-For { $second.HasExited } 30 'the second VuneStrap closed'
 
+    # something else can hold on to the installed exe, such as an antivirus
+    $lock = [IO.File]::OpenRead($app)
     Invoke-Button $window 'Restart now'
     Wait-For { $first.HasExited } 30 'the old version closed'
+    Wait-For { $script:message = Find-Window 'VuneStrap'; $message } 30 'a message appears'
+    Wait-Element $message "Couldn't update to version*$version*" 'Text' | Out-Null
+    $lock.Close()
+    Invoke-Button $message 'OK'
+    Wait-For { $script:window = Find-Window 'VuneStrap Settings'; $window } 30 'the settings window opens again'
+    Wait-Element $window "Version*$version is available. You have 0.9.0.*" 'Text' | Out-Null
+    $first = Get-Process VuneStrap*
+    Invoke-Button $window 'Update now'
+
+    Invoke-Button $window 'Restart now'
+    Wait-For { $first.HasExited } 30 'the version that could not install itself closed'
     Wait-For { $script:window = Find-Window 'VuneStrap Settings'; $window } 30 'the new version opens the settings window again'
     Wait-Element $window "*You have*$version*" 'Text' | Out-Null
     Assert ((Get-FileHash $app).Hash -eq (Get-FileHash $Exe).Hash) 'the new version took the place of the old one'

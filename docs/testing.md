@@ -46,7 +46,7 @@ A binding error or an unhandled exception fails the test that caused it.
 
 After that, it installs an older version and updates it twice. The script answers the update check itself, because the new release isn't published at that point.
 
-The first update happens inside the settings window, where the script clicks the buttons through UI Automation. It checks that another running VuneStrap stops the restart, that the restart saves unsaved changes, and that the new version opens the settings window again. Then the script puts the older version back. This time it has to download the built exe on its way to Roblox, replace itself with it and install Roblox.
+The first update happens inside the settings window, where the script clicks the buttons through UI Automation. It checks that another running VuneStrap stops the restart, that the restart saves unsaved changes, and that the new version opens the settings window again. While the installed exe is locked, the script expects a message, and the next try has to work. Then the script puts the older version back. This time it has to download the built exe on its way to Roblox, replace itself with it and install Roblox.
 
 The script also checks that Roblox keeps its version with **Roblox upgrades** off and moves to the newest one with it on. At the end it starts Roblox. Roblox closes itself on GitHub's machines, no matter which app starts it, so a small stand-in then acts out a game: it writes the log lines that Roblox writes when someone joins and leaves. The script checks that VuneStrap follows along and closes afterwards.
 
@@ -69,4 +69,4 @@ These things need a Roblox account, Discord or a real PC, so no test covers them
 4. With Discord open, check that your status shows the game.
 5. Open the tray menu in a game and look at **Server information**.
 6. Start Roblox Studio, if you use it.
-7. After you publish the release, open the settings of the previous version and select **Deployment**. Check that **Update now** and **Restart now** install the new version.
+7. After you publish the release, check both ways to update from the previous version. The first is **Update now** and **Restart now** under **Deployment**, which 1.2.0 and later have. The second is to start Roblox while **Automatically update VuneStrap** is on.

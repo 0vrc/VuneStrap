@@ -42,8 +42,8 @@ namespace Bloxstrap.UI.ViewModels.Settings
                     _update = await Updater.Find();
 
                     SetUpdateStatus(_update is null
-                        ? String.Format(Strings.Menu_Channel_Update_Newest, App.Version)
-                        : String.Format(Strings.Menu_Channel_Update_Available, Version(), App.Version, $"{App.ProjectDownloadLink}/tag/{_update.TagName}"));
+                        ? String.Format(Strings.Menu_Channel_Update_Newest, Updater.InstalledVersion)
+                        : String.Format(Strings.Menu_Channel_Update_Available, Version(), Updater.InstalledVersion, $"{App.ProjectDownloadLink}/tag/{_update.TagName}"));
                 }
                 else if (_updateFile is null)
                 {

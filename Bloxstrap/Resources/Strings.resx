@@ -1254,7 +1254,7 @@ Please close any applications that may be using Roblox's files, and relaunch.</v
     <value>Version {0} is ready. VuneStrap saves your changes and restarts.</value>
   </data>
   <data name="Menu.Channel.Update.Failed" xml:space="preserve">
-    <value>Couldn't update to version {0}. Check your internet connection and try again, or get it from [GitHub]({1}).</value>
+    <value>Couldn't update to version {0}. Try again, or get it from [GitHub]({1}).</value>
   </data>
   <data name="Menu.Channel.Update.Blocked" xml:space="preserve">
     <value>Couldn't update to version {0}. Close Roblox and all other VuneStrap windows, then try again.</value>

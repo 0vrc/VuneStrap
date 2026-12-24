@@ -10,9 +10,9 @@ What VuneStrap changes compared to Fishstrap is listed under [1.1.0](https://git
 
 ### Fixed
 
-- VuneStrap checks a downloaded update against the checksum that GitHub lists, so it never installs a damaged file.
+- VuneStrap checks a downloaded update against the checksum that GitHub lists, and doesn't install a damaged file.
 - An update no longer fails because the download takes longer than 30 seconds. If VuneStrap updates itself before it starts Roblox, you can cancel.
-- If VuneStrap can't be replaced because another VuneStrap is still running, it tells you. Before, it went on without a word and the old version stayed.
+- If a downloaded update can't replace the installed VuneStrap, you see a message. Before, the old version stayed and nothing told you.
 - When you join a friend's game from Discord and VuneStrap updates itself first, the game still opens.
 
 ## 1.1.0

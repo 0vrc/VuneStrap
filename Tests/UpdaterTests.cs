@@ -45,6 +45,25 @@ namespace VuneStrap.Tests
             Assert.Null(Await(Updater.Find));
         });
 
+        [Fact]
+        public void Find_compares_with_the_installed_version() => Ui.Run(() =>
+        {
+            File.Copy(Path.Combine(Environment.SystemDirectory, "kernel32.dll"), Paths.Application); // has version 10.0
+
+            try
+            {
+                Ui.Server = _ => Answer(Release("v9.0.0"));
+                Assert.Null(Await(Updater.Find));
+
+                Ui.Server = _ => Answer(Release("v11.0.0"));
+                Assert.NotNull(Await(Updater.Find));
+            }
+            finally
+            {
+                File.Delete(Paths.Application);
+            }
+        });
+
         [Theory]
         [InlineData(HttpStatusCode.Forbidden, "{\"message\":\"API rate limit exceeded\"}")]
         [InlineData(HttpStatusCode.InternalServerError, "")]

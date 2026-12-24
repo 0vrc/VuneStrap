@@ -1079,6 +1079,9 @@ namespace Bloxstrap
             {
                 string file = await Updater.Download(release);
 
+                if (_cancelTokenSource.IsCancellationRequested)
+                    return true;
+
                 var args = App.LaunchSettings.Args.ToList();
 
                 if (_launchMode == LaunchMode.Player && !args.Contains("-player"))

@@ -11,7 +11,11 @@ namespace Bloxstrap
         // tests swap this, because the real VuneStrap may be running next to them
         internal static Func<bool> IsBlocked = () => Process.GetProcessesByName(App.ProjectName).Any(x => x.Id != Environment.ProcessId);
 
-        /// <returns>The latest release, or null if there is nothing newer than this version</returns>
+        /// <summary>Not the version that runs, because after a failed update that one is still in the download folder</summary>
+        public static string InstalledVersion =>
+            (File.Exists(Paths.Application) ? FileVersionInfo.GetVersionInfo(Paths.Application).ProductVersion : null) ?? App.Version;
+
+        /// <returns>The latest release, or null if there is nothing newer than the installed version</returns>
         public static async Task<GithubRelease?> Find()
         {
             const string LOG_IDENT = "Updater::Find";
@@ -28,7 +32,7 @@ namespace Bloxstrap
                 return null;
             }
 
-            var comparison = Utilities.CompareVersions(App.Version, release.TagName);
+            var comparison = Utilities.CompareVersions(InstalledVersion, release.TagName);
 
             // a build that isn't from a release moves to the release of the same version
             if (comparison == VersionComparison.GreaterThan || comparison == VersionComparison.Equal && App.IsProductionBuild)

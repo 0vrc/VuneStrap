@@ -215,7 +215,7 @@ namespace VuneStrap.Tests
             string available = $"Version 99.0.0 is available. You have {App.Version}. [See what's new](https://github.com/0vrc/VuneStrap/releases/tag/v99.0.0)";
             Check("Available", available, "Update now", true, true);
 
-            string failed = "Couldn't update to version 99.0.0. Check your internet connection and try again, or get it from [GitHub](https://github.com/0vrc/VuneStrap/releases).";
+            string failed = "Couldn't update to version 99.0.0. Try again, or get it from [GitHub](https://github.com/0vrc/VuneStrap/releases).";
             Ui.Server = _ => new HttpResponseMessage(HttpStatusCode.InternalServerError);
             Click();
             Check("Failed", failed, "Update now", true, true);
@@ -251,8 +251,8 @@ namespace VuneStrap.Tests
             Assert.Equal(ready, row.Description);
             Assert.Equal(exe, File.ReadAllBytes(download));
 
-            // only the longest texts may take a second line
-            Assert.All(new[] { "CheckFailed", "Checking", "Available", "Downloading", "Ready" }, x => Assert.Equal(heights["Newest"], heights[x]));
+            // only the longest text may take a second line
+            Assert.All(heights.Keys.Where(x => x != "Blocked"), x => Assert.Equal(heights["Newest"], heights[x]));
 
             window.SearchBox.Text = "update";
             Assert.Contains("Update VuneStrap", window.SearchBox.ItemsSource);
