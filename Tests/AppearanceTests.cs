@@ -257,6 +257,11 @@ namespace VuneStrap.Tests
                 using (File.OpenRead(file)) // like Windows does while a program is open
                     Click("Open", "Fleasion is open. Exit it from its tray icon, then try again.");
 
+                File.WriteAllText(file, "older version");
+                File.SetAttributes(file, FileAttributes.ReadOnly); // access is denied, like when an antivirus program blocks the file
+                Click("Blocked", "Couldn't download Fleasion. Check your internet connection and your antivirus program, or get it from the [official download page](https://fleasion.github.io/download/).");
+                File.SetAttributes(file, FileAttributes.Normal);
+
                 File.Delete(file); // like an antivirus program does
                 viewModel.OnNavigatedTo();
                 Ui.Settle();

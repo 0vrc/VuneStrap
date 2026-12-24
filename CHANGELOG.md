@@ -6,6 +6,10 @@
 
 - **Account (@name Game)** as a choice for **Discord status display** under **Integrations**. Your Discord status then shows your Roblox username, the game and its creator, for example "@username Natural Disaster Survival by Stickmasterluke". Everyone who can see your Discord status sees that username.
 
+### Fixed
+
+- The **Download** button for Fleasion said that Fleasion is open when an antivirus program was blocking the file. It now tells you to check your antivirus program.
+
 ## 1.3.0
 
 What VuneStrap changes compared to Fishstrap is listed under [1.1.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#110) and [1.0.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#100) in the changelog.
