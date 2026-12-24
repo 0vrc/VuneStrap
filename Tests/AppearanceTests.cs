@@ -185,7 +185,7 @@ namespace VuneStrap.Tests
                 toggle.IsChecked = true;
                 Assert.True(App.Settings.Prop.StartFleasion);
                 State("NoFile", true, "");
-                Assert.Equal("The Fleasion program is missing, so Roblox starts without it. Choose the file.", ((DockPanel)row.Content).Children.OfType<TextBlock>().Single().Text);
+                Assert.Equal("The Fleasion program is missing, so Roblox starts without it. Download it or choose the file.", ((DockPanel)row.Content).Children.OfType<TextBlock>().Single().Text);
 
                 viewModel.FleasionLocation = file;
                 Assert.Equal(file, App.Settings.Prop.FleasionLocation);
@@ -215,6 +215,55 @@ namespace VuneStrap.Tests
                 App.Settings.Prop.FleasionLocation = location;
                 File.Delete(file);
                 File.Delete(longFile);
+            }
+        });
+
+        [Theory, InlineData(Theme.Dark), InlineData(Theme.Light)]
+        public void Fleasion_download_ends_with_the_switch_on(Theme theme) => Ui.Run(() =>
+        {
+            bool start = App.Settings.Prop.StartFleasion;
+            string location = App.Settings.Prop.FleasionLocation;
+            string file = Bloxstrap.Integrations.Fleasion.DownloadedFile;
+
+            try
+            {
+                App.Settings.Prop.StartFleasion = false;
+                App.Settings.Prop.FleasionLocation = "";
+
+                var (window, page) = Open<IntegrationsPage>(theme);
+                var viewModel = (IntegrationsViewModel)page.DataContext;
+                var toggle = (Wpf.Ui.Controls.ToggleSwitch)((OptionControl)page.FindName("StartFleasionOption")).InnerContent;
+                var option = (OptionControl)page.FindName("FleasionLocationOption");
+                var button = ((StackPanel)option.InnerContent).Children.OfType<Wpf.Ui.Controls.Button>().First();
+
+                void Click(string shot, string status)
+                {
+                    button.Command.Execute(null);
+                    Assert.True(SpinWait.SpinUntil(() => { Ui.Settle(20); return !viewModel.DownloadFleasionCommand.IsRunning; }, 10000));
+                    Assert.Equal(status, option.Description);
+                    ((FrameworkElement)LogicalTreeHelper.GetParent(option)).BringIntoView();
+                    Shot(window, $"FleasionDownload-{shot}-{theme}");
+                }
+
+                Ui.Server = _ => new(System.Net.HttpStatusCode.InternalServerError);
+                Click("Failed", "Couldn't download Fleasion. Try again, or get it from the [official download page](https://fleasion.github.io/download/).");
+                Assert.False(App.Settings.Prop.StartFleasion);
+
+                FleasionTests.Serve();
+                Click("Done", "Fleasion 2.5.0 is installed. It starts with Roblox once you save.");
+                Assert.True(toggle.IsChecked);
+                Assert.Equal((true, file), (App.Settings.Prop.StartFleasion, App.Settings.Prop.FleasionLocation));
+
+                using (File.OpenRead(file)) // like Windows does while a program is open
+                    Click("Open", "Fleasion is open. Exit it from its tray icon, then try again.");
+
+                window.Hide();
+            }
+            finally
+            {
+                App.Settings.Prop.StartFleasion = start;
+                App.Settings.Prop.FleasionLocation = location;
+                File.Delete(file);
             }
         });
 

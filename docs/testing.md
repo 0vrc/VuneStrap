@@ -34,7 +34,7 @@ Two more variables change what you see:
 | `ImportPageTests` | importing, resetting and exporting a backup in the settings window and the install wizard |
 | `EmojiFontTests` | refusing a downloaded emoji font that isn't the expected file |
 | `UpdaterTests` | finding, downloading and starting a newer VuneStrap, with everything that GitHub or the network can do wrong |
-| `FleasionTests` | when Fleasion is started, that a renamed file is recognised, and which Roblox and which log file the watcher follows after Fleasion restarts Roblox |
+| `FleasionTests` | when Fleasion is started, which file **Download** gets and refuses, that a renamed file is recognised, and which Roblox and which log file the watcher follows after Fleasion restarts Roblox |
 | `InstallerTests` | which folder and which Roblox links the installer and the uninstaller may touch, and which starts count as a double click |
 
 A binding error or an unhandled exception fails the test that caused it.
@@ -72,5 +72,5 @@ These things need a Roblox account, Discord or a real PC, so no test covers them
 4. With Discord open, check that your status shows the game.
 5. Open the tray menu in a game and look at **Server information**.
 6. Start Roblox Studio, if you use it.
-7. With **Start Fleasion with Roblox** on, start Roblox with the real Fleasion and check that a replacement shows up in the game.
+7. Click **Download** under **Integrations > Fleasion**, save, start Roblox and check that a replacement shows up in the game.
 8. After you publish the release, check both ways to update from the previous version. The first is **Update now** and **Restart now** under **Deployment**, which 1.2.0 and later have. The second is to start Roblox while **Automatically update VuneStrap** is on.

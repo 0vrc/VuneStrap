@@ -141,7 +141,7 @@
             <controls:OptionControl
                 x:Name="FleasionLocationOption"
                 Header="{x:Static resources:Strings.Menu_Integrations_FleasionLocation_Title}"
-                Description="{Binding Source={x:Static resources:Strings.Menu_Integrations_FleasionLocation_Description}, Converter={StaticResource StringFormatConverter}, ConverterParameter='https://fleasion.github.io/download/'}">
+                Description="{Binding FleasionStatus}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock MaxWidth="180" Margin="0,0,12,0" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding FleasionFileName}" TextTrimming="CharacterEllipsis" ToolTip="{Binding FleasionLocation}">
                         <TextBlock.Style>
@@ -154,6 +154,7 @@
                             </Style>
                         </TextBlock.Style>
                     </TextBlock>
+                    <ui:Button Margin="0,0,8,0" AutomationProperties.HelpText="{x:Static resources:Strings.Menu_Integrations_FleasionLocation_Title}" Command="{Binding DownloadFleasionCommand}" Content="{x:Static resources:Strings.Menu_Integrations_FleasionDownload}" Icon="ArrowDownload16" />
                     <ui:Button AutomationProperties.HelpText="{x:Static resources:Strings.Menu_Integrations_FleasionLocation_Title}" Command="{Binding BrowseFleasionLocationCommand}" Content="{x:Static resources:Strings.Common_Browse}" Icon="Folder16" />
                 </StackPanel>
             </controls:OptionControl>

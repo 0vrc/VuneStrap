@@ -334,7 +334,7 @@ namespace Bloxstrap
                 names.AddRange(new[]
                 {
                     "Settings.json", "Settings.json.bak", "Modifications", "CustomThemes", "Profiles", "Profiles.json",
-                    "Backups", "GameIcons", Strings.Paths_Icons, "Integrations", "Logs", "Roblox"
+                    "Backups", "GameIcons", Strings.Paths_Icons, "Integrations", "Fleasion", "Logs", "Roblox"
                 });
             }
 

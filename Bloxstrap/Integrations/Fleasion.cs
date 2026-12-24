@@ -7,7 +7,7 @@ namespace Bloxstrap.Integrations
     /// <summary>
     /// Fleasion (https://github.com/fleasion/Fleasion) closes the Roblox that VuneStrap started and opens it again itself.
     /// This starts the Fleasion that the user chose before Roblox, and finds the new Roblox, so that the watcher can carry on with it.
-    /// VuneStrap doesn't contain or change Fleasion.
+    /// VuneStrap doesn't contain or change Fleasion. It downloads it only when the user clicks Download.
     /// </summary>
     internal static class Fleasion
     {
@@ -69,7 +69,41 @@ namespace Bloxstrap.Integrations
             };
         }
 
-        // the download has its version in the name, and the user may have renamed it
+        // always the same name, so a new version takes the place of the old one and the setting stays right
+        public static string DownloadedFile => Path.Combine(Paths.Base, "Fleasion", "Fleasion.exe");
+
+        /// <summary>Windows doesn't let anyone replace a program that is open</summary>
+        internal static bool IsDownloadedFileOpen()
+        {
+            try
+            {
+                if (File.Exists(DownloadedFile))
+                    File.OpenWrite(DownloadedFile).Dispose();
+
+                return false;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                return true;
+            }
+        }
+
+        /// <summary>Gets the newest release from Fleasion's own repository, because there are fake downloads elsewhere.</summary>
+        /// <returns>Its version</returns>
+        public static async Task<string> Download(IProgress<double>? progress = null)
+        {
+            var release = await Http.GetJson<GithubRelease>(new("https://api.github.com/repos/fleasion/Fleasion/releases/latest"));
+            var asset = release.Assets?.FirstOrDefault(x => x.Name.EndsWith("-Windows.exe", StringComparison.OrdinalIgnoreCase));
+
+            if (asset?.Digest is null)
+                throw new InvalidDataException($"Fleasion {release.TagName} has no Windows file with a checksum");
+
+            await Updater.Download(asset, DownloadedFile, progress);
+
+            return release.TagName.TrimStart('v');
+        }
+
+        // the release has its version in the name, and the user may have renamed it
         internal static bool IsFleasion(string processName)
         {
             string? chosen = Path.GetFileNameWithoutExtension(App.Settings.Prop.FleasionLocation);

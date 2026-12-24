@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Net;
+using System.Net.Http;
 using System.Net.Sockets;
 using Bloxstrap;
 using Bloxstrap.Enums;
@@ -170,6 +171,52 @@ namespace VuneStrap.Tests
             File.WriteAllText(path, content);
             return path;
         }
+
+        // the checksum of "whole file"
+        private const string Checksum = "\"sha256:cd9f9d807dd53f75d138db55943421ba0d24da77369a79c704e32e0fd5562247\"";
+
+        /// <summary>Answers like GitHub, with a Linux file in front of the Windows one.</summary>
+        internal static void Serve(string checksum = Checksum, string content = "whole file") => Ui.Server = url => new HttpResponseMessage
+        {
+            Content = new StringContent(url switch
+            {
+                "https://api.github.com/repos/fleasion/Fleasion/releases/latest" =>
+                    "{\"tag_name\":\"v2.5.0\",\"assets\":[" +
+                    $"{{\"name\":\"Fleasion-v2.5.0-Linux\",\"browser_download_url\":\"https://example.test/linux\",\"digest\":{Checksum}}}," +
+                    $"{{\"name\":\"Fleasion-v2.5.0-Windows.exe\",\"browser_download_url\":\"https://example.test/windows\",\"digest\":{checksum}}}]}}",
+                "https://example.test/windows" => content,
+                _ => throw new InvalidOperationException(url)
+            })
+        };
+
+        private static string Download() => Task.Run(() => Fleasion.Download()).GetAwaiter().GetResult();
+
+        [Fact]
+        public void Download_gets_the_Windows_file_and_replaces_an_older_one() => Ui.Run(() =>
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(Fleasion.DownloadedFile)!);
+            File.WriteAllText(Fleasion.DownloadedFile, "older version");
+            Serve();
+
+            Assert.Equal("2.5.0", Download());
+            Assert.Equal("whole file", File.ReadAllText(Fleasion.DownloadedFile));
+
+            Download(); // it's the newest one already, so only the version is looked up
+            Assert.Single(Ui.Requests, x => x.Contains("example.test"));
+
+            File.Delete(Fleasion.DownloadedFile);
+        });
+
+        [Theory]
+        [InlineData(Checksum, "another file")]
+        [InlineData("null", "whole file")]
+        public void Download_keeps_nothing_it_cannot_check(string checksum, string content) => Ui.Run(() =>
+        {
+            Serve(checksum, content);
+
+            Assert.Throws<InvalidDataException>(Download);
+            Assert.False(File.Exists(Fleasion.DownloadedFile));
+        });
 
         [Fact]
         public void The_restarted_Roblox_is_followed()

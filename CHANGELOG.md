@@ -4,7 +4,7 @@
 
 ### New
 
-- **Start Fleasion with Roblox** under **Integrations**. [Fleasion](https://github.com/fleasion/Fleasion) is a separate program that replaces textures and sounds in Roblox, and it has to be open first. Download it yourself and choose the file. VuneStrap then starts it, waits until it is ready, 20 seconds at most, and starts Roblox. The switch is off by default. Roblox doesn't allow modified clients, so using Fleasion is at your own risk.
+- **Start Fleasion with Roblox** under **Integrations**. [Fleasion](https://github.com/fleasion/Fleasion) is a separate program that replaces textures and sounds in Roblox, and it has to be open first. VuneStrap doesn't include it: click **Download** to get the newest version from Fleasion's GitHub page, or choose a file yourself. VuneStrap then starts it, waits until it is ready, 20 seconds at most, and starts Roblox. The switch is off until you turn it on or download Fleasion. Roblox doesn't allow modified clients, so using Fleasion is at your own risk.
 
 ### Fixed
 

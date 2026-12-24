@@ -51,21 +51,27 @@ namespace Bloxstrap
         /// <returns>The path of the downloaded exe</returns>
         public static async Task<string> Download(GithubRelease release, IProgress<double>? progress = null)
         {
-            const string LOG_IDENT = "Updater::Download";
-
-            var asset = release.Assets![0];
-
             // the release file always has the same name, so without the version an old download would be started again
             string file = Path.Combine(Paths.TempUpdates, $"{App.ProjectName}-{release.TagName}.exe");
+
+            await Download(release.Assets![0], file, progress);
+
+            return file;
+        }
+
+        /// <summary>Does nothing if the file is there already and matches the checksum</summary>
+        internal static async Task Download(GithubReleaseAsset asset, string file, IProgress<double>? progress = null)
+        {
+            const string LOG_IDENT = "Updater::Download";
 
             bool IsIntact(string path) => asset.Digest == "sha256:" + Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
 
             if (File.Exists(file) && IsIntact(file))
-                return file;
+                return;
 
-            App.Logger.WriteLine(LOG_IDENT, $"Downloading {release.TagName}...");
+            App.Logger.WriteLine(LOG_IDENT, $"Downloading {asset.BrowserDownloadUrl}...");
 
-            Directory.CreateDirectory(Paths.TempUpdates);
+            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
 
             using var response = await App.HttpClient.GetAsync(asset.BrowserDownloadUrl, HttpCompletionOption.ResponseHeadersRead);
             response.EnsureSuccessStatusCode();
@@ -97,8 +103,6 @@ namespace Bloxstrap
                 throw new InvalidDataException($"The download doesn't match the checksum {asset.Digest}");
 
             File.Move(partial, file, true);
-
-            return file;
         }
 
         /// <summary>
