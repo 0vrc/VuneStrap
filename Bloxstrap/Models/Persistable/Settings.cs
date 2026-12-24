@@ -64,6 +64,8 @@ namespace Bloxstrap.Models.Persistable
         public bool ShowAccountOnRichPresence { get; set; } = false;
         public bool ShowServerDetails { get; set; } = false;
         public ObservableCollection<CustomIntegration> CustomIntegrations { get; set; } = new();
+        public bool StartFleasion { get; set; } = false;
+        public string FleasionLocation { get; set; } = "";
 
         // mod preset configuration
         public bool UseDisableAppPatch { get; set; } = false;

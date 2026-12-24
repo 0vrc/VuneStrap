@@ -160,6 +160,9 @@
   <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
     <value>Upgrading {product}...</value>
   </data>
+  <data name="Bootstrapper.Status.WaitingForFleasion" xml:space="preserve">
+    <value>Waiting for Fleasion...</value>
+  </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Waiting for other instances...</value>
   </data>
@@ -1986,6 +1989,24 @@ Defaulting to {1}.</value>
   </data>
   <data name="Menu.Integrations.RobloxTheme.Description" xml:space="preserve">
     <value>The theme used by the Roblox app.</value>
+  </data>
+  <data name="Menu.Integrations.Fleasion.Description" xml:space="preserve">
+    <value>A separate program that replaces textures, sounds and other assets in Roblox. Roblox doesn't allow modified clients, so using Fleasion is at your own risk.</value>
+  </data>
+  <data name="Menu.Integrations.StartFleasion.Title" xml:space="preserve">
+    <value>Start Fleasion with Roblox</value>
+  </data>
+  <data name="Menu.Integrations.StartFleasion.Description" xml:space="preserve">
+    <value>Roblox starts once Fleasion is ready, or after 20 seconds. Fleasion stays open when you close Roblox.</value>
+  </data>
+  <data name="Menu.Integrations.FleasionLocation.Title" xml:space="preserve">
+    <value>Fleasion program</value>
+  </data>
+  <data name="Menu.Integrations.FleasionLocation.Description" xml:space="preserve">
+    <value>Get it only from the [official download page]({0}). After you download a new version, choose the new file here.</value>
+  </data>
+  <data name="Menu.Integrations.FleasionLocation.Missing" xml:space="preserve">
+    <value>The Fleasion program is missing, so Roblox starts without it. Choose the file.</value>
   </data>
   <data name="Menu.Integrations.Custom.PreLaunch" xml:space="preserve">
     <value>Start before Roblox</value>
