@@ -19,6 +19,39 @@
 
         <controls:SettingsGroup Header="VuneStrap">
             <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Channel_Update_Title}"
+                Description="{Binding UpdateStatus}">
+                <StackPanel Orientation="Horizontal">
+                    <!--  hidden, not collapsed, so the text beside it never moves  -->
+                    <ui:ProgressRing Width="20" Height="20" Margin="0,0,10,0" IsIndeterminate="True">
+                        <ui:ProgressRing.Style>
+                            <Style TargetType="ui:ProgressRing" BasedOn="{StaticResource {x:Type ui:ProgressRing}}">
+                                <Setter Property="Visibility" Value="Hidden" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding UpdateCommand.IsRunning, FallbackValue=False}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ui:ProgressRing.Style>
+                    </ui:ProgressRing>
+
+                    <!--  wide enough for every action, for the same reason  -->
+                    <ui:Button MinWidth="150" HorizontalContentAlignment="Center" Command="{Binding UpdateCommand}" Content="{Binding UpdateAction}">
+                        <ui:Button.Style>
+                            <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasUpdate}" Value="True">
+                                        <Setter Property="Appearance" Value="Primary" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ui:Button.Style>
+                    </ui:Button>
+                </StackPanel>
+            </controls:OptionControl>
+
+            <controls:OptionControl
                 Header="{x:Static resources:Strings.Menu_Behaviour_AutoUpdate_Title}"
                 Description="{x:Static resources:Strings.Menu_Behaviour_AutoUpdate_Description}">
                 <ui:ToggleSwitch IsChecked="{Binding UpdateCheckingEnabled, Mode=TwoWay}" />

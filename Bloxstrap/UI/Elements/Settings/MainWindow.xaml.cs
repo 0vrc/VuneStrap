@@ -112,6 +112,17 @@ namespace Bloxstrap.UI.Elements.Settings
             ApplyTheme();
         }
 
+        /// <summary>
+        /// Saves, starts a downloaded version that opens the settings again, and closes this one.
+        /// </summary>
+        public void Restart(string file)
+        {
+            Save();
+            Updater.Start(file, new[] { "-settings" }); // if this throws, the window stays open
+            App.LaunchSettings.TestModeFlag.Active = false; // or closing would start Roblox
+            Close();
+        }
+
         // nothing may be clicked, saved or navigated while settings are being replaced
         private void Window_PreviewKeyDown(object sender, KeyEventArgs e) => e.Handled = !IsIdle;
 

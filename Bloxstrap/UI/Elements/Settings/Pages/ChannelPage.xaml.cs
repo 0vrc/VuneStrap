@@ -24,7 +24,10 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
     {
         public ChannelPage()
         {
-            DataContext = new ChannelViewModel();
+            var viewModel = new ChannelViewModel();
+            viewModel.Restart = file => (Window.GetWindow(this) as MainWindow)?.Restart(file);
+
+            DataContext = viewModel;
             InitializeComponent();
         }
 

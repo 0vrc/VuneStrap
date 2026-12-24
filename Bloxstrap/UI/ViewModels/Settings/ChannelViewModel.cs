@@ -1,5 +1,6 @@
 ﻿using Bloxstrap.RobloxInterfaces;
 using System.Windows;
+using CommunityToolkit.Mvvm.Input;
 
 namespace Bloxstrap.UI.ViewModels.Settings
 {
@@ -10,6 +11,81 @@ namespace Bloxstrap.UI.ViewModels.Settings
         public ChannelViewModel()
         {
             Task.Run(() => LoadChannelDeployInfo(App.Settings.Prop.Channel));
+
+            UpdateCommand = new AsyncRelayCommand(CheckOrUpdate);
+            UpdateCommand.Execute(null);
+        }
+
+        private GithubRelease? _update;
+        private string? _updateFile;
+
+        /// <summary>Set by the page: closes this version and starts the downloaded one</summary>
+        public Action<string>? Restart;
+
+        public IAsyncRelayCommand UpdateCommand { get; } // disabled while it runs
+        public string UpdateStatus { get; private set; } = null!;
+        public bool HasUpdate => _update is not null;
+        public string UpdateAction => _update is null ? Strings.Menu_Channel_Update_Check
+            : _updateFile is null ? Strings.Menu_Channel_Update_Now
+            : Strings.Menu_Channel_Update_Restart;
+
+        // does whatever the button says
+        private async Task CheckOrUpdate()
+        {
+            string Version() => _update!.TagName.TrimStart('v');
+
+            try
+            {
+                if (_update is null)
+                {
+                    SetUpdateStatus(Strings.Menu_Channel_Update_Checking);
+                    _update = await Updater.Find();
+
+                    SetUpdateStatus(_update is null
+                        ? String.Format(Strings.Menu_Channel_Update_Newest, App.Version)
+                        : String.Format(Strings.Menu_Channel_Update_Available, Version(), App.Version, $"{App.ProjectDownloadLink}/tag/{_update.TagName}"));
+                }
+                else if (_updateFile is null)
+                {
+                    void Downloading(double done) => SetUpdateStatus(String.Format(Strings.Menu_Channel_Update_Downloading, Version(), done));
+                    Downloading(0);
+
+                    // on another thread, so that the last progress report can't arrive after the result
+                    var progress = new Progress<double>(Downloading);
+                    _updateFile = await Task.Run(() => Updater.Download(_update, progress));
+
+                    SetUpdateStatus(String.Format(Strings.Menu_Channel_Update_Ready, Version()));
+                }
+                else if (Updater.IsBlocked())
+                {
+                    SetUpdateStatus(String.Format(Strings.Menu_Channel_Update_Blocked, Version()));
+                }
+                else
+                {
+                    Restart?.Invoke(_updateFile);
+                }
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException("ChannelViewModel::CheckOrUpdate", ex);
+
+                _updateFile = null;
+                SetUpdateStatus(_update is null
+                    ? Strings.Menu_Channel_Update_CheckFailed
+                    : String.Format(Strings.Menu_Channel_Update_Failed, Version(), App.ProjectDownloadLink));
+            }
+
+            OnPropertyChanged(nameof(HasUpdate));
+            OnPropertyChanged(nameof(UpdateAction));
+        }
+
+        private void SetUpdateStatus(string status)
+        {
+            if (status == UpdateStatus)
+                return; // a download reports hundreds of times
+
+            UpdateStatus = status;
+            OnPropertyChanged(nameof(UpdateStatus));
         }
         
         private bool ValidateDomain(string domain)
