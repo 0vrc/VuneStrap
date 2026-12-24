@@ -33,6 +33,7 @@ Two more variables change what you see:
 | `ImporterTests` | converting settings, copying files, backups, and leaving the source untouched |
 | `ImportPageTests` | importing, resetting and exporting a backup in the settings window and the install wizard |
 | `EmojiFontTests` | refusing a downloaded emoji font that isn't the expected file |
+| `UpdaterTests` | finding, downloading and starting a newer VuneStrap, with everything that GitHub or the network can do wrong |
 | `InstallerTests` | which folder and which Roblox links the installer and the uninstaller may touch, and which starts count as a double click |
 
 A binding error or an unhandled exception fails the test that caused it.
@@ -68,4 +69,4 @@ These things need a Roblox account, Discord or a real PC, so no test covers them
 4. With Discord open, check that your status shows the game.
 5. Open the tray menu in a game and look at **Server information**.
 6. Start Roblox Studio, if you use it.
-7. After you publish the release, start the previous version and check that it updates itself.
+7. After you publish the release, open the settings of the previous version and select **Deployment**. Check that **Update now** and **Restart now** install the new version.

@@ -38,6 +38,14 @@ VuneStrap starts from Fishstrap 3.3.1 and keeps its features. These parts change
 
 VuneStrap downloads its own copy of Roblox the first time you play, so keep about 1 GB free.
 
+## Update VuneStrap
+
+1. Open VuneStrap's settings and select **Deployment**.
+2. If a newer version is out, click **Update now**.
+3. Click **Restart now**. VuneStrap saves your changes and opens again in the new version.
+
+If **Automatically update VuneStrap** is on, VuneStrap also looks for a newer version each time you start Roblox, and installs it first.
+
 ## Import your settings later
 
 1. Open VuneStrap's settings and select **Import and backup**.

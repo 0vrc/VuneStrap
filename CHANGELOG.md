@@ -1,8 +1,23 @@
 # Changelog
 
+## 1.2.0
+
+What VuneStrap changes compared to Fishstrap is listed under [1.1.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#110) and [1.0.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#100) in the changelog.
+
+### New
+
+- **Update VuneStrap** under **Deployment**. It shows whether a newer version is out and installs it with two clicks. VuneStrap saves your changes, restarts and opens its settings again. Until now, VuneStrap only updated itself when you started Roblox.
+
+### Fixed
+
+- VuneStrap checks a downloaded update against the checksum that GitHub lists, so it never installs a damaged file.
+- An update no longer fails because the download takes longer than 30 seconds. If VuneStrap updates itself before it starts Roblox, you can cancel.
+- If VuneStrap can't be replaced because another VuneStrap is still running, it tells you. Before, it went on without a word and the old version stayed.
+- When you join a friend's game from Discord and VuneStrap updates itself first, the game still opens.
+
 ## 1.1.0
 
-1.0.0 wasn't published, so this is the first public version. What it changes compared to Fishstrap is listed under [1.0.0 in the changelog](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#100).
+What VuneStrap changes compared to Fishstrap is listed under [1.0.0 in the changelog](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#100).
 
 ### New
 

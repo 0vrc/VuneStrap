@@ -30,7 +30,7 @@ The first commit is Fishstrap 3.3.1 as published, so `git diff 10a9f8f` shows ev
 
 ## Updates
 
-`Updater` compares the app's version with the latest published release of this repository, downloads the first file of a newer one to `%TEMP%\VuneStrap\Updates` and starts it with `-upgrade`. `Installer.HandleUpgrade` then waits for the old version to quit and replaces the installed exe. The downloaded file has the version in its name, so an older download is never started again.
+`Updater` compares the app's version with the latest published release of this repository, downloads the first file of a newer one to `%TEMP%\VuneStrap\Updates`, checks it against the SHA-256 checksum that GitHub lists, and starts it with `-upgrade`. `Installer.HandleUpgrade` then waits for the old version to quit and replaces the installed exe. The downloaded file has the version in its name, so an older download is never started again.
 
 Two places use `Updater`:
 
