@@ -2,9 +2,13 @@
 
 ## Unreleased
 
+### New
+
+- **Start Fleasion with Roblox** under **Integrations**. [Fleasion](https://github.com/fleasion/Fleasion) is a separate program that replaces textures and sounds in Roblox, and it has to be open first. Download it yourself and choose the file. VuneStrap then starts it, waits until it is ready, 20 seconds at most, and starts Roblox. The switch is off by default. Roblox doesn't allow modified clients, so using Fleasion is at your own risk.
+
 ### Fixed
 
-- With [Fleasion](https://github.com/fleasion/Fleasion) running, Discord status, server details, the tray menu and window changes stopped working, because Fleasion restarts Roblox. VuneStrap now follows the restarted Roblox. **Auto close when Roblox closes** waits for it too.
+- With Fleasion running, Discord status, server details, the tray menu and window changes stopped working, because Fleasion restarts Roblox. VuneStrap now follows the restarted Roblox. **Auto close when Roblox closes** waits for it too.
 
 ## 1.2.0
 

@@ -1,10 +1,13 @@
 using System.ComponentModel;
+using System.Net;
+using System.Net.NetworkInformation;
 
 namespace Bloxstrap.Integrations
 {
     /// <summary>
     /// Fleasion (https://github.com/fleasion/Fleasion) closes the Roblox that VuneStrap started and opens it again itself.
-    /// This finds the new Roblox, so that the watcher can carry on with it. VuneStrap doesn't contain or change Fleasion.
+    /// This starts the Fleasion that the user chose before Roblox, and finds the new Roblox, so that the watcher can carry on with it.
+    /// VuneStrap doesn't contain or change Fleasion.
     /// </summary>
     internal static class Fleasion
     {
@@ -17,6 +20,10 @@ namespace Bloxstrap.Integrations
         private static readonly TimeSpan ProcessTimeout = TimeSpan.FromSeconds(10);
         private static readonly TimeSpan LogTimeout = TimeSpan.FromSeconds(15);
         private static readonly TimeSpan WindowTimeout = TimeSpan.FromSeconds(30);
+
+        // where its proxy listens
+        private const int ProxyPort = 58443;
+        private static readonly TimeSpan ReadyTimeout = TimeSpan.FromSeconds(20);
 
         /// <summary>
         /// Call this when Roblox has closed. Returns what a new watcher needs if Fleasion opened Roblox again, and null if Roblox stays closed.
@@ -62,8 +69,80 @@ namespace Bloxstrap.Integrations
             };
         }
 
-        // the download has its version in the name
-        internal static bool IsFleasion(string processName) => processName.StartsWith("Fleasion", StringComparison.OrdinalIgnoreCase);
+        // the download has its version in the name, and the user may have renamed it
+        internal static bool IsFleasion(string processName)
+        {
+            string? chosen = Path.GetFileNameWithoutExtension(App.Settings.Prop.FleasionLocation);
+
+            return processName.StartsWith("Fleasion", StringComparison.OrdinalIgnoreCase)
+                || (!string.IsNullOrEmpty(chosen) && processName.Equals(chosen, StringComparison.OrdinalIgnoreCase));
+        }
+
+        internal static bool ShouldStart(LaunchMode mode, IEnumerable<string> runningProcesses)
+        {
+            const string LOG_IDENT = "Fleasion::ShouldStart";
+
+            if (mode != LaunchMode.Player || !App.Settings.Prop.StartFleasion)
+                return false;
+
+            if (runningProcesses.Any(IsFleasion))
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Fleasion is already running");
+                return false;
+            }
+
+            string path = App.Settings.Prop.FleasionLocation;
+
+            if (!File.Exists(path))
+            {
+                App.Logger.WriteLine(LOG_IDENT, $"The Fleasion program is missing, starting Roblox without it ({path})");
+                return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// Starts the chosen file and waits until Fleasion is ready. Never throws, because Roblox starts either way.
+        /// The tests bring their own port, so that a Fleasion which is open on this PC can't decide their result.
+        /// </summary>
+        public static async Task Start(CancellationToken cancel, int port = ProxyPort)
+        {
+            const string LOG_IDENT = "Fleasion::Start";
+
+            try
+            {
+                string path = App.Settings.Prop.FleasionLocation;
+
+                App.Logger.WriteLine(LOG_IDENT, $"Starting Fleasion ({path})");
+
+                // through the shell, so that Windows keeps its own SmartScreen and administrator checks
+                using var process = Process.Start(new ProcessStartInfo
+                {
+                    FileName = path,
+                    Arguments = "--no-dashboard",
+                    WorkingDirectory = Path.GetDirectoryName(path),
+                    UseShellExecute = true
+                });
+
+                bool ready = false;
+
+                // it ends with 0 when it hands over to an administrator copy or to one that is open already
+                await WaitUntil(() => (ready = IsListening(port)) || process is { HasExited: true, ExitCode: not 0 }, ReadyTimeout, cancel);
+
+                if (!cancel.IsCancellationRequested)
+                    App.Logger.WriteLine(LOG_IDENT, ready ? "Fleasion is ready" : "Fleasion isn't ready, starting Roblox anyway");
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Failed to start Fleasion, starting Roblox without it");
+                App.Logger.WriteException(LOG_IDENT, ex);
+            }
+        }
+
+        // connecting would reach the proxy itself, so only look at the list
+        internal static bool IsListening(int port) =>
+            IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Contains(new IPEndPoint(IPAddress.Loopback, port));
 
         /// <summary>The Roblox that was opened last. One that was already open before <paramref name="launchedAt"/> is somebody else's.</summary>
         internal static RunningRoblox? PickRoblox(IEnumerable<RunningRoblox> running, int oldId, DateTime launchedAt) =>
@@ -122,13 +201,13 @@ namespace Bloxstrap.Integrations
             }
         }
 
-        private static async Task<bool> WaitUntil(Func<bool> condition, TimeSpan timeout)
+        private static async Task<bool> WaitUntil(Func<bool> condition, TimeSpan timeout, CancellationToken cancel = default)
         {
             var waited = Stopwatch.StartNew();
 
             while (!condition())
             {
-                if (waited.Elapsed > timeout)
+                if (waited.Elapsed > timeout || cancel.IsCancellationRequested)
                     return false;
 
                 await Task.Delay(250);

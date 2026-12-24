@@ -1,5 +1,6 @@
 ﻿using Bloxstrap.AppData;
 using Bloxstrap.Distribution;
+using Bloxstrap.Integrations;
 using Bloxstrap.Models.APIs;
 using Bloxstrap.Models.APIs.RoValra;
 using Bloxstrap.RobloxInterfaces;
@@ -812,6 +813,18 @@ namespace Bloxstrap
             {
                 Process.Start(startInfo);
                 return;
+            }
+
+            // before the log watcher, which would catch another Roblox's log during the wait
+            if (Fleasion.ShouldStart(_launchMode, Utilities.GetProcessesSafe().Select(x => x.ProcessName)))
+            {
+                SetStatus(Strings.Bootstrapper_Status_WaitingForFleasion);
+                await Fleasion.Start(_cancelTokenSource.Token);
+
+                if (_cancelTokenSource.IsCancellationRequested)
+                    return;
+
+                SetStatus(Strings.Bootstrapper_Status_Starting);
             }
 
             string? logFileName = null;
