@@ -1924,6 +1924,9 @@ Defaulting to {1}.</value>
   <data name="Enums.DiscordRPCStatusDisplay.Details" xml:space="preserve">
     <value>Details (Playing Game)</value>
   </data>
+  <data name="Enums.DiscordRPCStatusDisplay.Account" xml:space="preserve">
+    <value>Account (@name Game)</value>
+  </data>
   <data name="Menu.Integrations.StatusDisplay.Title" xml:space="preserve">
     <value>Discord status display</value>
   </data>

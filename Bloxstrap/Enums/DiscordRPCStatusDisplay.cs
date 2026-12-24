@@ -9,5 +9,8 @@ namespace Bloxstrap.Enums
 
         [EnumName(FromTranslation = "Enums.DiscordRPCStatusDisplay.Details")]
         Details = StatusDisplayType.Details,
+
+        [EnumName(FromTranslation = "Enums.DiscordRPCStatusDisplay.Account")]
+        Account = 3, // Discord has no such type, it gets Details with a longer text
     }
 }

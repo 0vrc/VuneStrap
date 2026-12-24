@@ -84,7 +84,7 @@ namespace Bloxstrap.Integrations
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                return true;
+                return ex is IOException; // access is denied when something else blocks the file, such as an antivirus program
             }
         }
 

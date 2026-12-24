@@ -356,6 +356,17 @@ namespace Bloxstrap.Integrations
                 _rpcClient.ClearPresence();
         }
 
+        internal static string GetAccountLine(string userName, string game, string creator)
+        {
+            string line = $"@{userName} {game} by {creator}";
+
+            // Discord's limit. An emoji takes two chars, and half of one can't be sent
+            while (Encoding.UTF8.GetByteCount(line) > 128)
+                line = line[..^(char.IsLowSurrogate(line[^1]) ? 2 : 1)];
+
+            return line;
+        }
+
         public async Task<bool> SetCurrentGame()
         {
             const string LOG_IDENT = "DiscordRichPresence::SetCurrentGame";
@@ -413,10 +424,14 @@ namespace Bloxstrap.Integrations
 
             icon = universeDetails.Thumbnail.ImageUrl!;
 
-            if (App.Settings.Prop.ShowAccountOnRichPresence)
-            {
-                var userDetails = await UserDetails.Fetch(activity.UserId);
+            bool showAccountLine = App.Settings.Prop.RichPresenceStatusDisplayType == DiscordRPCStatusDisplay.Account;
+            UserDetails? userDetails = null;
 
+            if (showAccountLine || App.Settings.Prop.ShowAccountOnRichPresence)
+                userDetails = await UserDetails.Fetch(activity.UserId);
+
+            if (userDetails is not null && App.Settings.Prop.ShowAccountOnRichPresence)
+            {
                 smallImage = userDetails.Thumbnail.ImageUrl!;
                 smallImageText = $"Playing on {userDetails.Data.DisplayName} (@{userDetails.Data.Name})"; // i.e. "axell (@Axelan_se)"
             }
@@ -427,7 +442,7 @@ namespace Bloxstrap.Integrations
                 return false;
             }
 
-            string status = _activityWatcher.Data.ServerType switch
+            string? status = _activityWatcher.Data.ServerType switch
             {
                 ServerType.Private => "In a private server",
                 ServerType.Reserved => "In a reserved server",
@@ -438,6 +453,14 @@ namespace Bloxstrap.Integrations
 
             if (universeName.Length < 2)
                 universeName = $"{universeName}\x2800\x2800\x2800";
+
+            if (showAccountLine)
+            {
+                universeName = GetAccountLine(userDetails!.Data.Name, universeDetails.Data.Name, universeDetails.Data.Creator.Name);
+
+                if (_activityWatcher.Data.ServerType == ServerType.Public)
+                    status = null; // the line already names the creator
+            }
 
             _currentPresence = new DiscordRPC.RichPresence
             {
