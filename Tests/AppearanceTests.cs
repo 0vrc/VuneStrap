@@ -6,6 +6,7 @@ using System.Windows.Media;
 using Bloxstrap;
 using Bloxstrap.Enums;
 using Bloxstrap.Models;
+using Bloxstrap.UI.Elements.Controls;
 using Bloxstrap.UI.Elements.Dialogs;
 using Bloxstrap.UI.Elements.Settings.Pages;
 using Bloxstrap.UI.ViewModels.Settings;
@@ -143,6 +144,77 @@ namespace VuneStrap.Tests
             finally
             {
                 App.Settings.Prop.CustomIntegrations = integrations;
+            }
+        });
+
+        [Theory, InlineData(Theme.Dark), InlineData(Theme.Light)]
+        public void Fleasion_warns_only_while_it_is_on_and_the_file_is_missing(Theme theme) => Ui.Run(() =>
+        {
+            bool start = App.Settings.Prop.StartFleasion;
+            string location = App.Settings.Prop.FleasionLocation;
+            string file = Path.Combine(Ui.Folder, "Fleasion.exe");
+            string longFile = Path.Combine(Ui.Folder, "Fleasion-v2.5.0b1+g1234567-Windows-with-a-longer-name.exe");
+
+            try
+            {
+                File.WriteAllText(file, "");
+                File.WriteAllText(longFile, "");
+                App.Settings.Prop.StartFleasion = false;
+                App.Settings.Prop.FleasionLocation = "";
+
+                var (window, page) = Open<IntegrationsPage>(theme);
+                var viewModel = (IntegrationsViewModel)page.DataContext;
+                var toggle = (Wpf.Ui.Controls.ToggleSwitch)((OptionControl)page.FindName("StartFleasionOption")).InnerContent;
+                var row = (ContentControl)page.FindName("FleasionMissingRow");
+                var name = (TextBlock)((StackPanel)((OptionControl)page.FindName("FleasionLocationOption")).InnerContent).Children[0];
+
+                void State(string shot, bool missing, string fileName)
+                {
+                    Ui.Settle(50);
+                    Assert.Equal(missing, row.IsVisible);
+                    Assert.Equal(fileName, name.IsVisible ? name.Text : "");
+
+                    // the window can't be taller than the screen, so put the end of the group at the bottom
+                    var group = (FrameworkElement)LogicalTreeHelper.GetParent(row);
+                    group.BringIntoView(new Rect(0, 0, group.ActualWidth, group.ActualHeight + 24));
+                    Shot(window, $"Fleasion-{shot}-{theme}");
+                }
+
+                State("Off", false, "");
+
+                toggle.IsChecked = true;
+                Assert.True(App.Settings.Prop.StartFleasion);
+                State("NoFile", true, "");
+                Assert.Equal("The Fleasion program is missing, so Roblox starts without it. Choose the file.", ((DockPanel)row.Content).Children.OfType<TextBlock>().Single().Text);
+
+                viewModel.FleasionLocation = file;
+                Assert.Equal(file, App.Settings.Prop.FleasionLocation);
+                State("Chosen", false, "Fleasion.exe");
+                Assert.Equal(file, name.ToolTip);
+
+                viewModel.FleasionLocation = longFile;
+                State("LongName", false, Path.GetFileName(longFile));
+
+                File.Delete(longFile);
+                window.Navigate(typeof(AppearancePage));
+                Ui.Settle();
+                window.Navigate(typeof(IntegrationsPage));
+                Ui.Settle();
+                Assert.Same(page, window.RootFrame.Content);
+                State("Deleted", true, Path.GetFileName(longFile));
+
+                toggle.IsChecked = false;
+                Assert.False(App.Settings.Prop.StartFleasion);
+                State("OffAgain", false, Path.GetFileName(longFile));
+
+                window.Hide();
+            }
+            finally
+            {
+                App.Settings.Prop.StartFleasion = start;
+                App.Settings.Prop.FleasionLocation = location;
+                File.Delete(file);
+                File.Delete(longFile);
             }
         });
 

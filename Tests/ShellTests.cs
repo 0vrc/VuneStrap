@@ -96,6 +96,15 @@ namespace VuneStrap.Tests
             Assert.True(rows.Single(x => x.Header == Strings.Menu_FastFlags_MeshDetail_Header).Flash.HasAnimatedProperties);
         });
 
+        [Fact]
+        public void Search_finds_both_Fleasion_settings() => Ui.Run(() =>
+        {
+            var window = Open(Theme.Dark);
+
+            window.SearchBox.Text = "fleasion";
+            Assert.Equal(new[] { Strings.Menu_Integrations_StartFleasion_Title, Strings.Menu_Integrations_FleasionLocation_Title }, window.SearchBox.ItemsSource);
+        });
+
         private static void Search(SettingsWindow window, string text)
         {
             window.SearchBox.Text = text;

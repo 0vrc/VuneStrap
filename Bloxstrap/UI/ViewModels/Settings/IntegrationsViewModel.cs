@@ -33,10 +33,39 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public ICommand BrowseIntegrationLocationCommand => new RelayCommand(BrowseIntegrationLocation);
 
+        public ICommand BrowseFleasionLocationCommand => new RelayCommand(BrowseFleasionLocation);
+
+        public bool StartFleasion
+        {
+            get => App.Settings.Prop.StartFleasion;
+            set
+            {
+                App.Settings.Prop.StartFleasion = value;
+                OnPropertyChanged(nameof(IsFleasionMissing));
+            }
+        }
+
+        public string FleasionLocation
+        {
+            get => App.Settings.Prop.FleasionLocation;
+            set
+            {
+                App.Settings.Prop.FleasionLocation = value;
+                OnPropertyChanged(nameof(FleasionLocation));
+                OnPropertyChanged(nameof(FleasionFileName));
+                OnPropertyChanged(nameof(IsFleasionMissing));
+            }
+        }
+
+        public string FleasionFileName => Path.GetFileName(FleasionLocation);
+
+        public bool IsFleasionMissing => StartFleasion && !File.Exists(FleasionLocation);
+
         public void OnNavigatedTo()
         {
             OnPropertyChanged(nameof(VulkanFullscreenAllowed));
             OnPropertyChanged(nameof(EnableFakeBorderlessFullscreen));
+            OnPropertyChanged(nameof(IsFleasionMissing)); // the file can disappear while the settings are open
         } // vulkan is updated on a different page so we do this
 
         public void OnNavigatedFrom() { }
@@ -68,6 +97,17 @@ namespace Bloxstrap.UI.ViewModels.Settings
             }
 
             OnPropertyChanged(nameof(IsCustomIntegrationSelected));
+        }
+
+        private void BrowseFleasionLocation()
+        {
+            var dialog = new OpenFileDialog
+            {
+                Filter = $"{Strings.Menu_Integrations_FleasionLocation_Title}|*.exe"
+            };
+
+            if (dialog.ShowDialog() == true)
+                FleasionLocation = dialog.FileName;
         }
 
         private void BrowseIntegrationLocation()
