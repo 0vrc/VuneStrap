@@ -93,7 +93,7 @@ jobs:
           name: VuneStrap
           path: dist
 
-      # exactly one asset: the in-app updater downloads the first one (Assets[0] in Bootstrapper.cs)
+      # exactly one asset: the in-app updater downloads the first one (Assets[0] in Updater.cs)
       - name: Create a draft release
         env:
           GH_TOKEN: ${{ github.token }}

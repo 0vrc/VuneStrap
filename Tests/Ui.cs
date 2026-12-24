@@ -36,6 +36,9 @@ namespace VuneStrap.Tests
         /// <summary>The addresses the app asked for during the current test.</summary>
         public static readonly ConcurrentQueue<string> Requests = new();
 
+        /// <summary>Lets one test answer an address itself. Null leaves it to <see cref="Offline"/>.</summary>
+        public static Func<string, HttpResponseMessage?> Server = _ => null;
+
         private static readonly List<string> _bindingErrors = new();
 
         private static Exception? _unhandled;
@@ -49,7 +52,9 @@ namespace VuneStrap.Tests
         public static void Run(Action test) => _dispatcher.Value.Invoke(() =>
         {
             Requests.Clear();
+            Server = _ => null;
             Bloxstrap.UI.ViewModels.Settings.ImportViewModel.FindSources = () => new(); // not this PC's real installs
+            Updater.IsBlocked = () => false;
 
             // with another test's unsaved changes, closing the settings window asks a question and waits for a click
             App.PendingSettingTasks.Clear();
@@ -88,6 +93,7 @@ namespace VuneStrap.Tests
                 try
                 {
                     Directory.CreateDirectory(Folder);
+                    Environment.SetEnvironmentVariable("TMP", Folder); // the app downloads its updates to the temp folder
                     Paths.Initialize(Folder);
 
                     // pack:// URIs resolve against the entry assembly, which is the test host here, and WPF has no public way to change that
@@ -110,6 +116,7 @@ namespace VuneStrap.Tests
                     ApplicationConfiguration.Initialize();
 
                     typeof(HttpMessageInvoker).GetField("_handler", BindingFlags.NonPublic | BindingFlags.Instance)!.SetValue(App.HttpClient, new Offline());
+                    App.HttpClient.Timeout = TimeSpan.FromSeconds(3); // nothing here takes longer, except a download that is stuck on purpose
 
                     App.RemoteData.LoadedState = Bloxstrap.Enums.GenericTriState.Failed; // or every settings window would wait for it, and stay in memory
 
@@ -252,7 +259,7 @@ namespace VuneStrap.Tests
             encoder.Save(stream);
         }
 
-        /// <summary>Answers instead of the network, with just enough for the Deployment page to show a made-up version.</summary>
+        /// <summary>Answers instead of the network, with just enough for the Deployment page to show a made-up version and no update.</summary>
         private class Offline : HttpMessageHandler
         {
             protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
@@ -260,7 +267,11 @@ namespace VuneStrap.Tests
                 string url = request.RequestUri!.ToString();
                 Requests.Enqueue(url);
 
+                if (Server(url) is HttpResponseMessage response)
+                    return Task.FromResult(response);
+
                 string answer = url.EndsWith("/versionStudio") ? "version-012732894899482c"
+                    : url.EndsWith("/releases/latest") ? "{ \"tag_name\": \"v0.0.1\" }"
                     : url.Contains("/client-version/") ? "{ \"version\": \"0.700.0.7000000\", \"clientVersionUpload\": \"version-0123456789abcdef\" }"
                     : "{}";
 

@@ -30,7 +30,14 @@ The first commit is Fishstrap 3.3.1 as published, so `git diff 10a9f8f` shows ev
 
 ## Updates
 
-`Bootstrapper.CheckForUpdates` compares the app's version with the latest release of this repository. If the release is newer, it downloads the first file of the release to `%TEMP%\VuneStrap\Updates` and starts it with `-upgrade`. `Installer.HandleUpgrade` then replaces the installed exe. The downloaded file has the version in its name, so an older download is never started again.
+`Updater` compares the app's version with the latest published release of this repository, downloads the first file of a newer one to `%TEMP%\VuneStrap\Updates` and starts it with `-upgrade`. `Installer.HandleUpgrade` then waits for the old version to quit and replaces the installed exe. The downloaded file has the version in its name, so an older download is never started again.
+
+Two places use `Updater`:
+
+- `Bootstrapper.CheckForUpdates`, before Roblox starts, if **Automatically update VuneStrap** is on.
+- **Update VuneStrap** on the **Deployment** page. It checks when the settings window opens, and downloads and restarts when the user clicks. The new version opens the settings window again.
+
+The installed exe can't be replaced while another VuneStrap runs from it, for example the one that follows a game. Roblox then starts without the update, and the settings page asks the user to close the other one.
 
 ## Where data lives
 

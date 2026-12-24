@@ -519,6 +519,7 @@ namespace Bloxstrap
                 if (!ipl.IsAcquired)
                 {
                     App.Logger.WriteLine(LOG_IDENT, "Failed to update! (Could not obtain singleton mutex)");
+                    Frontend.ShowMessageBox(string.Format(Strings.Menu_Channel_Update_Blocked, App.Version), MessageBoxImage.Error);
                     return;
                 }
             }
@@ -542,6 +543,7 @@ namespace Bloxstrap
                     {
                         App.Logger.WriteLine(LOG_IDENT, "Failed to update! (Could not get write permissions after 10 tries/5 seconds)");
                         App.Logger.WriteException(LOG_IDENT, ex);
+                        Frontend.ShowMessageBox(string.Format(Strings.Menu_Channel_Update_Blocked, App.Version), MessageBoxImage.Error);
                         return;
                     }
 

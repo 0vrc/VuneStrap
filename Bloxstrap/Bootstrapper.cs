@@ -1,17 +1,4 @@
-﻿// To debug the automatic updater:
-// - Uncomment the definition below
-// - Publish the executable
-// - Launch the executable (click no when it asks you to upgrade)
-// - Launch Roblox (for testing web launches, run it from the command prompt)
-// - To re-test the same executable, delete it from the installation folder
-
-// #define DEBUG_UPDATER
-
-#if DEBUG_UPDATER
-#warning "Automatic updater debugging is enabled"
-#endif
-
-using Bloxstrap.AppData;
+﻿using Bloxstrap.AppData;
 using Bloxstrap.Distribution;
 using Bloxstrap.Models.APIs;
 using Bloxstrap.Models.APIs.RoValra;
@@ -216,7 +203,7 @@ namespace Bloxstrap
             if (connectionResult is not null)
                 HandleConnectionError(connectionResult);
 
-#if (!DEBUG || DEBUG_UPDATER) && !QA_BUILD
+#if !DEBUG && !QA_BUILD
             if (App.Settings.Prop.CheckForUpdates && !App.LaunchSettings.UpgradeFlag.Active)
             {
                 bool updatePresent = await CheckForUpdates();
@@ -1063,94 +1050,48 @@ namespace Bloxstrap
 
             // don't update if there's another instance running (likely running in the background)
             // i don't like this, but there isn't much better way of doing it /shrug
-            if (Process.GetProcessesByName(App.ProjectName).Length > 1)
+            if (Updater.IsBlocked())
             {
-                App.Logger.WriteLine(LOG_IDENT, $"More than one Bloxstrap instance running, aborting update check");
+                App.Logger.WriteLine(LOG_IDENT, "Another VuneStrap is running, aborting update check");
                 return false;
             }
 
             App.Logger.WriteLine(LOG_IDENT, "Checking for updates...");
 
-#if !DEBUG_UPDATER
-            var releaseInfo = await App.GetLatestRelease();
+            GithubRelease? release;
 
-            if (releaseInfo is null)
-                return false;
-
-            var versionComparison = Utilities.CompareVersions(App.Version, releaseInfo.TagName);
-
-            // check if we aren't using a deployed build, so we can update to one if a new version comes out
-            if (App.IsProductionBuild && versionComparison == VersionComparison.Equal || versionComparison == VersionComparison.GreaterThan)
+            try
             {
-                App.Logger.WriteLine(LOG_IDENT, "No updates found");
+                release = await Updater.Find();
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException(LOG_IDENT, ex);
                 return false;
             }
 
+            if (release is null)
+                return false;
+
             if (Dialog is not null)
                 Dialog.CancelEnabled = false;
-
-            string version = releaseInfo.TagName;
-#else
-            string version = App.Version;
-#endif
 
             SetStatus(Strings.Bootstrapper_Status_UpgradingBloxstrap);
 
             try
             {
-#if DEBUG_UPDATER
-                string downloadLocation = Path.Combine(Paths.TempUpdates, "Bloxstrap.exe");
+                string file = await Updater.Download(release);
 
-                Directory.CreateDirectory(Paths.TempUpdates);
+                var args = App.LaunchSettings.Args.ToList();
 
-                File.Copy(Paths.Process, downloadLocation, true);
-#else
-                var asset = releaseInfo.Assets![0];
-
-                // the release file always has the same name, so without the version an old download would be started again
-                string downloadLocation = Path.Combine(Paths.TempUpdates, $"{App.ProjectName}-{releaseInfo.TagName}.exe");
-
-                Directory.CreateDirectory(Paths.TempUpdates);
-
-                App.Logger.WriteLine(LOG_IDENT, $"Downloading {releaseInfo.TagName}...");
-
-                if (!File.Exists(downloadLocation))
-                {
-                    using var response = await App.HttpClient.GetAsync(asset.BrowserDownloadUrl);
-                    response.EnsureSuccessStatusCode();
-
-                    // renamed at the end, so half a download never looks finished
-                    string partial = downloadLocation + ".tmp";
-
-                    await using (var fileStream = File.Create(partial))
-                        await response.Content.CopyToAsync(fileStream);
-
-                    File.Move(partial, downloadLocation, true);
-                }
-#endif
-
-                App.Logger.WriteLine(LOG_IDENT, $"Starting {version}...");
-
-                ProcessStartInfo startInfo = new()
-                {
-                    FileName = downloadLocation,
-                };
-
-                startInfo.ArgumentList.Add("-upgrade");
-
-                foreach (string arg in App.LaunchSettings.Args)
-                    startInfo.ArgumentList.Add(arg);
-
-                if (_launchMode == LaunchMode.Player && !startInfo.ArgumentList.Contains("-player"))
-                    startInfo.ArgumentList.Add("-player");
-                else if (_launchMode == LaunchMode.Studio && !startInfo.ArgumentList.Contains("-studio"))
-                    startInfo.ArgumentList.Add("-studio");
+                if (_launchMode == LaunchMode.Player && !args.Contains("-player"))
+                    args.Add("-player");
+                else if (_launchMode == LaunchMode.Studio && !args.Contains("-studio"))
+                    args.Add("-studio");
 
                 App.Settings.Save();
 
-                new InterProcessLock("AutoUpdater");
-
-                Process.Start(startInfo);
+                Updater.Start(file, args);
 
                 return true;
             }
@@ -1160,7 +1101,7 @@ namespace Bloxstrap
                 App.Logger.WriteException(LOG_IDENT, ex);
 
                 Frontend.ShowMessageBox(
-                    string.Format(Strings.Bootstrapper_AutoUpdateFailed, version),
+                    string.Format(Strings.Bootstrapper_AutoUpdateFailed, release.TagName),
                     MessageBoxImage.Information
                 );
 

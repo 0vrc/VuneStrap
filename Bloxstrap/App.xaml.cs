@@ -138,31 +138,6 @@ namespace Bloxstrap
             Terminate(ErrorCode.ERROR_INSTALL_FAILURE);
         }
 
-        public static async Task<GithubRelease?> GetLatestRelease()
-        {
-            const string LOG_IDENT = "App::GetLatestRelease";
-
-            try
-            {
-                Uri githubReleasesUrl = new($"https://api.github.com/repos/{ProjectRepository}/releases/latest");
-                var releaseInfo = await Http.GetJson<GithubRelease>(githubReleasesUrl);
-
-                if (releaseInfo is null || releaseInfo.Assets is null)
-                {
-                    Logger.WriteLine(LOG_IDENT, "Encountered invalid data");
-                    return null;
-                }
-
-                return releaseInfo;
-            }
-            catch (Exception ex)
-            {
-                Logger.WriteException(LOG_IDENT, ex);
-            }
-
-            return null;
-        }
-
         public static void SendLog()
         {
 
