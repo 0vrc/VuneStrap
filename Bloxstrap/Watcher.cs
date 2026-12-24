@@ -5,7 +5,8 @@ namespace Bloxstrap
 {
     public class Watcher : IDisposable
     {
-        private readonly InterProcessLock _lock = new("Watcher");
+        // after Fleasion restarts Roblox, the new watcher starts while the old one is still closing
+        private readonly InterProcessLock _lock = new("Watcher", TimeSpan.FromSeconds(10));
 
         private readonly WatcherData? _watcherData;
         
@@ -82,6 +83,18 @@ namespace Bloxstrap
             _notifyIcon = new(this);
         }
 
+        internal static void Launch(WatcherData data)
+        {
+            string watcherDataArg = Convert.ToBase64String(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(data)));
+
+            string args = $"-watcher \"{watcherDataArg}\"";
+
+            if (App.LaunchSettings.TestModeFlag.Active)
+                args += " -testmode";
+
+            Process.Start(Paths.Process, args);
+        }
+
         public void KillRobloxProcess() => CloseProcess(_watcherData!.ProcessId, true);
 
         public void CloseProcess(int pid, bool force = false)
@@ -114,6 +127,8 @@ namespace Bloxstrap
 
         public async Task Run()
         {
+            const string LOG_IDENT = "Watcher::Run";
+
             if (!_lock.IsAcquired || _watcherData is null)
                 return;
 
@@ -122,6 +137,17 @@ namespace Bloxstrap
 
             while (Utilities.GetProcessesSafe().Any(x => x.Id == _watcherData.ProcessId))
                 await Task.Delay(1000);
+
+            if (await Fleasion.FindRestartedRoblox(_watcherData) is WatcherData restarted)
+            {
+                App.Logger.WriteLine(LOG_IDENT, $"Roblox was restarted, handing over to a watcher for PID {restarted.ProcessId}");
+
+                // log names only go down to the second, and with the same name the new watcher would quit as a duplicate launch
+                await Task.Delay(1000);
+
+                Launch(restarted);
+                return;
+            }
 
             AppStorageManager.Apply();
 

@@ -28,6 +28,18 @@ The first commit is Fishstrap 3.3.1 as published, so `git diff 10a9f8f` shows ev
 4. `Bootstrapper.Run` checks for a VuneStrap update (see [Updates](#updates)), asks Roblox which version is current, downloads and extracts missing packages, applies mods and fast flags, and starts Roblox. With **Roblox upgrades** off, `GetLatestVersionInfo` takes the installed version instead of asking.
 5. If a feature needs it, the bootstrapper starts a second VuneStrap with `-watcher`. `ActivityWatcher` reads Roblox's log file to learn which game is running. `DiscordRichPresence`, the tray menu and `WindowManipulation` use that information.
 
+### Fleasion
+
+[Fleasion](https://github.com/fleasion/Fleasion) is a separate program that replaces Roblox's textures and sounds. VuneStrap downloads it when the user asks, starts it, and follows the Roblox that it restarts. It does nothing else with it. VuneStrap doesn't contain any of its code, which has a different licence (GPL-3.0). It only starts the file in `FleasionLocation` and never looks for one, because there are fake downloads.
+
+The user chooses that file or clicks **Download**. `Fleasion.Download` then gets the Windows file of the newest release in Fleasion's own GitHub repository, refuses it without a matching checksum, and saves it as `Fleasion\Fleasion.exe` in VuneStrap's folder. The name has no version, so a new download replaces the old one. Backups leave this file out, and uninstalling removes it together with the settings. `Integrations/Fleasion.cs` holds all of this.
+
+By default, Fleasion clears Roblox's cache when it starts and Roblox isn't open yet, and its replacements need that. So with **Start Fleasion with Roblox** on, `StartRoblox` starts it with `--no-dashboard` and waits until it is ready. Fleasion is ready when it listens on `127.0.0.1:58443`. VuneStrap reads that from Windows' list of listening ports and never connects. Roblox starts after 20 seconds at the latest, because Fleasion uses another port if Windows has reserved this one or if the user switched it to its Hosts File mode. If Fleasion runs already, there is nothing to start or to wait for.
+
+The watcher follows one process ID. Fleasion closes the Roblox that VuneStrap started and opens it again itself, so the ID changes. When Roblox closes and either it or Fleasion started less than a minute ago, `Fleasion.FindRestartedRoblox` waits up to 10 seconds for a new Roblox. If there is one, the watcher starts another watcher for it and ends.
+
+VuneStrap recognises a running Fleasion by its process name: a release has the version in its name, so everything that starts with "Fleasion" counts, and so does the name of the chosen file.
+
 ## Updates
 
 `Updater` compares the installed version with the latest published release of this repository, downloads the first file of a newer one to `%TEMP%\VuneStrap\Updates`, checks it against the SHA-256 checksum that GitHub lists, and starts it with `-upgrade`. `Installer.HandleUpgrade` then waits for the old version to quit and replaces the installed exe. The downloaded file has the version in its name, so an older download is never started again.

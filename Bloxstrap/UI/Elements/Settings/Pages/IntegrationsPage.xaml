@@ -122,6 +122,61 @@
         </controls:SettingsGroup>
 
         <controls:SettingsGroup
+            Header="Fleasion"
+            Description="{x:Static resources:Strings.Menu_Integrations_Fleasion_Description}">
+            <ContentControl Style="{StaticResource RowContent}">
+                <DockPanel>
+                    <ui:SymbolIcon Margin="0,0,8,0" VerticalAlignment="Center" Filled="True" FontSize="18" Foreground="{DynamicResource NoticeWarningBrush}" Symbol="Warning24" />
+                    <TextBlock VerticalAlignment="Center" FontSize="12" Text="{x:Static resources:Strings.Menu_Integrations_Fleasion_Warning}" TextWrapping="Wrap" />
+                </DockPanel>
+            </ContentControl>
+
+            <controls:OptionControl
+                x:Name="StartFleasionOption"
+                Header="{x:Static resources:Strings.Menu_Integrations_StartFleasion_Title}"
+                Description="{x:Static resources:Strings.Menu_Integrations_StartFleasion_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding StartFleasion, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                x:Name="FleasionLocationOption"
+                Header="{x:Static resources:Strings.Menu_Integrations_FleasionLocation_Title}"
+                Description="{Binding FleasionStatus}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock MaxWidth="180" Margin="0,0,12,0" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding FleasionFileName}" TextTrimming="CharacterEllipsis" ToolTip="{Binding FleasionLocation}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <Trigger Property="Text" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <ui:Button Margin="0,0,8,0" AutomationProperties.HelpText="{x:Static resources:Strings.Menu_Integrations_FleasionLocation_Title}" Command="{Binding DownloadFleasionCommand}" Content="{x:Static resources:Strings.Menu_Integrations_FleasionDownload}" Icon="ArrowDownload16" />
+                    <ui:Button AutomationProperties.HelpText="{x:Static resources:Strings.Menu_Integrations_FleasionLocation_Title}" Command="{Binding BrowseFleasionLocationCommand}" Content="{x:Static resources:Strings.Common_Browse}" Icon="Folder16" />
+                </StackPanel>
+            </controls:OptionControl>
+
+            <ContentControl x:Name="FleasionMissingRow">
+                <ContentControl.Style>
+                    <Style BasedOn="{StaticResource RowContent}" TargetType="ContentControl">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsFleasionMissing}" Value="False">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+                <DockPanel>
+                    <ui:SymbolIcon Margin="0,0,8,0" VerticalAlignment="Center" Filled="True" FontSize="18" Foreground="{DynamicResource NoticeErrorBrush}" Symbol="ErrorCircle24" />
+                    <TextBlock VerticalAlignment="Center" FontSize="12" Text="{Binding FleasionMissingText}" TextWrapping="Wrap" />
+                </DockPanel>
+            </ContentControl>
+        </controls:SettingsGroup>
+
+        <controls:SettingsGroup
             Header="{x:Static resources:Strings.Menu_Integrations_Custom_Title}"
             Description="{x:Static resources:Strings.Menu_Integrations_Custom_Description}">
             <ContentControl Style="{StaticResource RowContent}">

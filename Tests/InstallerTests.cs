@@ -92,7 +92,7 @@ namespace VuneStrap.Tests
             foreach (string name in new[] { "VuneStrap.exe", "Settings.json", "State.json", "RobloxState.json", "Data.json", "my notes.txt" })
                 File.WriteAllText(Path.Combine(folder, name), "x");
 
-            foreach (string name in new[] { "Modifications", "CustomThemes", "Profiles", "GameIcons", "Integrations", "Logs", "Downloads", "Versions", "Roblox", "Backups" })
+            foreach (string name in new[] { "Modifications", "CustomThemes", "Profiles", "GameIcons", "Integrations", "Fleasion", "Logs", "Downloads", "Versions", "Roblox", "Backups" })
             {
                 string file = Path.Combine(Directory.CreateDirectory(Path.Combine(folder, name)).FullName, "file");
                 File.WriteAllText(file, "x");
@@ -133,7 +133,7 @@ namespace VuneStrap.Tests
 
             Uninstall(folder, true);
 
-            Assert.Equal(new[] { "Backups", "CustomThemes", "GameIcons", "Integrations", "Logs", "Modifications", "Profiles", "Roblox", "Settings.json", "my notes.txt" }, Left(folder));
+            Assert.Equal(new[] { "Backups", "CustomThemes", "Fleasion", "GameIcons", "Integrations", "Logs", "Modifications", "Profiles", "Roblox", "Settings.json", "my notes.txt" }, Left(folder));
         }
 
         [Fact]

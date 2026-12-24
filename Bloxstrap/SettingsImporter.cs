@@ -22,7 +22,7 @@ namespace Bloxstrap
         // the app itself, Roblox, and what gets made again: left out of backups, and never copied even when a setting points there
         private static readonly string[] NotTheUsers =
         {
-            "State.json", "RobloxState.json", "Data.json", "Versions", "Downloads", "Logs", "Roblox", "Backups",
+            "State.json", "RobloxState.json", "Data.json", "Versions", "Downloads", "Logs", "Roblox", "Backups", "Fleasion",
             "Fishstrap.exe", "Bloxstrap.exe", "Corestrap.exe", "VuneStrap.exe"
         };
 

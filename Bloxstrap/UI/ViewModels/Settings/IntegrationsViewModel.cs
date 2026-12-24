@@ -1,4 +1,5 @@
-﻿using Bloxstrap.UI.Elements.Controls;
+﻿using Bloxstrap.Integrations;
+using Bloxstrap.UI.Elements.Controls;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Win32;
 using System.Collections.ObjectModel;
@@ -33,10 +34,54 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public ICommand BrowseIntegrationLocationCommand => new RelayCommand(BrowseIntegrationLocation);
 
+        public ICommand BrowseFleasionLocationCommand => new RelayCommand(BrowseFleasionLocation);
+
+        private const string FleasionDownloadPage = "https://fleasion.github.io/download/";
+
+        public IAsyncRelayCommand DownloadFleasionCommand { get; } // disabled while it runs
+
+        public string FleasionStatus { get; private set; } = String.Format(Strings.Menu_Integrations_FleasionLocation_Description, FleasionDownloadPage);
+
+        public IntegrationsViewModel() => DownloadFleasionCommand = new AsyncRelayCommand(DownloadFleasion);
+
+        public bool StartFleasion
+        {
+            get => App.Settings.Prop.StartFleasion;
+            set
+            {
+                App.Settings.Prop.StartFleasion = value;
+                OnPropertyChanged(nameof(StartFleasion));
+                OnPropertyChanged(nameof(IsFleasionMissing));
+            }
+        }
+
+        public string FleasionLocation
+        {
+            get => App.Settings.Prop.FleasionLocation;
+            set
+            {
+                App.Settings.Prop.FleasionLocation = value;
+                OnPropertyChanged(nameof(FleasionLocation));
+                OnPropertyChanged(nameof(FleasionFileName));
+                OnPropertyChanged(nameof(FleasionMissingText));
+                OnPropertyChanged(nameof(IsFleasionMissing));
+            }
+        }
+
+        public string FleasionFileName => Path.GetFileName(FleasionLocation);
+
+        public bool IsFleasionMissing => StartFleasion && !File.Exists(FleasionLocation);
+
+        // downloading again doesn't help if an antivirus program removes the file each time
+        public string FleasionMissingText => FleasionLocation == Fleasion.DownloadedFile
+            ? Strings.Menu_Integrations_FleasionDownload_Gone
+            : Strings.Menu_Integrations_FleasionLocation_Missing;
+
         public void OnNavigatedTo()
         {
             OnPropertyChanged(nameof(VulkanFullscreenAllowed));
             OnPropertyChanged(nameof(EnableFakeBorderlessFullscreen));
+            OnPropertyChanged(nameof(IsFleasionMissing)); // the file can disappear while the settings are open
         } // vulkan is updated on a different page so we do this
 
         public void OnNavigatedFrom() { }
@@ -68,6 +113,54 @@ namespace Bloxstrap.UI.ViewModels.Settings
             }
 
             OnPropertyChanged(nameof(IsCustomIntegrationSelected));
+        }
+
+        private async Task DownloadFleasion()
+        {
+            if (Fleasion.IsDownloadedFileOpen())
+            {
+                SetFleasionStatus(Strings.Menu_Integrations_FleasionDownload_Open);
+                return;
+            }
+
+            try
+            {
+                void Downloading(double done) => SetFleasionStatus(String.Format(Strings.Menu_Integrations_FleasionDownload_Running, done));
+                Downloading(0);
+
+                // on another thread, so that the last progress report can't arrive after the result
+                var progress = new Progress<double>(Downloading);
+                string version = await Task.Run(() => Fleasion.Download(progress));
+
+                FleasionLocation = Fleasion.DownloadedFile;
+                StartFleasion = true;
+                SetFleasionStatus(String.Format(Strings.Menu_Integrations_FleasionDownload_Done, version));
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException("IntegrationsViewModel::DownloadFleasion", ex);
+                SetFleasionStatus(String.Format(Strings.Menu_Integrations_FleasionDownload_Failed, FleasionDownloadPage));
+            }
+        }
+
+        private void SetFleasionStatus(string status)
+        {
+            if (status == FleasionStatus)
+                return; // a download reports hundreds of times
+
+            FleasionStatus = status;
+            OnPropertyChanged(nameof(FleasionStatus));
+        }
+
+        private void BrowseFleasionLocation()
+        {
+            var dialog = new OpenFileDialog
+            {
+                Filter = $"{Strings.Menu_Integrations_FleasionLocation_Title}|*.exe"
+            };
+
+            if (dialog.ShowDialog() == true)
+                FleasionLocation = dialog.FileName;
         }
 
         private void BrowseIntegrationLocation()

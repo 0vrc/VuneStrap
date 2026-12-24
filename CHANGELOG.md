@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.0
+
+What VuneStrap changes compared to Fishstrap is listed under [1.1.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#110) and [1.0.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#100) in the changelog.
+
+### New
+
+- **Start Fleasion with Roblox** under **Integrations**. [Fleasion](https://github.com/fleasion/Fleasion) is a separate program that replaces textures and sounds in Roblox, and it has to be open first. VuneStrap doesn't include it: click **Download** to get the newest version from Fleasion's GitHub page, or choose a file yourself. VuneStrap then starts it, waits until it is ready, 20 seconds at most, and starts Roblox. The switch is off until you turn it on or download Fleasion. Roblox doesn't allow modified clients, so using Fleasion is at your own risk.
+- A new install starts Roblox with Vulkan and 2x anti-aliasing, which can raise the frame rate without lowering the quality of textures or models. Flags that you already have stay as they are. If Roblox or Roblox Studio crashes or flickers, choose **Direct3D 11** under **FastFlags**.
+
+### Fixed
+
+- With Fleasion running, Discord status, server details, the tray menu and window changes stopped working, because Fleasion restarts Roblox. VuneStrap now follows the restarted Roblox. **Auto close when Roblox closes** waits for it too.
+
 ## 1.2.0
 
 What VuneStrap changes compared to Fishstrap is listed under [1.1.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#110) and [1.0.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#100) in the changelog.

@@ -332,6 +332,7 @@ Assert ((Get-Content "$base\Settings.json" -Raw | ConvertFrom-Json).Bootstrapper
 $roblox = Get-ChildItem "$base\Versions\*\RobloxPlayerBeta.exe"
 Assert (@($roblox).Count -eq 1) "Roblox is installed in $($roblox.Directory.Name)"
 Assert ((Get-AuthenticodeSignature $roblox).SignerCertificate.Subject -like '*Roblox Corporation*') 'its exe is signed by Roblox'
+Assert ((Get-Content "$($roblox.Directory)\ClientSettings\ClientAppSettings.json" -Raw | ConvertFrom-Json).FFlagDebugGraphicsPreferVulkan -eq 'True') 'a new install starts Roblox with Vulkan'
 $github.Stop()
 
 Write-Host '--- Roblox upgrades off keeps the installed version, on moves to the newest'
@@ -390,6 +391,7 @@ Write-Host '--- a game'
 $game = Join-Path $env:RUNNER_TEMP 'game.cs'
 Set-Content $game @'
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Threading;
 using System.Windows.Forms;
@@ -398,7 +400,8 @@ static class Game
 {
     static void Play()
     {
-        string log = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Roblox\logs\0.1.0.1_20260101T000000Z_Player_TEST_last.log");
+        string name = "0.1.0.1_20260101T000000Z_Player_" + Process.GetCurrentProcess().Id + "_last.log"; // a log of its own for each start, like the real one
+        string log = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Roblox\logs", name);
 
         foreach (string line in new[] {
             "[FLog::Output] ! Joining game '11111111-2222-3333-4444-555555555555' place 1818 at 10.0.0.1",
@@ -421,7 +424,8 @@ static class Game
     }
 }
 '@
-& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$($roblox.FullName)" $game
+$csc = "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+& $csc /nologo /target:winexe "/out:$($roblox.FullName)" $game
 Assert ($LASTEXITCODE -eq 0) 'the stand-in for Roblox is in place'
 
 Start-Process $app '-player'
@@ -429,6 +433,171 @@ Wait-For { (Get-CimInstance Win32_Process -Filter "Name = 'VuneStrap.exe'").Comm
 Wait-For { Select-String "$base\Logs\*.log" -Pattern 'Joined Game \(1818/' -Quiet } 60 'it sees the player join'
 Wait-For { Select-String "$base\Logs\*.log" -Pattern 'Disconnected from Game' -Quiet } 60 'it sees the player leave'
 Wait-For { -not (Get-Process VuneStrap*) } 60 'it closes after the game'
+
+Write-Host '--- a game that Fleasion restarts'
+# Fleasion closes the Roblox that VuneStrap started and opens it again itself. This does the same, once it has listened where Fleasion does.
+$fleasion = Join-Path $env:RUNNER_TEMP 'Fleasion-v0.0.0-Windows.exe' # named like the download
+$renamed = Join-Path $env:RUNNER_TEMP 'My textures.exe'
+Set-Content $game @'
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Net;
+using System.Net.Sockets;
+using System.Threading;
+
+static class Fleasion
+{
+    static Process[] Roblox() { return Process.GetProcessesByName("RobloxPlayerBeta"); }
+
+    static int Main(string[] args)
+    {
+        if (args.Length != 1 || args[0] != "--no-dashboard")
+            return 1;
+
+        if (Environment.GetEnvironmentVariable("FLEASION_DEAF") == "1")
+            Thread.Sleep(Timeout.Infinite);
+
+        // a Roblox that is open before this listens means that VuneStrap didn't wait
+        for (var waited = Stopwatch.StartNew(); waited.ElapsedMilliseconds < 3000; Thread.Sleep(100))
+            if (Roblox().Length > 0)
+                File.WriteAllText(Environment.GetEnvironmentVariable("FLEASION_EARLY"), "");
+
+        var listener = new TcpListener(IPAddress.Loopback, 58443);
+        listener.Start();
+
+        Process[] roblox;
+
+        while ((roblox = Roblox()).Length == 0)
+            Thread.Sleep(100);
+
+        string path = null;
+
+        while (path == null)
+        {
+            try { path = roblox[0].MainModule.FileName; }
+            catch (Exception) { Thread.Sleep(10); } // while the process is still starting, this throws one of several exceptions
+        }
+
+        Thread.Sleep(int.Parse(Environment.GetEnvironmentVariable("FLEASION_DELAY")));
+        roblox[0].Kill();
+        roblox[0].WaitForExit();
+        Process.Start(path);
+        Thread.Sleep(Timeout.Infinite); // VuneStrap only expects a restart while Fleasion runs
+        GC.KeepAlive(listener);
+        return 0;
+    }
+}
+'@
+& $csc /nologo /target:winexe "/out:$fleasion" $game
+Assert ($LASTEXITCODE -eq 0) 'the stand-in for Fleasion is in place'
+Copy-Item $fleasion $renamed
+
+$companion = Join-Path $env:RUNNER_TEMP 'Companion.exe'
+Set-Content $game 'static class Companion { static void Main() { System.Windows.Forms.Application.Run(new System.Windows.Forms.Form()); } }'
+& $csc /nologo /target:winexe "/out:$companion" $game
+Assert ($LASTEXITCODE -eq 0) 'an app that VuneStrap closes together with Roblox is in place'
+
+$env:FLEASION_EARLY = Join-Path $env:RUNNER_TEMP 'roblox-was-early.txt'
+
+function Set-Fleasion([string]$Location) {
+    $settings = Get-Content "$base\Settings.json" -Raw | ConvertFrom-Json
+    $settings.EnableWindowManipulation = $true
+    $settings.RobloxTitle = 'My own Roblox'
+    $settings.CustomIntegrations = @(@{ Name = 'Companion'; Location = $companion; AutoClose = $true })
+    $settings | Add-Member StartFleasion $true -Force
+    $settings | Add-Member FleasionLocation $Location -Force
+    $settings | ConvertTo-Json -Depth 10 | Set-Content "$base\Settings.json"
+}
+
+function Start-Player {
+    Start-Sleep -Seconds 1 # see Invoke-App
+    $script:earlierLogs = (Get-ChildItem "$base\Logs\*.log").FullName
+    Start-Process $app '-player' -PassThru
+}
+
+function Test-NewLog([string]$Text) {
+    [bool](Get-ChildItem "$base\Logs\*.log" | Where-Object FullName -NotIn $earlierLogs | Select-String $Text -SimpleMatch -List)
+}
+
+function Get-StandIn([string]$Path) { Get-Process ([IO.Path]::GetFileNameWithoutExtension($Path)) -ErrorAction SilentlyContinue }
+
+function Stop-StandIn([string]$Path) {
+    $processes = @(Get-StandIn $Path)
+    $processes | Stop-Process
+    $processes | Wait-Process
+}
+
+function Wait-GameEnd {
+    Wait-For { Test-NewLog 'Joined Game (1818/' } 60 'it sees the player join'
+    Wait-For { Test-NewLog 'Disconnected from Game' } 60 'it sees the player leave'
+    Wait-For { -not (Get-Process VuneStrap*) } 60 'it closes after the game'
+    Wait-For { -not (Get-Process Companion*) } 30 'the app is closed too'
+}
+
+# the switch starts the chosen file, Roblox waits for it, and the watcher follows the Roblox that it opens again
+function Test-Restart([string]$Path, [int]$Delay) {
+    Set-Fleasion $Path
+    $env:FLEASION_DELAY = $Delay
+    $null = Start-Player
+    Wait-For { Test-NewLog 'handing over to a watcher for PID' } 90 "VuneStrap finds the Roblox that was restarted after $Delay ms"
+    Assert (Test-NewLog "Starting Fleasion ($Path)") 'the switch started the chosen file'
+    Assert (Test-NewLog 'Fleasion is ready') 'VuneStrap saw it listen'
+    Assert (-not (Test-Path $env:FLEASION_EARLY)) 'Roblox started only after that'
+    Wait-For { (Get-Process RobloxPlayerBet*).MainWindowTitle -eq 'My own Roblox' } 30 'the new window has the title from the settings'
+    Wait-For { Test-NewLog 'Joined Game (1818/' } 60 'it sees the player join'
+    Wait-For { @(Get-Process VuneStrap*).Count -eq 1 } 20 'one VuneStrap watches the game'
+    Assert ([bool](Get-Process Companion*)) 'the app is still open'
+    Wait-GameEnd
+    Assert (@(Get-StandIn $Path).Count -eq 1) 'Fleasion is still open'
+}
+
+# 0: Roblox closes before it has a window. 5000: it closes when VuneStrap already watches it.
+Test-Restart $fleasion 0
+
+Write-Host '--- a start while Fleasion is open'
+$first = (Get-StandIn $fleasion).Id
+$null = Start-Player
+Wait-For { Test-NewLog 'Started Roblox (PID' } 90 'VuneStrap started Roblox'
+Assert (Test-NewLog 'Fleasion is already running') 'it saw that Fleasion runs'
+Assert ((@(Get-StandIn $fleasion).Id -join ',') -eq "$first") 'there is still only the one Fleasion'
+Wait-GameEnd
+Stop-StandIn $fleasion
+
+Write-Host '--- a renamed Fleasion'
+Test-Restart $renamed 5000
+Stop-StandIn $renamed
+
+Write-Host '--- cancel while VuneStrap waits for Fleasion'
+$env:FLEASION_DEAF = '1'
+Set-Fleasion $fleasion
+$title = (Get-Content "$base\Settings.json" -Raw | ConvertFrom-Json).BootstrapperTitle
+
+try {
+    $launch = Start-Player
+    Wait-For { $script:window = Find-Window $title; $window } 30 'the launch screen is open'
+    Wait-Element $window 'Waiting for Fleasion...' 'Text' | Out-Null
+    Invoke-Button $window 'Cancel'
+    Wait-For { $launch.HasExited } 30 'VuneStrap closed'
+}
+catch {
+    Assert $false "cancelling the launch: $_ $($_.ScriptStackTrace)" # a throw would hang, see Assert
+}
+
+Assert (-not (Test-NewLog 'Started Roblox (PID') -and -not (Get-Process RobloxPlayerBet*)) 'no Roblox was started'
+Assert (@(Get-StandIn $fleasion).Count -eq 1) 'Fleasion is still open'
+Stop-StandIn $fleasion
+
+Write-Host '--- a Fleasion that never gets ready'
+$null = Start-Player
+Wait-For { $script:standIn = Get-StandIn $fleasion; $standIn } 30 'VuneStrap started Fleasion'
+Wait-For { $script:player = Get-Process RobloxPlayerBet*; $player } 60 'Roblox starts anyway'
+$waited = ($player.StartTime - $standIn.StartTime).TotalSeconds
+Assert ($waited -ge 18 -and $waited -le 40) "Roblox started after the time was up ($waited seconds)"
+Assert (Test-NewLog 'Fleasion isn''t ready, starting Roblox anyway') 'the log says that Fleasion isn''t ready'
+Stop-StandIn $fleasion
+Wait-GameEnd
+Remove-Item Env:FLEASION_DEAF
 
 Uninstall-App
 Assert-OthersUntouched

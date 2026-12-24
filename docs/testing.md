@@ -34,6 +34,7 @@ Two more variables change what you see:
 | `ImportPageTests` | importing, resetting and exporting a backup in the settings window and the install wizard |
 | `EmojiFontTests` | refusing a downloaded emoji font that isn't the expected file |
 | `UpdaterTests` | finding, downloading and starting a newer VuneStrap, with everything that GitHub or the network can do wrong |
+| `FleasionTests` | when Fleasion is started, which file **Download** gets and refuses, that a renamed file is recognised, and which Roblox and which log file the watcher follows after Fleasion restarts Roblox |
 | `InstallerTests` | which folder and which Roblox links the installer and the uninstaller may touch, and which starts count as a double click |
 
 A binding error or an unhandled exception fails the test that caused it.
@@ -49,6 +50,8 @@ After that, it installs an older version and updates it twice. The script answer
 The first update happens inside the settings window, where the script clicks the buttons through UI Automation. It checks that another running VuneStrap stops the restart, that the restart saves unsaved changes, and that the new version opens the settings window again. While the installed exe is locked, the script expects a message, and the next try has to work. Then the script puts the older version back. This time it has to download the built exe on its way to Roblox, replace itself with it and install Roblox.
 
 The script also checks that Roblox keeps its version with **Roblox upgrades** off and moves to the newest one with it on. At the end it starts Roblox. Roblox closes itself on GitHub's machines, no matter which app starts it, so a small stand-in then acts out a game: it writes the log lines that Roblox writes when someone joins and leaves. The script checks that VuneStrap follows along and closes afterwards.
+
+Then a second stand-in does what Fleasion does: it listens on the port that Fleasion uses, closes the game and opens it again. The script turns **Start Fleasion with Roblox** on and checks that VuneStrap starts the chosen file, that Roblox starts only once the stand-in listens, and that VuneStrap follows the new game, sets its window title, and closes an app with **Auto close when Roblox closes** only at the end. It does this once with a file named like the download, with a restart before the game has a window, and once with a renamed file, with a restart after five seconds. It also checks that a running Fleasion isn't started again, that **Cancel** works while VuneStrap waits, and that Roblox starts anyway when Fleasion doesn't get ready. The real Fleasion and what it does to Roblox aren't tested.
 
 > [!WARNING]
 > This script changes the Roblox links in the registry. It refuses to run anywhere but on GitHub's own machines. Don't work around that on a PC that you use.
@@ -69,4 +72,5 @@ These things need a Roblox account, Discord or a real PC, so no test covers them
 4. With Discord open, check that your status shows the game.
 5. Open the tray menu in a game and look at **Server information**.
 6. Start Roblox Studio, if you use it.
-7. After you publish the release, check both ways to update from the previous version. The first is **Update now** and **Restart now** under **Deployment**, which 1.2.0 and later have. The second is to start Roblox while **Automatically update VuneStrap** is on.
+7. Click **Download** under **Integrations > Fleasion**, save, start Roblox and check that a replacement shows up in the game.
+8. After you publish the release, check both ways to update from the previous version. The first is **Update now** and **Restart now** under **Deployment**, which 1.2.0 and later have. The second is to start Roblox while **Automatically update VuneStrap** is on.

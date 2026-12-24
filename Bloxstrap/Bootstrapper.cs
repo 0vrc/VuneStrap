@@ -1,5 +1,6 @@
 ﻿using Bloxstrap.AppData;
 using Bloxstrap.Distribution;
+using Bloxstrap.Integrations;
 using Bloxstrap.Models.APIs;
 using Bloxstrap.Models.APIs.RoValra;
 using Bloxstrap.RobloxInterfaces;
@@ -814,6 +815,18 @@ namespace Bloxstrap
                 return;
             }
 
+            // before the log watcher, which would catch another Roblox's log during the wait
+            if (Fleasion.ShouldStart(_launchMode, Utilities.GetProcessesSafe().Select(x => x.ProcessName)))
+            {
+                SetStatus(Strings.Bootstrapper_Status_WaitingForFleasion);
+                await Fleasion.Start(_cancelTokenSource.Token);
+
+                if (_cancelTokenSource.IsCancellationRequested)
+                    return;
+
+                SetStatus(Strings.Bootstrapper_Status_Starting);
+            }
+
             string? logFileName = null;
 
             string rbxLogDir = Path.Combine(AppData.AppDataDirectory, "logs");
@@ -870,6 +883,8 @@ namespace Bloxstrap
                         Thread.Sleep(integration.Delay);
                 }
             }
+
+            DateTime launchedAt = DateTime.UtcNow;
 
             // v2.2.0 - byfron will trip if we keep a process handle open for over a minute, so we're doing this now
             try
@@ -957,21 +972,15 @@ namespace Bloxstrap
                 var watcherData = new WatcherData
                 {
                     ProcessId = _appPid,
+                    LaunchedAt = launchedAt,
                     LogFile = logFileName,
                     AutoclosePids = autoclosePids,
                     Handle = _appWindowHandle.ToInt64(),
                     PrivateServer = _joinData?.PrivateServer
                 };
 
-                string watcherDataArg = Convert.ToBase64String(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(watcherData)));
-
-                string args = $"-watcher \"{watcherDataArg}\"";
-
-                if (App.LaunchSettings.TestModeFlag.Active)
-                    args += " -testmode";
-
                 if (ipl.IsAcquired || true)
-                    Process.Start(Paths.Process, args);
+                    Watcher.Launch(watcherData);
             }
 
             // allow for window to show, since the log is created pretty far beforehand
