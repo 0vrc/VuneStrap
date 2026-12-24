@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+
 namespace Bloxstrap
 {
     /// <summary>
@@ -29,11 +31,15 @@ namespace Bloxstrap
             var comparison = Utilities.CompareVersions(App.Version, release.TagName);
 
             // a build that isn't from a release moves to the release of the same version
-            if (comparison == VersionComparison.GreaterThan || comparison == VersionComparison.Equal && App.IsProductionBuild || !(release.Assets?.Count > 0))
+            if (comparison == VersionComparison.GreaterThan || comparison == VersionComparison.Equal && App.IsProductionBuild)
             {
                 App.Logger.WriteLine(LOG_IDENT, "No updates found");
                 return null;
             }
+
+            // not null, because the settings page would then say that this is the newest version
+            if (!(release.Assets?.Count > 0))
+                throw new InvalidDataException($"Release {release.TagName} has no file");
 
             return release;
         }
@@ -43,17 +49,21 @@ namespace Bloxstrap
         {
             const string LOG_IDENT = "Updater::Download";
 
+            var asset = release.Assets![0];
+
             // the release file always has the same name, so without the version an old download would be started again
             string file = Path.Combine(Paths.TempUpdates, $"{App.ProjectName}-{release.TagName}.exe");
 
-            if (File.Exists(file))
+            bool IsIntact(string path) => asset.Digest == "sha256:" + Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
+
+            if (File.Exists(file) && IsIntact(file))
                 return file;
 
             App.Logger.WriteLine(LOG_IDENT, $"Downloading {release.TagName}...");
 
             Directory.CreateDirectory(Paths.TempUpdates);
 
-            using var response = await App.HttpClient.GetAsync(release.Assets![0].BrowserDownloadUrl, HttpCompletionOption.ResponseHeadersRead);
+            using var response = await App.HttpClient.GetAsync(asset.BrowserDownloadUrl, HttpCompletionOption.ResponseHeadersRead);
             response.EnsureSuccessStatusCode();
 
             // renamed at the end, so half a download never looks finished
@@ -77,6 +87,10 @@ namespace Bloxstrap
                 }
                 while (count > 0);
             }
+
+            // GitHub lists a checksum for every file, but an update mustn't depend on that forever
+            if (asset.Digest is not null && !IsIntact(partial))
+                throw new InvalidDataException($"The download doesn't match the checksum {asset.Digest}");
 
             File.Move(partial, file, true);
 

@@ -1073,9 +1073,6 @@ namespace Bloxstrap
             if (release is null)
                 return false;
 
-            if (Dialog is not null)
-                Dialog.CancelEnabled = false;
-
             SetStatus(Strings.Bootstrapper_Status_UpgradingBloxstrap);
 
             try
