@@ -63,6 +63,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 App.Settings.Prop.FleasionLocation = value;
                 OnPropertyChanged(nameof(FleasionLocation));
                 OnPropertyChanged(nameof(FleasionFileName));
+                OnPropertyChanged(nameof(FleasionMissingText));
                 OnPropertyChanged(nameof(IsFleasionMissing));
             }
         }
@@ -70,6 +71,11 @@ namespace Bloxstrap.UI.ViewModels.Settings
         public string FleasionFileName => Path.GetFileName(FleasionLocation);
 
         public bool IsFleasionMissing => StartFleasion && !File.Exists(FleasionLocation);
+
+        // downloading again doesn't help if an antivirus program removes the file each time
+        public string FleasionMissingText => FleasionLocation == Fleasion.DownloadedFile
+            ? Strings.Menu_Integrations_FleasionDownload_Gone
+            : Strings.Menu_Integrations_FleasionLocation_Missing;
 
         public void OnNavigatedTo()
         {

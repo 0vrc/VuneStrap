@@ -257,6 +257,15 @@ namespace VuneStrap.Tests
                 using (File.OpenRead(file)) // like Windows does while a program is open
                     Click("Open", "Fleasion is open. Exit it from its tray icon, then try again.");
 
+                File.Delete(file); // like an antivirus program does
+                viewModel.OnNavigatedTo();
+                Ui.Settle();
+                var notice = (ContentControl)page.FindName("FleasionMissingRow");
+                Assert.True(notice.IsVisible);
+                Assert.StartsWith("The downloaded Fleasion is gone. Your antivirus program may have removed it.", ((DockPanel)notice.Content).Children.OfType<TextBlock>().Single().Text);
+                notice.BringIntoView();
+                Shot(window, $"FleasionDownload-Gone-{theme}");
+
                 window.Hide();
             }
             finally

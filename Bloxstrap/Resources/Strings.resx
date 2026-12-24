@@ -2029,6 +2029,9 @@ Defaulting to {1}.</value>
   <data name="Menu.Integrations.FleasionDownload.Failed" xml:space="preserve">
     <value>Couldn't download Fleasion. Try again, or get it from the [official download page]({0}).</value>
   </data>
+  <data name="Menu.Integrations.FleasionDownload.Gone" xml:space="preserve">
+    <value>The downloaded Fleasion is gone. Your antivirus program may have removed it. Look there before you download it again. Roblox starts without it.</value>
+  </data>
   <data name="Menu.Integrations.FleasionDownload.Open" xml:space="preserve">
     <value>Fleasion is open. Exit it from its tray icon, then try again.</value>
   </data>
