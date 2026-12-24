@@ -34,6 +34,7 @@ Two more variables change what you see:
 | `ImportPageTests` | importing, resetting and exporting a backup in the settings window and the install wizard |
 | `EmojiFontTests` | refusing a downloaded emoji font that isn't the expected file |
 | `UpdaterTests` | finding, downloading and starting a newer VuneStrap, with everything that GitHub or the network can do wrong |
+| `FleasionTests` | which Roblox and which log file the watcher follows after Fleasion restarts Roblox |
 | `InstallerTests` | which folder and which Roblox links the installer and the uninstaller may touch, and which starts count as a double click |
 
 A binding error or an unhandled exception fails the test that caused it.

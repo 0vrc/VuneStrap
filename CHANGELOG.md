@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- With [Fleasion](https://github.com/fleasion/Fleasion) running, Discord status, server details, the tray menu and window changes stopped working, because Fleasion restarts Roblox. VuneStrap now follows the restarted Roblox. **Auto close when Roblox closes** waits for it too.
+
 ## 1.2.0
 
 What VuneStrap changes compared to Fishstrap is listed under [1.1.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#110) and [1.0.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#100) in the changelog.

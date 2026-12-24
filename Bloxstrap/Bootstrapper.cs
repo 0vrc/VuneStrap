@@ -871,6 +871,8 @@ namespace Bloxstrap
                 }
             }
 
+            DateTime launchedAt = DateTime.UtcNow;
+
             // v2.2.0 - byfron will trip if we keep a process handle open for over a minute, so we're doing this now
             try
             {
@@ -957,21 +959,15 @@ namespace Bloxstrap
                 var watcherData = new WatcherData
                 {
                     ProcessId = _appPid,
+                    LaunchedAt = launchedAt,
                     LogFile = logFileName,
                     AutoclosePids = autoclosePids,
                     Handle = _appWindowHandle.ToInt64(),
                     PrivateServer = _joinData?.PrivateServer
                 };
 
-                string watcherDataArg = Convert.ToBase64String(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(watcherData)));
-
-                string args = $"-watcher \"{watcherDataArg}\"";
-
-                if (App.LaunchSettings.TestModeFlag.Active)
-                    args += " -testmode";
-
                 if (ipl.IsAcquired || true)
-                    Process.Start(Paths.Process, args);
+                    Watcher.Launch(watcherData);
             }
 
             // allow for window to show, since the log is created pretty far beforehand

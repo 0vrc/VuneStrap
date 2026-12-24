@@ -28,6 +28,8 @@ The first commit is Fishstrap 3.3.1 as published, so `git diff 10a9f8f` shows ev
 4. `Bootstrapper.Run` checks for a VuneStrap update (see [Updates](#updates)), asks Roblox which version is current, downloads and extracts missing packages, applies mods and fast flags, and starts Roblox. With **Roblox upgrades** off, `GetLatestVersionInfo` takes the installed version instead of asking.
 5. If a feature needs it, the bootstrapper starts a second VuneStrap with `-watcher`. `ActivityWatcher` reads Roblox's log file to learn which game is running. `DiscordRichPresence`, the tray menu and `WindowManipulation` use that information.
 
+The watcher follows one process ID. Fleasion closes the Roblox that VuneStrap started and opens it again itself, so the ID changes. When Roblox closes and either it or Fleasion started less than a minute ago, `Fleasion.FindRestartedRoblox` waits up to 10 seconds for a new Roblox. If there is one, the watcher starts another watcher for it and ends. VuneStrap doesn't contain any of Fleasion's code, which has a different licence (GPL-3.0).
+
 ## Updates
 
 `Updater` compares the installed version with the latest published release of this repository, downloads the first file of a newer one to `%TEMP%\VuneStrap\Updates`, checks it against the SHA-256 checksum that GitHub lists, and starts it with `-upgrade`. `Installer.HandleUpgrade` then waits for the old version to quit and replaces the installed exe. The downloaded file has the version in its name, so an older download is never started again.
