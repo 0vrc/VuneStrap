@@ -390,6 +390,7 @@ Write-Host '--- a game'
 $game = Join-Path $env:RUNNER_TEMP 'game.cs'
 Set-Content $game @'
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Threading;
 using System.Windows.Forms;
@@ -398,7 +399,8 @@ static class Game
 {
     static void Play()
     {
-        string log = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Roblox\logs\0.1.0.1_20260101T000000Z_Player_TEST_last.log");
+        string name = "0.1.0.1_20260101T000000Z_Player_" + Process.GetCurrentProcess().Id + "_last.log"; // a log of its own for each start, like the real one
+        string log = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Roblox\logs", name);
 
         foreach (string line in new[] {
             "[FLog::Output] ! Joining game '11111111-2222-3333-4444-555555555555' place 1818 at 10.0.0.1",
@@ -421,7 +423,8 @@ static class Game
     }
 }
 '@
-& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$($roblox.FullName)" $game
+$csc = "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+& $csc /nologo /target:winexe "/out:$($roblox.FullName)" $game
 Assert ($LASTEXITCODE -eq 0) 'the stand-in for Roblox is in place'
 
 Start-Process $app '-player'
@@ -429,6 +432,66 @@ Wait-For { (Get-CimInstance Win32_Process -Filter "Name = 'VuneStrap.exe'").Comm
 Wait-For { Select-String "$base\Logs\*.log" -Pattern 'Joined Game \(1818/' -Quiet } 60 'it sees the player join'
 Wait-For { Select-String "$base\Logs\*.log" -Pattern 'Disconnected from Game' -Quiet } 60 'it sees the player leave'
 Wait-For { -not (Get-Process VuneStrap*) } 60 'it closes after the game'
+
+Write-Host '--- a game that Fleasion restarts'
+# Fleasion closes the Roblox that VuneStrap started and opens it again itself. This does the same, under a name like Fleasion's.
+$fleasion = Join-Path $env:RUNNER_TEMP 'Fleasion-v0.0.0.exe'
+Set-Content $game @'
+using System.Diagnostics;
+using System.Threading;
+
+static class Fleasion
+{
+    static void Main(string[] args)
+    {
+        Process[] roblox;
+
+        while ((roblox = Process.GetProcessesByName("RobloxPlayerBeta")).Length == 0)
+            Thread.Sleep(100);
+
+        Thread.Sleep(int.Parse(args[1]));
+        roblox[0].Kill();
+        roblox[0].WaitForExit();
+        Process.Start(args[0]);
+        Thread.Sleep(Timeout.Infinite); // VuneStrap only expects a restart while Fleasion runs
+    }
+}
+'@
+& $csc /nologo /target:winexe "/out:$fleasion" $game
+Assert ($LASTEXITCODE -eq 0) 'the stand-in for Fleasion is in place'
+
+$companion = Join-Path $env:RUNNER_TEMP 'Companion.exe'
+Set-Content $game 'static class Companion { static void Main() { System.Windows.Forms.Application.Run(new System.Windows.Forms.Form()); } }'
+& $csc /nologo /target:winexe "/out:$companion" $game
+Assert ($LASTEXITCODE -eq 0) 'an app that VuneStrap closes together with Roblox is in place'
+
+function Test-NewLog([string]$Pattern) {
+    [bool](Get-ChildItem "$base\Logs\*.log" | Where-Object FullName -NotIn $earlierLogs | Select-String $Pattern -List)
+}
+
+# 0: Roblox closes before it has a window. 5000: it closes when VuneStrap already watches it.
+foreach ($delay in 0, 5000) {
+    $settings = Get-Content "$base\Settings.json" -Raw | ConvertFrom-Json
+    $settings.EnableWindowManipulation = $true
+    $settings.RobloxTitle = 'My own Roblox'
+    $settings.CustomIntegrations = @(
+        @{ Name = 'Fleasion'; Location = $fleasion; LaunchArgs = "`"$($roblox.FullName)`" $delay"; PreLaunch = $true; AutoClose = $false }
+        @{ Name = 'Companion'; Location = $companion; AutoClose = $true }
+    )
+    $settings | ConvertTo-Json -Depth 10 | Set-Content "$base\Settings.json"
+
+    $earlierLogs = (Get-ChildItem "$base\Logs\*.log").FullName
+    Start-Process $app '-player'
+    Wait-For { Test-NewLog 'handing over to a watcher for PID' } 90 "VuneStrap finds the Roblox that was restarted after $delay ms"
+    Wait-For { (Get-Process RobloxPlayerBet*).MainWindowTitle -eq 'My own Roblox' } 30 'the new window has the title from the settings'
+    Wait-For { Test-NewLog 'Joined Game \(1818/' } 60 'it sees the player join'
+    Wait-For { @(Get-Process VuneStrap*).Count -eq 1 } 20 'one VuneStrap watches the game'
+    Assert ([bool](Get-Process Companion*)) 'the app is still open'
+    Wait-For { Test-NewLog 'Disconnected from Game' } 60 'it sees the player leave'
+    Wait-For { -not (Get-Process VuneStrap*) } 60 'it closes after the game'
+    Wait-For { -not (Get-Process Companion*) } 30 'the app is closed too'
+    Get-Process Fleasion* | Stop-Process
+}
 
 Uninstall-App
 Assert-OthersUntouched

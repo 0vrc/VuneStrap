@@ -51,6 +51,8 @@ The first update happens inside the settings window, where the script clicks the
 
 The script also checks that Roblox keeps its version with **Roblox upgrades** off and moves to the newest one with it on. At the end it starts Roblox. Roblox closes itself on GitHub's machines, no matter which app starts it, so a small stand-in then acts out a game: it writes the log lines that Roblox writes when someone joins and leaves. The script checks that VuneStrap follows along and closes afterwards.
 
+Then a second stand-in does what Fleasion does: it closes that game and opens it again. It does this once before the game has a window and once after five seconds. The script checks that VuneStrap follows the new game, sets its window title, and closes an app with **Auto close when Roblox closes** only at the end. The real Fleasion and what it does to Roblox aren't tested.
+
 > [!WARNING]
 > This script changes the Roblox links in the registry. It refuses to run anywhere but on GitHub's own machines. Don't work around that on a PC that you use.
 
