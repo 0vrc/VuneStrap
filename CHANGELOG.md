@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- After a click on **Download** for Fleasion, Roblox stopped with "Failed to download or apply critical settings". The newest official release, 2.4.1, doesn't work with the current Roblox. Until there is a newer one, VuneStrap downloads [an unofficial build](https://github.com/0vrc/Fleasion-unofficial) of Fleasion's newer source code, which is unchanged. The Fleasion team doesn't make or support that build.
+
 ## 1.4.0
 
 What VuneStrap changes compared to Fishstrap is listed under [1.1.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#110) and [1.0.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#100) in the changelog.

@@ -88,11 +88,23 @@ namespace Bloxstrap.Integrations
             }
         }
 
-        /// <summary>Gets the newest release from Fleasion's own repository, because there are fake downloads elsewhere.</summary>
+        // Roblox doesn't start with this release or an older one
+        private const string LastBrokenRelease = "2.4.1";
+
+        /// <summary>
+        /// Gets the newest release from Fleasion's own repository, because there are fake downloads elsewhere.
+        /// Until that one works, this gets our unchanged build of Fleasion's newer source code.
+        /// </summary>
         /// <returns>Its version</returns>
         public static async Task<string> Download(IProgress<double>? progress = null)
         {
-            var release = await Http.GetJson<GithubRelease>(new("https://api.github.com/repos/fleasion/Fleasion/releases/latest"));
+            static Task<GithubRelease> GetNewest(string repository) => Http.GetJson<GithubRelease>(new($"https://api.github.com/repos/{repository}/releases/latest"));
+
+            var release = await GetNewest("fleasion/Fleasion");
+
+            if (Utilities.CompareVersions(release.TagName, LastBrokenRelease) != VersionComparison.GreaterThan)
+                release = await GetNewest("0vrc/Fleasion-unofficial");
+
             var asset = release.Assets?.FirstOrDefault(x => x.Name.EndsWith("-Windows.exe", StringComparison.OrdinalIgnoreCase));
 
             if (asset?.Digest is null)
