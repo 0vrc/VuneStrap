@@ -246,7 +246,7 @@ namespace VuneStrap.Tests
                 }
 
                 Ui.Server = _ => new(System.Net.HttpStatusCode.InternalServerError);
-                Click("Failed", "Couldn't download Fleasion. Try again, or get it from the [official download page](https://fleasion.github.io/download/).");
+                Click("Failed", "Couldn't download Fleasion. Check your internet connection and your antivirus program, or get it from the [official download page](https://fleasion.github.io/download/).");
                 Assert.False(App.Settings.Prop.StartFleasion);
 
                 FleasionTests.Serve();

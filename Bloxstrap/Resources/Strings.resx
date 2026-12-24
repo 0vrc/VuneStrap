@@ -2027,7 +2027,7 @@ Defaulting to {1}.</value>
     <value>Fleasion {0} is installed. It starts with Roblox once you save.</value>
   </data>
   <data name="Menu.Integrations.FleasionDownload.Failed" xml:space="preserve">
-    <value>Couldn't download Fleasion. Try again, or get it from the [official download page]({0}).</value>
+    <value>Couldn't download Fleasion. Check your internet connection and your antivirus program, or get it from the [official download page]({0}).</value>
   </data>
   <data name="Menu.Integrations.FleasionDownload.Gone" xml:space="preserve">
     <value>The downloaded Fleasion is gone. Your antivirus program may have removed it. Look there before you download it again. Roblox starts without it.</value>
