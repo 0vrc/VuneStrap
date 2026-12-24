@@ -65,7 +65,7 @@
         </controls:SettingsGroup>
 
         <controls:SettingsGroup Header="{x:Static resources:Strings.Menu_FastFlags_Presets_Categories_Rendering}">
-            <controls:OptionControl Header="{x:Static resources:Strings.Menu_FastFlags_Presets_RenderingMode_Title}">
+            <controls:OptionControl Header="{x:Static resources:Strings.Menu_FastFlags_Presets_RenderingMode_Title}" Description="{x:Static resources:Strings.Menu_FastFlags_Presets_RenderingMode_Description}">
                 <ComboBox Width="200" ItemsSource="{Binding RenderingModes.Keys, Mode=OneTime}" Text="{Binding SelectedRenderingMode, Mode=TwoWay}">
                     <ComboBox.ItemTemplate>
                         <DataTemplate>
@@ -75,7 +75,7 @@
                 </ComboBox>
             </controls:OptionControl>
 
-            <controls:OptionControl Header="{x:Static resources:Strings.Menu_FastFlags_Presets_MSAA_Title}">
+            <controls:OptionControl Header="{x:Static resources:Strings.Menu_FastFlags_Presets_MSAA_Title}" Description="{x:Static resources:Strings.Menu_FastFlags_Presets_MSAA_Description}">
                 <ComboBox Width="200" ItemsSource="{Binding MSAALevels.Keys, Mode=OneTime}" Text="{Binding SelectedMSAALevel, Mode=TwoWay}">
                     <ComboBox.ItemTemplate>
                         <DataTemplate>

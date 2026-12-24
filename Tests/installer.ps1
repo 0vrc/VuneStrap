@@ -332,6 +332,7 @@ Assert ((Get-Content "$base\Settings.json" -Raw | ConvertFrom-Json).Bootstrapper
 $roblox = Get-ChildItem "$base\Versions\*\RobloxPlayerBeta.exe"
 Assert (@($roblox).Count -eq 1) "Roblox is installed in $($roblox.Directory.Name)"
 Assert ((Get-AuthenticodeSignature $roblox).SignerCertificate.Subject -like '*Roblox Corporation*') 'its exe is signed by Roblox'
+Assert ((Get-Content "$($roblox.Directory)\ClientSettings\ClientAppSettings.json" -Raw | ConvertFrom-Json).FFlagDebugGraphicsPreferVulkan -eq 'True') 'a new install starts Roblox with Vulkan'
 $github.Stop()
 
 Write-Host '--- Roblox upgrades off keeps the installed version, on moves to the newest'

@@ -1,3 +1,4 @@
+using System.IO;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
@@ -104,6 +105,40 @@ namespace VuneStrap.Tests
             Ui.Settle();
             Assert.True(Shows(page, Strings.Menu_FastFlagEditor_NoMatches));
             Shot(window, $"Flags-NoMatch-{theme}");
+        });
+
+        [Fact]
+        public void Only_a_new_install_starts_with_Vulkan_and_2x() => Ui.Run(() =>
+        {
+            var saved = App.FastFlags.Prop;
+            string file = App.FastFlags.FileLocation;
+            string? before = File.Exists(file) ? File.ReadAllText(file) : null;
+
+            try
+            {
+                App.FastFlags.Prop = new();
+                Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+                File.Delete(file);
+                App.FastFlags.Load(false);
+
+                Assert.Contains("\"FFlagDebugGraphicsPreferVulkan\": \"True\"", File.ReadAllText(file));
+                Assert.Contains("\"FIntDebugForceMSAASamples\": \"2\"", File.ReadAllText(file));
+
+                File.WriteAllText(file, "{\"FFlagDebugGraphicsPreferD3D11\":\"True\"}");
+                App.FastFlags.Load(false);
+
+                Assert.Equal("True", App.FastFlags.GetPreset("Rendering.Mode.D3D11"));
+                Assert.Null(App.FastFlags.GetPreset("Rendering.Mode.Vulkan"));
+                Assert.Null(App.FastFlags.GetPreset("Rendering.MSAA"));
+            }
+            finally
+            {
+                App.FastFlags.Prop = saved;
+                File.Delete(file);
+
+                if (before is not null)
+                    File.WriteAllText(file, before);
+            }
         });
 
         [Theory, InlineData(Theme.Dark), InlineData(Theme.Light)]

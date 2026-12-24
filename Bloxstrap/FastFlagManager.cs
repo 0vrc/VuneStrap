@@ -151,6 +151,13 @@ namespace Bloxstrap
 
         public override void Load(bool alertFailure = true)
         {
+            // without a file, nobody has chosen any flags yet. Load saves these when it doesn't find one
+            if (!File.Exists(FileLocation))
+            {
+                SetPreset("Rendering.Mode.Vulkan", "True");
+                SetPreset("Rendering.MSAA", "2");
+            }
+
             base.Load(alertFailure);
 
             // clone the dictionary
