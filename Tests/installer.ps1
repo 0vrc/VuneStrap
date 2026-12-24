@@ -200,12 +200,15 @@ $github.Start()
 $null = Start-ThreadJob -ArgumentList $github, $Exe, "v$($key.DisplayVersion)" {
     param($GitHub, $Exe, $Tag)
 
+    $asset = @{ browser_download_url = 'https://api.github.com/VuneStrap.exe'; digest = "sha256:$((Get-FileHash $Exe).Hash.ToLower())" }
+
     while ($true) {
         $context = $GitHub.GetContext()
 
         if ($context.Request.Url.AbsolutePath -eq '/VuneStrap.exe') { $body = [IO.File]::ReadAllBytes($Exe) }
-        else { $body = [Text.Encoding]::UTF8.GetBytes((@{ tag_name = $Tag; assets = @(@{ browser_download_url = 'https://api.github.com/VuneStrap.exe' }) } | ConvertTo-Json -Depth 5)) }
+        else { $body = [Text.Encoding]::UTF8.GetBytes((@{ tag_name = $Tag; assets = @($asset) } | ConvertTo-Json -Depth 5)) }
 
+        $context.Response.ContentLength64 = $body.Length # without it the download shows no percentage
         $context.Response.OutputStream.Write($body, 0, $body.Length)
         $context.Response.Close()
     }
@@ -214,6 +217,99 @@ $null = Start-ThreadJob -ArgumentList $github, $Exe, "v$($key.DisplayVersion)" {
 Invoke-App $OlderExe '-quiet'
 Assert ((Get-ItemPropertyValue "$uninstall\VuneStrap" DisplayVersion) -eq '0.9.0') 'version 0.9.0 is installed'
 
+Write-Host '--- update inside the settings window'
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+$everything = [Windows.Automation.Condition]::TrueCondition
+
+function Find-Window([string]$Title) {
+    $ids = @((Get-Process VuneStrap* -ErrorAction SilentlyContinue).Id)
+    [Windows.Automation.AutomationElement]::RootElement.FindAll('Children', $everything) |
+        Where-Object { try { $_.Current.ProcessId -in $ids -and $_.Current.Name -eq $Title } catch { } } | # some close while this looks at them
+        Select-Object -First 1
+}
+
+function Get-Elements($Window) { $Window.FindAll('Descendants', $everything) }
+
+# $Name takes wildcards
+function Find-Element($Window, [string]$Name, [string]$Type) {
+    Get-Elements $Window |
+        Where-Object { try { $_.Current.Name -like $Name -and $_.Current.ControlType.ProgrammaticName -eq "ControlType.$Type" -and $_.Current.IsEnabled } catch { } } |
+        Select-Object -First 1
+}
+
+function Wait-Element($Window, [string]$Name, [string]$Type, [int]$Seconds = 20) {
+    $deadline = (Get-Date).AddSeconds($Seconds)
+    while (-not ($found = Find-Element $Window $Name $Type) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300 }
+
+    if (-not $found) {
+        Write-Host 'The buttons and texts in the window:'
+        Get-Elements $Window | Where-Object { $_.Current.ControlType.ProgrammaticName -in 'ControlType.Button', 'ControlType.Text' -and $_.Current.Name } |
+            ForEach-Object { Write-Host "  $($_.Current.ControlType.ProgrammaticName): $($_.Current.Name)" }
+    }
+
+    Assert ([bool]$found) "the window has the $Type '$Name'"
+    return $found
+}
+
+function Invoke-Button($Window, [string]$Name, [int]$Seconds = 20) {
+    (Wait-Element $Window $Name 'Button' $Seconds).GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
+}
+
+function Close-Window($Window) { $Window.GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern).Close() }
+
+try {
+    $version = $key.DisplayVersion
+
+    # UI Automation can't click the sidebar, so the window opens where the user was last: on the Deployment page
+    $state = (Test-Path "$base\State.json") ? (Get-Content "$base\State.json" -Raw | ConvertFrom-Json) : [pscustomobject]@{}
+    $state | Add-Member LastPage 'Bloxstrap.UI.Elements.Settings.Pages.ChannelPage' -Force -PassThru | ConvertTo-Json -Depth 10 | Set-Content "$base\State.json"
+
+    Start-Sleep -Seconds 1
+    $first = Start-Process $app '-settings' -PassThru
+    Wait-For { $script:window = Find-Window 'VuneStrap Settings'; $window } 30 'the settings window is open'
+
+    $toggle = (Wait-Element $window 'Automatically update VuneStrap' 'Button').GetCurrentPattern([Windows.Automation.TogglePattern]::Pattern)
+    Wait-Element $window "Version*$version is available. You have 0.9.0.*" 'Text' | Out-Null
+    $toggle.Toggle() # and no Save, the restart has to do that
+    Assert ($toggle.Current.ToggleState -eq 'Off') 'automatic updates are switched off'
+
+    Invoke-Button $window 'Update now'
+    Wait-Element $window "Version*$version is ready. VuneStrap saves your changes and restarts." 'Text' 30 | Out-Null
+
+    Start-Sleep -Seconds 1
+    $second = Start-Process $app -PassThru
+    Wait-For { $script:menu = Find-Window 'VuneStrap'; $menu } 30 'a second VuneStrap shows its launch menu'
+    Invoke-Button $window 'Restart now'
+    Wait-Element $window "Couldn't update to version*$version. Close Roblox and all other VuneStrap windows, then try again." 'Text' | Out-Null
+    Assert ((Get-FileHash $app).Hash -eq (Get-FileHash $OlderExe).Hash) 'the installed exe is still 0.9.0'
+    Close-Window $menu
+    Wait-For { $second.HasExited } 30 'the second VuneStrap closed'
+
+    Invoke-Button $window 'Restart now'
+    Wait-For { $first.HasExited } 30 'the old version closed'
+    Wait-For { $script:window = Find-Window 'VuneStrap Settings'; $window } 30 'the new version opens the settings window again'
+    Wait-Element $window "*You have*$version*" 'Text' | Out-Null
+    Assert ((Get-FileHash $app).Hash -eq (Get-FileHash $Exe).Hash) 'the new version took the place of the old one'
+    Assert ((Get-ItemPropertyValue "$uninstall\VuneStrap" DisplayVersion) -eq $version) "DisplayVersion went up to $version"
+    Close-Window $window
+    Wait-For { -not (Get-Process VuneStrap*) } 30 'no VuneStrap runs after the window is closed'
+
+    $updated = Get-Content "$base\Settings.json" -Raw | ConvertFrom-Json
+    Assert ($updated.BootstrapperTitle -eq 'My own title') 'the update keeps the settings'
+    Assert ($updated.CheckForUpdates -eq $false) 'the restart saved the switch'
+}
+catch {
+    Assert $false "updating inside the settings window: $_ $($_.ScriptStackTrace)" # a throw would hang, see Assert
+}
+
+# back to where the next check starts: 0.9.0, automatic updates on, nothing downloaded
+Copy-Item $OlderExe $app -Force
+Set-ItemProperty "$uninstall\VuneStrap" DisplayVersion '0.9.0'
+$updated.CheckForUpdates = $true
+$updated | ConvertTo-Json -Depth 10 | Set-Content "$base\Settings.json"
+Remove-Item "$env:TEMP\VuneStrap\Updates\*" -Force
+
+Write-Host '--- the older version updates itself before it starts Roblox'
 Invoke-App $app '-player', '-quiet', '-nolaunch'
 Wait-For { -not (Get-Process VuneStrap*) } 300 'the new version is done'
 Assert ((Get-FileHash $app).Hash -eq (Get-FileHash $Exe).Hash) 'the new version took the place of the old one'

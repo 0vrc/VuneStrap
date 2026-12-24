@@ -43,7 +43,11 @@ A binding error or an unhandled exception fails the test that caused it.
 
 `Tests/installer.ps1` installs the built exe next to a made-up Fishstrap and checks the files, shortcuts, registry entries and imported settings. Then it uninstalls VuneStrap in different ways and checks that Fishstrap is unchanged and has its links back.
 
-After that, it installs an older version, which has to download the built exe, replace itself with it and install Roblox. The script answers the update check itself, because the new release isn't published at that point. It also checks that Roblox keeps its version with **Roblox upgrades** off and moves to the newest one with it on. At the end it starts Roblox. Roblox closes itself on GitHub's machines, no matter which app starts it, so a small stand-in then acts out a game: it writes the log lines that Roblox writes when someone joins and leaves. The script checks that VuneStrap follows along and closes afterwards.
+After that, it installs an older version and updates it twice. The script answers the update check itself, because the new release isn't published at that point.
+
+The first update happens inside the settings window, where the script clicks the buttons through UI Automation. It checks that another running VuneStrap stops the restart, that the restart saves unsaved changes, and that the new version opens the settings window again. Then the script puts the older version back. This time it has to download the built exe on its way to Roblox, replace itself with it and install Roblox.
+
+The script also checks that Roblox keeps its version with **Roblox upgrades** off and moves to the newest one with it on. At the end it starts Roblox. Roblox closes itself on GitHub's machines, no matter which app starts it, so a small stand-in then acts out a game: it writes the log lines that Roblox writes when someone joins and leaves. The script checks that VuneStrap follows along and closes afterwards.
 
 > [!WARNING]
 > This script changes the Roblox links in the registry. It refuses to run anywhere but on GitHub's own machines. Don't work around that on a PC that you use.
