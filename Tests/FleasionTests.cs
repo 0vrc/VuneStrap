@@ -176,15 +176,17 @@ namespace VuneStrap.Tests
         private const string Checksum = "\"sha256:cd9f9d807dd53f75d138db55943421ba0d24da77369a79c704e32e0fd5562247\"";
 
         /// <summary>Answers like GitHub, with a Linux file in front of the Windows one.</summary>
-        internal static void Serve(string checksum = Checksum, string content = "whole file") => Ui.Server = url => new HttpResponseMessage
+        internal static void Serve(string checksum = Checksum, string content = "whole file", string official = "v2.5.0") => Ui.Server = url => new HttpResponseMessage
         {
             Content = new StringContent(url switch
             {
                 "https://api.github.com/repos/fleasion/Fleasion/releases/latest" =>
-                    "{\"tag_name\":\"v2.5.0\",\"assets\":[" +
+                    $"{{\"tag_name\":\"{official}\",\"assets\":[" +
                     $"{{\"name\":\"Fleasion-v2.5.0-Linux\",\"browser_download_url\":\"https://example.test/linux\",\"digest\":{Checksum}}}," +
                     $"{{\"name\":\"Fleasion-v2.5.0-Windows.exe\",\"browser_download_url\":\"https://example.test/windows\",\"digest\":{checksum}}}]}}",
-                "https://example.test/windows" => content,
+                "https://api.github.com/repos/0vrc/Fleasion-unofficial/releases/latest" =>
+                    $"{{\"tag_name\":\"v2.4.2b1-unofficial\",\"assets\":[{{\"name\":\"Fleasion-v2.4.2b1-Windows.exe\",\"browser_download_url\":\"https://example.test/unofficial\",\"digest\":{checksum}}}]}}",
+                "https://example.test/windows" or "https://example.test/unofficial" => content,
                 _ => throw new InvalidOperationException(url)
             })
         };
@@ -203,6 +205,19 @@ namespace VuneStrap.Tests
 
             Download(); // it's the newest one already, so only the version is looked up
             Assert.Single(Ui.Requests, x => x.Contains("example.test"));
+
+            File.Delete(Fleasion.DownloadedFile);
+        });
+
+        [Theory]
+        [InlineData("v2.4.1", "2.4.2b1-unofficial", "https://example.test/unofficial")]
+        [InlineData("v2.4.2", "2.4.2", "https://example.test/windows")]
+        public void Download_uses_our_copy_only_until_there_is_a_working_release(string official, string version, string url) => Ui.Run(() =>
+        {
+            Serve(official: official);
+
+            Assert.Equal(version, Download());
+            Assert.Single(Ui.Requests, x => x.Contains(url));
 
             File.Delete(Fleasion.DownloadedFile);
         });
