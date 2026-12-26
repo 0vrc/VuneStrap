@@ -28,7 +28,6 @@ Two more variables change what you see:
 | `RenderTests` | every settings page in light and dark, without binding errors |
 | `AppearanceTests`, `DeploymentTests`, `FastFlagTests`, `GlobalSettingsTests` | states of the settings pages that need some input first, such as errors, warnings and selected items, and what each of the **VuneStrap Signature FPS presets** sets |
 | `WindowTests`, `WindowStateTests` | every other window: dialogs, About, the install wizard, the theme editor, tray windows and launch screens |
-| `HomeTests` | the **Home** page |
 | `ShadersPageTests` | the **Shaders** page |
 | `ShaderTests` | what the real shader does to small pictures, also on a machine without a graphics card |
 | `ShaderOverlayTests` | the effects over a small window of its own, never over Roblox: position, clicks, F8, new settings, and starting again after a problem |

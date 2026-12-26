@@ -10,7 +10,7 @@ namespace Bloxstrap.Integrations.Shaders
 {
     /// <summary>
     /// Draws a picture with the effects from Shaders.hlsl, on the graphics card.
-    /// Use it on the thread that made it, or on threads of the thread pool, one after the other.
+    /// Use it on the thread that made it.
     /// </summary>
     internal sealed unsafe class ShaderRenderer : IDisposable
     {
@@ -31,7 +31,7 @@ namespace Bloxstrap.Integrations.Shaders
 
         public ID3D11Device Device { get; }
 
-        /// <param name="needsGraphicsCard">False lets Windows draw on the processor when there's no card. That is fast enough for a preview, but not for a game.</param>
+        /// <param name="needsGraphicsCard">False lets Windows draw on the processor when there's no card. That is enough for the tests, but not for a game.</param>
         public ShaderRenderer(bool needsGraphicsCard = false)
         {
             var result = CreateDevice(D3D_DRIVER_TYPE.D3D_DRIVER_TYPE_HARDWARE, out var device, out _context);
@@ -71,7 +71,7 @@ namespace Bloxstrap.Integrations.Shaders
             _smooth = Own<ID3D11SamplerState>(smooth);
         }
 
-        /// <summary>Returns a picture with the effects.</summary>
+        /// <summary>Returns a picture with the effects. Only the tests need this, because in a game the pictures stay on the graphics card.</summary>
         /// <param name="pixels">Four bytes per pixel: blue, green, red and one that is ignored</param>
         public byte[] Render(byte[] pixels, int width, int height, ShaderEffects effects)
         {

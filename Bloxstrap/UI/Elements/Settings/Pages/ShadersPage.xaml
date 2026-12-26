@@ -15,55 +15,9 @@
       Scrollable="True">
     <ui:UiPage.Resources>
         <BooleanToVisibilityConverter x:Key="Visible" />
-        <Style x:Key="Pill" TargetType="Border">
-            <Setter Property="Margin" Value="12" />
-            <Setter Property="Padding" Value="10,3,10,4" />
-            <Setter Property="CornerRadius" Value="11" />
-            <Setter Property="VerticalAlignment" Value="Bottom" />
-            <Setter Property="Background" Value="#99000000" />
-            <Setter Property="TextElement.Foreground" Value="White" />
-            <Setter Property="TextElement.FontSize" Value="11.5" />
-            <Setter Property="TextElement.FontWeight" Value="SemiBold" />
-        </Style>
     </ui:UiPage.Resources>
     <StackPanel Style="{StaticResource SettingsPage}">
         <TextBlock Style="{StaticResource PageDescription}" Text="{x:Static resources:Strings.Menu_Shaders_Description}" />
-
-        <!--  a Label, so screen readers get one name for the whole picture  -->
-        <Label Margin="0,0,0,24" Padding="0" Focusable="False" IsTabStop="False" HorizontalContentAlignment="Stretch" AutomationProperties.Name="{x:Static resources:Strings.Menu_Shaders_Preview}">
-            <Grid Height="280">
-                <Border x:Name="BeforePicture" CornerRadius="12" />
-                <Border x:Name="AfterPicture" CornerRadius="12">
-                    <Border.OpacityMask>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                            <GradientStop Offset="0.5" Color="Transparent" />
-                            <GradientStop Offset="0.5" Color="Black" />
-                        </LinearGradientBrush>
-                    </Border.OpacityMask>
-                </Border>
-
-                <Grid x:Name="Notice" Visibility="Collapsed">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
-                    </Grid.ColumnDefinitions>
-                    <Border Grid.Column="1" Background="{DynamicResource GroupBackgroundBrush}" CornerRadius="0,12,12,0">
-                        <TextBlock Margin="24" VerticalAlignment="Center" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{x:Static resources:Strings.Menu_Shaders_NoPreview}" TextAlignment="Center" TextWrapping="Wrap" />
-                    </Border>
-                </Grid>
-
-                <Rectangle Width="2" HorizontalAlignment="Center" Fill="White" />
-
-                <Border HorizontalAlignment="Left" Style="{StaticResource Pill}">
-                    <TextBlock Text="{x:Static resources:Strings.Menu_Shaders_Before}" />
-                </Border>
-                <Border x:Name="AfterPill" HorizontalAlignment="Right" Style="{StaticResource Pill}">
-                    <TextBlock Text="{x:Static resources:Strings.Menu_Shaders_After}" />
-                </Border>
-
-                <Border BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="1" CornerRadius="12" />
-            </Grid>
-        </Label>
 
         <controls:SettingsGroup Margin="0,0,0,24">
             <controls:OptionControl Header="{x:Static resources:Strings.Menu_Shaders_Title}" Description="{x:Static resources:Strings.Menu_Shaders_Enable_Description}" IsEnabled="{Binding IsSupported, Mode=OneWay}">

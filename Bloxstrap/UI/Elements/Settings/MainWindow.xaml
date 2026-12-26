@@ -55,8 +55,6 @@
         <DockPanel Grid.Row="1" Grid.RowSpan="2" Margin="12,0,12,8" IsEnabled="{Binding IsIdle}">
             <ui:NavigationFluent x:Name="RootNavigation" Frame="{Binding ElementName=RootFrame}" TransitionType="FadeIn" TransitionDuration="{x:Static base:WpfUiWindow.PageTransition}">
                 <ui:NavigationFluent.Items>
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Home_Title}" PageType="{x:Type pages:HomePage}" Icon="Home24" Tag="home" />
-
                     <ui:NavigationHeader Text="{x:Static resources:Strings.Menu_Group_Launching}" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Behaviour_Title}" PageType="{x:Type pages:BehaviourPage}" Icon="Rocket24" Tag="bootstrapper" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Common_Deployment}" PageType="{x:Type pages:ChannelPage}" Icon="CloudArrowDown24" Tag="channel" />

@@ -1,4 +1,4 @@
-"""Draws the block landscape on the Home and Shaders pages, Bloxstrap/Resources/Scene.jpg. Needs Pillow and numpy.
+"""Draws the block landscape in the launch menu, Bloxstrap/Resources/Scene.jpg. Needs Pillow and numpy.
 
 It ray-traces a small voxel world: hills, a lake, trees and towers with lit windows, in a low sun.
 Usage: python make-scene.py [supersampling, 1 for a quick look]

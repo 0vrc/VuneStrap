@@ -6,7 +6,7 @@ VuneStrap is one Windows program, `VuneStrap.exe`, written in C# with WPF on .NE
 
 Fishstrap is built on Bloxstrap and never renamed the source folder or the `Bloxstrap` namespace. VuneStrap keeps both. Renaming them would touch almost every file, hide VuneStrap's own changes in the history, and make it hard to bring over a fix from Fishstrap. Everything that a user, Windows or GitHub sees says VuneStrap: `App.ProjectName` supplies the name for folders, registry keys and mutexes.
 
-The repository is a GitHub fork of [Corestrap](https://github.com/selvoxel/corestrap), formerly Bloxstrap, so its history has Corestrap's commits and VuneStrap's. VuneStrap's code starts at commit `10a9f8f`, which is Fishstrap 3.3.1 as published. `git diff 10a9f8f` shows everything that VuneStrap changed. Corestrap's commits that are newer than what Fishstrap 3.3.1 took over are in the history, but their changes aren't in the files.
+The repository is a GitHub fork of [Corestrap](https://github.com/selvoxel/corestrap), formerly Bloxstrap, so its history has Corestrap's commits and VuneStrap's. VuneStrap's code starts at commit `12807c0`, which is Fishstrap 3.3.1 as published. `git diff 12807c0` shows everything that VuneStrap changed. Corestrap's commits that are newer than what Fishstrap 3.3.1 took over are in the history, but their changes aren't in the files.
 
 ## From start to Roblox
 
@@ -52,7 +52,7 @@ The watcher starts `ShaderOverlay`, which waits until `UseShaders` is on and Rob
 
 VuneStrap uses capture and an overlay so that it doesn't have to inject code into Roblox, open Roblox's process for this or change its files. The price is some graphics performance and a delay of about one screen refresh. The overlay only runs while Roblox is the active window, so it never covers another program that you switched to. It can't be seen in exclusive fullscreen, and Windows 10 draws a yellow frame around the captured window. It needs Windows 10 version 1903.
 
-The code is in `Integrations/Shaders`. `ShaderRenderer` is the Direct3D part, which the preview on the **Shaders** page uses too. `WindowCapture` gets the pictures from Windows. Its interfaces are written by hand, because Microsoft's package for them would add 25 MB to the download. `ShaderOverlay` is the window on top, with a thread of its own. `Models/ShaderEffects.cs` holds the values and presets, and the `Shaders` setting stores the chosen values. The watcher is a separate process from the settings window, so the overlay looks ten times a second whether the settings file has changed.
+The code is in `Integrations/Shaders`. `ShaderRenderer` is the Direct3D part. `WindowCapture` gets the pictures from Windows. Its interfaces are written by hand, because Microsoft's package for them would add 25 MB to the download. `ShaderOverlay` is the window on top, with a thread of its own. `Models/ShaderEffects.cs` holds the values and presets, and the `Shaders` setting stores the chosen values. The watcher is a separate process from the settings window, so the overlay looks ten times a second whether the settings file has changed.
 
 ## Updates
 
@@ -112,7 +112,7 @@ The icon is a V plaited from two straps. The strand in front is solid, and the s
 
 The settings window has a frame and a sheet. The title bar with the search box, the sidebar and the bottom bar lie on the window background. The page is a lighter sheet (`ContentBackgroundBrush`) on top of it, and the groups on the sheet are lighter again. **Save and Launch** is the main button.
 
-The window has a **Home** page with a large picture, a **Play** button and quick access cards. The picture, `Resources/Scene.jpg`, is VuneStrap's own, and the preview on the **Shaders** page uses it too. `Scripts/make-scene.py` draws it and needs Pillow and numpy.
+The picture in the launch menu, `Resources/Scene.jpg`, is VuneStrap's own. `Scripts/make-scene.py` draws it and needs Pillow and numpy.
 
 The building blocks of a settings page are in `UI/Elements/Controls`:
 

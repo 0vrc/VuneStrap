@@ -1,12 +1,9 @@
-﻿using System.ComponentModel;
-using System.Reflection;
+﻿using System.Reflection;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 using Bloxstrap;
 using Bloxstrap.Enums;
@@ -120,55 +117,10 @@ namespace VuneStrap.Tests
         });
 
         [Fact]
-        public void Several_changes_give_one_picture_also_after_coming_back() => Run(Theme.Dark, 1000, window =>
-        {
-            var page = Open(window);
-            var brush = (ImageBrush)((Border)page.FindName("AfterPicture")).Background;
-            Assert.NotNull(brush.ImageSource);
-
-            window.Navigate(typeof(HomePage));
-            Ui.Settle(600);
-            Open(window);
-
-            int renders = 0;
-            var property = DependencyPropertyDescriptor.FromProperty(ImageBrush.ImageSourceProperty, typeof(ImageBrush));
-            EventHandler count = (_, _) => renders++;
-            property.AddValueChanged(brush, count);
-
-            SliderNamed(page, Strings.Menu_Shaders_Bloom_Title).Value = 50;
-            SliderNamed(page, Strings.Menu_Shaders_Vignette_Title).Value = 50;
-            Click(page, ShaderPreset.Cozy);
-
-            property.RemoveValueChanged(brush, count);
-            Assert.Equal(1, renders);
-        });
-
-        [Fact]
-        public void The_right_half_of_the_preview_shows_the_effects() => Run(Theme.Dark, 1000, window =>
-        {
-            var page = Open(window);
-
-            static byte[] Pixels(object picture)
-            {
-                var source = (BitmapSource)((ImageBrush)((Border)picture).Background).ImageSource;
-                var pixels = new byte[source.PixelWidth * source.PixelHeight * 4];
-                source.CopyPixels(pixels, source.PixelWidth * 4, 0);
-                return pixels;
-            }
-
-            byte[] before = Pixels(page.FindName("BeforePicture")), vivid = Pixels(page.FindName("AfterPicture"));
-            Assert.Equal(before.Length, vivid.Length);
-            Assert.InRange(before.Zip(vivid, (a, b) => Math.Abs(a - b)).Average(), 5, 60);
-
-            Click(page, ShaderPreset.Cozy);
-            Ui.Settle(300);
-            Assert.NotEqual(vivid, Pixels(page.FindName("AfterPicture")));
-        });
-
-        [Fact]
         public void A_missing_look_becomes_Vivid() => Run(Theme.Dark, 1000, window =>
         {
             App.Settings.Prop.Shaders = null!;
+            window.ReloadPages(typeof(BehaviourPage)); // the pages come after the settings
 
             Assert.Equal(ShaderPreset.Vivid, Checked(Open(window)));
             Assert.Equal(ShaderEffects.Presets[ShaderPreset.Vivid], App.Settings.Prop.Shaders);
