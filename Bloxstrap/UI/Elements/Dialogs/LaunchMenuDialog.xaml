@@ -102,8 +102,8 @@
         <StackPanel Grid.Row="1" Grid.Column="1" Margin="20,8,20,20">
             <Button x:Name="LaunchRobloxAction" Style="{StaticResource CardButton}" Padding="20,10" Background="{DynamicResource AccentFillColorDefaultBrush}" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" TabIndex="0" Command="{Binding LaunchRobloxCommand, Mode=OneTime}" AutomationProperties.Name="{x:Static resources:Strings.LaunchMenu_LaunchRoblox}">
                 <DockPanel>
-                    <ui:SymbolIcon Margin="0,0,14,0" VerticalAlignment="Center" DockPanel.Dock="Left" FontSize="24" Symbol="Play24" />
-                    <ui:SymbolIcon Margin="12,0,0,0" VerticalAlignment="Center" DockPanel.Dock="Right" FontSize="16" Symbol="ChevronRight24" />
+                    <ui:SymbolIcon Margin="0,0,14,0" VerticalAlignment="Center" DockPanel.Dock="Left" FontSize="24" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" Symbol="Play24" />
+                    <ui:SymbolIcon Margin="12,0,0,0" VerticalAlignment="Center" DockPanel.Dock="Right" FontSize="16" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" Symbol="ChevronRight24" />
                     <TextBlock VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" Text="{x:Static resources:Strings.LaunchMenu_LaunchRoblox}" TextWrapping="Wrap" />
                 </DockPanel>
             </Button>

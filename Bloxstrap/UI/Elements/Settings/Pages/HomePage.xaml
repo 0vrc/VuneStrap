@@ -85,7 +85,7 @@
     </ui:UiPage.Resources>
 
     <StackPanel Style="{StaticResource SettingsPage}">
-        <!--  white on a photo, so these colours don't follow the theme  -->
+        <!--  the photo is dark in both themes, so the text is always white, and the button always has the accent of Dark.xaml  -->
         <Border Height="300" CornerRadius="16">
             <Border.Background>
                 <ImageBrush AlignmentX="Right" ImageSource="pack://application:,,,/Resources/Scene.jpg" Stretch="UniformToFill" />
@@ -112,7 +112,7 @@
                         <TextBlock Margin="0,8,0,0" FontFamily="{StaticResource AppDisplayFont}" FontSize="32" FontWeight="Bold" Foreground="White" Text="{x:Static resources:Strings.Menu_Home_PlayRoblox}" TextTrimming="CharacterEllipsis" />
                         <TextBlock x:Name="ActiveText" MaxHeight="40" Margin="0,2,0,0" FontSize="13.5" Foreground="#D9FFFFFF" Text="{Binding ActiveLine}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
                         <WrapPanel Margin="0,16,0,0">
-                            <ui:Button x:Name="PlayButton" Height="40" MinWidth="112" Margin="0,0,8,0" Appearance="Primary" Content="{x:Static resources:Strings.Menu_Home_Play}" Icon="Play24" />
+                            <ui:Button x:Name="PlayButton" Height="40" MinWidth="112" Margin="0,0,8,0" Appearance="Primary" Background="#D4DD94" Content="{x:Static resources:Strings.Menu_Home_Play}" Foreground="#141413" Icon="Play24" IconForeground="#141413" MouseOverBackground="#DEE6A8" PressedBackground="#BFC884" PressedForeground="#141413" />
                             <ui:Button x:Name="StudioButton" Height="40" MinWidth="112" Background="#26FFFFFF" BorderBrush="#33FFFFFF" Click="Studio_Click" Content="{x:Static resources:Strings.Menu_Home_Studio}" Foreground="White" MouseOverBackground="#40FFFFFF" PressedBackground="#1AFFFFFF" PressedForeground="White" Visibility="{Binding StudioVisibility}" />
                         </WrapPanel>
                     </StackPanel>

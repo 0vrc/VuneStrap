@@ -31,6 +31,7 @@ Two more variables change what you see:
 | `HomeTests` | the **Home** page |
 | `ShadersPageTests` | the **Shaders** page |
 | `ShaderTests` | what the real shader does to small pictures, also on a machine without a graphics card |
+| `ShaderOverlayTests` | the effects over a small window of its own, never over Roblox: position, clicks, F8, new settings, and starting again after a problem |
 | `ShellTests` | search, keyboard use, popups and saving in the settings window |
 | `WindowControlTests` | dragging, resizing, double-clicking and the three title bar buttons, with real mouse input |
 | `ImporterTests` | converting settings, copying files, backups, and leaving the source untouched |
@@ -42,7 +43,7 @@ Two more variables change what you see:
 
 A binding error or an unhandled exception fails the test that caused it.
 
-`WindowControlTests` moves the real mouse pointer, so it runs only on GitHub Actions or when you set `VUNE_SCREEN` to `1`. Don't touch the mouse while it runs.
+`WindowControlTests` moves the real mouse pointer, so it runs only on GitHub Actions or when you set `VUNE_SCREEN` to `1`. Don't touch the mouse while it runs. One test in `ShaderOverlayTests` shows a small window in the corner of the screen for a few seconds. It needs a graphics card, so it runs only with `VUNE_SCREEN`.
 
 ## Test installing, uninstalling and updating
 

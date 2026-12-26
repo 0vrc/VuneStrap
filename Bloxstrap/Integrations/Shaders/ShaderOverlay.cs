@@ -211,7 +211,7 @@ namespace Bloxstrap.Integrations.Shaders
                 if (_size != place.Size)
                     SetSize(place.Size);
 
-                _renderer!.Draw(picture, start.X, start.Y, _target!, place.Width, place.Height, _settings.Shaders);
+                _renderer!.Draw(picture, start.X, start.Y, _target!, place.Width, place.Height, _settings.Shaders ?? ShaderEffects.Presets[ShaderPreset.Vivid]); // null only in a file that someone edited by hand
                 _pictures!.Present(0, 0).ThrowOnFailure();
 
                 Show(place);

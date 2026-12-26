@@ -15,7 +15,7 @@ VuneStrap installs Roblox, keeps it up to date and starts it. One settings windo
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Images/settings-dark.png">
-  <img src="Images/settings-light.png" alt="The VuneStrap settings window with the Bootstrapper page open">
+  <img src="Images/settings-light.png" alt="The VuneStrap settings window with the Home page open">
 </picture>
 
 ## What is different from Fishstrap
@@ -23,7 +23,7 @@ VuneStrap installs Roblox, keeps it up to date and starts it. One settings windo
 VuneStrap starts from Fishstrap 3.3.1 and keeps its features. These parts changed:
 
 - **The settings window.** It has a new look in light and dark, with a sidebar and grouped settings. Press Ctrl+F to find a setting and Ctrl+S to save.
-- **Home.** The window has a Home page with a large picture, a **Play** button and quick access cards. The launch menu is new too.
+- **Home.** The window has a Home page with a large picture, a **Play** button and quick access cards.
 - **Shaders.** Effects such as sharpness, bloom and warmer colours for the game. See [Shaders](#shaders).
 - **Moving in.** VuneStrap reads your Fishstrap or Bloxstrap settings, mods, fonts, fast flags and custom themes, and tells you what it couldn't take over. It never writes to the other app's folder.
 - **Living side by side.** VuneStrap has its own folder, registry entries and updates. You can keep Fishstrap installed.
@@ -35,12 +35,17 @@ VuneStrap starts from Fishstrap 3.3.1 and keeps its features. These parts change
 
 Shaders change how the game looks: sharpness, vibrance, contrast, warmth, bloom and vignette. They are off until you turn them on. They need Windows 10 version 1903 or newer.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Images/shaders-dark.png">
+  <img src="Images/shaders-light.png" alt="The Shaders page with a preview of the picture before and after the effects">
+</picture>
+
 1. Open VuneStrap's settings and select **Shaders**.
 2. Turn the shaders on.
 3. Choose **Crisp**, **Vivid**, **Cinematic** or **Cozy**, or set each effect yourself. The preview shows the picture before and after.
-4. Click **Save**, then start Roblox.
+4. Click **Save and Launch**.
 
-In the game, press F8 to turn the effects off and on again, so you can compare. If you change a value while the game runs, it shows about a second after you click **Save**.
+In the game, press F8 to turn the effects off and on again, so you can compare. You can also change values while the game runs. They show as soon as you click **Save**.
 
 VuneStrap doesn't inject anything into Roblox and doesn't change its files. It takes the picture of the Roblox window, adds the effects and shows the result in a window on top of the game. That has limits:
 

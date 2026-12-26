@@ -48,11 +48,11 @@ Roblox reads only the flags on [its allowlist](https://devforum.roblox.com/t/all
 
 ## Shaders
 
-With `UseShaders` on, the watcher starts `ShaderOverlay` and stops it when it ends. The overlay captures the Roblox window with Windows.Graphics.Capture, puts each picture through the pixel shader in `Resources/Shaders.hlsl` on Direct3D 11, and shows it in a click-through window on top of the game. F8 turns it on and off.
+The watcher starts `ShaderOverlay`, which waits until `UseShaders` is on and Roblox is the active window. Then it captures the Roblox window with Windows.Graphics.Capture, puts each picture through the pixel shader in `Resources/Shaders.hlsl` on Direct3D 11, and shows it in a click-through window on top of the game. F8 turns it off and on. After a problem, such as a new graphics driver, it shows a notification once and keeps trying, each time after a longer pause.
 
 VuneStrap uses capture and an overlay so that it doesn't have to inject code into Roblox, open Roblox's process for this or change its files. The price is some graphics performance and a delay of about one screen refresh. The overlay only runs while Roblox is the active window, so it never covers another program that you switched to. It can't be seen in exclusive fullscreen, and Windows 10 draws a yellow frame around the captured window. It needs Windows 10 version 1903.
 
-The code is in `Integrations/Shaders`. `ShaderRenderer` is the Direct3D part, which the preview on the **Shaders** page uses too. `ShaderOverlay` is the window, the capture and the loop. `Models/ShaderEffects.cs` holds the values and presets, and the `Shaders` setting stores the chosen values. The watcher is a separate process from the settings window, so a change reaches a running game about a second after **Save**.
+The code is in `Integrations/Shaders`. `ShaderRenderer` is the Direct3D part, which the preview on the **Shaders** page uses too. `WindowCapture` gets the pictures from Windows. Its interfaces are written by hand, because Microsoft's package for them would add 25 MB to the download. `ShaderOverlay` is the window on top, with a thread of its own. `Models/ShaderEffects.cs` holds the values and presets, and the `Shaders` setting stores the chosen values. The watcher is a separate process from the settings window, so the overlay looks ten times a second whether the settings file has changed.
 
 ## Updates
 

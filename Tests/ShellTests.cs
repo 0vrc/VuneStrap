@@ -54,6 +54,18 @@ namespace VuneStrap.Tests
         }
 
         [Fact]
+        public void The_search_box_takes_clicks_and_the_rest_of_the_title_bar_drags_the_window() => Ui.Run(() =>
+        {
+            var window = Open(Theme.Dark);
+            bool Hits(FrameworkElement expected, Point point) => expected.IsAncestorOf((DependencyObject)window.InputHitTest(point));
+
+            var search = window.SearchBox.TranslatePoint(new(), window);
+            Assert.True(Hits(window.SearchBox, search + new Vector(window.SearchBox.ActualWidth / 2, window.SearchBox.ActualHeight / 2)));
+            Assert.True(Hits(window.RootTitleBar, search - new Vector(20, 0)));
+            Assert.True(Hits(window.RootTitleBar, window.PageTitle.TranslatePoint(new(10, 10), window)));
+        });
+
+        [Fact]
         public void Enter_in_the_search_box_opens_the_page_and_scrolls_to_the_setting() => Ui.Run(() =>
         {
             var window = Open(Theme.Dark);

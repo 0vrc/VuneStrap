@@ -10,7 +10,7 @@
 
 ### Changed
 
-- A new look for the settings window: the page is a lighter sheet, the search box is in the title bar, and **Save and Launch** is the main button. The launch menu is new too.
+- A new look for the settings window: the page is a lighter sheet, the search box is in the title bar, and **Save and Launch** is the main button. The launch menu, the About window and the installer match it.
 - VuneStrap's repository is now a GitHub fork of [Corestrap](https://github.com/selvoxel/corestrap), formerly Bloxstrap. The releases up to 1.4.1 are in [the old repository](https://github.com/0vrc/vunestrap-backup/releases).
 
 ### Fixed
