@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 THEME = (ROOT / "Bloxstrap/UI/Style/Dark.xaml").read_text("utf-8-sig")
-TILE, MARK = ("#" + re.search(rf'"{key}">#FF(\w{{6}})', THEME)[1] for key in ("AccentColor", "ContentBackground"))
+TILE, MARK = "#" + re.search(r'"AccentColor">#FF(\w{6})', THEME)[1], "#141413"
 COS, SIN = cos(radians(60)), sin(radians(60))
 
 

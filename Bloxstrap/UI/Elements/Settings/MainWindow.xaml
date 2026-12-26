@@ -46,6 +46,8 @@
             <ui:AutoSuggestBox x:Name="SearchBox" AutomationProperties.Name="{x:Static resources:Strings.Menu_Search_Placeholder}" DockPanel.Dock="Top" Margin="0,0,0,4" IconPlacement="Left" PlaceholderText="{x:Static resources:Strings.Menu_Search_Placeholder}" ToolTip="Ctrl+F" TextChanged="SearchBox_TextChanged" SuggestionChosen="SearchBox_SuggestionChosen" PreviewKeyDown="SearchBox_PreviewKeyDown" />
             <ui:NavigationFluent x:Name="RootNavigation" Frame="{Binding ElementName=RootFrame}" TransitionType="FadeIn" TransitionDuration="{x:Static base:WpfUiWindow.PageTransition}">
                 <ui:NavigationFluent.Items>
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Home_Title}" PageType="{x:Type pages:HomePage}" Icon="Home24" Tag="home" />
+
                     <ui:NavigationHeader Text="{x:Static resources:Strings.Menu_Group_Launching}" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Behaviour_Title}" PageType="{x:Type pages:BehaviourPage}" Icon="Rocket24" Tag="bootstrapper" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Common_Deployment}" PageType="{x:Type pages:ChannelPage}" Icon="CloudArrowDown24" Tag="channel" />
@@ -54,6 +56,7 @@
                     <ui:NavigationHeader Text="Roblox" />
                     <ui:NavigationItem x:Name="gbs" Content="{x:Static resources:Strings.Common_GlobalSettings}" PageType="{x:Type pages:GlobalSettingsPage}" Icon="Options24" Tag="gbseditor" />
                     <ui:NavigationItem x:Name="fastflags" Content="{x:Static resources:Strings.Menu_FastFlags_Title}" PageType="{x:Type pages:FastFlagsPage}" Icon="Flag24" Tag="fastflags" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Shaders_Title}" PageType="{x:Type pages:ShadersPage}" Icon="Color24" Tag="shaders" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Mods_Title}" PageType="{x:Type pages:ModsPage}" Icon="Wrench24" Tag="mods" />
 
                     <ui:NavigationHeader Text="VuneStrap" />

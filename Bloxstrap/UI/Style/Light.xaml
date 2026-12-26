@@ -3,9 +3,9 @@
     <Color x:Key="AccentColor">#FF4C6020</Color>
 
     <!--  VuneStrap surfaces  -->
-    <Color x:Key="SidebarBackground">#08000000</Color>
+    <Color x:Key="SidebarBackground">#00000000</Color>
     <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="{StaticResource SidebarBackground}" />
-    <Color x:Key="ContentBackground">#FFF5F4F0</Color>
+    <Color x:Key="ContentBackground">#FFFAFAFA</Color>
     <SolidColorBrush x:Key="ContentBackgroundBrush" Color="{StaticResource ContentBackground}" />
     <Color x:Key="GroupBackground">#FFFFFFFF</Color>
     <SolidColorBrush x:Key="GroupBackgroundBrush" Color="{StaticResource GroupBackground}" />
@@ -25,23 +25,23 @@
     <SolidColorBrush x:Key="PopupBackgroundBrush" Color="{StaticResource PopupBackground}" />
 
     <!--  WPF-UI colours, tuned to match. Text is opaque: Windows blends see-through text lighter than it should be.  -->
-    <Color x:Key="ApplicationBackgroundColor">#FFF5F4F0</Color>
+    <Color x:Key="ApplicationBackgroundColor">#FFF3F3F3</Color>
     <SolidColorBrush x:Key="ApplicationBackgroundBrush" Color="{StaticResource ApplicationBackgroundColor}" />
-    <Color x:Key="TextFillColorPrimary">#FF1B1B19</Color>
+    <Color x:Key="TextFillColorPrimary">#FF1B1B1B</Color>
     <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="{StaticResource TextFillColorPrimary}" />
-    <Color x:Key="TextFillColorSecondary">#FF4F4E49</Color>
+    <Color x:Key="TextFillColorSecondary">#FF4D4D4D</Color>
     <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="{StaticResource TextFillColorSecondary}" />
-    <Color x:Key="TextFillColorTertiary">#FF63625C</Color>
+    <Color x:Key="TextFillColorTertiary">#FF616161</Color>
     <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="{StaticResource TextFillColorTertiary}" />
-    <Color x:Key="TextFillColorDisabled">#FFA2A19A</Color>
+    <Color x:Key="TextFillColorDisabled">#FFA0A0A0</Color>
     <SolidColorBrush x:Key="TextFillColorDisabledBrush" Color="{StaticResource TextFillColorDisabled}" />
-    <Color x:Key="TextPlaceholderColor">#FF6D6C66</Color>
+    <Color x:Key="TextPlaceholderColor">#FF6B6B6B</Color>
     <SolidColorBrush x:Key="TextPlaceholderColorBrush" Color="{StaticResource TextPlaceholderColor}" />
     <Color x:Key="ControlFillColorDefault">#FFFFFFFF</Color>
     <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="{StaticResource ControlFillColorDefault}" />
-    <Color x:Key="ControlFillColorSecondary">#FFF3F2EE</Color>
+    <Color x:Key="ControlFillColorSecondary">#FFF2F2F2</Color>
     <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="{StaticResource ControlFillColorSecondary}" />
-    <Color x:Key="ControlFillColorTertiary">#FFEAE9E4</Color>
+    <Color x:Key="ControlFillColorTertiary">#FFE9E9E9</Color>
     <SolidColorBrush x:Key="ControlFillColorTertiaryBrush" Color="{StaticResource ControlFillColorTertiary}" />
     <Color x:Key="ControlFillColorDisabled">#0A000000</Color>
     <SolidColorBrush x:Key="ControlFillColorDisabledBrush" Color="{StaticResource ControlFillColorDisabled}" />

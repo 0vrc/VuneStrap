@@ -10,7 +10,7 @@ namespace VuneStrap.Tests
     {
         private static readonly string[] Pages =
         {
-            "BehaviourPage", "ChannelPage", "ShortcutsPage", "GlobalSettingsPage", "FastFlagsPage", "FastFlagEditorPage",
+            "HomePage", "ShadersPage", "BehaviourPage", "ChannelPage", "ShortcutsPage", "GlobalSettingsPage", "FastFlagsPage", "FastFlagEditorPage",
             "FastFlagEditorWarningPage", "FastFlagsDisabled", "ModsPage", "AppearancePage", "IntegrationsPage", "ImportPage"
         };
 

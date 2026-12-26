@@ -82,7 +82,7 @@ namespace Bloxstrap.UI.Elements.Settings
                 Type? lastPage = lastPageName is null ? null : Type.GetType(lastPageName);
                 var items = RootNavigation.Items.OfType<NavigationItem>().Where(x => x.IsEnabled);
 
-                Navigate(items.Any(x => x.PageType == lastPage) ? lastPage! : typeof(BehaviourPage));
+                Navigate(items.Any(x => x.PageType == lastPage) ? lastPage! : typeof(HomePage));
 
                 BuildSearchIndex();
             };

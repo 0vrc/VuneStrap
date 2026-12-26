@@ -3,39 +3,39 @@
     <Color x:Key="AccentColor">#FFD4DD94</Color>
 
     <!--  VuneStrap surfaces  -->
-    <Color x:Key="SidebarBackground">#0AFFFFFF</Color>
+    <Color x:Key="SidebarBackground">#00FFFFFF</Color>
     <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="{StaticResource SidebarBackground}" />
-    <Color x:Key="ContentBackground">#FF141413</Color>
+    <Color x:Key="ContentBackground">#FF272727</Color>
     <SolidColorBrush x:Key="ContentBackgroundBrush" Color="{StaticResource ContentBackground}" />
-    <Color x:Key="GroupBackground">#FF1E1E1C</Color>
+    <Color x:Key="GroupBackground">#FF2F2F2F</Color>
     <SolidColorBrush x:Key="GroupBackgroundBrush" Color="{StaticResource GroupBackground}" />
-    <Color x:Key="GroupStroke">#14FFFFFF</Color>
+    <Color x:Key="GroupStroke">#12FFFFFF</Color>
     <SolidColorBrush x:Key="GroupStrokeBrush" Color="{StaticResource GroupStroke}" />
-    <Color x:Key="RowDivider">#12FFFFFF</Color>
+    <Color x:Key="RowDivider">#0FFFFFFF</Color>
     <SolidColorBrush x:Key="RowDividerBrush" Color="{StaticResource RowDivider}" />
-    <Color x:Key="RowHover">#0DFFFFFF</Color>
+    <Color x:Key="RowHover">#0AFFFFFF</Color>
     <SolidColorBrush x:Key="RowHoverBrush" Color="{StaticResource RowHover}" />
-    <Color x:Key="SelectionFill">#1AFFFFFF</Color>
+    <Color x:Key="SelectionFill">#12FFFFFF</Color>
     <SolidColorBrush x:Key="SelectionFillBrush" Color="{StaticResource SelectionFill}" />
     <Color x:Key="SwitchOff">#5CFFFFFF</Color>
     <SolidColorBrush x:Key="SwitchOffBrush" Color="{StaticResource SwitchOff}" />
     <Color x:Key="SwitchOffStroke">#26FFFFFF</Color>
     <SolidColorBrush x:Key="SwitchOffStrokeBrush" Color="{StaticResource SwitchOffStroke}" />
-    <Color x:Key="PopupBackground">#FF282826</Color>
+    <Color x:Key="PopupBackground">#FF343434</Color>
     <SolidColorBrush x:Key="PopupBackgroundBrush" Color="{StaticResource PopupBackground}" />
 
     <!--  WPF-UI colours, tuned to match. Text is opaque: Windows blends see-through text lighter than it should be.  -->
-    <Color x:Key="ApplicationBackgroundColor">#FF141413</Color>
+    <Color x:Key="ApplicationBackgroundColor">#FF202020</Color>
     <SolidColorBrush x:Key="ApplicationBackgroundBrush" Color="{StaticResource ApplicationBackgroundColor}" />
-    <Color x:Key="TextFillColorPrimary">#FFECEAE4</Color>
+    <Color x:Key="TextFillColorPrimary">#FFF3F3F3</Color>
     <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="{StaticResource TextFillColorPrimary}" />
-    <Color x:Key="TextFillColorSecondary">#FFBFBDB6</Color>
+    <Color x:Key="TextFillColorSecondary">#FFC8C8C8</Color>
     <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="{StaticResource TextFillColorSecondary}" />
-    <Color x:Key="TextFillColorTertiary">#FFA5A39C</Color>
+    <Color x:Key="TextFillColorTertiary">#FFADADAD</Color>
     <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="{StaticResource TextFillColorTertiary}" />
-    <Color x:Key="TextFillColorDisabled">#FF6C6B66</Color>
+    <Color x:Key="TextFillColorDisabled">#FF777777</Color>
     <SolidColorBrush x:Key="TextFillColorDisabledBrush" Color="{StaticResource TextFillColorDisabled}" />
-    <Color x:Key="TextPlaceholderColor">#FFA3A19A</Color>
+    <Color x:Key="TextPlaceholderColor">#FFADADAD</Color>
     <SolidColorBrush x:Key="TextPlaceholderColorBrush" Color="{StaticResource TextPlaceholderColor}" />
     <Color x:Key="ControlFillColorDefault">#14FFFFFF</Color>
     <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="{StaticResource ControlFillColorDefault}" />
@@ -53,9 +53,9 @@
     <SolidColorBrush x:Key="SubtleFillColorSecondaryBrush" Color="{StaticResource SubtleFillColorSecondary}" />
     <Color x:Key="SubtleFillColorTertiary">#0DFFFFFF</Color>
     <SolidColorBrush x:Key="SubtleFillColorTertiaryBrush" Color="{StaticResource SubtleFillColorTertiary}" />
-    <Color x:Key="SystemFillColorSolidNeutralBackground">#FF282826</Color>
+    <Color x:Key="SystemFillColorSolidNeutralBackground">#FF343434</Color>
     <SolidColorBrush x:Key="SystemFillColorSolidNeutralBackgroundBrush" Color="{StaticResource SystemFillColorSolidNeutralBackground}" />
-    <Color x:Key="SolidBackgroundFillColorBase">#FF282826</Color>
+    <Color x:Key="SolidBackgroundFillColorBase">#FF343434</Color>
     <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="{StaticResource SolidBackgroundFillColorBase}" />
     <Color x:Key="MenuBorderColorDefault">#1FFFFFFF</Color>
     <SolidColorBrush x:Key="MenuBorderColorDefaultBrush" Color="{StaticResource MenuBorderColorDefault}" />
