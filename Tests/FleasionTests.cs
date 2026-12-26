@@ -53,6 +53,77 @@ namespace VuneStrap.Tests
         });
 
         [Fact]
+        public void An_installed_Fleasion_takes_the_place_of_a_missing_file() => WithSettings(() =>
+        {
+            string chosen = CreateFile("My textures.exe", ""), installed = CreateFile("Fleasion-v2.5.0-Windows.exe", "");
+            string[] others = { "explorer" };
+
+            Fleasion.InstalledPaths = () => new[] { installed };
+            App.Settings.Prop.StartFleasion = true;
+            App.Settings.Prop.FleasionLocation = chosen;
+
+            Assert.True(Fleasion.ShouldStart(LaunchMode.Player, others));
+            Assert.Equal(chosen, App.Settings.Prop.FleasionLocation);
+
+            File.Delete(chosen);
+            Assert.True(Fleasion.ShouldStart(LaunchMode.Player, others));
+            Assert.Equal(installed, App.Settings.Prop.FleasionLocation);
+        });
+
+        [Fact]
+        public void An_installed_Fleasion_is_found_if_it_still_exists_and_works() => WithSettings(() =>
+        {
+            string gone = @"C:\Made up\Fleasion-v2.6.0-Windows.exe";
+            string broken = CreateFile("Fleasion-v2.4.1-Windows.exe", ""), newer = CreateFile("Fleasion-v2.10.0-Windows.exe", ""), renamed = CreateFile("My textures.exe", "");
+
+            string? Find(params string?[] paths)
+            {
+                Fleasion.InstalledPaths = () => paths;
+                return Fleasion.FindInstalled();
+            }
+
+            Assert.Equal(newer, Find(null, "", gone, broken, newer, renamed));
+            Assert.Equal(renamed, Find(renamed, newer));
+            Assert.Null(Find(gone, broken));
+
+            Fleasion.InstalledPaths = () => throw new ArgumentException("a damaged shortcut");
+            Assert.Null(Fleasion.FindInstalled());
+        });
+
+        [Theory]
+        [InlineData(@"C:\Users\me\Downloads\Fleasion-v2.5.0-Windows.exe --no-dashboard", @"C:\Users\me\Downloads\Fleasion-v2.5.0-Windows.exe")]
+        [InlineData("\"C:\\Users\\my name\\Fleasion.EXE\" --no-dashboard", @"C:\Users\my name\Fleasion.EXE")]
+        [InlineData(@"C:\my.exe.files\Fleasion.exe", @"C:\my.exe.files\Fleasion.exe")]
+        [InlineData("--no-dashboard", null)]
+        [InlineData(null, null)]
+        public void The_startup_entry_leads_to_the_program(string? command, string? program) => Assert.Equal(program, Fleasion.GetProgram(command));
+
+        [Fact]
+        public void The_Start_menu_shortcut_leads_to_the_program()
+        {
+            string program = CreateFile("Fleasi\u00f3n 2.exe", ""), shortcut = Path.ChangeExtension(program, ".lnk");
+
+            // Fleasion makes it this way too
+            dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell")!)!;
+            dynamic link = shell.CreateShortcut(shortcut);
+            link.TargetPath = program;
+            link.Save();
+
+            string? target = Fleasion.GetShortcutTarget(shortcut);
+            Assert.True(File.Exists(target), target); // the temp folder can have a short and a long name
+            Assert.Equal(Path.GetFileName(program), Path.GetFileName(target));
+
+            Assert.Null(Fleasion.GetShortcutTarget(shortcut + ".gone"));
+        }
+
+        [Fact]
+        public void A_running_program_leads_to_its_file()
+        {
+            Assert.Equal(Environment.ProcessPath, Fleasion.GetFile(Environment.ProcessId), ignoreCase: true);
+            Assert.Null(Fleasion.GetFile(-1));
+        }
+
+        [Fact]
         public void A_renamed_Fleasion_is_recognised_by_the_chosen_file() => WithSettings(() =>
         {
             App.Settings.Prop.FleasionLocation = @"C:\Made up\My textures.exe";
@@ -152,6 +223,7 @@ namespace VuneStrap.Tests
         {
             bool start = App.Settings.Prop.StartFleasion;
             string location = App.Settings.Prop.FleasionLocation;
+            Fleasion.InstalledPaths = () => Array.Empty<string>();
 
             try
             {

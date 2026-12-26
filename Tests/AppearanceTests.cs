@@ -1,4 +1,5 @@
 using System.IO;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -215,6 +216,69 @@ namespace VuneStrap.Tests
                 App.Settings.Prop.FleasionLocation = location;
                 File.Delete(file);
                 File.Delete(longFile);
+            }
+        });
+
+        [Theory, InlineData(Theme.Dark), InlineData(Theme.Light)]
+        public void Fleasion_that_was_installed_without_VuneStrap_is_found(Theme theme) => Ui.Run(() =>
+        {
+            bool start = App.Settings.Prop.StartFleasion;
+            string location = App.Settings.Prop.FleasionLocation;
+            string chosen = Path.Combine(Ui.Folder, "Fleasion.exe"), installed = Path.Combine(Ui.Folder, "Fleasion-v2.5.0-Windows.exe");
+
+            try
+            {
+                File.WriteAllText(chosen, "");
+                File.WriteAllText(installed, "");
+                App.Settings.Prop.StartFleasion = false;
+                App.Settings.Prop.FleasionLocation = "";
+
+                var (window, page) = Open<IntegrationsPage>(theme);
+                var viewModel = (IntegrationsViewModel)page.DataContext;
+                var option = (OptionControl)page.FindName("FleasionLocationOption");
+                var row = (ContentControl)page.FindName("OtherFleasionRow");
+                string description = option.Description;
+
+                void State(string shot, string path, string status, string? other)
+                {
+                    Ui.Settle(50);
+                    Assert.Equal(path, App.Settings.Prop.FleasionLocation);
+                    Assert.Equal(status, option.Description);
+                    Assert.Equal(other, row.IsVisible ? ((DockPanel)row.Content).Children.OfType<TextBlock>().Single().Text : null);
+                    ((FrameworkElement)LogicalTreeHelper.GetParent(option)).BringIntoView();
+                    Shot(window, $"FleasionInstalled-{shot}-{theme}");
+                }
+
+                State("None", "", description, null);
+
+                // somebody installs it and comes back to this window
+                Bloxstrap.Integrations.Fleasion.InstalledPaths = () => new[] { installed };
+                typeof(Window).GetMethod("OnActivated", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(window, new object[] { EventArgs.Empty });
+                State("Found", installed, "VuneStrap found the Fleasion that is installed on this PC.", null);
+                Assert.False(App.Settings.Prop.StartFleasion); // that is up to the user
+
+                viewModel.FleasionLocation = chosen;
+                State("Other", chosen, description, "Fleasion-v2.5.0-Windows.exe is also installed on this PC.");
+
+                ((DockPanel)row.Content).Children.OfType<Wpf.Ui.Controls.Button>().Single().Command.Execute(null);
+                State("Used", installed, description, null);
+
+                App.Settings.Prop.FleasionLocation = chosen;
+                File.Delete(chosen);
+                window.Navigate(typeof(AppearancePage));
+                Ui.Settle();
+                window.Navigate(typeof(IntegrationsPage));
+                Ui.Settle();
+                State("Reopened", installed, "VuneStrap found the Fleasion that is installed on this PC.", null);
+
+                window.Hide();
+            }
+            finally
+            {
+                App.Settings.Prop.StartFleasion = start;
+                App.Settings.Prop.FleasionLocation = location;
+                File.Delete(chosen);
+                File.Delete(installed);
             }
         });
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### New
+
+- **VuneStrap Signature FPS presets** in the **Fast Flag Editor**, for a higher frame rate. **Quality** keeps all detail and uses Vulkan and 2x anti-aliasing, like a new install. **Balanced** also shows grass and shapes that are far away in less detail. **Performance** also turns anti-aliasing off. The presets only use flags that Roblox still accepts, and your other flags stay as they are. How much they help depends on your PC and the game.
+
+### Fixed
+
+- VuneStrap didn't notice a Fleasion that you installed without it. **Integrations** now shows it, or offers it if you have already chosen another file. If the chosen file is gone, VuneStrap starts the installed one instead of starting Roblox without Fleasion.
+
 ## 1.4.1
 
 What VuneStrap changes compared to Fishstrap is listed under [1.1.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#110) and [1.0.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#100) in the changelog.

@@ -6,12 +6,15 @@
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       xmlns:local="clr-namespace:Bloxstrap.UI.Elements.Settings.Pages"
       xmlns:resources="clr-namespace:Bloxstrap.Resources"
+      xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
+      xmlns:presets="clr-namespace:Bloxstrap.Enums.FlagPresets"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="FastFlagEditorPage"
       Loaded="Page_Loaded">
     <Grid MaxWidth="860" Margin="32,0,32,16">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -23,7 +26,26 @@
 
         <ui:InfoBar Grid.Row="1" Margin="0,0,0,12" Message="{x:Static resources:Strings.Menu_FastFlags_EditorInfo}" Severity="Warning" IsOpen="True" IsClosable="False" />
 
-        <WrapPanel Grid.Row="2">
+        <controls:SettingsGroup Grid.Row="2" Margin="0,0,0,12">
+            <DockPanel>
+                <Image Width="32" Height="32" Margin="16,0,0,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/VuneStrap.ico" />
+                <controls:OptionControl x:Name="SignatureOption" Header="{x:Static resources:Strings.Menu_FastFlagEditor_Signature_Title}">
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel.Resources>
+                            <Style BasedOn="{StaticResource DefaultToggleButtonStyle}" TargetType="RadioButton">
+                                <Setter Property="MinHeight" Value="30" />
+                                <EventSetter Event="Click" Handler="SignatureButton_Click" />
+                            </Style>
+                        </StackPanel.Resources>
+                        <RadioButton Margin="0,0,8,0" Content="{x:Static resources:Strings.Enums_FlagPresets_SignaturePreset_Quality}" Tag="{x:Static presets:SignaturePreset.Quality}" />
+                        <RadioButton Margin="0,0,8,0" Content="{x:Static resources:Strings.Enums_FlagPresets_SignaturePreset_Balanced}" Tag="{x:Static presets:SignaturePreset.Balanced}" />
+                        <RadioButton Content="{x:Static resources:Strings.Enums_FlagPresets_SignaturePreset_Performance}" Tag="{x:Static presets:SignaturePreset.Performance}" />
+                    </StackPanel>
+                </controls:OptionControl>
+            </DockPanel>
+        </controls:SettingsGroup>
+
+        <WrapPanel Grid.Row="3">
             <ui:Button Margin="0,0,8,8" Icon="ArrowLeft48" Content="{x:Static resources:Strings.Menu_FastFlagEditor_Back}" Click="BackButton_Click" />
             <ui:Button Margin="0,0,8,8" Icon="Add28" Content="{x:Static resources:Strings.Menu_FastFlagEditor_AddNew}" Click="AddButton_Click" />
             <ui:Button Margin="0,0,8,8" Icon="Delete48" Content="{x:Static resources:Strings.Menu_FastFlagEditor_DeleteSelected}" Click="DeleteButton_Click" Appearance="Danger">
@@ -41,9 +63,9 @@
             <ui:Button Margin="0,0,0,8" Icon="ArrowExportRtl24" Content="{x:Static resources:Strings.Menu_FastFlagEditor_ExportJson}" Click="ExportJSONButton_Click" />
         </WrapPanel>
 
-        <ui:TextBox x:Name="SearchTextBox" Grid.Row="3" Margin="0,0,0,12" Icon="Search32" PlaceholderText="{x:Static resources:Strings.Menu_FastFlagEditor_Search}" AutomationProperties.Name="{x:Static resources:Strings.Menu_FastFlagEditor_Search}" TextChanged="SearchTextBox_TextChanged" />
+        <ui:TextBox x:Name="SearchTextBox" Grid.Row="4" Margin="0,0,0,12" Icon="Search32" PlaceholderText="{x:Static resources:Strings.Menu_FastFlagEditor_Search}" AutomationProperties.Name="{x:Static resources:Strings.Menu_FastFlagEditor_Search}" TextChanged="SearchTextBox_TextChanged" />
 
-        <Border Grid.Row="4" Padding="0,0,0,6" Background="{DynamicResource GroupBackgroundBrush}" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="1" CornerRadius="10">
+        <Border Grid.Row="5" Padding="0,0,0,6" Background="{DynamicResource GroupBackgroundBrush}" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="1" CornerRadius="10">
             <Grid>
                 <Grid.Resources>
                     <!--  an explicit style, or WPF puts its plain white box in the cell  -->

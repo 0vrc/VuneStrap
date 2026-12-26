@@ -26,7 +26,7 @@ Two more variables change what you see:
 | Test class | Checks |
 | --- | --- |
 | `RenderTests` | every settings page in light and dark, without binding errors |
-| `AppearanceTests`, `DeploymentTests`, `FastFlagTests`, `GlobalSettingsTests` | states of the settings pages that need some input first, such as errors, warnings and selected items |
+| `AppearanceTests`, `DeploymentTests`, `FastFlagTests`, `GlobalSettingsTests` | states of the settings pages that need some input first, such as errors, warnings and selected items, and what each of the **VuneStrap Signature FPS presets** sets |
 | `WindowTests`, `WindowStateTests` | every other window: dialogs, About, the install wizard, the theme editor, tray windows and launch screens |
 | `ShellTests` | search, keyboard use, popups and saving in the settings window |
 | `WindowControlTests` | dragging, resizing, double-clicking and the three title bar buttons, with real mouse input |
@@ -34,7 +34,7 @@ Two more variables change what you see:
 | `ImportPageTests` | importing, resetting and exporting a backup in the settings window and the install wizard |
 | `EmojiFontTests` | refusing a downloaded emoji font that isn't the expected file |
 | `UpdaterTests` | finding, downloading and starting a newer VuneStrap, with everything that GitHub or the network can do wrong |
-| `FleasionTests` | when Fleasion is started, which file **Download** gets and refuses, that a renamed file is recognised, and which Roblox and which log file the watcher follows after Fleasion restarts Roblox |
+| `FleasionTests` | when Fleasion is started, how one that was installed without VuneStrap is found, which file **Download** gets and refuses, that a renamed file is recognised, and which Roblox and which log file the watcher follows after Fleasion restarts Roblox |
 | `InstallerTests` | which folder and which Roblox links the installer and the uninstaller may touch, and which starts count as a double click |
 
 A binding error or an unhandled exception fails the test that caused it.
@@ -68,9 +68,10 @@ These things need a Roblox account, Discord or a real PC, so no test covers them
 
 1. Install the exe from the draft release over the previous version. Check that your settings are still there.
 2. Start a game from the Roblox website. Check that VuneStrap opens, downloads Roblox and joins the game.
-3. Change a fast flag and a mod, start Roblox again, and check that both work.
+3. Choose one of the **VuneStrap Signature FPS presets** in the Fast Flag Editor, change a mod, start Roblox again, and check that both work.
 4. With Discord open, check that your status shows the game.
 5. Open the tray menu in a game and look at **Server information**.
 6. Start Roblox Studio, if you use it.
 7. Click **Download** under **Integrations > Fleasion**, save, start Roblox and check that a replacement shows up in the game.
-8. After you publish the release, check both ways to update from the previous version. The first is **Update now** and **Restart now** under **Deployment**, which 1.2.0 and later have. The second is to start Roblox while **Automatically update VuneStrap** is on.
+8. Open a Fleasion that you downloaded without VuneStrap. Check that **Integrations** shows or offers it.
+9. After you publish the release, check both ways to update from the previous version. The first is **Update now** and **Restart now** under **Deployment**, which 1.2.0 and later have. The second is to start Roblox while **Automatically update VuneStrap** is on.

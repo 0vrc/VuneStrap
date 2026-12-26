@@ -50,6 +50,40 @@ namespace Bloxstrap
             { MSAAMode.x4, "4" }
         };
 
+        // What Quality, Balanced and Performance set each flag to. Null removes it, so that nothing stays from the preset before.
+        // Roblox only reads the flags on https://devforum.roblox.com/t/3966569. The others there make the picture visibly worse, or Roblox has removed them.
+        private static readonly Dictionary<string, string?[]> SignatureFlags = new()
+        {
+            { "FFlagDebugGraphicsPreferVulkan", new[] { "True", "True", "True" } },
+            { "FFlagDebugGraphicsPreferD3D11", new string?[3] },
+            { "FFlagDebugGraphicsPreferOpenGL", new string?[3] },
+            { "FIntDebugForceMSAASamples", new[] { "2", "2", "1" } },
+            { "FIntFRMMaxGrassDistance", new[] { null, "150", "100" } }, // Roblox: 290, and 100 is its minimum
+            { "DFIntCSGLevelOfDetailSwitchingDistance", new[] { null, "125", "125" } }, // Roblox: 250
+            { "DFIntCSGLevelOfDetailSwitchingDistanceL12", new[] { null, "250", "250" } }, // Roblox: 500
+            { "DFIntCSGLevelOfDetailSwitchingDistanceL23", new[] { null, "1000", "1000" } }, // Roblox: 2000
+            { "DFIntCSGLevelOfDetailSwitchingDistanceL34", new string?[3] }, // a lower one can make meshes disappear
+            { "DFIntCSGLevelOfDetailSwitchingDistanceStatic", new string?[3] },
+        };
+
+        public void SetSignature(SignaturePreset preset)
+        {
+            foreach (var (flag, values) in SignatureFlags)
+                SetValue(flag, values[(int)preset]);
+        }
+
+        /// <summary>The preset that the flags add up to, or null when the user has changed one of them</summary>
+        public SignaturePreset? GetSignature()
+        {
+            foreach (var preset in Enum.GetValues<SignaturePreset>())
+            {
+                if (SignatureFlags.All(x => String.Equals(GetValue(x.Key), x.Value[(int)preset], StringComparison.OrdinalIgnoreCase)))
+                    return preset;
+            }
+
+            return null;
+        }
+
         // all fflags are stored as strings
         // to delete a flag, set the value as null
         public void SetValue(string key, object? value)
@@ -153,10 +187,7 @@ namespace Bloxstrap
         {
             // without a file, nobody has chosen any flags yet. Load saves these when it doesn't find one
             if (!File.Exists(FileLocation))
-            {
-                SetPreset("Rendering.Mode.Vulkan", "True");
-                SetPreset("Rendering.MSAA", "2");
-            }
+                SetSignature(SignaturePreset.Quality);
 
             base.Load(alertFailure);
 

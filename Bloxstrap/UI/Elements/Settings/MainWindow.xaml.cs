@@ -66,6 +66,9 @@ namespace Bloxstrap.UI.Elements.Settings
 
             SetPageService(this);
 
+            // Fleasion may have been installed while another window was in front
+            Activated += (_, _) => ((RootFrame.Content as FrameworkElement)?.DataContext as IntegrationsViewModel)?.FindFleasion();
+
             RootNavigation.Navigated += (_, _) =>
             {
                 App.State.Prop.LastPage = RootNavigation.Current?.PageType.FullName!;

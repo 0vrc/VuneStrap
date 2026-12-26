@@ -6,6 +6,7 @@ using System.Windows.Controls.Primitives;
 
 using Bloxstrap;
 using Bloxstrap.Enums;
+using Bloxstrap.Enums.FlagPresets;
 using Bloxstrap.Resources;
 using Bloxstrap.UI.Elements.Controls;
 using Bloxstrap.UI.Elements.Dialogs;
@@ -108,6 +109,103 @@ namespace VuneStrap.Tests
         });
 
         [Fact]
+        public void A_signature_preset_replaces_the_one_before_and_nothing_else()
+        {
+            var flags = new FastFlagManager();
+            flags.SetValue("FFlagMadeUp", "True");
+            flags.SetValue("FFlagDebugGraphicsPreferD3D11", "True");
+            flags.SetPreset("Geometry.MeshLOD", 1); // like the mesh detail slider
+            Assert.Null(flags.GetSignature());
+
+            void Check(SignaturePreset preset, params string[] expected)
+            {
+                flags.SetSignature(preset);
+                Assert.Equal(expected.Append("FFlagMadeUp=True").OrderBy(x => x), flags.Prop.Select(x => $"{x.Key}={x.Value}").OrderBy(x => x));
+                Assert.Equal(preset, flags.GetSignature());
+            }
+
+            Check(SignaturePreset.Performance,
+                "FFlagDebugGraphicsPreferVulkan=True", "FIntDebugForceMSAASamples=1", "FIntFRMMaxGrassDistance=100",
+                "DFIntCSGLevelOfDetailSwitchingDistance=125", "DFIntCSGLevelOfDetailSwitchingDistanceL12=250", "DFIntCSGLevelOfDetailSwitchingDistanceL23=1000");
+            Check(SignaturePreset.Balanced,
+                "FFlagDebugGraphicsPreferVulkan=True", "FIntDebugForceMSAASamples=2", "FIntFRMMaxGrassDistance=150",
+                "DFIntCSGLevelOfDetailSwitchingDistance=125", "DFIntCSGLevelOfDetailSwitchingDistanceL12=250", "DFIntCSGLevelOfDetailSwitchingDistanceL23=1000");
+            Check(SignaturePreset.Quality, "FFlagDebugGraphicsPreferVulkan=True", "FIntDebugForceMSAASamples=2");
+
+            flags.SetValue("FFlagDebugGraphicsPreferVulkan", "true"); // like in a file from somewhere else
+            Assert.Equal(SignaturePreset.Quality, flags.GetSignature());
+
+            flags.SetValue("FIntDebugForceMSAASamples", "4");
+            Assert.Null(flags.GetSignature());
+        }
+
+        [Theory, InlineData(Theme.Dark, 1000), InlineData(Theme.Light, 900)]
+        public void Signature_presets_show_what_they_set_and_follow_the_table(Theme theme, int width) => Run(theme, width, window =>
+        {
+            bool manager = App.Settings.Prop.UseFastFlagManager;
+
+            try
+            {
+                App.Settings.Prop.UseFastFlagManager = false;
+                App.FastFlags.SetSignature(SignaturePreset.Quality); // Roblox doesn't get it, so it doesn't count
+
+                var page = Open<FastFlagEditorPage>(window);
+                var grid = (DataGrid)page.FindName("DataGrid");
+                var option = (OptionControl)page.FindName("SignatureOption");
+                var buttons = Ui.Descendants<RadioButton>(option).ToList();
+
+                string? Active() => (string?)buttons.SingleOrDefault(x => x.IsChecked == true)?.Content;
+                string Table() => string.Join(" ", grid.Items.Cast<Bloxstrap.Models.FastFlag>().Select(x => $"{x.Name}={x.Value}"));
+
+                void Click(string name)
+                {
+                    Call(buttons.Single(x => (string)x.Content == name), "OnClick");
+                    Ui.Settle();
+                    Assert.Equal(name, Active());
+                }
+
+                Assert.Equal(new[] { "Quality", "Balanced", "Performance" }, buttons.Select(x => x.Content));
+                Assert.Null(Active());
+                Assert.EndsWith("Choosing one turns them on.", option.Description);
+                Shot(window, $"Signature-ManagerOff-{theme}");
+
+                ((TextBox)page.FindName("SearchTextBox")).Text = "qwertyuiop";
+                Click("Balanced");
+                Assert.True(App.Settings.Prop.UseFastFlagManager);
+                Assert.EndsWith("turns off edge smoothing.", option.Description);
+                Assert.Equal("DFIntCSGLevelOfDetailSwitchingDistance=125 DFIntCSGLevelOfDetailSwitchingDistanceL12=250 DFIntCSGLevelOfDetailSwitchingDistanceL23=1000 FFlagDebugGraphicsPreferVulkan=True FIntDebugForceMSAASamples=2 FIntFRMMaxGrassDistance=150", Table());
+                Shot(window, $"Signature-Balanced-{theme}");
+
+                grid.SelectedIndex = 0;
+                Call(page, "DeleteButton_Click", page, new RoutedEventArgs());
+                Assert.Null(Active());
+                Call(page, "AddSingle", "DFIntCSGLevelOfDetailSwitchingDistance", "125");
+                Assert.Equal("Balanced", Active());
+
+                grid.CurrentCell = new DataGridCellInfo(grid.Items.Cast<Bloxstrap.Models.FastFlag>().Single(x => x.Name == "FIntDebugForceMSAASamples"), grid.Columns[1]);
+                Assert.True(grid.BeginEdit());
+                Ui.Settle();
+                Ui.Descendants<TextBox>(grid).Single().Text = "4";
+                Assert.True(grid.CommitEdit());
+                Assert.Null(Active());
+
+                Click("Performance");
+                Shot(window, $"Signature-Performance-{theme}");
+                Click("Quality");
+                Assert.Equal("FFlagDebugGraphicsPreferVulkan=True FIntDebugForceMSAASamples=2", Table());
+
+                Open<FastFlagsPage>(window); // changes there count too
+                App.FastFlags.SetPreset("Rendering.MSAA", "1");
+                Open<FastFlagEditorPage>(window);
+                Assert.Null(Active());
+            }
+            finally
+            {
+                App.Settings.Prop.UseFastFlagManager = manager;
+            }
+        });
+
+        [Fact]
         public void Only_a_new_install_starts_with_Vulkan_and_2x() => Ui.Run(() =>
         {
             var saved = App.FastFlags.Prop;
@@ -123,6 +221,7 @@ namespace VuneStrap.Tests
 
                 Assert.Contains("\"FFlagDebugGraphicsPreferVulkan\": \"True\"", File.ReadAllText(file));
                 Assert.Contains("\"FIntDebugForceMSAASamples\": \"2\"", File.ReadAllText(file));
+                Assert.Equal(SignaturePreset.Quality, App.FastFlags.GetSignature());
 
                 File.WriteAllText(file, "{\"FFlagDebugGraphicsPreferD3D11\":\"True\"}");
                 App.FastFlags.Load(false);

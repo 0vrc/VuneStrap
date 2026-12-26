@@ -36,11 +36,15 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public ICommand BrowseFleasionLocationCommand => new RelayCommand(BrowseFleasionLocation);
 
+        public ICommand UseInstalledFleasionCommand => new RelayCommand(() => FleasionLocation = InstalledFleasion!);
+
         private const string FleasionDownloadPage = "https://fleasion.github.io/download/";
+
+        private static string FleasionDescription => String.Format(Strings.Menu_Integrations_FleasionLocation_Description, FleasionDownloadPage);
 
         public IAsyncRelayCommand DownloadFleasionCommand { get; } // disabled while it runs
 
-        public string FleasionStatus { get; private set; } = String.Format(Strings.Menu_Integrations_FleasionLocation_Description, FleasionDownloadPage);
+        public string FleasionStatus { get; private set; } = FleasionDescription;
 
         public IntegrationsViewModel() => DownloadFleasionCommand = new AsyncRelayCommand(DownloadFleasion);
 
@@ -61,7 +65,9 @@ namespace Bloxstrap.UI.ViewModels.Settings
             set
             {
                 App.Settings.Prop.FleasionLocation = value;
+                SetFleasionStatus(FleasionDescription); // the old one was about the previous file
                 OnPropertyChanged(nameof(FleasionLocation));
+                OnPropertyChanged(nameof(OtherFleasionText));
                 OnPropertyChanged(nameof(FleasionFileName));
                 OnPropertyChanged(nameof(FleasionMissingText));
                 OnPropertyChanged(nameof(IsFleasionMissing));
@@ -77,11 +83,33 @@ namespace Bloxstrap.UI.ViewModels.Settings
             ? Strings.Menu_Integrations_FleasionDownload_Gone
             : Strings.Menu_Integrations_FleasionLocation_Missing;
 
+        public string? InstalledFleasion { get; private set; }
+
+        public string? OtherFleasionText => InstalledFleasion is null || InstalledFleasion.Equals(FleasionLocation, StringComparison.OrdinalIgnoreCase)
+            ? null
+            : String.Format(Strings.Menu_Integrations_FleasionLocation_Other, Path.GetFileName(InstalledFleasion));
+
+        /// <summary>Somebody may install or remove Fleasion while the settings are open</summary>
+        public void FindFleasion()
+        {
+            InstalledFleasion = Fleasion.FindInstalled();
+
+            if (InstalledFleasion is not null && !File.Exists(FleasionLocation))
+            {
+                FleasionLocation = InstalledFleasion;
+                SetFleasionStatus(Strings.Menu_Integrations_FleasionLocation_Found);
+            }
+
+            OnPropertyChanged(nameof(InstalledFleasion));
+            OnPropertyChanged(nameof(OtherFleasionText));
+            OnPropertyChanged(nameof(IsFleasionMissing));
+        }
+
         public void OnNavigatedTo()
         {
             OnPropertyChanged(nameof(VulkanFullscreenAllowed));
             OnPropertyChanged(nameof(EnableFakeBorderlessFullscreen));
-            OnPropertyChanged(nameof(IsFleasionMissing)); // the file can disappear while the settings are open
+            FindFleasion();
         } // vulkan is updated on a different page so we do this
 
         public void OnNavigatedFrom() { }

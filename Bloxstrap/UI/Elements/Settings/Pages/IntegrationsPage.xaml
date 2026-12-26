@@ -159,6 +159,23 @@
                 </StackPanel>
             </controls:OptionControl>
 
+            <ContentControl x:Name="OtherFleasionRow">
+                <ContentControl.Style>
+                    <Style BasedOn="{StaticResource RowContent}" TargetType="ContentControl">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding OtherFleasionText}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+                <DockPanel>
+                    <ui:Button Margin="20,0,0,0" AutomationProperties.HelpText="{x:Static resources:Strings.Menu_Integrations_FleasionLocation_Title}" Command="{Binding UseInstalledFleasionCommand}" Content="{x:Static resources:Strings.Menu_Integrations_FleasionLocation_UseOther}" DockPanel.Dock="Right" />
+                    <ui:SymbolIcon Margin="0,0,8,0" VerticalAlignment="Center" FontSize="18" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Symbol="Info24" />
+                    <TextBlock VerticalAlignment="Center" FontSize="12" Text="{Binding OtherFleasionText}" TextWrapping="Wrap" ToolTip="{Binding InstalledFleasion}" />
+                </DockPanel>
+            </ContentControl>
+
             <ContentControl x:Name="FleasionMissingRow">
                 <ContentControl.Style>
                     <Style BasedOn="{StaticResource RowContent}" TargetType="ContentControl">

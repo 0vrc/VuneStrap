@@ -1372,6 +1372,24 @@ Would you like to switch your preferred channel to {0}?</value>
   <data name="Menu.FastFlagEditor.Empty" xml:space="preserve">
     <value>No Fast Flags of your own yet. Choose Add new to create one.</value>
   </data>
+  <data name="Menu.FastFlagEditor.Signature.Title" xml:space="preserve">
+    <value>VuneStrap Signature FPS presets</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Signature.Description" xml:space="preserve">
+    <value>Quality keeps all detail, Balanced simplifies distant objects, and Performance also turns off edge smoothing.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Signature.ManagerOff" xml:space="preserve">
+    <value>Fast Flags are switched off. Choosing one turns them on.</value>
+  </data>
+  <data name="Enums.FlagPresets.SignaturePreset.Quality" xml:space="preserve">
+    <value>Quality</value>
+  </data>
+  <data name="Enums.FlagPresets.SignaturePreset.Balanced" xml:space="preserve">
+    <value>Balanced</value>
+  </data>
+  <data name="Enums.FlagPresets.SignaturePreset.Performance" xml:space="preserve">
+    <value>Performance</value>
+  </data>
   <data name="Menu.FastFlagEditor.NoMatches" xml:space="preserve">
     <value>No flags match your search.</value>
   </data>
@@ -2019,6 +2037,15 @@ Defaulting to {1}.</value>
   </data>
   <data name="Menu.Integrations.FleasionLocation.Missing" xml:space="preserve">
     <value>The Fleasion program is missing, so Roblox starts without it. Download it or choose the file.</value>
+  </data>
+  <data name="Menu.Integrations.FleasionLocation.Found" xml:space="preserve">
+    <value>VuneStrap found the Fleasion that is installed on this PC.</value>
+  </data>
+  <data name="Menu.Integrations.FleasionLocation.Other" xml:space="preserve">
+    <value>{0} is also installed on this PC.</value>
+  </data>
+  <data name="Menu.Integrations.FleasionLocation.UseOther" xml:space="preserve">
+    <value>Use it</value>
   </data>
   <data name="Menu.Integrations.FleasionDownload" xml:space="preserve">
     <value>Download</value>

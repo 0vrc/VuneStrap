@@ -54,6 +54,7 @@ namespace VuneStrap.Tests
             Requests.Clear();
             Server = _ => null;
             Bloxstrap.UI.ViewModels.Settings.ImportViewModel.FindSources = () => new(); // not this PC's real installs
+            Bloxstrap.Integrations.Fleasion.InstalledPaths = () => Array.Empty<string>(); // the same
             Updater.IsBlocked = () => false;
 
             // with another test's unsaved changes, closing the settings window asks a question and waits for a click

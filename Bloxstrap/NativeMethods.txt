@@ -12,3 +12,5 @@ SHObjectProperties
 GetCursorPos
 MoveWindow
 GetWindowRect
+OpenProcess
+QueryFullProcessImageName

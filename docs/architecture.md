@@ -30,7 +30,9 @@ The first commit is Fishstrap 3.3.1 as published, so `git diff 10a9f8f` shows ev
 
 ### Fleasion
 
-[Fleasion](https://github.com/fleasion/Fleasion) is a separate program that replaces Roblox's textures and sounds. VuneStrap downloads it when the user asks, starts it, and follows the Roblox that it restarts. It does nothing else with it. VuneStrap doesn't contain any of its code, which has a different licence (GPL-3.0). It only starts the file in `FleasionLocation` and never looks for one, because there are fake downloads.
+[Fleasion](https://github.com/fleasion/Fleasion) is a separate program that replaces Roblox's textures and sounds. VuneStrap downloads it when the user asks, starts it, and follows the Roblox that it restarts. It does nothing else with it. VuneStrap doesn't contain any of its code, which has a different licence (GPL-3.0). It only starts the file in `FleasionLocation`.
+
+If that file is missing, `Fleasion.FindInstalled` looks for one that was installed without VuneStrap. It reads only what Fleasion itself leaves in Windows: its startup entry in the registry, a Fleasion that is open, and its Start menu shortcut. It skips a file that is gone, and release 2.4.1 and older ones. It never searches the disk, because there are fake downloads. **Integrations** calls it when the page opens and when the user comes back to the window. If the user has already chosen another file, that one stays, and a row offers the installed one.
 
 The user chooses that file or clicks **Download**. `Fleasion.Download` then gets the Windows file of the newest release in Fleasion's own GitHub repository, refuses it without a matching checksum, and saves it as `Fleasion\Fleasion.exe` in VuneStrap's folder. Release 2.4.1 and older ones stop the current Roblox from starting. While the newest release is one of those, `Fleasion.Download` gets the newest release of [0vrc/Fleasion-unofficial](https://github.com/0vrc/Fleasion-unofficial) instead, a fork without code changes. The name has no version, so a new download replaces the old one. Backups leave this file out, and uninstalling removes it together with the settings. `Integrations/Fleasion.cs` holds all of this.
 
@@ -39,6 +41,10 @@ By default, Fleasion clears Roblox's cache when it starts and Roblox isn't open 
 The watcher follows one process ID. Fleasion closes the Roblox that VuneStrap started and opens it again itself, so the ID changes. When Roblox closes and either it or Fleasion started less than a minute ago, `Fleasion.FindRestartedRoblox` waits up to 10 seconds for a new Roblox. If there is one, the watcher starts another watcher for it and ends.
 
 VuneStrap recognises a running Fleasion by its process name: a release has the version in its name, so everything that starts with "Fleasion" counts, and so does the name of the chosen file.
+
+### Fast flags
+
+Roblox reads only the flags on [its allowlist](https://devforum.roblox.com/t/allowlist-for-local-client-configuration-via-fast-flags/3966569) and can remove one at any time. `FastFlagManager.SignatureFlags` holds the **VuneStrap Signature FPS presets** of the Fast Flag Editor. It has a value for every flag in every preset, so choosing a preset leaves nothing of the one before. VuneStrap doesn't store which preset is active: the editor compares the flags. A new install starts with **Quality**.
 
 ## Updates
 

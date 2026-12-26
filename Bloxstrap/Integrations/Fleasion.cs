@@ -1,12 +1,15 @@
 using System.ComponentModel;
 using System.Net;
 using System.Net.NetworkInformation;
+using Microsoft.Win32;
+using Windows.Win32;
+using Windows.Win32.System.Threading;
 
 namespace Bloxstrap.Integrations
 {
     /// <summary>
     /// Fleasion (https://github.com/fleasion/Fleasion) closes the Roblox that VuneStrap started and opens it again itself.
-    /// This starts the Fleasion that the user chose before Roblox, and finds the new Roblox, so that the watcher can carry on with it.
+    /// This starts the Fleasion that the user chose or installed before Roblox, and finds the new Roblox, so that the watcher can carry on with it.
     /// VuneStrap doesn't contain or change Fleasion. It downloads it only when the user clicks Download.
     /// </summary>
     internal static class Fleasion
@@ -91,6 +94,60 @@ namespace Bloxstrap.Integrations
         // Roblox doesn't start with this release or an older one
         private const string LastBrokenRelease = "2.4.1";
 
+        private static bool IsBroken(string version) => Utilities.CompareVersions(version, LastBrokenRelease) != VersionComparison.GreaterThan;
+
+        /// <summary>The tests replace this, so that a Fleasion which is installed on this PC can't decide their result.</summary>
+        internal static Func<IEnumerable<string?>> InstalledPaths = GetInstalledPaths;
+
+        /// <summary>The Fleasion that was installed without VuneStrap, or null. Never throws, because Roblox starts either way.</summary>
+        internal static string? FindInstalled()
+        {
+            const string LOG_IDENT = "Fleasion::FindInstalled";
+
+            try
+            {
+                return InstalledPaths().FirstOrDefault(path => File.Exists(path)
+                    && !(Regex.Match(Path.GetFileName(path), @"\d+\.\d+\.\d+") is { Success: true } version && IsBroken(version.Value)));
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Failed to look for Fleasion");
+                App.Logger.WriteException(LOG_IDENT, ex);
+                return null;
+            }
+        }
+
+        // Only what Fleasion itself leaves in Windows: searching the disk could find one of the fake downloads.
+        // Each of these can be switched off in Fleasion, or be left over from a version that is gone.
+        private static IEnumerable<string?> GetInstalledPaths()
+        {
+            using var startup = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run");
+            yield return GetProgram(startup?.GetValue("Fleasion") as string);
+
+            foreach (Process process in Utilities.GetProcessesSafe().Where(x => IsFleasion(x.ProcessName)))
+                yield return GetFile(process.Id);
+
+            yield return GetShortcutTarget(Path.Combine(Paths.WindowsStartMenu, "Fleasion.lnk"));
+        }
+
+        /// <summary>The program in a command line, which is in quotes only if there are spaces in it</summary>
+        internal static string? GetProgram(string? command) =>
+            Regex.Match(command ?? "", @"^""?(.+?\.exe)(""| |$)", RegexOptions.IgnoreCase) is { Success: true } match ? match.Groups[1].Value : null;
+
+        internal static string? GetShortcutTarget(string shortcut) =>
+            File.Exists(shortcut) ? ShellLink.Shortcut.ReadFromFile(shortcut).LinkTargetIDList.Path : null; // its other path loses accents
+
+        /// <summary>Works for a program that runs as administrator too, unlike Process.MainModule</summary>
+        internal static string? GetFile(int processId)
+        {
+            using var process = PInvoke.OpenProcess_SafeHandle(PROCESS_ACCESS_RIGHTS.PROCESS_QUERY_LIMITED_INFORMATION, false, (uint)processId);
+
+            Span<char> path = new char[short.MaxValue]; // the longest path in Windows
+            uint length = (uint)path.Length;
+
+            return !process.IsInvalid && PInvoke.QueryFullProcessImageName(process, PROCESS_NAME_FORMAT.PROCESS_NAME_WIN32, path, ref length) ? path[..(int)length].ToString() : null;
+        }
+
         /// <summary>
         /// Gets the newest release from Fleasion's own repository, because there are fake downloads elsewhere.
         /// Until that one works, this gets our unchanged build of Fleasion's newer source code.
@@ -102,7 +159,7 @@ namespace Bloxstrap.Integrations
 
             var release = await GetNewest("fleasion/Fleasion");
 
-            if (Utilities.CompareVersions(release.TagName, LastBrokenRelease) != VersionComparison.GreaterThan)
+            if (IsBroken(release.TagName))
                 release = await GetNewest("0vrc/Fleasion-unofficial");
 
             var asset = release.Assets?.FirstOrDefault(x => x.Name.EndsWith("-Windows.exe", StringComparison.OrdinalIgnoreCase));
@@ -137,12 +194,15 @@ namespace Bloxstrap.Integrations
                 return false;
             }
 
-            string path = App.Settings.Prop.FleasionLocation;
-
-            if (!File.Exists(path))
+            if (!File.Exists(App.Settings.Prop.FleasionLocation))
             {
-                App.Logger.WriteLine(LOG_IDENT, $"The Fleasion program is missing, starting Roblox without it ({path})");
-                return false;
+                if (FindInstalled() is not string installed)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"The Fleasion program is missing, starting Roblox without it ({App.Settings.Prop.FleasionLocation})");
+                    return false;
+                }
+
+                App.Settings.Prop.FleasionLocation = installed;
             }
 
             return true;

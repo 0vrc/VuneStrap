@@ -5,6 +5,7 @@ using System.Collections.ObjectModel;
 
 using Wpf.Ui.Mvvm.Contracts;
 
+using Bloxstrap.Enums.FlagPresets;
 using Bloxstrap.UI.Elements.Dialogs;
 using Newtonsoft.Json.Linq;
 using System.Xml.Linq;
@@ -29,8 +30,32 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             InitializeComponent();
         }
 
+        private void SignatureButton_Click(object sender, RoutedEventArgs e)
+        {
+            App.FastFlags.SetSignature((SignaturePreset)((RadioButton)sender).Tag);
+            App.Settings.Prop.UseFastFlagManager = true; // or Roblox wouldn't get them
+
+            // so that the table shows what the preset has set
+            TogglePresetsButton.IsChecked = true;
+            _showPresets = true;
+            ClearSearch();
+        }
+
+        private void UpdateSignature()
+        {
+            bool managed = App.Settings.Prop.UseFastFlagManager; // or Roblox doesn't get the flags, so no preset is active
+            var active = managed ? App.FastFlags.GetSignature() : null;
+
+            foreach (RadioButton button in ((StackPanel)SignatureOption.InnerContent).Children)
+                button.IsChecked = (SignaturePreset)button.Tag == active;
+
+            SignatureOption.Description = Strings.Menu_FastFlagEditor_Signature_Description + (managed ? "" : " " + Strings.Menu_FastFlagEditor_Signature_ManagerOff);
+        }
+
         private void ReloadList()
         {
+            UpdateSignature();
+
             var selectedEntry = DataGrid.SelectedItem as FastFlag;
 
             _fastFlagList.Clear();
@@ -125,6 +150,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 _fastFlagList.Add(entry);
 
                 App.FastFlags.SetValue(entry.Name, entry.Value);
+                UpdateSignature();
             }
             else
             {
@@ -308,6 +334,8 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
                     break;
             }
+
+            UpdateSignature();
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
@@ -330,6 +358,8 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 _fastFlagList.Remove(entry);
                 App.FastFlags.SetValue(entry.Name, null);
             }
+
+            UpdateSignature();
         }
 
         private void ToggleButton_Click(object sender, RoutedEventArgs e)
