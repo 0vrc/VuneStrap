@@ -8,53 +8,128 @@
         xmlns:base="clr-namespace:Bloxstrap.UI.Elements.Base"
         xmlns:models="clr-namespace:Bloxstrap.UI.ViewModels"
         xmlns:resources="clr-namespace:Bloxstrap.Resources"
-        xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
         FocusManager.FocusedElement="{Binding ElementName=LaunchRobloxAction}"
         mc:Ignorable="d"
         Title="VuneStrap"
         MinWidth="0"
         MinHeight="0"
-        Width="620"
+        Width="680"
         SizeToContent="Height"
         ResizeMode="NoResize"
         Background="{ui:ThemeResource ApplicationBackgroundBrush}"
         ExtendsContentIntoTitleBar="True"
         WindowStartupLocation="CenterScreen">
+    <base:WpfUiWindow.Resources>
+        <!--  the shared focus ring is made for smaller corners  -->
+        <Style x:Key="CardFocus">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Rectangle Margin="-3" RadiusX="14" RadiusY="14" SnapsToDevicePixels="True" Stroke="{DynamicResource AccentTextFillColorPrimaryBrush}" StrokeThickness="2" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CardButton" TargetType="Button">
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource CardFocus}" />
+            <Setter Property="MinHeight" Value="64" />
+            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="Background" Value="{DynamicResource GroupBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource GroupStrokeBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="12" />
+                            <!--  tinted with the text colour, so it shows on a card and on the accent, in both themes  -->
+                            <Border x:Name="Tint" Background="{TemplateBinding Foreground}" CornerRadius="12" Opacity="0" />
+                            <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Tint" Property="Opacity" Value="0.06" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Tint" Property="Opacity" Value="0.12" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </base:WpfUiWindow.Resources>
+
     <Grid Background="{DynamicResource MainWindowBackgroundBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Grid.Row="0" ShowMinimize="False" ShowMaximize="False" CanMaximize="False" KeyboardNavigation.TabNavigation="None" />
+        <Border Grid.RowSpan="2">
+            <Border.Background>
+                <!--  the part of the scene with the towers  -->
+                <ImageBrush ImageSource="pack://application:,,,/Resources/Scene.jpg" Stretch="UniformToFill" Viewbox="0.42,0,0.48,1" />
+            </Border.Background>
+            <Border Padding="20,32">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Offset="0" Color="#66000000" />
+                        <GradientStop Offset="0.55" Color="#99000000" />
+                        <GradientStop Offset="1" Color="#BF000000" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <StackPanel VerticalAlignment="Center">
+                    <Image Width="72" Height="72" Source="pack://application:,,,/VuneStrap.ico" RenderOptions.BitmapScalingMode="HighQuality" />
+                    <TextBlock Margin="0,12,0,0" FontFamily="{StaticResource AppDisplayFont}" FontSize="24" FontWeight="Bold" Foreground="White" Text="VuneStrap" TextAlignment="Center" />
+                    <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="White" Opacity="0.8" Text="{Binding Version, Mode=OneTime}" TextAlignment="Center" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </Border>
 
-        <Grid Grid.Row="1" Margin="20,0,20,20">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="230" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
+        <!--  lies over the picture too, so the whole top edge drags the window  -->
+        <ui:TitleBar Grid.ColumnSpan="2" ShowMinimize="False" ShowMaximize="False" CanMaximize="False" KeyboardNavigation.TabNavigation="None" />
 
-            <StackPanel Margin="0,0,20,0" VerticalAlignment="Center">
-                <Image Width="80" Height="80" Source="pack://application:,,,/VuneStrap.ico" RenderOptions.BitmapScalingMode="HighQuality" />
-                <TextBlock Margin="0,12,0,0" FontFamily="{StaticResource AppDisplayFont}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="VuneStrap" TextAlignment="Center" />
-                <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding Version, Mode=OneTime}" TextAlignment="Center" TextWrapping="Wrap" />
-            </StackPanel>
+        <StackPanel Grid.Row="1" Grid.Column="1" Margin="20,8,20,20">
+            <Button x:Name="LaunchRobloxAction" Style="{StaticResource CardButton}" Padding="20,10" Background="{DynamicResource AccentFillColorDefaultBrush}" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" TabIndex="0" Command="{Binding LaunchRobloxCommand, Mode=OneTime}" AutomationProperties.Name="{x:Static resources:Strings.LaunchMenu_LaunchRoblox}">
+                <DockPanel>
+                    <ui:SymbolIcon Margin="0,0,14,0" VerticalAlignment="Center" DockPanel.Dock="Left" FontSize="24" Symbol="Play24" />
+                    <ui:SymbolIcon Margin="12,0,0,0" VerticalAlignment="Center" DockPanel.Dock="Right" FontSize="16" Symbol="ChevronRight24" />
+                    <TextBlock VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" Text="{x:Static resources:Strings.LaunchMenu_LaunchRoblox}" TextWrapping="Wrap" />
+                </DockPanel>
+            </Button>
 
-            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                <controls:SettingsGroup Margin="0">
-                    <ui:CardAction x:Name="LaunchRobloxAction" TabIndex="0" Icon="Play24" Command="{Binding LaunchRobloxCommand, Mode=OneTime}" AutomationProperties.Name="{x:Static resources:Strings.LaunchMenu_LaunchRoblox}">
-                        <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.LaunchMenu_LaunchRoblox}" />
-                    </ui:CardAction>
-                    <ui:CardAction TabIndex="1" Icon="Settings24" Command="{Binding LaunchSettingsCommand, Mode=OneTime}" AutomationProperties.Name="{x:Static resources:Strings.LaunchMenu_ConfigureSettings}">
-                        <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.LaunchMenu_ConfigureSettings}" />
-                    </ui:CardAction>
-                    <ui:CardAction TabIndex="2" Icon="Wrench24" Command="{Binding LaunchRobloxStudioCommand, Mode=OneTime}" AutomationProperties.Name="{x:Static resources:Strings.LaunchMenu_LaunchRobloxStudio}">
-                        <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.LaunchMenu_LaunchRobloxStudio}" />
-                    </ui:CardAction>
-                </controls:SettingsGroup>
+            <Grid Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
 
-                <ui:Button Margin="0,8,0,0" HorizontalAlignment="Right" TabIndex="3" Appearance="Transparent" Icon="Info24" Content="{x:Static resources:Strings.About_Title}" Command="{Binding LaunchAboutCommand, Mode=OneTime}" />
-            </StackPanel>
-        </Grid>
+                <Button Style="{StaticResource CardButton}" TabIndex="1" Command="{Binding LaunchSettingsCommand, Mode=OneTime}" AutomationProperties.Name="{x:Static resources:Strings.LaunchMenu_ConfigureSettings}">
+                    <DockPanel>
+                        <ui:SymbolIcon Margin="0,0,10,0" VerticalAlignment="Center" DockPanel.Dock="Left" FontSize="20" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Symbol="Settings24" />
+                        <TextBlock VerticalAlignment="Center" Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.LaunchMenu_ConfigureSettings}" />
+                    </DockPanel>
+                </Button>
+                <Button Grid.Column="2" Style="{StaticResource CardButton}" TabIndex="2" Command="{Binding LaunchRobloxStudioCommand, Mode=OneTime}" AutomationProperties.Name="{x:Static resources:Strings.LaunchMenu_LaunchRobloxStudio}">
+                    <DockPanel>
+                        <ui:SymbolIcon Margin="0,0,10,0" VerticalAlignment="Center" DockPanel.Dock="Left" FontSize="20" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Symbol="Wrench24" />
+                        <TextBlock VerticalAlignment="Center" Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.LaunchMenu_LaunchRobloxStudio}" />
+                    </DockPanel>
+                </Button>
+            </Grid>
+
+            <ui:Button Margin="0,16,0,0" HorizontalAlignment="Right" TabIndex="3" Appearance="Transparent" Icon="Info24" Content="{x:Static resources:Strings.About_Title}" Command="{Binding LaunchAboutCommand, Mode=OneTime}" />
+        </StackPanel>
     </Grid>
 </base:WpfUiWindow>

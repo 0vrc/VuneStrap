@@ -13,7 +13,7 @@
       Scrollable="True"
       Loaded="UiPage_Loaded">
 
-    <StackPanel Margin="32,8,32,8">
+    <StackPanel Margin="32,0,32,8">
         <controls:SettingsGroup
             Header="{x:Static resources:Strings.Installer_Install_Location_Title}"
             Description="{x:Static resources:Strings.Installer_Install_Location_Text}">

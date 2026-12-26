@@ -26,27 +26,30 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Border Grid.RowSpan="3" Background="{DynamicResource SidebarBackgroundBrush}" />
-        <Border Grid.RowSpan="3" Grid.Column="1" Background="{DynamicResource ContentBackgroundBrush}" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="1,0,0,0" />
+        <Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource ContentBackgroundBrush}" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="1,1,0,0" CornerRadius="10,0,0,0" />
 
         <ui:TitleBar x:Name="RootTitleBar" Grid.ColumnSpan="2" Height="52" Padding="22,0,0,0" ForceShutdown="False" MinimizeToTray="False" UseSnapLayout="True" Title="{x:Static resources:Strings.Installer_Title}" Icon="pack://application:,,,/VuneStrap.ico" />
 
         <!--  Steps: they only show where you are, the bottom bar moves between them  -->
-        <ItemsControl x:Name="StepList" Grid.Row="1" Grid.RowSpan="2" Margin="12,0" Focusable="False" ItemsSource="{Binding Steps}">
+        <ItemsControl x:Name="StepList" Grid.Row="1" Margin="12,0" Focusable="False" ItemsSource="{Binding Steps}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <Border x:Name="Root" Height="32" Margin="0,0,0,2" CornerRadius="7" AutomationProperties.Name="{Binding Title}">
-                        <DockPanel Margin="10,0">
-                            <Grid Width="20" Margin="0,0,10,0">
-                                <TextBlock x:Name="Number" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding Number}" />
-                                <ui:SymbolIcon x:Name="Check" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Symbol="Checkmark24" Visibility="Collapsed" />
-                            </Grid>
-                            <TextBlock VerticalAlignment="Center" FontSize="13.5" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Title}" />
-                        </DockPanel>
+                    <Border x:Name="Root" Height="36" Margin="0,0,0,2" CornerRadius="6" AutomationProperties.Name="{Binding Title}">
+                        <Grid>
+                            <Border x:Name="Bar" Width="3" Height="16" HorizontalAlignment="Left" Background="{DynamicResource AccentFillColorDefaultBrush}" CornerRadius="1.5" Visibility="Collapsed" />
+                            <DockPanel Margin="10,0">
+                                <Grid Width="20" Margin="0,0,10,0">
+                                    <TextBlock x:Name="Number" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding Number}" />
+                                    <ui:SymbolIcon x:Name="Check" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Symbol="Checkmark24" Visibility="Collapsed" />
+                                </Grid>
+                                <TextBlock VerticalAlignment="Center" FontSize="13.5" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Title}" />
+                            </DockPanel>
+                        </Grid>
                     </Border>
                     <DataTemplate.Triggers>
                         <DataTrigger Binding="{Binding IsCurrent}" Value="True">
                             <Setter TargetName="Root" Property="Background" Value="{DynamicResource SelectionFillBrush}" />
+                            <Setter TargetName="Bar" Property="Visibility" Value="Visible" />
                             <Setter TargetName="Number" Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
                         </DataTrigger>
                         <DataTrigger Binding="{Binding IsDone}" Value="True">
@@ -60,10 +63,11 @@
 
         <!--  Page  -->
         <TextBlock Grid.Column="1" Margin="34,8,110,0" VerticalAlignment="Center" IsHitTestVisible="False" Style="{StaticResource PageTitle}" Text="{Binding PageTitle}" />
-        <Frame x:Name="RootFrame" Grid.Row="1" Grid.Column="1" Focusable="False" NavigationUIVisibility="Hidden" />
+        <!--  the margin keeps scrolled content off the sheet's edge and corner  -->
+        <Frame x:Name="RootFrame" Grid.Row="1" Grid.Column="1" Margin="1,16,0,0" Focusable="False" NavigationUIVisibility="Hidden" />
 
         <!--  Bottom bar  -->
-        <Border x:Name="RootStatusBar" Grid.Row="2" Grid.Column="1" Margin="1,0,0,0" Padding="32,12" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="0,1,0,0">
+        <Border x:Name="RootStatusBar" Grid.Row="2" Grid.ColumnSpan="2" Padding="20,10" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="0,1,0,0">
             <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
                 <ui:Button Content="{x:Static resources:Strings.Common_Navigation_Back}" MinWidth="{Binding ButtonWidth, Mode=OneTime}" Command="{Binding BackPageCommand, Mode=OneWay}" IsEnabled="{Binding BackButtonEnabled, Mode=OneWay}" />
                 <ui:Button x:Name="NextButton" Margin="8,0,0,0" Appearance="Primary" Content="{Binding NextButtonText, Mode=OneWay}" MinWidth="{Binding ButtonWidth, Mode=OneTime}" Command="{Binding NextPageCommand, Mode=OneWay}" IsEnabled="{Binding NextButtonEnabled, Mode=OneWay}" />

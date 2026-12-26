@@ -23,16 +23,16 @@
     </ui:UiPage.Resources>
 
     <StackPanel Style="{StaticResource SettingsPage}">
-        <DockPanel Margin="2,4,0,24">
-            <Grid Margin="0,0,16,0" DockPanel.Dock="Left">
-                <Image x:Name="Image1" Width="64" Height="64" Source="pack://application:,,,/VuneStrap.ico" RenderOptions.BitmapScalingMode="HighQuality" />
-                <Image x:Name="Image2" Width="64" Height="64" Source="pack://application:,,,/Resources/BootstrapperStyles/ByfronDialog/Matt.png" RenderOptions.BitmapScalingMode="HighQuality" Opacity="0" />
+        <DockPanel Margin="2,8,0,24">
+            <Grid Margin="0,0,20,0" VerticalAlignment="Center" DockPanel.Dock="Left">
+                <Image x:Name="Image1" Width="72" Height="72" Source="pack://application:,,,/VuneStrap.ico" RenderOptions.BitmapScalingMode="HighQuality" />
+                <Image x:Name="Image2" Width="72" Height="72" Source="pack://application:,,,/Resources/BootstrapperStyles/ByfronDialog/Matt.png" RenderOptions.BitmapScalingMode="HighQuality" Opacity="0" />
             </Grid>
 
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Style="{StaticResource PageTitle}" Text="VuneStrap" />
+                <TextBlock Style="{StaticResource PageTitle}" FontSize="30" FontWeight="Bold" Text="VuneStrap" />
                 <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding Version, Mode=OneTime}" TextWrapping="Wrap" />
-                <TextBlock Margin="0,4,0,0" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{x:Static resources:Strings.Menu_About_Description}" TextWrapping="Wrap" />
+                <TextBlock Margin="0,8,0,0" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{x:Static resources:Strings.Menu_About_Description}" TextWrapping="Wrap" />
             </StackPanel>
         </DockPanel>
 
