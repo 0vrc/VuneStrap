@@ -2368,6 +2368,84 @@ Press cancel to go back.</value>
   <data name="Menu.Shaders.Title" xml:space="preserve">
     <value>Shaders</value>
   </data>
+  <data name="Menu.Shaders.Description" xml:space="preserve">
+    <value>Give Roblox sharper, richer colours. VuneStrap draws the effects over the game and changes nothing in Roblox.</value>
+  </data>
+  <data name="Menu.Shaders.Preview" xml:space="preserve">
+    <value>Preview of the effects, before and after</value>
+  </data>
+  <data name="Menu.Shaders.Before" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="Menu.Shaders.After" xml:space="preserve">
+    <value>After</value>
+  </data>
+  <data name="Menu.Shaders.NoPreview" xml:space="preserve">
+    <value>The preview doesn't work on this graphics card</value>
+  </data>
+  <data name="Menu.Shaders.Enable.Description" xml:space="preserve">
+    <value>Adds the effects below while you play. This uses your graphics card, so turn it off if your frame rate drops. Press F8 in the game to compare.</value>
+  </data>
+  <data name="Menu.Shaders.Unsupported" xml:space="preserve">
+    <value>Shaders need Windows 10 version 1903 or newer.</value>
+  </data>
+  <data name="Menu.Shaders.YellowFrame" xml:space="preserve">
+    <value>Windows 10 draws a yellow frame around the game while shaders are on. Windows 11 doesn't.</value>
+  </data>
+  <data name="Menu.Shaders.Look" xml:space="preserve">
+    <value>Look</value>
+  </data>
+  <data name="Menu.Shaders.Preset" xml:space="preserve">
+    <value>Preset</value>
+  </data>
+  <data name="Menu.Shaders.Preset.Crisp" xml:space="preserve">
+    <value>Crisp</value>
+  </data>
+  <data name="Menu.Shaders.Preset.Vivid" xml:space="preserve">
+    <value>Vivid</value>
+  </data>
+  <data name="Menu.Shaders.Preset.Cinematic" xml:space="preserve">
+    <value>Cinematic</value>
+  </data>
+  <data name="Menu.Shaders.Preset.Cozy" xml:space="preserve">
+    <value>Cozy</value>
+  </data>
+  <data name="Menu.Shaders.Sharpness.Title" xml:space="preserve">
+    <value>Sharpness</value>
+  </data>
+  <data name="Menu.Shaders.Sharpness.Description" xml:space="preserve">
+    <value>Brings out fine detail</value>
+  </data>
+  <data name="Menu.Shaders.Vibrance.Title" xml:space="preserve">
+    <value>Vibrance</value>
+  </data>
+  <data name="Menu.Shaders.Vibrance.Description" xml:space="preserve">
+    <value>Makes pale colours stronger</value>
+  </data>
+  <data name="Menu.Shaders.Contrast.Title" xml:space="preserve">
+    <value>Contrast</value>
+  </data>
+  <data name="Menu.Shaders.Contrast.Description" xml:space="preserve">
+    <value>Deepens shadows and brightens highlights</value>
+  </data>
+  <data name="Menu.Shaders.Warmth.Title" xml:space="preserve">
+    <value>Warmth</value>
+  </data>
+  <data name="Menu.Shaders.Warmth.Description" xml:space="preserve">
+    <value>Colder on the left, warmer on the right</value>
+  </data>
+  <data name="Menu.Shaders.Bloom.Title" xml:space="preserve">
+    <value>Bloom</value>
+  </data>
+  <data name="Menu.Shaders.Bloom.Description" xml:space="preserve">
+    <value>Lets bright spots glow</value>
+  </data>
+  <data name="Menu.Shaders.Vignette.Title" xml:space="preserve">
+    <value>Vignette</value>
+  </data>
+  <data name="Menu.Shaders.Vignette.Description" xml:space="preserve">
+    <value>Darkens the corners</value>
+  </data>
   <data name="Menu.Group.Launching" xml:space="preserve">
     <value>Launching</value>
   </data>
