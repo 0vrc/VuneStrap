@@ -2302,6 +2302,69 @@ Press cancel to go back.</value>
   <data name="Menu.Home.Title" xml:space="preserve">
     <value>Home</value>
   </data>
+  <data name="Menu.Home.Installed" xml:space="preserve">
+    <value>Roblox is installed</value>
+  </data>
+  <data name="Menu.Home.NotInstalled" xml:space="preserve">
+    <value>Roblox installs the first time you play</value>
+  </data>
+  <data name="Menu.Home.PlayRoblox" xml:space="preserve">
+    <value>Play Roblox</value>
+  </data>
+  <data name="Menu.Home.Play" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="Menu.Home.Studio" xml:space="preserve">
+    <value>Roblox Studio</value>
+  </data>
+  <data name="Menu.Home.Default" xml:space="preserve">
+    <value>Everything is at its default</value>
+  </data>
+  <data name="Menu.Home.QuickAccess" xml:space="preserve">
+    <value>Quick access</value>
+  </data>
+  <data name="Menu.Home.Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Menu.Home.On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Menu.Home.DiscordStatus" xml:space="preserve">
+    <value>Discord status</value>
+  </data>
+  <data name="Menu.Home.StartsWithRoblox" xml:space="preserve">
+    <value>Starts with Roblox</value>
+  </data>
+  <data name="Menu.Home.Preset" xml:space="preserve">
+    <value>{0} preset</value>
+  </data>
+  <data name="Menu.Home.FpsPreset" xml:space="preserve">
+    <value>{0} FPS preset</value>
+  </data>
+  <data name="Menu.Home.OwnFlags" xml:space="preserve">
+    <value>Your own flags</value>
+  </data>
+  <data name="Menu.Home.ShaderLine" xml:space="preserve">
+    <value>{0} shaders</value>
+  </data>
+  <data name="Menu.Home.OwnShaders" xml:space="preserve">
+    <value>Your own shaders</value>
+  </data>
+  <data name="Menu.Home.OwnLook" xml:space="preserve">
+    <value>Your own look</value>
+  </data>
+  <data name="Menu.Home.Shaders.Crisp" xml:space="preserve">
+    <value>Crisp</value>
+  </data>
+  <data name="Menu.Home.Shaders.Vivid" xml:space="preserve">
+    <value>Vivid</value>
+  </data>
+  <data name="Menu.Home.Shaders.Cinematic" xml:space="preserve">
+    <value>Cinematic</value>
+  </data>
+  <data name="Menu.Home.Shaders.Cozy" xml:space="preserve">
+    <value>Cozy</value>
+  </data>
   <data name="Menu.Shaders.Title" xml:space="preserve">
     <value>Shaders</value>
   </data>
