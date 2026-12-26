@@ -14,8 +14,8 @@
              Background="{ui:ThemeResource ApplicationBackgroundBrush}"
              ExtendsContentIntoTitleBar="True"
              WindowBackdropType="Mica"
-             Width="1040"
-             Height="680"
+             Width="1080"
+             Height="720"
              MinWidth="900"
              MinHeight="520"
              WindowStartupLocation="CenterScreen"
@@ -36,14 +36,23 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Border Grid.RowSpan="4" Background="{DynamicResource SidebarBackgroundBrush}" />
-        <Border Grid.RowSpan="4" Grid.Column="1" Background="{DynamicResource ContentBackgroundBrush}" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="1,0,0,0" />
+        <!--  the page is one sheet; title bar, sidebar and bottom bar lie straight on the window  -->
+        <Border Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" Background="{DynamicResource ContentBackgroundBrush}" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="1,1,0,0" CornerRadius="10,0,0,0" />
 
         <ui:TitleBar x:Name="RootTitleBar" Grid.ColumnSpan="2" Height="52" Padding="22,0,0,0" ForceShutdown="False" MinimizeToTray="False" UseSnapLayout="True" Title="VuneStrap" Icon="pack://application:,,,/VuneStrap.ico" />
 
+        <!--  Page title and search. No background, so the free parts still drag the window. The right margin clears the caption buttons.  -->
+        <Grid Grid.Column="1" SizeChanged="TitleArea_SizeChanged">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <ui:Breadcrumb x:Name="PageTitle" VerticalAlignment="Center" IsHitTestVisible="False" Navigation="{Binding ElementName=RootNavigation}" />
+            <ui:AutoSuggestBox x:Name="SearchBox" Grid.Column="1" Width="260" Height="32" Margin="0,0,146,0" VerticalAlignment="Center" AutomationProperties.Name="{x:Static resources:Strings.Menu_Search_Placeholder}" IconPlacement="Left" PlaceholderText="{x:Static resources:Strings.Menu_Search_Placeholder}" ToolTip="Ctrl+F" IsEnabled="{Binding IsIdle}" TextChanged="SearchBox_TextChanged" SuggestionChosen="SearchBox_SuggestionChosen" PreviewKeyDown="SearchBox_PreviewKeyDown" />
+        </Grid>
+
         <!--  Sidebar  -->
-        <DockPanel Grid.Row="1" Grid.RowSpan="3" Margin="12,0,12,12" IsEnabled="{Binding IsIdle}">
-            <ui:AutoSuggestBox x:Name="SearchBox" AutomationProperties.Name="{x:Static resources:Strings.Menu_Search_Placeholder}" DockPanel.Dock="Top" Margin="0,0,0,4" IconPlacement="Left" PlaceholderText="{x:Static resources:Strings.Menu_Search_Placeholder}" ToolTip="Ctrl+F" TextChanged="SearchBox_TextChanged" SuggestionChosen="SearchBox_SuggestionChosen" PreviewKeyDown="SearchBox_PreviewKeyDown" />
+        <DockPanel Grid.Row="1" Grid.RowSpan="2" Margin="12,0,12,8" IsEnabled="{Binding IsIdle}">
             <ui:NavigationFluent x:Name="RootNavigation" Frame="{Binding ElementName=RootFrame}" TransitionType="FadeIn" TransitionDuration="{x:Static base:WpfUiWindow.PageTransition}">
                 <ui:NavigationFluent.Items>
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Home_Title}" PageType="{x:Type pages:HomePage}" Icon="Home24" Tag="home" />
@@ -67,25 +76,27 @@
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_FastFlagEditor_Title}" PageType="{x:Type pages:FastFlagEditorPage}" Tag="fastflageditor" Visibility="Collapsed" />
                 </ui:NavigationFluent.Items>
                 <ui:NavigationFluent.Footer>
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_About_Title}" Icon="Info24" Command="{Binding OpenAboutCommand, Mode=OneTime}" />
+                    <ui:NavigationItem Height="46" AutomationProperties.Name="{x:Static resources:Strings.Menu_About_Title}" Icon="Info24" Command="{Binding OpenAboutCommand, Mode=OneTime}">
+                        <StackPanel>
+                            <TextBlock Text="{x:Static resources:Strings.Menu_About_Title}" />
+                            <TextBlock x:Name="AboutVersion" FontSize="11.5" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                        </StackPanel>
+                    </ui:NavigationItem>
                 </ui:NavigationFluent.Footer>
             </ui:NavigationFluent>
         </DockPanel>
 
         <!--  Page  -->
-        <Grid Grid.Column="1" MaxWidth="860" Margin="32,0" IsHitTestVisible="False">
-            <ui:Breadcrumb VerticalAlignment="Center" Margin="2,8,110,0" Navigation="{Binding ElementName=RootNavigation}" />
-        </Grid>
-        <ui:InfoBar x:Name="AlertBar" Grid.Row="1" Grid.Column="1" MaxWidth="860" Margin="32,0,32,12" Visibility="Collapsed" IsOpen="True" Message="" Severity="Warning" IsClosable="False" />
+        <ui:InfoBar x:Name="AlertBar" Grid.Row="1" Grid.Column="1" MaxWidth="860" Margin="32,16,32,0" Visibility="Collapsed" IsOpen="True" Message="" Severity="Warning" IsClosable="False" />
         <Frame x:Name="RootFrame" Grid.Row="2" Grid.Column="1" />
 
         <!--  Bottom bar  -->
-        <Border x:Name="RootStatusBar" Grid.Row="3" Grid.Column="1" Margin="1,0,0,0" Padding="32,12" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="0,1,0,0" IsEnabled="{Binding IsIdle}">
-            <DockPanel MaxWidth="860">
+        <Border x:Name="RootStatusBar" Grid.Row="3" Grid.ColumnSpan="2" Padding="20,10" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="0,1,0,0" IsEnabled="{Binding IsIdle}">
+            <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <ui:Button Content="{x:Static resources:Strings.Common_Close}" Command="{Binding CloseWindowCommand, Mode=OneWay}" />
-                    <ui:Button Margin="8,0,0,0" Content="{x:Static resources:Strings.Menu_SaveAndLaunch}" Command="{Binding SaveAndLaunchSettingsCommand, Mode=OneWay}" />
-                    <ui:Button x:Name="SaveButton" Margin="8,0,0,0" Content="{x:Static resources:Strings.Menu_Save}" ToolTip="Ctrl+S" Appearance="Primary" Command="{Binding SaveSettingsCommand, Mode=OneWay}" />
+                    <ui:Button Appearance="Primary" Content="{x:Static resources:Strings.Menu_SaveAndLaunch}" Icon="Play24" Command="{Binding SaveAndLaunchSettingsCommand, Mode=OneWay}" />
+                    <ui:Button x:Name="SaveButton" Margin="8,0,0,0" Content="{x:Static resources:Strings.Menu_Save}" ToolTip="Ctrl+S" Command="{Binding SaveSettingsCommand, Mode=OneWay}" />
+                    <ui:Button Margin="8,0,0,0" Content="{x:Static resources:Strings.Common_Close}" Command="{Binding CloseWindowCommand, Mode=OneWay}" />
                 </StackPanel>
                 <ui:ToggleSwitch Content="{x:Static resources:Strings.Menu_TestMode}" IsChecked="{Binding TestModeEnabled, Mode=TwoWay}" />
             </DockPanel>

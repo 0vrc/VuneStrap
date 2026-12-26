@@ -44,6 +44,8 @@ namespace Bloxstrap.UI.Elements.Settings
 
             InitializeComponent();
 
+            AboutVersion.Text = String.Format(Strings.Menu_About_Version, App.Version);
+
             App.Logger.WriteLine("MainWindow", "Initializing settings window");
 
             if (showAlreadyRunningWarning)
@@ -87,6 +89,9 @@ namespace Bloxstrap.UI.Elements.Settings
                 BuildSearchIndex();
             };
         }
+
+        // the title starts where the page's content does (SettingsPage: 860 wide at most, 32 at the sides)
+        private void TitleArea_SizeChanged(object sender, SizeChangedEventArgs e) => PageTitle.Margin = new Thickness(Math.Max(32, (e.NewSize.Width - 860) / 2) + 2, 0, 16, 0);
 
         private bool IsIdle => ((MainWindowViewModel)DataContext).IsIdle;
 

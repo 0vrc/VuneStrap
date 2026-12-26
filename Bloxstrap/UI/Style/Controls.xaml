@@ -18,11 +18,11 @@
     <FontFamily x:Key="AppDisplayFont">Segoe UI Variable Display, Segoe UI</FontFamily>
     <FontFamily x:Key="CaptionIcons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
-    <CornerRadius x:Key="ControlCornerRadius">6</CornerRadius>
+    <CornerRadius x:Key="ControlCornerRadius">7</CornerRadius>
     <CornerRadius x:Key="PopupCornerRadius">9</CornerRadius>
     <sys:Double x:Key="ControlContentThemeFontSize">13</sys:Double>
-    <sys:Double x:Key="TextControlThemeMinHeight">30</sys:Double>
-    <Thickness x:Key="TextControlThemePadding">10,6,10,5</Thickness>
+    <sys:Double x:Key="TextControlThemeMinHeight">32</sys:Double>
+    <Thickness x:Key="TextControlThemePadding">10,7,10,6</Thickness>
     <Thickness x:Key="ComboBoxPadding">10,5</Thickness>
 
     <CubicEase x:Key="Ease" EasingMode="EaseOut" />
@@ -31,7 +31,7 @@
 
     <Style x:Key="PageTitle" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource AppDisplayFont}" />
-        <Setter Property="FontSize" Value="22" />
+        <Setter Property="FontSize" Value="20" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
@@ -59,7 +59,7 @@
     <!--  The panel every settings page starts with. The width cap keeps switches near their labels in a maximised window.  -->
     <Style x:Key="SettingsPage" TargetType="StackPanel">
         <Setter Property="MaxWidth" Value="860" />
-        <Setter Property="Margin" Value="32,0,32,8" />
+        <Setter Property="Margin" Value="32,20,32,8" />
     </Style>
 
     <!--  Focus ring that follows the rounder corners  -->
@@ -299,7 +299,7 @@
 
     <Style BasedOn="{StaticResource DefaultUiButtonStyle}" TargetType="ui:Button">
         <Setter Property="Padding" Value="14,0" />
-        <Setter Property="MinHeight" Value="30" />
+        <Setter Property="MinHeight" Value="32" />
         <Style.Triggers>
             <!--  WPF-UI makes both fainter, and then the text is hard to read  -->
             <Trigger Property="Appearance" Value="Primary">
@@ -327,13 +327,13 @@
 
     <Style BasedOn="{StaticResource DefaultButtonStyle}" TargetType="Button">
         <Setter Property="Padding" Value="14,0" />
-        <Setter Property="MinHeight" Value="30" />
+        <Setter Property="MinHeight" Value="32" />
     </Style>
 
     <!--  Sidebar  -->
 
     <Style x:Key="SidebarItem" TargetType="ui:NavigationItem">
-        <Setter Property="Height" Value="32" />
+        <Setter Property="Height" Value="36" />
         <Setter Property="Margin" Value="0,0,0,2" />
         <Setter Property="FontSize" Value="13.5" />
         <Setter Property="IconSize" Value="18" />
@@ -346,9 +346,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ui:NavigationItem">
-                    <Border x:Name="Root" Background="{TemplateBinding Background}" CornerRadius="7">
-                        <DockPanel Margin="10,0">
-                            <ui:SymbolIcon x:Name="Icon" Width="20" Margin="0,0,10,0" VerticalAlignment="Center" FontSize="{TemplateBinding IconSize}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Symbol="{TemplateBinding Icon}" />
+                    <Border x:Name="Root" Background="{TemplateBinding Background}" CornerRadius="6">
+                        <DockPanel Margin="12,0">
+                            <ui:SymbolIcon x:Name="Icon" Width="20" Margin="0,0,10,0" VerticalAlignment="Center" FontSize="{TemplateBinding IconSize}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Symbol="{TemplateBinding Icon}" />
                             <ContentPresenter VerticalAlignment="Center" />
                         </DockPanel>
                     </Border>
@@ -362,6 +362,7 @@
                         </MultiTrigger>
                         <Trigger Property="IsActive" Value="True">
                             <Setter TargetName="Icon" Property="Filled" Value="True" />
+                            <Setter TargetName="Icon" Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Root" Property="Opacity" Value="0.4" />
@@ -387,12 +388,22 @@
                         <ui:DynamicScrollViewer Focusable="False" HorizontalScrollBarVisibility="Disabled">
                             <Grid VerticalAlignment="Top">
                                 <!--  moved by Motion.MoveSelection, so the selection slides between items  -->
-                                <Border x:Name="PART_Selection" Height="32" VerticalAlignment="Top" Background="{DynamicResource SelectionFillBrush}" CornerRadius="7" Opacity="0" />
+                                <Border x:Name="PART_Selection" Height="36" VerticalAlignment="Top" Background="{DynamicResource SelectionFillBrush}" CornerRadius="6" Opacity="0">
+                                    <Border Width="3" Height="16" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{DynamicResource AccentTextFillColorPrimaryBrush}" CornerRadius="1.5" />
+                                </Border>
                                 <ItemsControl Focusable="False" ItemsSource="{TemplateBinding Items}" />
                             </Grid>
                         </ui:DynamicScrollViewer>
-                        <ItemsControl Grid.Row="1" Focusable="False" ItemsSource="{TemplateBinding Footer}" />
+                        <StackPanel x:Name="Bottom" Grid.Row="1">
+                            <Border Height="1" Margin="0,4,0,6" Background="{DynamicResource GroupStrokeBrush}" />
+                            <ItemsControl Focusable="False" ItemsSource="{TemplateBinding Footer}" />
+                        </StackPanel>
                     </Grid>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Footer.Count, RelativeSource={RelativeSource Self}}" Value="0">
+                            <Setter TargetName="Bottom" Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -403,7 +414,7 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="ui:NavigationHeader">
-                            <TextBlock Margin="10,14,0,6" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{TemplateBinding Text}" />
+                            <TextBlock Margin="12,14,0,6" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{TemplateBinding Text}" />
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
@@ -661,9 +672,9 @@
             <Setter.Value>
                 <ControlTemplate TargetType="controls:SettingsGroup">
                     <StackPanel>
-                        <TextBlock x:Name="Title" Margin="2,0,0,0" FontSize="13.5" FontWeight="SemiBold" Text="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}" />
+                        <TextBlock x:Name="Title" Margin="2,0,0,0" FontFamily="{StaticResource AppDisplayFont}" FontSize="15" FontWeight="SemiBold" Text="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}" />
                         <controls:MarkdownTextBlock x:Name="Description" Margin="2,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" MarkdownText="{Binding Description, RelativeSource={RelativeSource TemplatedParent}}" TextWrapping="Wrap" />
-                        <Border x:Name="List" Margin="0,8,0,0" Background="{DynamicResource GroupBackgroundBrush}" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="1" CornerRadius="10">
+                        <Border x:Name="List" Margin="0,8,0,0" Background="{DynamicResource GroupBackgroundBrush}" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="1" CornerRadius="12">
                             <!--  Every row draws a divider along its top. Shifting the list up by that pixel hides the first visible one, whichever rows are collapsed.  -->
                             <Grid ClipToBounds="True">
                                 <ItemsPresenter Margin="0,-1,0,0" />

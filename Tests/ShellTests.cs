@@ -219,6 +219,9 @@ namespace VuneStrap.Tests
             window.SearchBox.ItemsSource = new[] { "Framerate Limit", "Preserve rendering quality with display scaling", "Mouse cursor" };
             Ui.SavePopup(suggestions, $"Popup-Search-{theme}");
 
+            window.Navigate(typeof(BehaviourPage));
+            Ui.Settle();
+
             var combo = Ui.Descendants<ComboBox>((DependencyObject)window.RootFrame.Content).First();
             Ui.SavePopup((Popup)combo.Template.FindName("Popup", combo), $"Popup-Dropdown-{theme}");
 

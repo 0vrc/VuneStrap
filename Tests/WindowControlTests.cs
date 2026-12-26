@@ -116,7 +116,7 @@ namespace VuneStrap.Tests
             Ui.Settle(1500);
             Screenshot("Normal");
 
-            var title = new Point(500, 12);
+            var title = new Point(350, 12); // the search box starts at about 500
             Point Button(int fromRight) => new(_window.ActualWidth - 46 * fromRight + 23, 16);
 
             Mouse(title, new Vector(60, 50));
