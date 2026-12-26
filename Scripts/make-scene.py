@@ -20,7 +20,7 @@ COLOURS = np.array([
     (0, 0, 0), (0.33, 0.45, 0.17), (0.52, 0.53, 0.22), (0.74, 0.62, 0.40), (0.42, 0.41, 0.40), (0.30, 0.20, 0.13), (0.20, 0.36, 0.15),
     (0.62, 0.40, 0.14), (0.78, 0.74, 0.66), (0.36, 0.38, 0.42), (0.86, 0.93, 0.55), (0.55, 0.26, 0.18)], dtype=np.float32)
 
-SUN = np.array([0.62, 0.235, 0.75])
+SUN = np.array([0.47, 0.095, 0.80])
 SUN = (SUN / np.linalg.norm(SUN)).astype(np.float32)
 
 
@@ -123,10 +123,10 @@ def march(world, origin, direction, steps):
 
 def sky(direction):
     up = np.clip(direction[:, 1], 0, 1)[:, None] ** 0.55
-    low, middle, high = np.array([0.99, 0.72, 0.42]), np.array([0.62, 0.62, 0.55]), np.array([0.15, 0.25, 0.33])
+    low, middle, high = np.array([1.0, 0.43, 0.19]), np.array([0.27, 0.21, 0.37]), np.array([0.04, 0.08, 0.20])
     colour = np.where(up < 0.42, low + (middle - low) * up / 0.42, middle + (high - middle) * (up - 0.42) / 0.58)
     sun = np.clip(direction @ SUN, 0, 1)[:, None]
-    return colour + np.array([1.0, 0.72, 0.36]) * (0.30 * sun ** 6 + 0.55 * sun ** 60) + np.array([2.2, 1.9, 1.3]) * (sun > 0.9991)
+    return colour + np.array([1.0, 0.58, 0.26]) * (0.16 * sun ** 6 + 0.60 * sun ** 70) + np.array([2.2, 1.9, 1.3]) * (sun > 0.9991)
 
 
 def shade(world, origin, direction, bounce=True):
@@ -192,11 +192,11 @@ def shade(world, origin, direction, bounce=True):
     lit[front] = np.isinf(march(world, point[front], toward[front], 90)[0])
 
     tint = COLOURS[block[hit]] * (1 + 0.10 * (np.sin(cell @ np.array([12.9, 78.2, 37.7])) * 43758.5 % 1 - 0.5))[:, None]
-    ambient = np.array([0.36, 0.42, 0.50]) * (0.62 + 0.38 * normal[:, [1]]) + np.array([0.16, 0.11, 0.06]) * np.clip(-normal[:, [1]], 0, 1)
-    light = ambient * open_sky + np.array([1.75, 1.18, 0.66]) * (towards_sun * lit)[:, None]
-    surface = np.where((block[hit] == LIGHT)[:, None], COLOURS[LIGHT] * 1.65, tint * light)
+    ambient = np.array([0.24, 0.34, 0.50]) * (0.62 + 0.38 * normal[:, [1]]) + np.array([0.16, 0.11, 0.06]) * np.clip(-normal[:, [1]], 0, 1)
+    light = ambient * open_sky + np.array([4.8, 2.4, 0.95]) * (towards_sun * lit)[:, None]
+    surface = np.where((block[hit] == LIGHT)[:, None], COLOURS[LIGHT] * 2.4, tint * light)
 
-    haze = (1 - np.exp(-(distance[hit] / 215) ** 2.2))[:, None]
+    haze = (1 - np.exp(-(distance[hit] / 350) ** 2.2))[:, None]
     flat = d * (1, 0.15, 1)
     colour[hit] = surface * (1 - haze) + sky(flat / np.linalg.norm(flat, axis=1, keepdims=True)) * haze
     return colour
@@ -225,7 +225,7 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(6) as pool:
         image = np.concatenate(list(pool.map(rows, [(scale, y, band) for y in range(0, HEIGHT * scale, band)])))
     image = image.reshape(HEIGHT, scale, WIDTH, scale, 3).mean((1, 3))
-    image = image * 0.92
+    image = image * 0.80
     image = image * (2.51 * image + 0.03) / (image * (2.43 * image + 0.59) + 0.14)  # a film-like curve
     image = np.clip(image, 0, 1) ** (1 / 1.55)
     Image.fromarray((image * 255 + 0.5).astype(np.uint8)).save(OUTPUT, quality=90, optimize=True)
