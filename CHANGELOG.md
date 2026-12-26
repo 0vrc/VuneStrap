@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.5.0
+
+What VuneStrap changes compared to Fishstrap is listed under [1.1.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#110) and [1.0.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#100) in the changelog.
 
 ### New
 
-- **Shaders**, a new page with sharpness, vibrance, contrast, warmth, bloom and vignette for the game. It has four presets, **Crisp**, **Vivid**, **Cinematic** and **Cozy**, and a preview of before and after. Shaders are off until you turn them on, and F8 turns them off and on in the game. They need Windows 10 version 1903 or newer. They use graphics performance and show each picture a little later, and you can't see them in exclusive fullscreen.
+- **Shaders**, a new page with sharpness, vibrance, contrast, warmth, bloom and vignette for the game. It has four presets, **Crisp**, **Vivid**, **Cinematic** and **Cozy**, and a preview of before and after. Shaders are off until you turn them on, and F8 turns them off and on in the game. They need Windows 10 version 1903 or newer. They use graphics performance and show each picture a little later, and you can't see them in exclusive fullscreen. This is their first version, so please [report](https://github.com/0vrc/VuneStrap/issues) anything that looks wrong. Roblox hasn't confirmed that it allows an overlay like this, so using them is at your own risk. The README has [more about the shaders](https://github.com/0vrc/VuneStrap#shaders).
 - A **Home** page with a large picture, a **Play** button and quick access cards.
 - **VuneStrap Signature FPS presets** in the **Fast Flag Editor**, for a higher frame rate. **Quality** keeps all detail and uses Vulkan and 2x anti-aliasing, like a new install. **Balanced** also shows grass and shapes that are far away in less detail. **Performance** also turns anti-aliasing off. The presets only use flags that Roblox still accepts, and your other flags stay as they are. How much they help depends on your PC and the game.
 
