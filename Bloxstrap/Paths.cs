@@ -18,14 +18,25 @@
 
         public static string Base { get; private set; } = "";
         public static string Downloads { get; private set; } = "";
+
+        public static string SavedFlagProfiles { get; private set; } = "";
         public static string Logs { get; private set; } = "";
         public static string Integrations { get; private set; } = "";
+        public static string GameIcons { get; private set; } = "";
         public static string Versions { get; private set; } = "";
         public static string Modifications { get; private set; } = "";
         public static string CustomThemes { get; private set; } = "";
 
+        // cleaner paths
+        public static string RobloxCache => Path.Combine(Roblox, "rbx-storage");
+        public static string RobloxStudioCache { get; private set; } = "";
+
         public static string Application { get; private set; } = "";
-        public static string ApplicationOld { get; private set; } = "";
+
+        // different distributions have different appdatas
+        public static string Roblox => App.Distribution.RobloxPlayerData.AppDataDirectory;
+        public static string RobloxStudio => App.Distribution.RobloxStudioData.AppDataDirectory;
+        public static string RobloxLogs => Path.Combine(Roblox, "logs");
 
         public static string CustomFont => Path.Combine(Modifications, "content\\fonts\\CustomFont.ttf");
 
@@ -37,12 +48,15 @@
             Downloads = Path.Combine(Base, "Downloads");
             Logs = Path.Combine(Base, "Logs");
             Integrations = Path.Combine(Base, "Integrations");
+            GameIcons = Path.Combine(Base, "GameIcons");
             Versions = Path.Combine(Base, "Versions");
             Modifications = Path.Combine(Base, "Modifications");
             CustomThemes = Path.Combine(Base, "CustomThemes");
 
+            // "studio is still using the old path," return said. -Naveandice
+            RobloxStudioCache = Path.Combine(Path.GetTempPath(), "Roblox");
+
             Application = Path.Combine(Base, $"{App.ProjectName}.exe");
-            ApplicationOld = Path.Combine(Base, $"Bloxstrap.exe");
         }
     }
 }

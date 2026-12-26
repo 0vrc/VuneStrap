@@ -8,6 +8,9 @@ using Windows.Win32.Foundation;
 
 namespace Bloxstrap.UI.Elements.Dialogs
 {
+    // hmm... do i use MVVM for this?
+    // this is entirely static, so i think im fine without it, and this way is just so much more efficient
+
     /// <summary>
     /// Interaction logic for ExceptionDialog.xaml
     /// </summary>
@@ -23,32 +26,25 @@ namespace Bloxstrap.UI.Elements.Dialogs
             if (!App.Logger.Initialized)
                 LocateLogFileButton.Content = Strings.Dialog_Exception_CopyLogContents;
 
-            string repoUrl = $"https://github.com/{App.ProjectRepository}";
-
             string title = HttpUtility.UrlEncode($"[BUG] {exception.GetType()}: {exception.Message}");
             string log = HttpUtility.UrlEncode(App.Logger.AsDocument);
 
-            string issueUrl = $"{repoUrl}/issues/new?template=bug_report.yaml&title={title}&log={log}";
+            string reportUrl = $"{App.ProjectSupportLink}?template=bug_report.yaml";
+            string issueUrl = $"{reportUrl}&title={title}&log={log}";
 
             if (issueUrl.Length > MAX_GITHUB_URL_LENGTH)
             {
                 // url is way too long for github. remove the log parameter.
-                issueUrl = $"{repoUrl}/issues/new?template=bug_report.yaml&title={title}";
+                issueUrl = $"{reportUrl}&title={title}";
 
                 if (issueUrl.Length > MAX_GITHUB_URL_LENGTH)
-                    issueUrl = $"{repoUrl}/issues/new?template=bug_report.yaml"; // bruh
+                    issueUrl = reportUrl; // bruh
             }
 
-            // string helpMessage = String.Format(Strings.Dialog_Exception_Info_2, StaticContent.HelpURL, issueUrl);
-            string helpMessage = String.Format(Strings.Dialog_Exception_Info_Maintenance, StaticContent.HelpURL, App.ProjectName);
-
-            //if (!App.IsActionBuild && !App.BuildMetadata.Machine.Contains("pizzaboxer", StringComparison.Ordinal))
-                //helpMessage = String.Format(Strings.Dialog_Exception_Info_2_Alt, wikiUrl);
-
-            HelpMessageMDTextBlock.MarkdownText = helpMessage;
+            HelpMessageMDTextBlock.MarkdownText = String.Format(Strings.Dialog_Exception_Help, App.ProjectHelpLink, issueUrl);
             VersionText.Text = String.Format(Strings.Dialog_Exception_Version, App.Version);
 
-            // ReportExceptionButton.Click += (_, _) => Utilities.ShellExecute(issueUrl);
+            ReportExceptionButton.Click += (_, _) => Utilities.ShellExecute(issueUrl);
 
             LocateLogFileButton.Click += delegate
             {

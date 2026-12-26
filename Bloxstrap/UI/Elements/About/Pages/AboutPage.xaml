@@ -22,138 +22,143 @@
         </Storyboard>
     </ui:UiPage.Resources>
 
-    <StackPanel Margin="0,0,14,14">
-
-        <Grid Margin="0,0,0,24" HorizontalAlignment="Center">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <Image x:Name="Image1" Grid.Column="0" Width="72" Height="72" VerticalAlignment="Center" Source="pack://application:,,,/App.ico" RenderOptions.BitmapScalingMode="HighQuality" />
-            <Image x:Name="Image2" Grid.Column="0" Width="72" Height="72" VerticalAlignment="Center" Source="pack://application:,,,/Resources/BootstrapperStyles/ByfronDialog/Matt.png" RenderOptions.BitmapScalingMode="HighQuality" Opacity="0" />
-            
-            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Text="Corestrap" Margin="0,0,4,0" FontSize="24" FontWeight="Medium" />
-                    <TextBlock Grid.Column="1" Text="{Binding Version, Mode=OneTime}" Margin="4,0,0,2" VerticalAlignment="Bottom" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                </Grid>
-                <TextBlock Text="{x:Static resources:Strings.Menu_About_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-            </StackPanel>
-        </Grid>
-
-        <WrapPanel HorizontalAlignment="Center" Orientation="Horizontal">
-            <ui:Anchor x:Name="GithubLink" Margin="0,0,8,8" Content="{x:Static resources:Strings.Menu_About_GithubRepository}" Icon="Code24" />
-            <ui:Anchor x:Name="WikiLink" Margin="0,0,8,8" Content="{x:Static resources:Strings.Menu_About_HelpInformation}" Icon="BookQuestionMark24" />
-            <ui:Anchor x:Name="IssuesLink" Margin="0,0,8,8" Content="{x:Static resources:Strings.Menu_About_ReportIssue}" Icon="BookExclamationMark24" />
-            <ui:Anchor x:Name="DiscordLink" Margin="0,0,0,8" Content="{x:Static resources:Strings.Menu_About_DiscordServer}" Icon="Chat48" />
-        </WrapPanel>
-
-        <StackPanel Visibility="{Binding BuildInformationVisibility, Mode=OneTime}">
-            <TextBlock Text="Build Information" FontWeight="Medium" FontSize="20" Margin="0,16,0,0" />
-
-            <Grid Column="0" Margin="0,8,0,0">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="*" />
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-
-                <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,4,16,4" FontSize="14" FontWeight="Medium" Text="Timestamp" />
-                <TextBlock Grid.Row="0" Grid.Column="1" Margin="0,0,0,4" VerticalAlignment="Bottom" Text="{Binding BuildTimestamp, Mode=OneTime}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-
-                <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,4,16,4" FontSize="14" FontWeight="Medium" Text="Machine" />
-                <TextBlock Grid.Row="1" Grid.Column="1" Margin="0,0,0,4" VerticalAlignment="Bottom" Text="{Binding BuildMetadata.Machine, Mode=OneTime}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-
-                <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,4,16,4" FontSize="14" FontWeight="Medium" Text="Commit Hash" Visibility="{Binding BuildCommitVisibility, Mode=OneTime}" />
-                <TextBlock Grid.Row="2" Grid.Column="1" Margin="0,0,0,4" VerticalAlignment="Bottom" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Visibility="{Binding BuildCommitVisibility, Mode=OneTime}">
-                  <Hyperlink Foreground="{DynamicResource TextFillColorTertiaryBrush}" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="{Binding BuildCommitHashUrl, Mode=OneTime}">
-                    <TextBlock Text="{Binding BuildMetadata.CommitHash, Mode=OneTime}" />
-                  </Hyperlink>
-                </TextBlock>
-
-                <TextBlock Grid.Row="3" Grid.Column="0" Margin="0,4,16,4" FontSize="14" FontWeight="Medium" Text="Commit Ref" Visibility="{Binding BuildCommitVisibility, Mode=OneTime}" />
-                <TextBlock Grid.Row="3" Grid.Column="1" Margin="0,0,0,4" VerticalAlignment="Bottom" Text="{Binding BuildMetadata.CommitRef, Mode=OneTime}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Visibility="{Binding BuildCommitVisibility, Mode=OneTime}" />
+    <StackPanel Style="{StaticResource SettingsPage}">
+        <DockPanel Margin="2,8,0,24">
+            <Grid Margin="0,0,20,0" VerticalAlignment="Center" DockPanel.Dock="Left">
+                <Image x:Name="Image1" Width="72" Height="72" Source="pack://application:,,,/VuneStrap.ico" RenderOptions.BitmapScalingMode="HighQuality" />
+                <Image x:Name="Image2" Width="72" Height="72" Source="pack://application:,,,/Resources/BootstrapperStyles/ByfronDialog/Matt.png" RenderOptions.BitmapScalingMode="HighQuality" Opacity="0" />
             </Grid>
-        </StackPanel>
 
-        <TextBlock Text="{x:Static resources:Strings.Menu_About_Contributors}" FontWeight="Medium" FontSize="20" Margin="0,16,0,0" />
-        <TextBlock Text="{x:Static resources:Strings.Menu_About_Contributors_Description}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-        <Grid Margin="0,8,0,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Style="{StaticResource PageTitle}" FontSize="30" FontWeight="Bold" Text="VuneStrap" />
+                <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding Version, Mode=OneTime}" TextWrapping="Wrap" />
+                <TextBlock Margin="0,8,0,0" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{x:Static resources:Strings.Menu_About_Description}" TextWrapping="Wrap" />
+            </StackPanel>
+        </DockPanel>
 
-            <controls:Expander Grid.Column="0" Margin="0,0,4,0" HeaderIcon="Code24" HeaderText="{x:Static resources:Strings.Menu_About_Contributors_Code}" IsExpanded="True">
+        <controls:SettingsGroup>
+            <ui:CardAction Icon="Code24" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/0vrc/VuneStrap">
                 <StackPanel>
-                    <controls:MarkdownTextBlock MarkdownText="[pizzaboxer](https://github.com/pizzaboxer)" />
-                    <controls:MarkdownTextBlock MarkdownText="[Matt](https://github.com/bluepilledgreat)" />
-                    <controls:MarkdownTextBlock MarkdownText="[lolmanurfunny](https://github.com/lolmanurfunny)" />
-                    <controls:MarkdownTextBlock MarkdownText="[1011025m](https://github.com/1011025m)" />
-                    <controls:MarkdownTextBlock MarkdownText="[EasternBloxxer](https://github.com/EasternBloxxer)" />
-                    <controls:MarkdownTextBlock MarkdownText="[sitiom](https://github.com/sitiom)" />
-                    <controls:MarkdownTextBlock MarkdownText="[Extravi](https://github.com/Extravi)" />
-                    <controls:MarkdownTextBlock MarkdownText="[EpixScripts](https://github.com/EpixScripts)" />
-                    <controls:MarkdownTextBlock MarkdownText="[swatTurret](https://github.com/swatTurret)" />
-                    <controls:MarkdownTextBlock MarkdownText="[fxeP1](https://github.com/fxeP1)" />
-                    <controls:MarkdownTextBlock MarkdownText="[Redusofficial](https://github.com/Redusofficial)" />
-                    <controls:MarkdownTextBlock MarkdownText="[srthMD](https://github.com/srthMD)" />
-                    <controls:MarkdownTextBlock MarkdownText="[axellse](https://github.com/axellse)" />
+                    <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.Menu_About_GithubRepository}" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.About_GithubRepository_Description}" />
                 </StackPanel>
-            </controls:Expander>
-
-            <controls:Expander Grid.Column="1" Margin="4,0,4,0" HeaderIcon="AppsAddIn28" HeaderText="{x:Static resources:Strings.Menu_About_Contributors_FeatureIdeas}" IsExpanded="True">
+            </ui:CardAction>
+            <ui:CardAction Icon="BookQuestionMark24" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/selvoxel/corestrap/wiki">
                 <StackPanel>
-                    <controls:MarkdownTextBlock MarkdownText="[he3als](https://github.com/he3als)" />
-                    <controls:MarkdownTextBlock MarkdownText="[NikSavchenk0](https://github.com/NikSavchenk0)" />
-                    <controls:MarkdownTextBlock MarkdownText="[carter0nline](https://github.com/carter0nline)" />
-                    <controls:MarkdownTextBlock MarkdownText="[lolmanurfunny](https://github.com/lolmanurfunny)" />
-                    <controls:MarkdownTextBlock MarkdownText="[MehKako](https://github.com/MehKako)" />
-                    <controls:MarkdownTextBlock MarkdownText="[EpixScripts](https://github.com/EpixScripts)" />
-                    <controls:MarkdownTextBlock MarkdownText="[knivesofeylis](https://github.com/knivesofeylis)" />
-                    <controls:MarkdownTextBlock MarkdownText="[sha4owz](https://github.com/sha4owz)" />
-                    <controls:MarkdownTextBlock MarkdownText="[DaMlgNoodle](https://github.com/DaMlgNoodle)" />
-                    <controls:MarkdownTextBlock MarkdownText="[nakoyasha](https://github.com/nakoyasha)" />
-                    <controls:MarkdownTextBlock MarkdownText="[exurd](https://github.com/exurd)" />
-                    <controls:MarkdownTextBlock MarkdownText="[0xFE0F](https://github.com/0xFE0F)" />
-                    <controls:MarkdownTextBlock MarkdownText="[Alexa](https://github.com/GoingCrazyDude)" />
-                    <controls:MarkdownTextBlock MarkdownText="[CfwSky](https://www.roblox.com/users/129425241/profile)" />
-                    <controls:MarkdownTextBlock MarkdownText="[ruubloo](https://www.roblox.com/users/158082266/profile)" />
-                    <controls:MarkdownTextBlock MarkdownText="[toyoda165](https://www.roblox.com/users/923416649/profile)" />
-                    <controls:MarkdownTextBlock MarkdownText="[ShadowCodeX](https://github.com/ShadowCodeX-debug)" />
-                    <controls:MarkdownTextBlock MarkdownText="[cub-has-injected](https://github.com/cub-has-injected)" />
-                    <controls:MarkdownTextBlock MarkdownText="[AskaLangly](https://github.com/AskaLangly)" />
-                    <controls:MarkdownTextBlock MarkdownText="[Encythe](https://github.com/Encythe)" />
-                    <controls:MarkdownTextBlock MarkdownText="[hugo9655](https://github.com/hugo9655)" />
-                    <controls:MarkdownTextBlock MarkdownText="[CubesterYT](https://github.com/CubesterYT)" />
-                    <controls:MarkdownTextBlock MarkdownText="[TheRealSpriteMan1337](https://github.com/TheRealSpriteMan1337)" />
-                    <controls:MarkdownTextBlock MarkdownText="[ms-gitblox](https://github.com/ms-gitblox)" />
-                    <controls:MarkdownTextBlock MarkdownText="[Luximoz](https://github.com/Luximoz)" />
+                    <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.Menu_About_HelpInformation}" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.About_HelpInformation_Description}" />
                 </StackPanel>
-            </controls:Expander>
-
-            <controls:Expander Grid.Column="2" Margin="4,0,0,0" HeaderIcon="Heart16" HeaderText="{x:Static resources:Strings.Menu_About_Contributors_SpecialThanks}" IsExpanded="True">
+            </ui:CardAction>
+            <ui:CardAction Icon="BookExclamationMark24" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/0vrc/VuneStrap/issues">
                 <StackPanel>
-                    <controls:MarkdownTextBlock MarkdownText="[MaximumADHD](https://github.com/MaximumADHD)" />
-                    <controls:MarkdownTextBlock MarkdownText="[Multako](https://www.roblox.com/users/2485612194/profile)" />
-                    <controls:MarkdownTextBlock MarkdownText="[axstin](https://github.com/axstin)" />
-                    <controls:MarkdownTextBlock MarkdownText="[Mantaraix](https://github.com/Mantaraix)" />
-                    <controls:MarkdownTextBlock MarkdownText="[apprehensions](https://github.com/apprehensions)" />
-                    <controls:MarkdownTextBlock MarkdownText="[axellse](https://github.com/axellse)" />
-                    <controls:MarkdownTextBlock MarkdownText="[BlueOutside](https://github.com/BlueOutside)" />
+                    <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.Menu_About_ReportIssue}" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.About_ReportIssue_Description}" />
                 </StackPanel>
-            </controls:Expander>
-        </Grid>
+            </ui:CardAction>
+        </controls:SettingsGroup>
+
+        <controls:SettingsGroup Header="{x:Static resources:Strings.About_BuildInformation_Title}" Visibility="{Binding BuildInformationVisibility, Mode=OneTime}">
+            <controls:OptionControl Header="{x:Static resources:Strings.About_BuildInformation_Timestamp}">
+                <TextBlock MaxWidth="360" Text="{Binding BuildTimestamp, Mode=OneTime}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextAlignment="Right" TextWrapping="Wrap" />
+            </controls:OptionControl>
+            <controls:OptionControl Header="{x:Static resources:Strings.About_BuildInformation_CommitHash}" Visibility="{Binding BuildCommitVisibility, Mode=OneTime}">
+                <TextBlock MaxWidth="360" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextAlignment="Right" TextWrapping="Wrap">
+                    <Hyperlink Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="{Binding BuildCommitHashUrl, Mode=OneTime}">
+                        <Run Text="{Binding BuildMetadata.CommitHash, Mode=OneWay}" />
+                    </Hyperlink>
+                </TextBlock>
+            </controls:OptionControl>
+            <controls:OptionControl Header="{x:Static resources:Strings.About_BuildInformation_CommitRef}" Visibility="{Binding BuildCommitVisibility, Mode=OneTime}">
+                <TextBlock MaxWidth="360" Text="{Binding BuildMetadata.CommitRef, Mode=OneTime}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextAlignment="Right" TextWrapping="Wrap" />
+            </controls:OptionControl>
+        </controls:SettingsGroup>
+
+        <controls:SettingsGroup Header="{x:Static resources:Strings.Menu_About_Contributors}" Description="{x:Static resources:Strings.Menu_About_Contributors_Description}">
+            <ContentControl Style="{StaticResource RowContent}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.Menu_About_Contributors_Code}" />
+                    <WrapPanel Margin="0,6,0,0">
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[return_request](https://github.com/returnrqt)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[Alexa](https://github.com/GoingCrazyDude/)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[pizzaboxer](https://github.com/pizzaboxer)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[Matt](https://github.com/bluepilledgreat)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[juliaoverflow](https://github.com/juliaoverflow)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[GSczbfXn](https://github.com/ZFkQSZ3GxWFy6bthZ)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[lolmanurfunny](https://github.com/lolmanurfunny)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[1011025m](https://github.com/1011025m)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[EasternBloxxer](https://github.com/EasternBloxxer)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[sitiom](https://github.com/sitiom)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[Extravi](https://github.com/Extravi)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[EpixScripts](https://github.com/EpixScripts)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[swatTurret](https://github.com/swatTurret)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[fxeP1](https://github.com/fxeP1)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[Redusofficial](https://github.com/Redusofficial)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[srthMD](https://github.com/srthMD)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[axellse](https://github.com/axellse)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[ZFkQSZ3GxWFy6bthZ](https://github.com/ZFkQSZ3GxWFy6bthZ)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[BlueOutside](https://github.com/BlueOutside)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[MikeyUsersREC](https://github.com/MikeyUsersREC)" />
+                    </WrapPanel>
+                </StackPanel>
+            </ContentControl>
+            <ContentControl Style="{StaticResource RowContent}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.Menu_About_Contributors_FeatureIdeas}" />
+                    <WrapPanel Margin="0,6,0,0">
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[kezcn](https://www.roblox.com/users/4401881748/profile)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[bloodraven](https://github.com/bloodrvn)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[Skylan](https://github.com/Skylan031/)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[cam1494](https://github.com/cam1494)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[Encythe](https://github.com/Encythe)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[he3als](https://github.com/he3als)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[NikSavchenk0](https://github.com/NikSavchenk0)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[carter0nline](https://github.com/carter0nline)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[lolmanurfunny](https://github.com/lolmanurfunny)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[MehKako](https://github.com/MehKako)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[EpixScripts](https://github.com/EpixScripts)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[knivesofeylis](https://github.com/knivesofeylis)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[sha4owz](https://github.com/sha4owz)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[DaMlgNoodle](https://github.com/DaMlgNoodle)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[nakoyasha](https://github.com/nakoyasha)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[exurd](https://github.com/exurd)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[0xFE0F](https://github.com/0xFE0F)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[Alexa](https://github.com/GoingCrazyDude)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[CfwSky](https://www.roblox.com/users/129425241/profile)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[ruubloo](https://www.roblox.com/users/158082266/profile)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[toyoda165](https://www.roblox.com/users/923416649/profile)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[ShadowCodeX](https://github.com/ShadowCodeX-debug)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[cub-has-injected](https://github.com/cub-has-injected)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[AskaLangly](https://github.com/AskaLangly)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[Encythe](https://github.com/Encythe)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[hugo9655](https://github.com/hugo9655)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[CubesterYT](https://github.com/CubesterYT)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[lachine](https://github.com/lachine1)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[TheRealSpriteMan1337](https://github.com/TheRealSpriteMan1337)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[ms-gitblox](https://github.com/ms-gitblox)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[Luximoz](https://github.com/Luximoz)" />
+                    </WrapPanel>
+                </StackPanel>
+            </ContentControl>
+            <ContentControl Style="{StaticResource RowContent}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.Menu_About_Contributors_SpecialThanks}" />
+                    <WrapPanel Margin="0,6,0,0">
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[MaximumADHD](https://github.com/MaximumADHD)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[Valra](https://github.com/NotValra)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[Multako](https://www.roblox.com/users/2485612194/profile)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[axstin](https://github.com/axstin)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[Mantaraix](https://github.com/Mantaraix)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[apprehensions](https://github.com/apprehensions)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[axellse](https://github.com/axellse)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[NetSoftworks](https://github.com/netsoftwork)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[BlueOutside](https://github.com/BlueOutside)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[Naveandice](https://github.com/Naveandice)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[Skylan](https://github.com/Skylan031)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[Xaurchark](https://github.com/nicolasfp1)" />
+                        <controls:MarkdownTextBlock Margin="0,0,16,4" MarkdownText="[c_llie](https://discord.com/users/1053052072779583488)" />
+                    </WrapPanel>
+                </StackPanel>
+            </ContentControl>
+        </controls:SettingsGroup>
     </StackPanel>
 </ui:UiPage>

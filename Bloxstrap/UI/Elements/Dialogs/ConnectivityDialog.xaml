@@ -16,33 +16,29 @@
         Background="{ui:ThemeResource ApplicationBackgroundBrush}"
         ExtendsContentIntoTitleBar="True"
         WindowStartupLocation="CenterScreen">
-    <Grid>
+    <Grid Background="{DynamicResource MainWindowBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Grid.Row="0" Grid.ColumnSpan="2" Padding="8" x:Name="RootTitleBar" ShowMinimize="False" ShowMaximize="False" CanMaximize="False" KeyboardNavigation.TabNavigation="None" Title="{x:Static resources:Strings.Dialog_Connectivity_Title}" />
+        <ui:TitleBar x:Name="RootTitleBar" Grid.Row="0" Padding="20,0,0,0" Title="{x:Static resources:Strings.Dialog_Connectivity_Title}" ShowMinimize="False" ShowMaximize="False" CanMaximize="False" KeyboardNavigation.TabNavigation="None" />
 
-        <Grid Grid.Row="1" Margin="16">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Image x:Name="IconImage" Grid.Column="0" Width="32" Height="32" Margin="0,0,15,0" VerticalAlignment="Top" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/MessageBox/Error.png" />
-            <StackPanel Grid.Column="1">
-                <TextBlock x:Name="TitleTextBlock" Text="? is unable to connect to ?" FontSize="18" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextWrapping="Wrap" />
-                <controls:MarkdownTextBlock x:Name="DescriptionTextBlock" MarkdownText="?" Margin="0,16,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-                <TextBlock Text="{x:Static resources:Strings.Dialog_Connectivity_MoreInfo}" Margin="0,16,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-                <RichTextBox x:Name="ErrorRichTextBox" Padding="8" Margin="0,8,0,0" Block.LineHeight="2" FontFamily="Courier New" IsReadOnly="True" />
+        <DockPanel Grid.Row="1" Margin="20,4,20,20">
+            <Image x:Name="IconImage" Width="32" Height="32" Margin="0,0,14,0" VerticalAlignment="Top" DockPanel.Dock="Left" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/MessageBox/Error.png" />
+            <StackPanel>
+                <TextBlock x:Name="TitleTextBlock" Margin="0,4,0,0" Text="? is unable to connect to ?" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextWrapping="Wrap" />
+                <controls:MarkdownTextBlock x:Name="DescriptionTextBlock" MarkdownText="?" Margin="0,12,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                <TextBlock Text="{x:Static resources:Strings.Dialog_Connectivity_MoreInfo}" Margin="0,16,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                <RichTextBox x:Name="ErrorRichTextBox" Padding="8" Margin="0,8,0,0" MaxHeight="300" VerticalScrollBarVisibility="Auto" AcceptsReturn="False" Block.LineHeight="2" FontFamily="Consolas" IsReadOnly="True" AutomationProperties.Name="{x:Static resources:Strings.Dialog_Connectivity_MoreInfo}" />
             </StackPanel>
-        </Grid>
+        </DockPanel>
 
-        <Border Grid.Row="2" Padding="15" Background="{ui:ThemeResource SolidBackgroundFillColorSecondaryBrush}">
-            <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight" HorizontalAlignment="Right">
-                <Button x:Name="CloseButton" MinWidth="100" Content="{x:Static resources:Strings.Common_Close}" Margin="12,0,0,0" />
-            </StackPanel>
+        <Border Grid.Row="2" Padding="16,8" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="0,1,0,0">
+            <WrapPanel HorizontalAlignment="Right">
+                <ui:Button x:Name="CloseButton" MinWidth="100" Margin="4" Appearance="Primary" IsDefault="True" IsCancel="True" Content="{x:Static resources:Strings.Common_Close}" />
+            </WrapPanel>
         </Border>
     </Grid>
 </base:WpfUiWindow>

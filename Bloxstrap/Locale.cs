@@ -22,8 +22,8 @@ namespace Bloxstrap
             { "bg", "Български" }, // Bulgarian
 #if QA_BUILD
             { "bn", "বাংলা" }, // Bengali
-            { "bs", "Bosanski" }, // Bosnian
 #endif
+            { "bs", "Bosanski" }, // Bosnian
             { "cs", "Čeština" }, // Czech
             { "de", "Deutsch" }, // German
             { "da", "Dansk" }, // Danish
@@ -37,11 +37,11 @@ namespace Bloxstrap
             { "fr", "Français" }, // French
 #if QA_BUILD
             { "he", "עברית‎" }, // Hebrew
-#endif
             { "hi", "Hindi (Latin)" }, // Hindi
+#endif
             { "hr", "Hrvatski" }, // Croatian
-#if QA_BUILD
             { "hu", "Magyar" }, // Hungarian
+#if QA_BUILD
             { "is", "Íslenska" }, // Icelandic
 #endif
             { "id", "Bahasa Indonesia" }, // Indonesian
@@ -50,9 +50,7 @@ namespace Bloxstrap
             { "ko", "한국어" }, // Korean
             { "lv", "Latviešu" }, // Latvian
             { "lt", "Lietuvių" }, // Lithuanian
-#if QA_BUILD
             { "ms", "Malay" }, // Malay
-#endif
             { "nl", "Nederlands" }, // Dutch
 #if QA_BUILD
             { "et", "Eesti Keel" }, // Estonian
@@ -71,9 +69,7 @@ namespace Bloxstrap
             { "sv-SE", "Svenska" }, // Swedish
             { "th", "ภาษาไทย" }, // Thai
             { "tr", "Türkçe" }, // Turkish
-#if QA_BUILD
             { "uk", "Українська" }, // Ukrainian
-#endif
             { "vi", "Tiếng Việt" }, // Vietnamese
             { "zh-Hans-CN", "中文 (简体)" }, // Chinese Simplified
             { "zh-Hant-HK", "中文 (香港)" }, // Chinese Traditional, Hong Kong

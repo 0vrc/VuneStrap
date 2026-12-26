@@ -3,13 +3,16 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Media;
-using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Media.Effects;
 using System.Windows.Shapes;
 using System.Xml.Linq;
+using System.Windows.Media.Animation;
 
 using Wpf.Ui.Markup;
+using Wpf.Ui.Appearance;
+
+using SharpVectors.Converters;
 
 using Bloxstrap.UI.Elements.Controls;
 
@@ -95,6 +98,30 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
         #endregion
 
         #region Brushes
+        private static Brush HandleXmlElement_RadialGradientBrush(CustomDialog dialog, XElement xmlElement)
+        {
+            var radialbrush = new RadialGradientBrush();
+
+            HandleXml_Brush(radialbrush, xmlElement);
+
+            object? startPoint = GetPointFromXElement(xmlElement, "GradientOrigin");
+            if (startPoint is Point)
+                radialbrush.GradientOrigin = (Point)startPoint;
+
+            object? endPoint = GetPointFromXElement(xmlElement, "Center");
+            if (endPoint is Point)
+                radialbrush.Center = (Point)endPoint;
+
+            radialbrush.ColorInterpolationMode = ParseXmlAttribute<ColorInterpolationMode>(xmlElement, "ColorInterpolationMode", ColorInterpolationMode.SRgbLinearInterpolation);
+            radialbrush.MappingMode = ParseXmlAttribute<BrushMappingMode>(xmlElement, "MappingMode", BrushMappingMode.RelativeToBoundingBox);
+            radialbrush.SpreadMethod = ParseXmlAttribute<GradientSpreadMethod>(xmlElement, "SpreadMethod", GradientSpreadMethod.Pad);
+
+            foreach (var child in xmlElement.Elements())
+                radialbrush.GradientStops.Add(HandleXml<GradientStop>(dialog, child));
+
+            return radialbrush;
+        }
+
         private static void HandleXml_Brush(Brush brush, XElement xmlElement)
         {
             brush.Opacity = ParseXmlAttribute<double>(xmlElement, "Opacity", 1.0);
@@ -151,7 +178,7 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
                 }
                 catch (Exception ex)
                 {
-                    throw new CustomThemeException(ex, "CustomTheme.Errors.ElementTypeCreationFailed", "Image", "BitmapImage", ex.Message);
+                    throw new Exception($"ImageBrush Failed to create BitmapImage: {ex.Message}", ex);
                 }
 
                 imageBrush.ImageSource = bitmapImage;
@@ -218,10 +245,71 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
 
             var first = brushElement.FirstNode as XElement;
             if (first == null)
-                throw new CustomThemeException("CustomTheme.Errors.ElementAttributeMissingChild", xmlElement.Name, name);
+                throw new Exception($"{xmlElement.Name} {name} is missing the brush");
 
             var brush = HandleXml<Brush>(dialog, first);
             uiElement.SetValue(dependencyProperty, brush);
+        }
+        #endregion
+
+        #region SVG
+        private static SvgViewbox HandleXmlElement_SvgViewbox(CustomDialog dialog, XElement xmlElement)
+        {
+            var svgviewbox = new SvgViewbox();
+            HandleXmlElement_FrameworkElement(dialog, svgviewbox, xmlElement);
+
+            svgviewbox.Stretch = ParseXmlAttribute<Stretch>(xmlElement, "Stretch", Stretch.Uniform);
+            svgviewbox.StretchDirection = ParseXmlAttribute<StretchDirection>(xmlElement, "StretchDirection", StretchDirection.Both);
+
+            string? xml = xmlElement.Value;
+            if (xmlElement.Value != null)
+                svgviewbox.SvgSource = xml;
+
+            if (xmlElement.Attribute("Source")?.Value?.ToString() != null)
+            {
+                var path = GetSourceData(dialog, "Source", xmlElement);
+                svgviewbox.UriSource = path;
+            }
+
+            return svgviewbox;
+        }
+
+        private static SvgIcon HandleXmlElement_SvgIcon(CustomDialog dialog, XElement xmlElement)
+        {
+            var svgicon = new SvgIcon();
+            HandleXmlElement_FrameworkElement(dialog, svgicon, xmlElement);
+
+            ApplyBrush_UIElement(dialog, svgicon, "Fill", SvgIcon.FillProperty, xmlElement);
+            ApplyBrush_UIElement(dialog, svgicon, "Stroke", SvgIcon.FillProperty, xmlElement);
+
+            svgicon.Stretch = ParseXmlAttribute<Stretch>(xmlElement, "Stretch", Stretch.Uniform);
+            svgicon.StretchDirection = ParseXmlAttribute<StretchDirection>(xmlElement, "StretchDirection", StretchDirection.Both);
+
+            string? xml = xmlElement.Value;
+            svgicon.SvgSource = xml;
+
+            return svgicon;
+        }
+
+        private static SvgBitmap HandleXmlElement_SvgBitmap(CustomDialog dialog, XElement xmlElement)
+        {
+            var svgbitmap = new SvgBitmap();
+            HandleXmlElement_FrameworkElement(dialog, svgbitmap, xmlElement);
+
+            svgbitmap.Stretch = ParseXmlAttribute<Stretch>(xmlElement, "Stretch", Stretch.Uniform);
+            svgbitmap.StretchDirection = ParseXmlAttribute<StretchDirection>(xmlElement, "StretchDirection", StretchDirection.Both);
+
+            string? xml = xmlElement.Value;
+            if (xmlElement.Value != null)            
+                svgbitmap.SvgSource = xml;
+
+            if (xmlElement.Attribute("Source")?.Value?.ToString() != null)
+            {
+                var path = GetSourceData(dialog, "Source", xmlElement);
+                svgbitmap.UriSource = path;
+            }
+
+            return svgbitmap;
         }
         #endregion
 
@@ -242,6 +330,18 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
             shape.StrokeMiterLimit = ParseXmlAttribute<double>(xmlElement, "StrokeMiterLimit", 10);
             shape.StrokeStartLineCap = ParseXmlAttribute<PenLineCap>(xmlElement, "StrokeStartLineCap", PenLineCap.Flat);
             shape.StrokeThickness = ParseXmlAttribute<double>(xmlElement, "StrokeThickness", 1);
+        }
+
+        private static System.Windows.Shapes.Path HandleXmlElement_Path(CustomDialog dialog, XElement xmlElement)
+        {
+            var path = new System.Windows.Shapes.Path();
+            HandleXmlElement_Shape(dialog, path, xmlElement);
+
+            object? data = GetGeometryFromXElement(xmlElement, "Data");
+            if (data is Geometry)
+                path.Data = (Geometry)data;
+
+            return path;
         }
 
         private static Ellipse HandleXmlElement_Ellipse(CustomDialog dialog, XElement xmlElement)
@@ -293,7 +393,22 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
 
             uiElement.Name = name;
 
-            uiElement.Visibility = ParseXmlAttribute<Visibility>(xmlElement, "Visibility", Visibility.Visible);
+            var isStudioLaunch = App.Bootstrapper?.IsStudioLaunch;
+
+            var customVisibility = ParseXmlAttribute<ElementVisibility>(xmlElement, "Visibility", ElementVisibility.Visible);
+
+            uiElement.Visibility = customVisibility switch
+            {
+                ElementVisibility.Visible => Visibility.Visible,
+                ElementVisibility.Collapsed => Visibility.Collapsed,
+                ElementVisibility.Hidden => Visibility.Hidden,
+
+                ElementVisibility.Studio => isStudioLaunch == true ? Visibility.Visible : Visibility.Collapsed,
+                ElementVisibility.Player => isStudioLaunch == false ? Visibility.Visible : Visibility.Collapsed,
+
+                _ => Visibility.Visible
+            };
+
             uiElement.IsEnabled = ParseXmlAttribute<bool>(xmlElement, "IsEnabled", true);
 
             object? margin = GetThicknessFromXElement(xmlElement, "Margin");
@@ -363,9 +478,18 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
 
         private static UIElement HandleXmlElement_BloxstrapCustomBootstrapper(CustomDialog dialog, XElement xmlElement)
         {
+            // dont let acrylic affect existing themes
+            dialog.ApplyTheme(false);
+
             xmlElement.SetAttributeValue("Visibility", "Collapsed"); // don't show the bootstrapper yet!!!
             xmlElement.SetAttributeValue("IsEnabled", "True");
             HandleXmlElement_Control(dialog, dialog, xmlElement);
+
+            dialog.AllowsTransparency = ParseXmlAttribute<bool>(xmlElement, "AllowsTransparency", true);
+            dialog.WindowCornerPreference = ParseXmlAttribute<WindowCornerPreference>(xmlElement, "WindowCornerPreference", WindowCornerPreference.Default);
+
+            dialog.WindowBackdropType = ParseXmlAttribute<BackgroundType>(xmlElement, "WindowBackdropType", BackgroundType.Disable);
+            dialog.ApplyTheme(dialog.WindowBackdropType == BackgroundType.Acrylic);
 
             dialog.Opacity = 1;
 
@@ -378,17 +502,14 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
             dialog.ElementGrid.Effect = dialog.Effect;
             dialog.Effect = null;
 
-            var theme = ParseXmlAttribute<Theme>(xmlElement, "Theme", Theme.Default);
-            if (theme == Theme.Default)
+            var theme = ParseXmlAttribute<Bloxstrap.Enums.Theme>(xmlElement, "Theme", Bloxstrap.Enums.Theme.Default);
+            if (theme == Bloxstrap.Enums.Theme.Default)
                 theme = App.Settings.Prop.Theme;
 
-            var wpfUiTheme = theme.GetFinal() == Theme.Dark ? Wpf.Ui.Appearance.ThemeType.Dark : Wpf.Ui.Appearance.ThemeType.Light;
+            var wpfUiTheme = theme.GetFinal() == Bloxstrap.Enums.Theme.Dark ? Wpf.Ui.Appearance.ThemeType.Dark : Wpf.Ui.Appearance.ThemeType.Light;
 
-            dialog.Resources.MergedDictionaries.Clear();
-            dialog.Resources.MergedDictionaries.Add(new ThemesDictionary() { Theme = wpfUiTheme });
+            dialog.UseOriginalLook(wpfUiTheme);
             dialog.DefaultBorderThemeOverwrite = wpfUiTheme;
-
-            dialog.WindowCornerPreference = ParseXmlAttribute<Wpf.Ui.Appearance.WindowCornerPreference>(xmlElement, "WindowCornerPreference", Wpf.Ui.Appearance.WindowCornerPreference.Round);
 
             // disable default window border if border is modified
             if (xmlElement.Attribute("BorderBrush") != null || xmlElement.Attribute("BorderThickness") != null)
@@ -401,7 +522,7 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
             dialog.Margin = new Thickness(0, 0, 0, 0);
             dialog.Padding = new Thickness(0, 0, 0, 0);
 
-            string? title = xmlElement.Attribute("Title")?.Value?.ToString() ?? "Corestrap";
+            string? title = xmlElement.Attribute("Title")?.Value?.ToString() ?? "Bloxstrap";
             dialog.Title = title;
 
             bool ignoreTitleBarInset = ParseXmlAttribute<bool>(xmlElement, "IgnoreTitleBarInset", false);
@@ -417,7 +538,7 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
         private static UIElement HandleXmlElement_BloxstrapCustomBootstrapper_Fake(CustomDialog dialog, XElement xmlElement)
         {
             // this only exists to error out the theme if someone tries to use two BloxstrapCustomBootstrappers
-            throw new CustomThemeException("CustomTheme.Errors.ElementInvalidChild", xmlElement.Parent!.Name, xmlElement.Name);
+            throw new Exception($"{xmlElement.Parent!.Name} cannot have a child of {xmlElement.Name}");
         }
 
         private static DummyFrameworkElement HandleXmlElement_TitleBar(CustomDialog dialog, XElement xmlElement)
@@ -443,7 +564,7 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
             dialog.RootTitleBar.ShowMinimize = ParseXmlAttribute<bool>(xmlElement, "ShowMinimize", true);
             dialog.RootTitleBar.ShowClose = ParseXmlAttribute<bool>(xmlElement, "ShowClose", true);
 
-            string? title = xmlElement.Attribute("Title")?.Value?.ToString() ?? "Corestrap";
+            string? title = xmlElement.Attribute("Title")?.Value?.ToString() ?? "Bloxstrap";
             dialog.RootTitleBar.Title = title;
 
             return new DummyFrameworkElement(); // dont add anything
@@ -579,6 +700,18 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
             return textBlock;
         }
 
+        private static UIElement HandleXmlElement_MarkdownTextBlock(CustomDialog dialog, XElement xmlElement)
+        {
+            var textBlock = new MarkdownTextBlock();
+            HandleXmlElement_TextBlock_Base(dialog, textBlock, xmlElement);
+
+            string? text = GetTranslatedText(xmlElement.Attribute("Text")?.Value);
+            if (text != null)
+                textBlock.MarkdownText = text;
+
+            return textBlock;
+        }
+
         private static UIElement HandleXmlElement_Image(CustomDialog dialog, XElement xmlElement)
         {
             var image = new Image();
@@ -596,7 +729,7 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
                 // bind the icon property
                 Binding binding = new Binding("Icon") { Mode = BindingMode.OneWay };
                 BindingOperations.SetBinding(image, Image.SourceProperty, binding);
-            }
+            } 
             else
             {
                 bool isAnimated = ParseXmlAttribute<bool>(xmlElement, "IsAnimated", false);
@@ -606,8 +739,7 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
                     try
                     {
                         bitmapImage = new BitmapImage(sourceData.Uri!);
-                    }
-                    catch (Exception ex)
+                    } catch (Exception ex)
                     {
                         throw new CustomThemeException(ex, "CustomTheme.Errors.ElementTypeCreationFailed", "Image", "BitmapImage", ex.Message);
                     }
@@ -624,6 +756,34 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
             }
 
             return image;
+        }
+
+        private static UIElement HandleXmlElement_MediaElement(CustomDialog dialog, XElement xmlElement)
+        {
+            var media = new MediaElement();
+            HandleXmlElement_FrameworkElement(dialog, media, xmlElement);
+
+            RenderOptions.SetBitmapScalingMode(media, BitmapScalingMode.HighQuality);
+
+            media.LoadedBehavior = MediaState.Play;
+            media.UnloadedBehavior = MediaState.Close;
+
+            media.Volume = ParseXmlAttribute<double>(xmlElement, "Volume", 0.5);
+
+            media.Stretch = ParseXmlAttribute<Stretch>(xmlElement, "Stretch", Stretch.Uniform);
+            media.StretchDirection = ParseXmlAttribute<StretchDirection>(xmlElement, "StretchDirection", StretchDirection.Both);
+
+            media.Source = GetSourceData(dialog, "Source", xmlElement);
+
+            if (ParseXmlAttribute<bool>(xmlElement, "Looped", false))
+            {
+                media.MediaEnded += (Sender, e) =>
+                {
+                    media.Position = TimeSpan.Zero;
+                };
+            }
+
+            return media;
         }
 
         private static RowDefinition HandleXmlElement_RowDefinition(CustomDialog dialog, XElement xmlElement)
@@ -685,7 +845,7 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
                 if (element.Name == "Grid.RowDefinitions")
                 {
                     if (rowsSet)
-                        throw new CustomThemeException("CustomTheme.Errors.ElementAttributeMultipleDefinitions", "Grid", "RowDefinitions");
+                        throw new Exception("Grid can only have one RowDefinitions defined");
                     rowsSet = true;
 
                     HandleXmlElement_Grid_RowDefinitions(grid, dialog, element);
@@ -693,7 +853,7 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
                 else if (element.Name == "Grid.ColumnDefinitions")
                 {
                     if (columnsSet)
-                        throw new CustomThemeException("CustomTheme.Errors.ElementAttributeMultipleDefinitions", "Grid", "ColumnDefinitions");
+                        throw new Exception("Grid can only have one ColumnDefinitions defined");
                     columnsSet = true;
 
                     HandleXmlElement_Grid_ColumnDefinitions(grid, dialog, element);
@@ -752,7 +912,7 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
             if (children.Any())
             {
                 if (children.Count() > 1)
-                    throw new CustomThemeException("CustomTheme.Errors.ElementMultipleChildren", "Border");
+                    throw new Exception("Border can only have one child");
 
                 border.Child = HandleXml<UIElement>(dialog, children.First());
             }

@@ -1,4 +1,6 @@
-﻿namespace Bloxstrap.Models.Entities
+﻿using Bloxstrap.RobloxInterfaces;
+
+namespace Bloxstrap.Models.Entities
 {
     /// <summary>
     /// Explicit loading. Load from cache before and after a fetch.
@@ -24,16 +26,25 @@
             return null;
         }
 
-        public static Task FetchSingle(long id) => FetchBulk(id.ToString());
+        public static Task FetchSingle(long id, ThumbnailResolution thumbnailResolution = ThumbnailResolution.Res128) => FetchBulk(id.ToString(), thumbnailResolution);
 
-        public static async Task FetchBulk(string ids)
+        public static async Task FetchBulk(string ids, ThumbnailResolution thumbnailResolution = ThumbnailResolution.Res128)
         {
-            var gameDetailResponse = await Http.GetJson<ApiArrayResponse<GameDetailResponse>>($"https://games.roblox.com/v1/games?universeIds={ids}");
+            string resolution = ThumbnailResolutionToString(thumbnailResolution);
+            Uri gameDetailsUrl = UrlBuilder.BuildApiUrl("games", $"v1/games?universeIds={ids}");
+            Uri thumbnailsUrl = UrlBuilder.BuildApiUrl("thumbnails", $"v1/games/icons?universeIds={ids}&returnPolicy=PlaceHolder&size={resolution}&format=Png&isCircular=false");
+            ApiArrayResponse<GameDetailResponse> gameDetailResponse;
+
+            // some universes can't be viewed by logged out user (ex. 18+)
+            if (App.Cookies.Loaded)
+                gameDetailResponse = await Http.AuthGetJson<ApiArrayResponse<GameDetailResponse>>(gameDetailsUrl);
+            else
+                gameDetailResponse = await Http.GetJson<ApiArrayResponse<GameDetailResponse>>(gameDetailsUrl);
 
             if (!gameDetailResponse.Data.Any())
-                return;
+                throw new InvalidHTTPResponseException("Roblox API for Game Details returned invalid data");
 
-            var universeThumbnailResponse = await Http.GetJson<ApiArrayResponse<ThumbnailResponse>>($"https://thumbnails.roblox.com/v1/games/icons?universeIds={ids}&returnPolicy=PlaceHolder&size=128x128&format=Png&isCircular=false");
+            var universeThumbnailResponse = await Http.GetJson<ApiArrayResponse<ThumbnailResponse>>(thumbnailsUrl);
 
             if (!universeThumbnailResponse.Data.Any())
                 throw new InvalidHTTPResponseException("Roblox API for Game Thumbnails returned invalid data");
@@ -47,6 +58,19 @@
                     Data = gameDetailResponse.Data.Where(x => x.Id == id).First(),
                     Thumbnail = universeThumbnailResponse.Data.Where(x => x.TargetId == id).First(),
                 });
+            }
+        }
+
+        private static string ThumbnailResolutionToString(ThumbnailResolution resolution)
+        {
+            switch (resolution)
+            {
+                case ThumbnailResolution.Res128:
+                    return "128x128";
+                case ThumbnailResolution.Res256:
+                    return "256x256";
+                default:
+                    return "128x128";
             }
         }
     }

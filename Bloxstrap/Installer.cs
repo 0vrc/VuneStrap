@@ -1,20 +1,22 @@
-﻿using Microsoft.Win32;
+﻿using System.IO;
 using System.Windows;
-using System.Windows.Markup;
+using System.Xml.Linq;
+using Bloxstrap.AppData;
+using Microsoft.Win32;
 
 namespace Bloxstrap
 {
     internal class Installer
     {
         /// <summary>
-        /// Should the release notes open when updating to this version?
+        /// Should this version automatically open the release notes page?
+        /// Recommended for major updates only.
         /// </summary>
-        private const bool OpenReleaseNotes = false;
-        /// <summary>
-        /// Which version's release notes to open
-        /// Leave blank to use the current version
-        /// </summary>
-        private const string ForcedReleaseNotesVersion = "2.11.2";
+        private const bool OpenReleaseNotes = true;
+
+        // the bootstrappers we share this PC with, in the order they get the Roblox links back
+        // Bloxstrap was renamed to Corestrap in 2.12.0, but kept its uninstall entry
+        private static readonly (string UninstallName, string Exe)[] OtherBootstrappers = { ("Fishstrap", "Fishstrap"), ("Bloxstrap", "Corestrap"), ("Bloxstrap", "Bloxstrap") };
 
         private static string DesktopShortcut => Path.Combine(Paths.Desktop, $"{App.ProjectName}.lnk");
 
@@ -27,8 +29,6 @@ namespace Bloxstrap
         public bool CreateDesktopShortcuts = true;
 
         public bool CreateStartMenuShortcuts = true;
-
-        public bool EnableAnalytics = true;
 
         public bool IsImplicitInstall = false;
 
@@ -79,15 +79,17 @@ namespace Bloxstrap
                 uninstallKey.SetValueSafe("ModifyPath", $"\"{Paths.Application}\" -settings");
                 uninstallKey.SetValueSafe("QuietUninstallString", $"\"{Paths.Application}\" -uninstall -quiet");
                 uninstallKey.SetValueSafe("UninstallString", $"\"{Paths.Application}\" -uninstall");
+                uninstallKey.SetValueSafe("HelpLink", App.ProjectHelpLink);
+                uninstallKey.SetValueSafe("URLInfoAbout", App.ProjectSupportLink);
+                uninstallKey.SetValueSafe("URLUpdateInfo", App.ProjectDownloadLink);
             }
+
+            WindowsRegistry.RegisterApis();
 
             // only register player, for the scenario where the user installs bloxstrap, closes it,
             // and then launches from the website expecting it to work
-            // studio can be implicitly registered when it's first launched manually or if its configuration files are present
+            // studio can be implicitly registered when it's first launched manually
             WindowsRegistry.RegisterPlayer();
-
-            if (App.IsStudioInstalled)
-                WindowsRegistry.RegisterStudio();
 
             if (CreateDesktopShortcuts)
                 Shortcut.Create(Paths.Application, "", DesktopShortcut);
@@ -100,14 +102,13 @@ namespace Bloxstrap
             App.State.Load(false);
             App.FastFlags.Load(false);
 
-            App.Settings.Prop.EnableAnalytics = EnableAnalytics;
+            if (App.IsStudioVisible)
+                WindowsRegistry.RegisterStudio();
 
             App.Settings.Save();
 
             App.Logger.WriteLine(LOG_IDENT, "Installation finished");
 
-            if (!IsImplicitInstall)
-                App.SendStat("installAction", "install");
         }
 
         private bool ValidateLocation()
@@ -136,6 +137,15 @@ namespace Bloxstrap
             if (InstallLocation.Contains("Program Files"))
                 return false;
 
+            // our files and uninstaller must never mix with another bootstrapper's
+            var otherFolders = OtherBootstrappers.SelectMany(x => new[] { Path.Combine(Paths.LocalAppData, x.Exe), GetInstallLocation(x.UninstallName) });
+
+            if (IsInside(InstallLocation, otherFolders))
+                return false;
+
+            if (InstallLocation.Contains("WindowsApps"))
+                return false;
+
             return true;
         }
 
@@ -151,24 +161,24 @@ namespace Bloxstrap
             }
             else
             {
-                if (!IsImplicitInstall 
-                    && !InstallLocation.EndsWith(App.ProjectName, StringComparison.InvariantCultureIgnoreCase)
-                    && Directory.Exists(InstallLocation)
-                    && Directory.EnumerateFileSystemEntries(InstallLocation).Any())
+                if (!IsImplicitInstall && !IsFreeOrOurs(InstallLocation))
                 {
-                    string suggestedChange = Path.Combine(InstallLocation, App.ProjectName);
+                    string suggestedChange = InstallLocation;
+
+                    while (!IsFreeOrOurs(suggestedChange))
+                        suggestedChange = Path.Combine(suggestedChange, App.ProjectName);
 
                     MessageBoxResult result = Frontend.ShowMessageBox(
                         String.Format(Strings.Menu_InstallLocation_NotEmpty, suggestedChange),
-                        MessageBoxImage.Warning,
-                        MessageBoxButton.YesNoCancel,
-                        MessageBoxResult.Yes
+                        MessageBoxImage.Information,
+                        MessageBoxButton.OKCancel,
+                        MessageBoxResult.OK
                     );
 
-                    if (result == MessageBoxResult.Yes)
-                        InstallLocation = suggestedChange;
-                    else if (result == MessageBoxResult.Cancel || result == MessageBoxResult.None)
+                    if (result != MessageBoxResult.OK)
                         return false;
+
+                    InstallLocation = suggestedChange;
                 }
 
                 try
@@ -193,17 +203,185 @@ namespace Bloxstrap
             return String.IsNullOrEmpty(InstallLocationError);
         }
 
+        /// <summary>
+        /// Uninstalling deletes folders by name (Downloads, Logs, ...), so we never share a folder with the user's own files.
+        /// Our name alone doesn't make a folder ours, it also has to hold our settings or be the default one.
+        /// </summary>
+        internal static bool IsFreeOrOurs(string folder) =>
+            !Directory.Exists(folder)
+            || !Directory.EnumerateFileSystemEntries(folder).Any()
+            || folder.EndsWith(App.ProjectName, StringComparison.InvariantCultureIgnoreCase)
+                && (File.Exists(Path.Combine(folder, "Settings.json"))
+                    || folder.Equals(Path.Combine(Paths.LocalAppData, App.ProjectName), StringComparison.OrdinalIgnoreCase));
+
+        internal static bool IsInside(string path, IEnumerable<string?> folders)
+        {
+            static string Normalise(string value) => Path.TrimEndingDirectorySeparator(Path.GetFullPath(value)) + Path.DirectorySeparatorChar;
+
+            string target = Normalise(path);
+
+            return folders.Any(folder => !String.IsNullOrWhiteSpace(folder) && target.StartsWith(Normalise(folder), StringComparison.OrdinalIgnoreCase));
+        }
+
+        private static string? GetInstallLocation(string uninstallName)
+        {
+            using var key = Registry.CurrentUser.OpenSubKey($@"Software\Microsoft\Windows\CurrentVersion\Uninstall\{uninstallName}");
+            return key?.GetValue("InstallLocation") as string;
+        }
+
+        internal static bool OwnsLink(string? command, string application) =>
+            command is not null && command.StartsWith($"\"{application}\"", StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// Who gets a Roblox link that we're giving up. Null means nobody.
+        /// </summary>
+        internal static (string Handler, string Args)? NextLinkOwner(string? stockExe, string stockArgs, string mode, IEnumerable<string> bootstrappers)
+        {
+            if (stockExe is not null)
+                return (stockExe, stockArgs);
+
+            string? other = bootstrappers.FirstOrDefault();
+
+            return other is null ? null : (other, $"-{mode} \"%1\"");
+        }
+
+        private static string? GetClassValue(string subKey)
+        {
+            using var key = Registry.CurrentUser.OpenSubKey($@"Software\Classes\{subKey}");
+            return key?.GetValue("") as string;
+        }
+
+        private static void HandOverRobloxLinks()
+        {
+            const string LOG_IDENT = "Installer::HandOverRobloxLinks";
+
+            string? player = GetInstallLocation("roblox-player") is string playerFolder ? Path.Combine(playerFolder, App.RobloxPlayerAppName) : null;
+            string? studio = GetInstallLocation("roblox-studio") is string studioFolder ? Path.Combine(studioFolder, App.RobloxStudioAppName) : null;
+
+            var bootstrappers = new List<string>();
+
+            foreach (var (uninstallName, exe) in OtherBootstrappers)
+            {
+                if (GetInstallLocation(uninstallName) is string folder && File.Exists(Path.Combine(folder, $"{exe}.exe")))
+                    bootstrappers.Add(Path.Combine(folder, $"{exe}.exe"));
+            }
+
+            const string placeClass = "Roblox.Place";
+
+            var links = new (string Key, string? Stock, string StockArgs, string Mode)[]
+            {
+                ("roblox", player, "%1", "player"),
+                ("roblox-player", player, "%1", "player"),
+                ("roblox-studio", studio, "%1", "studio"),
+                ("roblox-studio-auth", studio, "%1", "studio"),
+                (placeClass, studio, "-ide \"%1\"", "studio")
+            };
+
+            foreach (var link in links)
+            {
+                try
+                {
+                    // another app may have taken the link since we registered it
+                    if (!OwnsLink(GetClassValue($@"{link.Key}\shell\open\command"), Paths.Application))
+                        continue;
+
+                    var next = NextLinkOwner(link.Stock, link.StockArgs, link.Mode, bootstrappers);
+
+                    if (next is null)
+                    {
+                        WindowsRegistry.Unregister(link.Key);
+
+                        if (link.Key != placeClass)
+                            continue;
+
+                        foreach (string extension in new[] { ".rbxl", ".rbxlx" })
+                        {
+                            if (GetClassValue(extension) == placeClass)
+                                WindowsRegistry.Unregister(extension);
+                        }
+                    }
+                    else if (link.Key == placeClass)
+                    {
+                        WindowsRegistry.RegisterStudioFileClass(next.Value.Handler, next.Value.Args);
+                    }
+                    else
+                    {
+                        WindowsRegistry.RegisterProtocol(link.Key, "Roblox", next.Value.Handler, next.Value.Args);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"Failed to hand over {link.Key}");
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                }
+            }
+        }
+
+        /// <summary>
+        /// What uninstalling removes. Anything not listed here is the user's and stays.
+        /// The executable is deleted separately, once it has exited.
+        /// </summary>
+        internal static List<string> PathsToDelete(string baseDirectory, bool keepData, string sharedRobloxFolder)
+        {
+            var names = new List<string>
+            {
+                "Versions", "Downloads", "Updates", "ModManifest.txt",
+                "State.json", "State.json.bak", "RobloxState.json", "RobloxState.json.bak", "Data.json"
+            };
+
+            if (!keepData)
+            {
+                names.AddRange(new[]
+                {
+                    "Settings.json", "Settings.json.bak", "Modifications", "CustomThemes", "Profiles", "Profiles.json",
+                    "Backups", "GameIcons", Strings.Paths_Icons, "Integrations", "Fleasion", "Logs", "Roblox"
+                });
+            }
+
+            // the shared Roblox folder holds the login and settings of every bootstrapper, never delete it
+            return names.Select(name => Path.Combine(baseDirectory, name))
+                .Where(path => !String.Equals(path, sharedRobloxFolder, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+
+        internal static void DeletePath(string path)
+        {
+            if (Directory.Exists(path))
+            {
+                Filesystem.AssertReadOnlyDirectory(path);
+                Directory.Delete(path, true);
+            }
+            else if (File.Exists(path))
+            {
+                Filesystem.AssertReadOnly(path);
+                File.Delete(path);
+            }
+        }
+
+        /// <summary>
+        /// cmd.exe arguments that delete the executable once it has exited, then the folder only if it's empty
+        /// </summary>
+        internal static string DeleteAfterExitArguments(string application, string baseDirectory)
+        {
+            // Data.json goes again because the background fetch can write it while we're uninstalling
+            string dataFile = Path.Combine(baseDirectory, "Data.json");
+
+            // shortcut: gives up after about 2 minutes, wait on our process id if the final message box is left open longer than that
+            return $"/c for /l %i in (1,1,120) do @(ping -n 2 127.0.0.1 >nul & del /f /q \"{application}\" \"{dataFile}\" >nul 2>&1 & " +
+                $"if not exist \"{application}\" (rmdir \"{baseDirectory}\" >nul 2>&1 & exit))";
+        }
+
         public static void DoUninstall(bool keepData)
         {
             const string LOG_IDENT = "Installer::DoUninstall";
 
             var processes = new List<Process>();
             
-            if (!String.IsNullOrEmpty(App.PlayerState.Prop.VersionGuid))
-                processes.AddRange(Process.GetProcessesByName(App.RobloxPlayerAppName));
+            if (!String.IsNullOrEmpty(App.RobloxState.Prop.Player.VersionGuid))
+                processes.AddRange(Process.GetProcessesByName(Path.GetFileNameWithoutExtension(App.RobloxPlayerAppName)));
 
-            if (App.IsStudioInstalled)
-                processes.AddRange(Process.GetProcessesByName(App.RobloxStudioAppName));
+            if (App.IsStudioVisible)
+                processes.AddRange(Process.GetProcessesByName(Path.GetFileNameWithoutExtension(App.RobloxStudioAppName)));
 
             // prompt to shutdown roblox if its currently running
             if (processes.Any())
@@ -212,7 +390,7 @@ namespace Bloxstrap
                     Strings.Bootstrapper_Uninstall_RobloxRunning,
                     MessageBoxImage.Information,
                     MessageBoxButton.OKCancel,
-                    MessageBoxResult.OK
+                    MessageBoxResult.Cancel // a quiet uninstall must not close Studio with unsaved work
                 );
 
                 if (result != MessageBoxResult.OK)
@@ -235,50 +413,7 @@ namespace Bloxstrap
                 }
             }
 
-            string robloxFolder = Path.Combine(Paths.LocalAppData, "Roblox");
-            bool playerStillInstalled = true;
-            bool studioStillInstalled = true;
-
-            // check if stock bootstrapper is still installed
-            using var playerKey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\roblox-player");
-            var playerFolder = playerKey?.GetValue("InstallLocation");
-
-            if (playerKey is null || playerFolder is not string)
-            {
-                playerStillInstalled = false;
-
-                WindowsRegistry.Unregister("roblox");
-                WindowsRegistry.Unregister("roblox-player");
-            }
-            else
-            {
-                string playerPath = Path.Combine((string)playerFolder, "RobloxPlayerBeta.exe");
-
-                WindowsRegistry.RegisterPlayer(playerPath, "%1");
-            }
-
-            using var studioKey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\roblox-studio");
-            var studioFolder = studioKey?.GetValue("InstallLocation");
-
-            if (studioKey is null || studioFolder is not string)
-            {
-                studioStillInstalled = false;
-
-                WindowsRegistry.Unregister("roblox-studio");
-                WindowsRegistry.Unregister("roblox-studio-auth");
-
-                WindowsRegistry.Unregister("Roblox.Place");
-                WindowsRegistry.Unregister(".rbxl");
-                WindowsRegistry.Unregister(".rbxlx");
-            }
-            else
-            {
-                string studioPath = Path.Combine((string)studioFolder, "RobloxStudioBeta.exe");
-                string studioLauncherPath = Path.Combine((string)studioFolder, "RobloxStudioLauncherBeta.exe");
-
-                WindowsRegistry.RegisterStudioProtocol(studioPath, "%1");
-                WindowsRegistry.RegisterStudioFileClass(studioPath, "-ide \"%1\"");
-            }
+            HandOverRobloxLinks();
 
             var cleanupSequence = new List<Action>
             {
@@ -293,33 +428,15 @@ namespace Bloxstrap
                     }
                 },
 
-                () => File.Delete(StartMenuShortcut),
-
-                () => Directory.Delete(Paths.Versions, true),
-                () => Directory.Delete(Paths.Downloads, true),
-
-                () => File.Delete(App.State.FileLocation)
+                () => File.Delete(StartMenuShortcut)
             };
 
-            if (!keepData)
-            {
-                cleanupSequence.AddRange(new List<Action>
-                {
-                    () => Directory.Delete(Paths.Modifications, true),
-                    () => Directory.Delete(Paths.Logs, true),
+            string sharedRobloxFolder = Path.Combine(Paths.LocalAppData, "Roblox");
 
-                    () => File.Delete(App.Settings.FileLocation)
-                });
-            }
+            foreach (string path in PathsToDelete(Paths.Base, keepData, sharedRobloxFolder))
+                cleanupSequence.Add(() => DeletePath(path));
 
-            bool deleteFolder = Directory.GetFiles(Paths.Base).Length <= 3;
-
-            if (deleteFolder)
-                cleanupSequence.Add(() => Directory.Delete(Paths.Base, true));
-
-            if (!playerStillInstalled && !studioStillInstalled && Directory.Exists(robloxFolder))
-                cleanupSequence.Add(() => Directory.Delete(robloxFolder, true));
-
+            cleanupSequence.Add(() => Registry.CurrentUser.DeleteSubKeyTree(App.ApisKey, false));
             cleanupSequence.Add(() => Registry.CurrentUser.DeleteSubKey(App.UninstallKey));
 
             foreach (var process in cleanupSequence)
@@ -338,24 +455,15 @@ namespace Bloxstrap
             if (Directory.Exists(Paths.Base))
             {
                 // this is definitely one of the workaround hacks of all time
-
-                string deleteCommand;
-
-                if (deleteFolder)
-                    deleteCommand = $"del /Q \"{Paths.Base}\\*\" && rmdir \"{Paths.Base}\"";
-                else
-                    deleteCommand = $"del /Q \"{Paths.Application}\"";
-
                 Process.Start(new ProcessStartInfo()
                 {
                     FileName = "cmd.exe",
-                    Arguments = $"/c timeout 5 && {deleteCommand}",
+                    Arguments = DeleteAfterExitArguments(Paths.Application, Paths.Base),
+                    WorkingDirectory = Path.GetTempPath(), // a folder that's some process's working directory can't be removed
                     UseShellExecute = true,
                     WindowStyle = ProcessWindowStyle.Hidden
                 });
             }
-
-            App.SendStat("installAction", "uninstall");
         }
 
         public static void HandleUpgrade()
@@ -411,6 +519,7 @@ namespace Bloxstrap
                 if (!ipl.IsAcquired)
                 {
                     App.Logger.WriteLine(LOG_IDENT, "Failed to update! (Could not obtain singleton mutex)");
+                    Frontend.ShowMessageBox(string.Format(Strings.Menu_Channel_Update_Blocked, App.Version), MessageBoxImage.Error);
                     return;
                 }
             }
@@ -434,6 +543,7 @@ namespace Bloxstrap
                     {
                         App.Logger.WriteLine(LOG_IDENT, "Failed to update! (Could not get write permissions after 10 tries/5 seconds)");
                         App.Logger.WriteException(LOG_IDENT, ex);
+                        Frontend.ShowMessageBox(string.Format(Strings.Menu_Channel_Update_Blocked, App.Version), MessageBoxImage.Error);
                         return;
                     }
 
@@ -444,233 +554,21 @@ namespace Bloxstrap
             using (var uninstallKey = Registry.CurrentUser.CreateSubKey(App.UninstallKey))
             {
                 uninstallKey.SetValueSafe("DisplayVersion", App.Version);
+
                 uninstallKey.SetValueSafe("Publisher", App.ProjectOwner);
+                uninstallKey.SetValueSafe("HelpLink", App.ProjectHelpLink);
+                uninstallKey.SetValueSafe("URLInfoAbout", App.ProjectSupportLink);
+                uninstallKey.SetValueSafe("URLUpdateInfo", App.ProjectDownloadLink);
             }
 
-            // update migrations
-
-            if (existingVer is not null)
-            {
-                if (Utilities.CompareVersions(existingVer, "2.2.0") == VersionComparison.LessThan)
-                {
-                    string path = Path.Combine(Paths.Integrations, "rbxfpsunlocker");
-
-                    try
-                    {
-                        if (Directory.Exists(path))
-                            Directory.Delete(path, true);
-                    }
-                    catch (Exception ex)
-                    {
-                        App.Logger.WriteException(LOG_IDENT, ex);
-                    }
-                }
-
-                if (Utilities.CompareVersions(existingVer, "2.3.0") == VersionComparison.LessThan)
-                {
-                    string injectorLocation = Path.Combine(Paths.Modifications, "dxgi.dll");
-                    string configLocation = Path.Combine(Paths.Modifications, "ReShade.ini");
-
-                    if (File.Exists(injectorLocation))
-                        File.Delete(injectorLocation);
-
-                    if (File.Exists(configLocation))
-                        File.Delete(configLocation);
-                }
-
-                if (Utilities.CompareVersions(existingVer, "2.6.0") == VersionComparison.LessThan)
-                {
-                    if (App.Settings.Prop.UseDisableAppPatch)
-                    {
-                        try
-                        {
-                            File.Delete(Path.Combine(Paths.Modifications, "ExtraContent\\places\\Mobile.rbxl"));
-                        }
-                        catch (Exception ex)
-                        {
-                            App.Logger.WriteException(LOG_IDENT, ex);
-                        }
-
-                        App.Settings.Prop.EnableActivityTracking = true;
-                    }
-
-                    if (App.Settings.Prop.BootstrapperStyle == BootstrapperStyle.ClassicFluentDialog)
-                        App.Settings.Prop.BootstrapperStyle = BootstrapperStyle.FluentDialog;
-                }
-
-                if (Utilities.CompareVersions(existingVer, "2.8.0") == VersionComparison.LessThan)
-                {
-                    if (isAutoUpgrade)
-                    {
-                        if (App.LaunchSettings.Args.Length == 0)
-                            App.LaunchSettings.RobloxLaunchMode = LaunchMode.Player;
-
-                        string? query = App.LaunchSettings.Args.FirstOrDefault(x => x.Contains("roblox"));
-
-                        if (query is not null)
-                        {
-                            App.LaunchSettings.RobloxLaunchMode = LaunchMode.Player;
-                            App.LaunchSettings.RobloxLaunchArgs = query;
-                        }
-                    }
-
-                    string oldDesktopPath = Path.Combine(Paths.Desktop, "Play Roblox.lnk");
-                    string oldStartPath = Path.Combine(Paths.WindowsStartMenu, "Bloxstrap");
-
-                    if (File.Exists(oldDesktopPath))
-                        File.Move(oldDesktopPath, DesktopShortcut, true);
-
-                    if (Directory.Exists(oldStartPath))
-                    {
-                        try
-                        {
-                            Directory.Delete(oldStartPath, true);
-                        }
-                        catch (Exception ex)
-                        {
-                            App.Logger.WriteException(LOG_IDENT, ex);
-                        }
-
-                        Shortcut.Create(Paths.Application, "", StartMenuShortcut);
-                    }
-
-                    Registry.CurrentUser.DeleteSubKeyTree("Software\\Bloxstrap", false);
-
-                    WindowsRegistry.RegisterPlayer();
-                }
-
-                if (Utilities.CompareVersions(existingVer, "2.8.2") == VersionComparison.LessThan)
-                {
-                    string robloxDirectory = Path.Combine(Paths.Base, "Roblox");
-
-                    if (Directory.Exists(robloxDirectory))
-                    {
-                        try
-                        {
-                            Directory.Delete(robloxDirectory, true);
-                        }
-                        catch (Exception ex)
-                        {
-                            App.Logger.WriteLine(LOG_IDENT, "Failed to delete the Roblox directory");
-                            App.Logger.WriteException(LOG_IDENT, ex);
-                        }
-                    }
-                }
-
-                if (Utilities.CompareVersions(existingVer, "2.11.0") == VersionComparison.LessThan)
-                {
-                    JsonManager<RobloxState> legacyRobloxState = new();
-
-                    if (legacyRobloxState.IsSaved)
-                    {
-                        if (legacyRobloxState.Load(false))
-                        {
-                            App.PlayerState.Prop.VersionGuid = legacyRobloxState.Prop.Player.VersionGuid;
-                            App.PlayerState.Prop.PackageHashes = legacyRobloxState.Prop.Player.PackageHashes;
-                            App.PlayerState.Prop.Size = legacyRobloxState.Prop.Player.Size;
-                            App.PlayerState.Prop.ModManifest = legacyRobloxState.Prop.ModManifest;
-
-                            App.StudioState.Prop.VersionGuid = legacyRobloxState.Prop.Studio.VersionGuid;
-                            App.StudioState.Prop.PackageHashes = legacyRobloxState.Prop.Studio.PackageHashes;
-                            App.StudioState.Prop.Size = legacyRobloxState.Prop.Studio.Size;
-                        }
-
-                        legacyRobloxState.Delete();
-                    }
-                }
-
-                if (Utilities.CompareVersions(existingVer, "2.11.3") == VersionComparison.LessThan)
-                {
-                    App.FastFlags.SetValue("FFlagDebugGraphicsPreferD3D11", null);
-                    App.FastFlags.SetValue("FFlagDebugGraphicsPreferD3D11FL10", null);
-                }
-
-                if (Utilities.CompareVersions(existingVer, "2.12.0") == VersionComparison.LessThan)
-                {
-                    // v2.12.0 --- the rename from Bloxstrap to Corestrap (oh man)
-
-                    // do an effective re-install; create new shortcuts and update the reg key
-                    var installer = new Installer();
-                    installer.InstallLocation = Paths.Base;
-                    installer.IsImplicitInstall = true;
-                    installer.DoInstall();
-
-                    if (App.Settings.Prop.BootstrapperTitle == "Bloxstrap")
-                        App.Settings.Prop.BootstrapperTitle = App.ProjectName;
-
-                    // clean up old version remnants that'll get left behind with the old name
-                    var paths = new List<string>()
-                    {
-                        Paths.Application,
-                        DesktopShortcut,
-                        StartMenuShortcut
-                    };
-
-                    foreach (string path in paths)
-                    {
-                        string filename = Path.GetFileName(path);
-                        string oldFilename = filename.Replace(App.ProjectName, "Bloxstrap");
-
-                        string oldPath = path.Replace(filename, oldFilename);
-
-                        try
-                        {
-                            File.Delete(oldPath);
-                        }
-                        catch
-                        {
-                        }
-                    }
-
-                    // TODO: translation?
-                    Frontend.ShowMessageBox(
-                        $"As of November 28th 2026, Bloxstrap has been renamed to Corestrap. Read [the news]({StaticContent.WebsiteBase}/newsletter/2026-11-28-bloxstrap-is-now-corestrap) to learn more about the change.",
-                        MessageBoxImage.Information);
-                }
-
-                App.Settings.Save();
-                App.FastFlags.Save();
-                App.State.Save();
-
-                if (App.PlayerState.Loaded)
-                    App.PlayerState.Save();
-
-                if (App.StudioState.Loaded)
-                    App.StudioState.Save();
-            }
-
-            // the hell is this for? when would it ever be null?
             if (currentVer is null)
                 return;
-
-            App.SendStat("installAction", "upgrade");
 
             if (isAutoUpgrade)
             {
 #pragma warning disable CS0162 // Unreachable code detected
                 if (OpenReleaseNotes)
-                {
-                    string releaseNoteVersion;
-                    if (!string.IsNullOrEmpty(ForcedReleaseNotesVersion) && Version.TryParse(ForcedReleaseNotesVersion, out _))
-                    {
-                        if (!string.IsNullOrEmpty(existingVer))
-                        {
-                            // dont show release notes if existingVer is greater than or equal to ForcedReleaseNotesVersion
-                            VersionComparison compareResult = Utilities.CompareVersions(existingVer, ForcedReleaseNotesVersion);
-                            if (compareResult == VersionComparison.Equal || compareResult == VersionComparison.GreaterThan)
-                                return;
-                        }
-
-                        releaseNoteVersion = ForcedReleaseNotesVersion;
-                    }
-                    else
-                    {
-                        releaseNoteVersion = currentVer;
-                    }
-
-                    // TODO: this is obsolete now
-                    Utilities.ShellExecute($"https://github.com/{App.ProjectRepository}/wiki/Release-notes-for-Corestrap-v{releaseNoteVersion}");
-                }
+                    Utilities.ShellExecute($"{App.ProjectDownloadLink}/tag/v{currentVer}");
 #pragma warning restore CS0162 // Unreachable code detected
             }
             else

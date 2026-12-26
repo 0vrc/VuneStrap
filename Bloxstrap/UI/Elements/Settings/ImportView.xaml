@@ -1,0 +1,127 @@
+<UserControl x:Class="Bloxstrap.UI.Elements.Settings.ImportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
+             xmlns:resources="clr-namespace:Bloxstrap.Resources"
+             Focusable="False"
+             Loaded="UserControl_Loaded">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Visible" />
+
+        <!--  shortcut: the result lists aren't virtualised, do that if an import ever reports thousands of files  -->
+        <DataTemplate x:Key="ResultRow">
+            <ContentControl Style="{StaticResource RowContent}" Padding="16,8">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="{Binding Title}" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{Binding Description}" />
+                </StackPanel>
+            </ContentControl>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <controls:SettingsGroup Header="{x:Static resources:Strings.Menu_Import_Group}" Visibility="{Binding HasSources, Converter={StaticResource Visible}, FallbackValue=Collapsed}">
+            <ContentControl Style="{StaticResource RowContent}">
+                <DockPanel>
+                    <ComboBox x:Name="SourceBox" Width="200" Margin="20,0,0,0" VerticalAlignment="Center" DockPanel.Dock="Right" AutomationProperties.Name="{x:Static resources:Strings.Menu_Import_Group}" DisplayMemberPath="Name" IsEnabled="{Binding IsIdle}" ItemsSource="{Binding Sources}" SelectedItem="{Binding SelectedSource, Mode=TwoWay}" Visibility="{Binding HasChoice, Converter={StaticResource Visible}}" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource RowTitle}" Text="{Binding SourceTitle, Mode=OneWay}" />
+                        <TextBlock Style="{StaticResource RowDescription}" Text="{Binding SelectedSource.Folder, Mode=OneWay}" />
+                    </StackPanel>
+                </DockPanel>
+            </ContentControl>
+
+            <ContentControl Style="{StaticResource RowContent}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.Menu_Import_Contents_Title}" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{Binding ContentsText, Mode=OneWay}" />
+                </StackPanel>
+            </ContentControl>
+
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Import_SourceBackup_Title}"
+                Description="{x:Static resources:Strings.Menu_Import_SourceBackup_Description}">
+                <ui:Button Content="{x:Static resources:Strings.Menu_Import_SaveBackup}" Command="{Binding BackupSourceCommand}" IsEnabled="{Binding IsIdle}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Import_Start_Title}"
+                Description="{x:Static resources:Strings.Menu_Import_Start_Description}">
+                <ui:Button Appearance="Primary" Content="{x:Static resources:Strings.Common_Import}" Command="{Binding ImportCommand}" IsEnabled="{Binding IsIdle}" />
+            </controls:OptionControl>
+
+            <ContentControl Style="{StaticResource RowContent}" Visibility="{Binding IsImporting, Converter={StaticResource Visible}}">
+                <StackPanel>
+                    <TextBlock Margin="0,0,0,8" FontSize="12" Text="{Binding Step}" TextWrapping="Wrap" />
+                    <ProgressBar Height="4" AutomationProperties.Name="{Binding Step}" Maximum="1" Value="{Binding Fraction, Mode=OneWay}" />
+                </StackPanel>
+            </ContentControl>
+        </controls:SettingsGroup>
+
+        <controls:SettingsGroup Visibility="{Binding NothingFound, Converter={StaticResource Visible}, FallbackValue=Collapsed}">
+            <ContentControl Style="{StaticResource RowContent}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.Menu_Import_NotFound_Title}" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Menu_Import_NotFound_Description}" />
+                </StackPanel>
+            </ContentControl>
+        </controls:SettingsGroup>
+
+        <ui:InfoBar x:Name="NoticeBar" Margin="0,0,0,16" IsClosable="False" IsOpen="True" Message="{Binding Notice.Message}" Severity="{Binding Notice.Severity, FallbackValue=Informational}" Title="{Binding Notice.Title}">
+            <ui:InfoBar.Style>
+                <Style TargetType="ui:InfoBar" BasedOn="{StaticResource {x:Type ui:InfoBar}}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Notice}" Value="{x:Null}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ui:InfoBar.Style>
+            <ui:InfoBar.Tag>
+                <ui:Button Content="{x:Static resources:Strings.Menu_Import_OpenFolder}" Command="{Binding OpenFolderCommand}" CommandParameter="{Binding Notice.File}">
+                    <ui:Button.Style>
+                        <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Notice.File}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ui:Button.Style>
+                </ui:Button>
+            </ui:InfoBar.Tag>
+        </ui:InfoBar>
+
+        <controls:SettingsGroup Header="{x:Static resources:Strings.Menu_Import_Problems}" ItemTemplate="{StaticResource ResultRow}" ItemsSource="{Binding Problems}">
+            <controls:SettingsGroup.Style>
+                <Style TargetType="controls:SettingsGroup" BasedOn="{StaticResource {x:Type controls:SettingsGroup}}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Problems.Count, FallbackValue=0}" Value="0">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </controls:SettingsGroup.Style>
+        </controls:SettingsGroup>
+
+        <controls:SettingsGroup>
+            <controls:SettingsGroup.Style>
+                <Style TargetType="controls:SettingsGroup" BasedOn="{StaticResource {x:Type controls:SettingsGroup}}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Imported.Count, FallbackValue=0}" Value="0">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </controls:SettingsGroup.Style>
+
+            <ui:CardExpander>
+                <ui:CardExpander.Header>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="{Binding ImportedTitle, Mode=OneWay}" />
+                </ui:CardExpander.Header>
+                <ItemsControl Focusable="False" ItemTemplate="{StaticResource ResultRow}" ItemsSource="{Binding Imported}" />
+            </ui:CardExpander>
+        </controls:SettingsGroup>
+    </StackPanel>
+</UserControl>

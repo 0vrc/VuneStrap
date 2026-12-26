@@ -4,26 +4,42 @@ namespace Bloxstrap
 {
     public class FastFlagManager : JsonManager<Dictionary<string, object>>
     {
-        private Dictionary<string, object> OriginalProp = new();
-
         public override string ClassName => nameof(FastFlagManager);
 
         public override string LOG_IDENT_CLASS => ClassName;
 
-        public override string FileName => "ClientAppSettings.json";
+        public override string ProfilesLocation => Path.Combine(Paths.Base, "Profiles");
 
-        public override string FileLocation => Path.Combine(Paths.Modifications, "ClientSettings", FileName);
+        public override string FileLocation => Path.Combine(Paths.Modifications, "ClientSettings\\ClientAppSettings.json");
 
         public bool Changed => !OriginalProp.SequenceEqual(Prop);
 
         public static IReadOnlyDictionary<string, string> PresetFlags = new Dictionary<string, string>
         {
+
+            // Presets and stuff
             { "Rendering.ManualFullscreen", "FFlagHandleAltEnterFullscreenManually" },
             { "Rendering.DisableScaling", "DFFlagDisableDPIScale" },
             { "Rendering.MSAA", "FIntDebugForceMSAASamples" },
+            { "Rendering.FRMQualityOverride", "DFIntDebugFRMQualityLevelOverride" },
 
-            { "Rendering.TextureQuality.OverrideEnabled", "DFFlagTextureQualityOverrideEnabled" },
-            { "Rendering.TextureQuality.Level", "DFIntTextureQualityOverride" },
+            // Rendering engines
+            { "Rendering.Mode.D3D11", "FFlagDebugGraphicsPreferD3D11" },
+            { "Rendering.Mode.Vulkan", "FFlagDebugGraphicsPreferVulkan" },
+
+            // Geometry
+            { "Geometry.MeshLOD.Static", "DFIntCSGLevelOfDetailSwitchingDistanceStatic" }, // this isnt actually a flag, we use it to determine current value, not the best way of doing that :sob:
+            { "Geometry.MeshLOD.L0", "DFIntCSGLevelOfDetailSwitchingDistance" },
+            { "Geometry.MeshLOD.L12", "DFIntCSGLevelOfDetailSwitchingDistanceL12" },
+            { "Geometry.MeshLOD.L23", "DFIntCSGLevelOfDetailSwitchingDistanceL23" },
+            { "Geometry.MeshLOD.L34", "DFIntCSGLevelOfDetailSwitchingDistanceL34" },
+        };
+
+        public static IReadOnlyDictionary<RenderingMode, string> RenderingModes => new Dictionary<RenderingMode, string>
+        {
+            { RenderingMode.Default, "None" },
+            { RenderingMode.Vulkan, "Vulkan" },
+            { RenderingMode.D3D11, "D3D11" },
         };
 
         public static IReadOnlyDictionary<MSAAMode, string?> MSAAModes => new Dictionary<MSAAMode, string?>
@@ -34,14 +50,39 @@ namespace Bloxstrap
             { MSAAMode.x4, "4" }
         };
 
-        public static IReadOnlyDictionary<TextureQuality, string?> TextureQualityLevels => new Dictionary<TextureQuality, string?>
+        // What Quality, Balanced and Performance set each flag to. Null removes it, so that nothing stays from the preset before.
+        // Roblox only reads the flags on https://devforum.roblox.com/t/3966569. The others there make the picture visibly worse, or Roblox has removed them.
+        private static readonly Dictionary<string, string?[]> SignatureFlags = new()
         {
-            { TextureQuality.Default, null },
-            { TextureQuality.Level0, "0" },
-            { TextureQuality.Level1, "1" },
-            { TextureQuality.Level2, "2" },
-            { TextureQuality.Level3, "3" },
+            { "FFlagDebugGraphicsPreferVulkan", new[] { "True", "True", "True" } },
+            { "FFlagDebugGraphicsPreferD3D11", new string?[3] },
+            { "FFlagDebugGraphicsPreferOpenGL", new string?[3] },
+            { "FIntDebugForceMSAASamples", new[] { "2", "2", "1" } },
+            { "FIntFRMMaxGrassDistance", new[] { null, "150", "100" } }, // Roblox: 290, and 100 is its minimum
+            { "DFIntCSGLevelOfDetailSwitchingDistance", new[] { null, "125", "125" } }, // Roblox: 250
+            { "DFIntCSGLevelOfDetailSwitchingDistanceL12", new[] { null, "250", "250" } }, // Roblox: 500
+            { "DFIntCSGLevelOfDetailSwitchingDistanceL23", new[] { null, "1000", "1000" } }, // Roblox: 2000
+            { "DFIntCSGLevelOfDetailSwitchingDistanceL34", new string?[3] }, // a lower one can make meshes disappear
+            { "DFIntCSGLevelOfDetailSwitchingDistanceStatic", new string?[3] },
         };
+
+        public void SetSignature(SignaturePreset preset)
+        {
+            foreach (var (flag, values) in SignatureFlags)
+                SetValue(flag, values[(int)preset]);
+        }
+
+        /// <summary>The preset that the flags add up to, or null when the user has changed one of them</summary>
+        public SignaturePreset? GetSignature()
+        {
+            foreach (var preset in Enum.GetValues<SignaturePreset>())
+            {
+                if (SignatureFlags.All(x => String.Equals(GetValue(x.Key), x.Value[(int)preset], StringComparison.OrdinalIgnoreCase)))
+                    return preset;
+            }
+
+            return null;
+        }
 
         // all fflags are stored as strings
         // to delete a flag, set the value as null
@@ -127,6 +168,8 @@ namespace Bloxstrap
             return mapping.First().Key;
         }
 
+        public bool IsPreset(string Flag) => PresetFlags.Values.Any(v => v.ToLower() == Flag.ToLower());
+
         public override void Save()
         {
             // convert all flag values to strings before saving
@@ -140,17 +183,19 @@ namespace Bloxstrap
             OriginalProp = new(Prop);
         }
 
-        public override bool Load(bool alertFailure = true)
+        public override void Load(bool alertFailure = true)
         {
-            bool result = base.Load(alertFailure);
+            // without a file, nobody has chosen any flags yet. Load saves these when it doesn't find one
+            if (!File.Exists(FileLocation))
+                SetSignature(SignaturePreset.Quality);
+
+            base.Load(alertFailure);
 
             // clone the dictionary
             OriginalProp = new(Prop);
 
             if (GetPreset("Rendering.ManualFullscreen") != "False")
                 SetPreset("Rendering.ManualFullscreen", "False");
-
-            return result;
         }
     }
 }

@@ -1,31 +1,37 @@
-﻿using System.Collections.ObjectModel;
+﻿using Bloxstrap.Integrations;
+using Bloxstrap.UI.Elements.Dialogs;
+using Bloxstrap.UI.Elements.Editor;
+using Bloxstrap.UI.Elements.Settings;
+using CommunityToolkit.Mvvm.Input;
+using ICSharpCode.SharpZipLib.Zip;
+using Microsoft.Win32;
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-
-using CommunityToolkit.Mvvm.Input;
-using ICSharpCode.SharpZipLib.Zip;
-
-using Microsoft.Win32;
-
-using Bloxstrap.UI.Elements.Settings;
-using Bloxstrap.UI.Elements.Editor;
-using Bloxstrap.UI.Elements.Dialogs;
+using Wpf.Ui.Common.Interfaces;
 
 namespace Bloxstrap.UI.ViewModels.Settings
 {
-    public class AppearanceViewModel : NotifyPropertyChangedViewModel
+    public class AppearanceViewModel : NotifyPropertyChangedViewModel, INavigationAware
     {
         private readonly Page _page;
 
         public ICommand PreviewBootstrapperCommand => new RelayCommand(PreviewBootstrapper);
         public ICommand BrowseCustomIconLocationCommand => new RelayCommand(BrowseCustomIconLocation);
+        public ICommand BrowseCustomRobloxIconLocationCommand => new RelayCommand(BrowseCustomRobloxIconLocation);
 
         public ICommand AddCustomThemeCommand => new RelayCommand(AddCustomTheme);
         public ICommand DeleteCustomThemeCommand => new RelayCommand(DeleteCustomTheme);
         public ICommand RenameCustomThemeCommand => new RelayCommand(RenameCustomTheme);
         public ICommand EditCustomThemeCommand => new RelayCommand(EditCustomTheme);
         public ICommand ExportCustomThemeCommand => new RelayCommand(ExportCustomTheme);
+
+        public bool WindowManipulationEnabled => App.Settings.Prop.EnableWindowManipulation;
+
+        public void OnNavigatedTo() => OnPropertyChanged(nameof(WindowManipulationEnabled));
+
+        public void OnNavigatedFrom() { } // has to be here because of INavigationAware, we will just leave it empty
 
         private void PreviewBootstrapper()
         {
@@ -54,12 +60,29 @@ namespace Bloxstrap.UI.ViewModels.Settings
             OnPropertyChanged(nameof(CustomIconLocation));
         }
 
+        private void BrowseCustomRobloxIconLocation()
+        {
+            var dialog = new OpenFileDialog
+            {
+                Filter = $"{Strings.Menu_IconFiles}|*.ico"
+            };
+
+            if (dialog.ShowDialog() != true)
+                return;
+
+            CustomRobloxIconLocation = dialog.FileName;
+            OnPropertyChanged(nameof(CustomRobloxIconLocation));
+        }
+
         public AppearanceViewModel(Page page)
         {
             _page = page;
 
             foreach (var entry in BootstrapperIconEx.Selections)
                 Icons.Add(new BootstrapperIconEntry { IconType = entry });
+
+            foreach (var entry in RobloxIconEx.Selections)
+                RobloxIcons.Add(new RobloxIconEntry { IconType = entry });
 
             PopulateCustomThemes();
         }
@@ -76,11 +99,35 @@ namespace Bloxstrap.UI.ViewModels.Settings
             }
         }
 
+        public bool AcrylicBackdropEnabled
+        {
+            get => App.Settings.Prop.UseAcrylicBackground;
+            set
+            {
+                App.Settings.Prop.UseAcrylicBackground = value;
+                ((MainWindow)Window.GetWindow(_page)!).ApplyTheme();
+
+                OnPropertyChanged(nameof(AcrylicBackdropEnabled));
+            }
+        }
+
+        public byte AcrylicBackgroundOpacity
+        {
+            get => App.Settings.Prop.AcrylicBackgroundOpacity;
+            set
+            {
+                App.Settings.Prop.AcrylicBackgroundOpacity = value;
+                ((MainWindow)Window.GetWindow(_page)!).ApplyTheme();
+
+                OnPropertyChanged(nameof(AcrylicBackgroundOpacity));
+            }
+        }
+
         public static List<string> Languages => Locale.GetLanguages();
 
-        public string SelectedLanguage 
-        { 
-            get => Locale.SupportedLocales[App.Settings.Prop.Locale]; 
+        public string SelectedLanguage
+        {
+            get => App.Settings.Prop.Locale == "nil" ? Strings.Common_SystemDefault : Locale.SupportedLocales[App.Settings.Prop.Locale];
             set => App.Settings.Prop.Locale = Locale.GetIdentifierFromName(value);
         }
 
@@ -99,17 +146,51 @@ namespace Bloxstrap.UI.ViewModels.Settings
         public bool CustomThemesExpanded => App.Settings.Prop.BootstrapperStyle == BootstrapperStyle.CustomDialog;
 
         public ObservableCollection<BootstrapperIconEntry> Icons { get; set; } = new();
+        public ObservableCollection<RobloxIconEntry> RobloxIcons { get; set; } = new();
+
 
         public BootstrapperIcon Icon
         {
             get => App.Settings.Prop.BootstrapperIcon;
-            set => App.Settings.Prop.BootstrapperIcon = value; 
+            set => App.Settings.Prop.BootstrapperIcon = value;
         }
 
         public string Title
         {
             get => App.Settings.Prop.BootstrapperTitle;
             set => App.Settings.Prop.BootstrapperTitle = value;
+        }
+        public string CustomRobloxIconLocation
+        {
+            get => App.Settings.Prop.RobloxIconCustomLocation;
+            set
+            {
+                if (String.IsNullOrEmpty(value))
+                {
+                    if (App.Settings.Prop.RobloxIcon == RobloxIcon.IconCustom)
+                        App.Settings.Prop.RobloxIcon = RobloxIcon.IconDefault;
+                } else
+                {
+                    App.Settings.Prop.RobloxIcon = RobloxIcon.IconCustom;
+                }
+
+                App.Settings.Prop.RobloxIconCustomLocation = value;
+
+                OnPropertyChanged(nameof(RobloxIcon));
+                OnPropertyChanged(nameof(RobloxIcons));
+            }
+        }
+
+        public RobloxIcon RobloxIcon
+        {
+            get => App.Settings.Prop.RobloxIcon;
+            set => App.Settings.Prop.RobloxIcon = value;
+        }
+
+        public string WindowTitle
+        {
+            get => App.Settings.Prop.RobloxTitle;
+            set => App.Settings.Prop.RobloxTitle = value;
         }
 
         public string CustomIconLocation

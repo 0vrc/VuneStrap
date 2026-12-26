@@ -7,8 +7,10 @@
         LegacyDialog2011,
         ProgressDialog,
         ClassicFluentDialog,
+        TwentyFiveDialog,
+        TerminalDialog,
         ByfronDialog,
-        [EnumName(StaticName = "Corestrap")]
+        [EnumName(StaticName = "VuneStrap")]
         FluentDialog,
         FluentAeroDialog,
         CustomDialog

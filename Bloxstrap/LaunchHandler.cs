@@ -1,10 +1,10 @@
-﻿using System.Windows;
+﻿﻿using System.Windows;
 
 using Windows.Win32;
 using Windows.Win32.Foundation;
 
 using Bloxstrap.UI.Elements.Dialogs;
-using Bloxstrap.Enums;
+using Bloxstrap.Integrations;
 
 namespace Bloxstrap
 {
@@ -64,10 +64,20 @@ namespace Bloxstrap
                 App.Logger.WriteLine(LOG_IDENT, "Opening background updater");
                 LaunchBackgroundUpdater();
             }
+            else if (App.LaunchSettings.DiscordJoinFlag.Active)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Joining from Discord");
+                LaunchDiscordJoin();
+            }
             else if (App.LaunchSettings.RobloxLaunchMode != LaunchMode.None)
             {
                 App.Logger.WriteLine(LOG_IDENT, $"Opening bootstrapper ({App.LaunchSettings.RobloxLaunchMode})");
                 LaunchRoblox(App.LaunchSettings.RobloxLaunchMode);
+            }
+            else if (App.LaunchSettings.BloxshadeFlag.Active)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Opening Bloxshade");
+                LaunchBloxshadeConfig();
             }
             else if (!App.LaunchSettings.QuietFlag.Active)
             {
@@ -106,7 +116,13 @@ namespace Bloxstrap
                 if (!installer.CheckInstallLocation())
                     App.Terminate(ErrorCode.ERROR_INSTALL_FAILURE);
 
+                bool firstInstall = !installer.ExistingDataPresent;
+
                 installer.DoInstall();
+
+                // there's no wizard to ask, so bring the old settings along unless VuneStrap already has its own
+                if (firstInstall && SettingsImporter.FindSources().FirstOrDefault() is ImportSource source)
+                    SettingsImporter.Import(source);
 
                 interlock.Dispose();
 
@@ -115,7 +131,7 @@ namespace Bloxstrap
             else
             {
 #if QA_BUILD
-                Frontend.ShowMessageBox("You are about to install a QA build of Corestrap. The red window border indicates that this is a QA build.\n\nQA builds are handled completely separately of your standard installation, like a virtual environment.", MessageBoxImage.Information);
+                Frontend.ShowMessageBox("You are about to install a QA build of Bloxstrap. The red window border indicates that this is a QA build.\n\nQA builds are handled completely separately of your standard installation, like a virtual environment.", MessageBoxImage.Information);
 #endif
 
                 new LanguageSelectorDialog().ShowDialog();
@@ -223,7 +239,7 @@ namespace Bloxstrap
                 App.Terminate(ErrorCode.ERROR_FILE_NOT_FOUND);
             }
 
-            if (App.Settings.Prop.ConfirmLaunches && launchMode != LaunchMode.Studio && Mutex.TryOpenExisting("ROBLOX_singletonMutex", out var _))
+            if (App.Settings.Prop.ConfirmLaunches && Utilities.IsRobloxRunning() && launchMode != LaunchMode.Studio)
             {
                 // this currently doesn't work very well since it relies on checking the existence of the singleton mutex
                 // which often hangs around for a few seconds after the window closes
@@ -284,7 +300,7 @@ namespace Bloxstrap
 
             var watcher = new Watcher();
 
-            Task.Run(watcher.Run).ContinueWith(t => 
+            Task.Run(watcher.Run).ContinueWith(t =>
             {
                 App.Logger.WriteLine(LOG_IDENT, "Watcher task has finished");
 
@@ -298,8 +314,41 @@ namespace Bloxstrap
                         App.FinalizeExceptionHandling(t.Exception);
                 }
 
+                // shouldnt this be done after client closes?
+                if (App.Settings.Prop.CleanerOptions != CleanerOptions.Never)
+                    Cleaner.DoCleaning();
+
                 App.Terminate();
             });
+        }
+
+        public static void LaunchDiscordJoin()
+        {
+            const string LOG_IDENT = "LaunchHandler::LaunchDiscordJoin";
+
+            Task.Run(DiscordInvites.WaitForJoinSecret).ContinueWith(t =>
+            {
+                if (t.IsFaulted && t.Exception is not null)
+                    App.Logger.WriteException(LOG_IDENT, t.Exception);
+
+                if (!t.IsCompletedSuccessfully || t.Result is null || !DiscordInvites.Join(t.Result))
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "No invite to join, opening Roblox");
+                    Process.Start(Paths.Process, "-player");
+                }
+
+                App.Terminate();
+            });
+        }
+
+        public static void LaunchBloxshadeConfig()
+        {
+            const string LOG_IDENT = "LaunchHandler::LaunchBloxshade";
+
+            App.Logger.WriteLine(LOG_IDENT, "Showing unsupported warning");
+
+            new BloxshadeDialog().ShowDialog();
+            App.SoftTerminate();
         }
 
         public static void LaunchBackgroundUpdater()
@@ -310,16 +359,10 @@ namespace Bloxstrap
             App.LaunchSettings.QuietFlag.Active = true;
             App.LaunchSettings.NoLaunchFlag.Active = true;
 
-            if (!Enum.TryParse(App.LaunchSettings.BackgroundUpdaterFlag.Data, out LaunchMode launchMode))
-                throw new ApplicationException($"Invalid launch mode arg ({App.LaunchSettings.BackgroundUpdaterFlag.Data})");
-
-            if (launchMode != LaunchMode.Player && launchMode != LaunchMode.Studio)
-                throw new ApplicationException($"Unsupported launch mode {launchMode} provided");
-
             App.Logger.WriteLine(LOG_IDENT, "Initializing bootstrapper");
-            App.Bootstrapper = new Bootstrapper(launchMode)
+            App.Bootstrapper = new Bootstrapper(LaunchMode.Player)
             {
-                MutexNamePrefix = "Bloxstrap-BackgroundUpdater",
+                MutexName = $"{App.ProjectName}-BackgroundUpdater",
                 QuitIfMutexExists = true
             };
 
@@ -328,7 +371,7 @@ namespace Bloxstrap
             Task.Run(() =>
             {
                 App.Logger.WriteLine(LOG_IDENT, "Started event waiter");
-                using (EventWaitHandle handle = new EventWaitHandle(false, EventResetMode.AutoReset, "Bloxstrap-BackgroundUpdaterKillEvent"))
+                using (EventWaitHandle handle = new EventWaitHandle(false, EventResetMode.AutoReset, $"{App.ProjectName}-BackgroundUpdaterKillEvent"))
                     handle.WaitOne();
 
                 App.Logger.WriteLine(LOG_IDENT, "Received close event, killing it all!");

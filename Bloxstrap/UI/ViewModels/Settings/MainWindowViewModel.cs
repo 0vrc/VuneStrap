@@ -10,24 +10,44 @@ namespace Bloxstrap.UI.ViewModels.Settings
         public ICommand OpenAboutCommand => new RelayCommand(OpenAbout);
         
         public ICommand SaveSettingsCommand => new RelayCommand(SaveSettings);
-        
+
+        public ICommand SaveAndLaunchSettingsCommand => new RelayCommand(SaveAndLaunchSettings);
+
+
         public ICommand CloseWindowCommand => new RelayCommand(CloseWindow);
 
         public EventHandler? RequestSaveNoticeEvent;
-        
+
         public EventHandler? RequestCloseWindowEvent;
+
+        private bool _isIdle = true;
+
+        /// <summary>False while settings are being imported or reset</summary>
+        public bool IsIdle
+        {
+            get => _isIdle;
+            set
+            {
+                _isIdle = value;
+                OnPropertyChanged(nameof(IsIdle));
+            }
+        }
+
+        public bool GBSEnabled = App.GlobalSettings.Loaded;
 
         public bool TestModeEnabled
         {
             get => App.LaunchSettings.TestModeFlag.Active;
             set
             {
-                if (value)
+                if (value && !App.State.Prop.TestModeWarningShown)
                 {
                     var result = Frontend.ShowMessageBox(Strings.Menu_TestMode_Prompt, MessageBoxImage.Information, MessageBoxButton.YesNo);
 
                     if (result != MessageBoxResult.Yes)
                         return;
+
+                    App.State.Prop.TestModeWarningShown = true;
                 }
 
                 App.LaunchSettings.TestModeFlag.Active = value;
@@ -45,6 +65,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
             App.Settings.Save();
             App.State.Save();
             App.FastFlags.Save();
+            App.GlobalSettings.Save();
 
             foreach (var pair in App.PendingSettingTasks)
             {
@@ -60,6 +81,15 @@ namespace Bloxstrap.UI.ViewModels.Settings
             App.PendingSettingTasks.Clear();
 
             RequestSaveNoticeEvent?.Invoke(this, EventArgs.Empty);
+        }
+        public void SaveAndLaunchSettings()
+        {
+            SaveSettings();
+
+            if (!App.LaunchSettings.TestModeFlag.Active) // test mode already launches an instance
+                Process.Start(Paths.Application, "-player");
+            else
+                CloseWindow();
         }
     }
 }

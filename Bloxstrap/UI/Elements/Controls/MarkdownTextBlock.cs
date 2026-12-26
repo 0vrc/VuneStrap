@@ -7,7 +7,6 @@ using Markdig.Syntax;
 using Markdig.Syntax.Inlines;
 using Markdig;
 using System.Windows.Media;
-using System.Runtime.CompilerServices;
 
 namespace Bloxstrap.UI.Elements.Controls
 {
@@ -27,10 +26,6 @@ namespace Bloxstrap.UI.Elements.Controls
             DependencyProperty.Register(nameof(MarkdownText), typeof(string), typeof(MarkdownTextBlock),
                 new FrameworkPropertyMetadata(string.Empty, FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender, OnTextMarkdownChanged));
 
-        public static readonly DependencyProperty LinkColourProperty = 
-            DependencyProperty.Register(nameof(LinkColour), typeof(bool), typeof(MarkdownTextBlock),
-                new FrameworkPropertyMetadata(true, FrameworkPropertyMetadataOptions.AffectsRender));
-
         [Localizability(LocalizationCategory.Text)]
         public string MarkdownText
         {
@@ -38,13 +33,7 @@ namespace Bloxstrap.UI.Elements.Controls
             set => SetValue(MarkdownTextProperty, value);
         }
 
-        public bool LinkColour
-        {
-            get => (bool)GetValue(LinkColourProperty);
-            set => SetValue(LinkColourProperty, value);
-        }
-
-        private System.Windows.Documents.Inline? GetWpfInlineFromMarkdownInline(Markdig.Syntax.Inlines.Inline? inline)
+        private static System.Windows.Documents.Inline? GetWpfInlineFromMarkdownInline(Markdig.Syntax.Inlines.Inline? inline)
         {
             if (inline is LiteralInline literalInline)
             {
@@ -83,23 +72,16 @@ namespace Bloxstrap.UI.Elements.Controls
                 string? url = linkInline.Url;
                 var textInline = linkInline.FirstChild;
 
+                if (string.IsNullOrEmpty(url))
+                    return GetWpfInlineFromMarkdownInline(textInline);
+
                 var childInline = GetWpfInlineFromMarkdownInline(textInline);
 
-                if (!string.IsNullOrEmpty(url) && (url.StartsWith("http://") || url.StartsWith("https://")))
+                return new Hyperlink(childInline)
                 {
-                    var hyperlink = new Hyperlink(childInline)
-                    {
-                        Command = GlobalViewModel.OpenWebpageCommand,
-                        CommandParameter = url
-                    };
-
-                    if (!LinkColour)
-                        hyperlink.Foreground = Foreground;
-
-                    return hyperlink;
-                }
-
-                return childInline;
+                    Command = GlobalViewModel.OpenWebpageCommand,
+                    CommandParameter = url
+                };
             }
             else if (inline is LineBreakInline)
             {
@@ -129,10 +111,10 @@ namespace Bloxstrap.UI.Elements.Controls
 
             markdownTextBlock.Inlines.Clear();
 
-            var lastBlock = document.Last();
+            var lastBlock = document.LastOrDefault();
 
             // matt was evidently very tired on the night he was first writing this
-            // https://github.com/bloxstraplabs/bloxstrap/blob/289b9dec77cf35b2cc6504019bc9c7701626be1f/Bloxstrap/UI/Elements/Controls/MarkdownTextBlock.cs#L111
+            // https://github.com/selvoxel/corestrap/blob/289b9dec77cf35b2cc6504019bc9c7701626be1f/Bloxstrap/UI/Elements/Controls/MarkdownTextBlock.cs#L111
             foreach (var block in document)
             {
                 if (block is not ParagraphBlock paragraphBlock || paragraphBlock.Inline is null)

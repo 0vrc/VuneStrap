@@ -22,12 +22,18 @@ namespace Bloxstrap.UI
             if (App.LaunchSettings.QuietFlag.Active)
                 return;
 
+            string topLine = Strings.Dialog_PlayerError_FailedLaunch;
+
+            if (crash)
+                topLine = Strings.Dialog_PlayerError_Crash;
+
             string info = String.Format(
-                Strings.Dialog_PlayerError_FailedLaunch,
-                $"https://corestrap.app/wiki/help/roblox-crashes-or-does-not-launch/"
+                Strings.Dialog_PlayerError_HelpInformation,
+                $"{App.ProjectHelpLink}/Roblox-crashes-or-does-not-launch",
+                $"{App.ProjectHelpLink}/Switching-between-Roblox-and-Bloxstrap"
             );
 
-            ShowMessageBox(info, MessageBoxImage.Error);
+            ShowMessageBox($"{topLine}\n\n{info}", MessageBoxImage.Error);
         }
 
         public static void ShowExceptionDialog(Exception exception)
@@ -61,7 +67,7 @@ namespace Bloxstrap.UI
             try
             {
                 if (App.Settings.Prop.SelectedCustomTheme == null)
-                    throw new CustomThemeException("CustomTheme.Errors.NoThemeSelected");
+                    throw new Exception("No custom theme selected");
 
                 CustomDialog dialog = new CustomDialog();
                 dialog.ApplyCustomTheme(App.Settings.Prop.SelectedCustomTheme);
@@ -72,7 +78,7 @@ namespace Bloxstrap.UI
                 App.Logger.WriteException(LOG_IDENT, ex);
 
                 if (!App.LaunchSettings.QuietFlag.Active)
-                    ShowMessageBox(string.Format(Strings.CustomTheme_Errors_SetupFailed, ex.Message, "Corestrap"), MessageBoxImage.Error); // NOTE: Bloxstrap is the theme name
+                    Frontend.ShowMessageBox($"Failed to setup custom bootstrapper: {ex.Message}.\nDefaulting to Fluent.", MessageBoxImage.Error);
 
                 return GetBootstrapperDialog(BootstrapperStyle.FluentDialog);
             }
@@ -87,6 +93,8 @@ namespace Bloxstrap.UI
                 BootstrapperStyle.LegacyDialog2011 => new LegacyDialog2011(),
                 BootstrapperStyle.ProgressDialog => new ProgressDialog(),
                 BootstrapperStyle.ClassicFluentDialog => new ClassicFluentDialog(),
+                BootstrapperStyle.TerminalDialog => new TerminalDialog(),   
+                BootstrapperStyle.TwentyFiveDialog => new TwentyFiveDialog(),
                 BootstrapperStyle.ByfronDialog => new ByfronDialog(),
                 BootstrapperStyle.FluentDialog => new FluentDialog(false),
                 BootstrapperStyle.FluentAeroDialog => new FluentDialog(true),

@@ -94,6 +94,7 @@ namespace Bloxstrap.UI.Elements.Bootstrapper
 
         public ClassicFluentDialog()
         {
+            UseOriginalLook(FinalTheme);
             InitializeComponent();
 
             _viewModel = new ClassicFluentDialogViewModel(this);

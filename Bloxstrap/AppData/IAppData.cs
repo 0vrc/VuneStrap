@@ -1,6 +1,6 @@
 ﻿namespace Bloxstrap.AppData
 {
-    internal interface IAppData
+    public interface IAppData
     {
         string ProductName { get; }
 
@@ -8,20 +8,22 @@
 
         string RegistryName { get; }
 
-        string ProcessName { get; }
-
         string ExecutableName { get; }
+
+        string AppDataDirectory { get; }
+
+        string StaticDirectory {  get; }
+
+        string DynamicDirectory {  get; }
 
         string Directory { get; }
 
         string ExecutablePath { get; }
 
-        JsonManager<DistributionState> DistributionStateManager { get; }
+        string CdnExtension { get; }
+        
+        bool SupportsCustomDeployments { get; }
 
-        DistributionState DistributionState { get; }
-
-        List<string> ModManifest { get; }
-
-        IReadOnlyDictionary<string, string> PackageDirectoryMap { get; set; }
+        AppState State { get; }
     }
 }

@@ -5,6 +5,7 @@ using System.Collections.ObjectModel;
 
 using Wpf.Ui.Mvvm.Contracts;
 
+using Bloxstrap.Enums.FlagPresets;
 using Bloxstrap.UI.Elements.Dialogs;
 using Newtonsoft.Json.Linq;
 using System.Xml.Linq;
@@ -20,16 +21,6 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         // using a datagrid is a codebehind thing only and thats it theres literally no way around it
 
         private readonly ObservableCollection<FastFlag> _fastFlagList = new();
-        private readonly List<string> _validPrefixes = new()
-        {
-            "FFlag", "DFFlag", "SFFlag", "FInt", "DFInt", "FString", "DFString", "FLog", "DFLog"
-        };
-
-        // values must match the entire string to avoid cases where half the string
-        // matches but the filter would still be invalid
-        private readonly Regex _boolFilterPattern = new("^(?:true|false)(;[\\d]{1,})+$", RegexOptions.IgnoreCase);
-        private readonly Regex _intFilterPattern = new("^([\\d]{1,})?(;[\\d]{1,})+$", RegexOptions.IgnoreCase);
-        private readonly Regex _stringFilterPattern = new("^[^;]*(;[\\d]{1,})+$", RegexOptions.IgnoreCase);
 
         private bool _showPresets = false;
         private string _searchFilter = "";
@@ -39,8 +30,32 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             InitializeComponent();
         }
 
+        private void SignatureButton_Click(object sender, RoutedEventArgs e)
+        {
+            App.FastFlags.SetSignature((SignaturePreset)((RadioButton)sender).Tag);
+            App.Settings.Prop.UseFastFlagManager = true; // or Roblox wouldn't get them
+
+            // so that the table shows what the preset has set
+            TogglePresetsButton.IsChecked = true;
+            _showPresets = true;
+            ClearSearch();
+        }
+
+        private void UpdateSignature()
+        {
+            bool managed = App.Settings.Prop.UseFastFlagManager; // or Roblox doesn't get the flags, so no preset is active
+            var active = managed ? App.FastFlags.GetSignature() : null;
+
+            foreach (RadioButton button in ((StackPanel)SignatureOption.InnerContent).Children)
+                button.IsChecked = (SignaturePreset)button.Tag == active;
+
+            SignatureOption.Description = Strings.Menu_FastFlagEditor_Signature_Description + (managed ? "" : " " + Strings.Menu_FastFlagEditor_Signature_ManagerOff);
+        }
+
         private void ReloadList()
         {
+            UpdateSignature();
+
             var selectedEntry = DataGrid.SelectedItem as FastFlag;
 
             _fastFlagList.Clear();
@@ -59,7 +74,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 {
                     // Enabled = true,
                     Name = pair.Key,
-                    Value = pair.Value.ToString()!
+                    Value = pair.Value?.ToString() ?? ""
                 };
 
                 /* if (entry.Name.StartsWith("Disable"))
@@ -95,9 +110,16 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 ReloadList();
         }
 
-        private void ShowAddDialog()
+        private void ShowAddDialog(string? json = null)
         {
             var dialog = new AddFastFlagDialog();
+
+            if (json is not null)
+            {
+                dialog.Tabs.SelectedIndex = 1;
+                dialog.JsonTextBox.Text = json;
+            }
+
             dialog.ShowDialog();
 
             if (dialog.Result != MessageBoxResult.OK)
@@ -115,12 +137,6 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
             if (App.FastFlags.GetValue(name) is null)
             {
-                if (!ValidateFlagEntry(name, value))
-                {
-                    ShowAddDialog();
-                    return;
-                }
-
                 entry = new FastFlag
                 {
                     // Enabled = true,
@@ -128,12 +144,13 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                     Value = value
                 };
 
-                if (!name.Contains(_searchFilter))
+                if (!name.Contains(_searchFilter, StringComparison.OrdinalIgnoreCase))
                     ClearSearch();
 
                 _fastFlagList.Add(entry);
 
                 App.FastFlags.SetValue(entry.Name, entry.Value);
+                UpdateSignature();
             }
             else
             {
@@ -148,7 +165,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                     refresh = true;
                 }
 
-                if (!name.Contains(_searchFilter))
+                if (!name.Contains(_searchFilter, StringComparison.OrdinalIgnoreCase))
                 {
                     ClearSearch(false);
                     refresh = true;
@@ -167,6 +184,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         private void ImportJSON(string json)
         {
             Dictionary<string, object>? list = null;
+            string typed = json;
 
             json = json.Trim();
 
@@ -204,7 +222,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                     MessageBoxImage.Error
                 );
 
-                ShowAddDialog();
+                ShowAddDialog(typed);
 
                 return;
             }
@@ -255,51 +273,10 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 if (val is null)
                     continue;
 
-                if (!ValidateFlagEntry(pair.Key, val))
-                    continue;
-
                 App.FastFlags.SetValue(pair.Key, pair.Value);
             }
 
             ClearSearch();
-        }
-
-        private bool ValidateFlagEntry(string name, string value)
-        {
-            string lowerValue = value.ToLowerInvariant();
-            string errorMessage = "";
-
-            if (!_validPrefixes.Any(name.StartsWith))
-                errorMessage = Strings.Menu_FastFlagEditor_InvalidPrefix;
-            else if (!name.All(x => char.IsLetterOrDigit(x) || x == '_'))
-                errorMessage = Strings.Menu_FastFlagEditor_InvalidCharacter;
-            
-            if (name.EndsWith("_PlaceFilter") || name.EndsWith("_DataCenterFilter"))
-                errorMessage = !ValidateFilter(name, value) ? Strings.Menu_FastFlagEditor_InvalidPlaceFilter : ""; 
-            else if ((name.StartsWith("FInt") || name.StartsWith("DFInt")) && !Int32.TryParse(value, out _))
-                errorMessage = Strings.Menu_FastFlagEditor_InvalidNumberValue;
-            else if ((name.StartsWith("FFlag") || name.StartsWith("DFFlag")) && lowerValue != "true" && lowerValue != "false")
-                errorMessage = Strings.Menu_FastFlagEditor_InvalidBoolValue;
-            
-            if (!String.IsNullOrEmpty(errorMessage))
-            { 
-                Frontend.ShowMessageBox(String.Format(errorMessage, name), MessageBoxImage.Error);
-                return false;
-            }
-
-            return true;
-        }
-
-        private bool ValidateFilter(string name, string value)
-        {
-            if(name.StartsWith("FFlag") || name.StartsWith("DFFlag"))
-                return _boolFilterPattern.IsMatch(value);
-            if (name.StartsWith("FInt") || name.StartsWith("DFInt"))
-                return _intFilterPattern.IsMatch(value);
-            if (name.StartsWith("FString") || name.StartsWith("DFString") || name.StartsWith("FLog") || name.StartsWith("DFLog"))
-                return _stringFilterPattern.IsMatch(value);
-            
-            return false;
         }
 
         // refresh list on page load to synchronize with preset page
@@ -310,7 +287,8 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             if (e.Row.DataContext is not FastFlag entry)
                 return;
 
-            if (e.EditingElement is not TextBox textbox)
+            // Escape raises this too, with what was typed still in the box
+            if (e.EditAction != DataGridEditAction.Commit || e.EditingElement is not TextBox textbox)
                 return;
 
             switch (e.Column.Header)
@@ -321,6 +299,14 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
                     if (newName == oldName)
                         return;
+
+                    if (!AddFastFlagDialog.IsValidName(newName))
+                    {
+                        Frontend.ShowMessageBox(String.Format(Strings.Menu_FastFlagEditor_InvalidCharacter, newName), MessageBoxImage.Information);
+                        e.Cancel = true;
+                        textbox.Text = oldName;
+                        return;
+                    }
 
                     if (App.FastFlags.GetValue(newName) is not null)
                     {
@@ -344,17 +330,12 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                     string oldValue = entry.Value;
                     string newValue = textbox.Text;
 
-                    if (!ValidateFlagEntry(entry.Name, newValue))
-                    {
-                        e.Cancel = true;
-                        textbox.Text = oldValue;
-                        return;
-                    }
-
                     App.FastFlags.SetValue(entry.Name, newValue);
 
                     break;
             }
+
+            UpdateSignature();
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
@@ -377,6 +358,8 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 _fastFlagList.Remove(entry);
                 App.FastFlags.SetValue(entry.Name, null);
             }
+
+            UpdateSignature();
         }
 
         private void ToggleButton_Click(object sender, RoutedEventArgs e)
@@ -390,7 +373,23 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
         private void ExportJSONButton_Click(object sender, RoutedEventArgs e)
         {
-            string json = JsonSerializer.Serialize(App.FastFlags.Prop, new JsonSerializerOptions { WriteIndented = true });
+            Dictionary<string, object> FFlagsForExporting = new Dictionary<string, object>();
+
+            var IncludePresetsDialog = Frontend.ShowMessageBox(
+                Strings.Menu_FastFlagEditor_ExportJson_IncludePresets,
+                MessageBoxImage.Question, 
+                MessageBoxButton.YesNo
+                );
+
+            foreach (var Flag in App.FastFlags.Prop)
+            {
+                if (App.FastFlags.IsPreset(Flag.Key) && IncludePresetsDialog != MessageBoxResult.Yes) 
+                    continue;
+
+                FFlagsForExporting.Add(Flag.Key, Flag.Value);
+            }
+
+            string json = JsonSerializer.Serialize(FFlagsForExporting, new JsonSerializerOptions { WriteIndented = true });
             Clipboard.SetDataObject(json);
             Frontend.ShowMessageBox(Strings.Menu_FastFlagEditor_JsonCopiedToClipboard, MessageBoxImage.Information);
         }

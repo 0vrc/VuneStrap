@@ -7,7 +7,7 @@ namespace Bloxstrap.Utility
     {
         private static GenericTriState _loadStatus = GenericTriState.Unknown;
 
-        public static void Create(string exePath, string exeArgs, string lnkPath)
+        public static void Create(string exePath, string exeArgs, string lnkPath, string? iconPath = null)
         {
             const string LOG_IDENT = "Shortcut::Create";
 
@@ -16,12 +16,12 @@ namespace Bloxstrap.Utility
 
             try
             {
-                ShellLink.Shortcut.CreateShortcut(exePath, exeArgs, exePath, 0).WriteToFile(lnkPath);
+                ShellLink.Shortcut.CreateShortcut(exePath, exeArgs, iconPath ?? exePath, 0).WriteToFile(lnkPath);
 
                 if (_loadStatus != GenericTriState.Successful)
                     _loadStatus = GenericTriState.Successful;
             }
-            catch (Exception ex)
+            catch (FileNotFoundException ex)
             {
                 App.Logger.WriteLine(LOG_IDENT, $"Failed to create a shortcut for {lnkPath}!");
                 App.Logger.WriteException(LOG_IDENT, ex);
@@ -31,7 +31,7 @@ namespace Bloxstrap.Utility
 
                 _loadStatus = GenericTriState.Failed;
 
-                Frontend.ShowMessageBox(Strings.Dialog_CannotCreateShortcuts, MessageBoxImage.Warning);
+                Frontend.ShowMessageBox(Strings.Dialog_CannotCreateShortcuts, MessageBoxImage.Information);
             }
         }
     }

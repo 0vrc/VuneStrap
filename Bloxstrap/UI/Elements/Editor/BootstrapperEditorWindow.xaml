@@ -13,71 +13,54 @@
     Title="{Binding Path=Title, Mode=OneTime}"
     Width="1000"
     Height="500"
+    ExtendsContentIntoTitleBar="True"
     d:DataContext="{d:DesignInstance dmodels:BootstrapperEditorWindowViewModel,
                                      IsDesignTimeCreatable=True}"
     Background="{ui:ThemeResource ApplicationBackgroundBrush}"
     Closing="OnClosing"
-    ExtendsContentIntoTitleBar="True"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
-    <Grid>
+    <Grid Background="{DynamicResource MainWindowBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
+        <Border Grid.RowSpan="3" Background="{DynamicResource ContentBackgroundBrush}" />
+
         <ui:TitleBar
             x:Name="RootTitleBar"
             Title="{Binding Path=Title, Mode=OneTime}"
             Grid.Row="0"
-            Padding="8"
             ForceShutdown="False"
-            Icon="pack://application:,,,/App.ico"
+            Icon="pack://application:,,,/VuneStrap.ico"
             MinimizeToTray="False"
             UseSnapLayout="True" />
 
         <avalonedit:TextEditor
             x:Name="UIXML"
             Grid.Row="1"
-            Margin="10,10,10,0"
+            Margin="16,0,16,12"
             ShowLineNumbers="True"
             Style="{StaticResource NewTextEditor}"
             SyntaxHighlighting="XML" />
 
-        <ui:Button
-            Grid.Row="2"
-            Margin="10"
-            Command="{Binding Path=OpenThemeFolderCommand, Mode=OneTime}"
-            Content="{x:Static resources:Strings.CustomTheme_Editor_OpenThemeDirectory}" />
-
-        <Grid
-            Grid.Row="2"
-            Margin="10"
-            HorizontalAlignment="Right">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-
-            <ui:Button
-                Grid.Column="0"
-                Margin="0,0,4,0"
-                Command="{Binding Path=PreviewCommand, Mode=OneTime}"
-                Content="{x:Static resources:Strings.CustomTheme_Editor_Preview}" />
-
-            <ui:Button
-                Grid.Column="1"
-                Margin="4,0,0,0"
-                Appearance="Primary"
-                Command="{Binding Path=SaveCommand, Mode=OneTime}"
-                Content="{x:Static resources:Strings.CustomTheme_Editor_Save}" />
-        </Grid>
+        <!--  Bottom bar, like the settings window's  -->
+        <Border Grid.Row="2" Padding="16,12" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="0,1,0,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <ui:Button Command="{Binding Path=PreviewCommand, Mode=OneTime}" Content="{x:Static resources:Strings.CustomTheme_Editor_Preview}" />
+                    <ui:Button Margin="8,0,0,0" Appearance="Primary" Command="{Binding Path=SaveCommand, Mode=OneTime}" Content="{x:Static resources:Strings.CustomTheme_Editor_Save}" />
+                </StackPanel>
+                <ui:Button HorizontalAlignment="Left" Command="{Binding Path=OpenThemeFolderCommand, Mode=OneTime}" Content="{x:Static resources:Strings.CustomTheme_Editor_OpenThemeDirectory}" />
+            </DockPanel>
+        </Border>
 
         <ui:Snackbar
             x:Name="Snackbar"
             Grid.RowSpan="3"
-            Margin="200,0,200,20"
+            Margin="32,0,32,72"
             Panel.ZIndex="9"
             Timeout="3000" />
     </Grid>

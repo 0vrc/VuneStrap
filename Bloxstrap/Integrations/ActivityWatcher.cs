@@ -1,7 +1,8 @@
-namespace Bloxstrap.Integrations
+﻿namespace Bloxstrap.Integrations
 {
     public class ActivityWatcher : IDisposable
     {
+
         private const string GameMessageEntry                = "[FLog::CreatorOutput] [BloxstrapRPC]";
         private const string GameJoiningEntry                = "[FLog::Output] ! Joining game";
 
@@ -12,9 +13,10 @@ namespace Bloxstrap.Integrations
         private const string GameTeleportingEntry            = "[FLog::UgcExperienceController] UgcExperienceController: doTeleport: joinScriptUrl";
         private const string GameJoiningUniverseEntry        = "[FLog::GameJoinLoadTime] Report game_join_loadtime:";
         private const string GameJoiningUDMUXEntry           = "[FLog::Network] UDMUX Address = ";
-        private const string GameJoinedEntry                 = "[FLog::Network] Replicator created: ";
+        private const string GameJoinedEntry                 = "[FLog::Network] serverId:";
         private const string GameDisconnectedEntry           = "[FLog::Network] Time to disconnect replication data:";
         private const string GameLeavingEntry                = "[FLog::SingleSurfaceApp] leaveUGCGameInternal";
+        private const string GameServerUptimeEntry           = "[FLog::Output] Server Prefix: ";
 
         private const string GameJoiningEntryPattern         = @"! Joining game '([0-9a-f\-]{36})' place ([0-9]+) at ([0-9\.]+)";
         private const string GameJoinReferralPattern         = @"referral_page:([^,]+)";
@@ -23,12 +25,14 @@ namespace Bloxstrap.Integrations
         private const string GameJoiningUDMUXPattern         = @"UDMUX Address = ([0-9\.]+), Port = [0-9]+ \| RCC Server Address = ([0-9\.]+), Port = [0-9]+";
         private const string GameJoinedEntryPattern          = @"serverId: ([0-9\.]+)\|[0-9]+";
         private const string GameMessageEntryPattern         = @"\[BloxstrapRPC\] (.*)";
+        private const string GameServerUptimePattern         = @"Server Prefix:.+_(\d{8}T\d{6}Z)_RCC_[0-9a-z]+";
 
         private int _logEntriesRead = 0;
         private bool _teleportMarker = false;
         private bool _reservedTeleportMarker = false;
-        
+
         public event EventHandler<string>? OnLogEntry;
+        public event EventHandler? ShowNotif;
         public event EventHandler? OnGameJoin;
         public event EventHandler? OnGameLeave;
         public event EventHandler? OnLogOpen;
@@ -49,6 +53,10 @@ namespace Bloxstrap.Integrations
         public List<ActivityData> History = new();
 
         public bool IsDisposed = false;
+
+        public PrivateServerData? PrivateServer { get; init; }
+
+        private bool _privateCodeUsed = false;
 
         public ActivityWatcher(string? logFile = null)
         {
@@ -75,7 +83,7 @@ namespace Bloxstrap.Integrations
 
             if (String.IsNullOrEmpty(LogLocation))
             {
-                string logDirectory = Path.Combine(Paths.LocalAppData, "Roblox\\logs");
+                string logDirectory = Paths.RobloxLogs;
 
                 if (!Directory.Exists(logDirectory))
                     return;
@@ -90,7 +98,7 @@ namespace Bloxstrap.Integrations
                 {
                     logFileInfo = new DirectoryInfo(logDirectory)
                         .GetFiles()
-                        .Where(x => x.Name.Contains("Player", StringComparison.OrdinalIgnoreCase) && x.CreationTime <= DateTime.Now)
+                        .Where(x => x.Name.Contains("Player", StringComparison.OrdinalIgnoreCase) && !x.Name.Contains("CrashHandler", StringComparison.OrdinalIgnoreCase) && x.CreationTime <= DateTime.Now)
                         .OrderByDescending(x => x.CreationTime)
                         .First();
 
@@ -170,7 +178,6 @@ namespace Bloxstrap.Integrations
             if (!InGame && Data.PlaceId == 0)
             {
                 // We are not in a game, nor are in the process of joining one
-                
                 if (logMessage.StartsWith(GameJoiningEntry))
                 {
                     Match match = Regex.Match(logMessage, GameJoiningEntryPattern);
@@ -186,9 +193,6 @@ namespace Bloxstrap.Integrations
                     Data.PlaceId = long.Parse(match.Groups[2].Value);
                     Data.JobId = match.Groups[1].Value;
                     Data.MachineAddress = match.Groups[3].Value;
-
-                    if (App.Settings.Prop.ShowServerDetails && Data.MachineAddressValid)
-                        _ = Data.QueryServerLocation();
 
                     if (_teleportMarker)
                     {
@@ -230,7 +234,16 @@ namespace Bloxstrap.Integrations
                         string referral = loadTimeMatch.Groups[1].Value;
 
                         if (referral.Contains("RequestPrivateGame", StringComparison.OrdinalIgnoreCase) || referral.Contains("GameDetailPageJSHybridEvent", StringComparison.OrdinalIgnoreCase))
+                        {
                             Data.ServerType = ServerType.Private;
+
+                            if (!_privateCodeUsed && PrivateServer is not null && Data.PlaceId == PrivateServer.PlaceId)
+                            {
+                                Data.AccessCode = PrivateServer.AccessCode;
+                                Data.LinkCode = PrivateServer.LinkCode ?? string.Empty;
+                                _privateCodeUsed = true;
+                            }
+                        }
                     }
 
                     if (History.Any())
@@ -254,13 +267,19 @@ namespace Bloxstrap.Integrations
 
                     Data.MachineAddress = match.Groups[1].Value;
 
-                    if (App.Settings.Prop.ShowServerDetails)
-                        _ = Data.QueryServerLocation();
-
                     App.Logger.WriteLine(LOG_IDENT, $"Server is UDMUX protected ({Data})");
                 }
                 else if (logMessage.StartsWith(GameJoinedEntry))
                 {
+                    Match match = Regex.Match(logMessage, GameJoinedEntryPattern);
+
+                    if (match.Groups.Count != 2 || match.Groups[1].Value != Data.MachineAddress)
+                    {
+                        App.Logger.WriteLine(LOG_IDENT, $"Failed to assert format for game joined entry");
+                        App.Logger.WriteLine(LOG_IDENT, logMessage);
+                        return;
+                    }
+
                     App.Logger.WriteLine(LOG_IDENT, $"Joined Game ({Data})");
 
                     InGame = true;
@@ -289,7 +308,6 @@ namespace Bloxstrap.Integrations
                 {
                     App.Logger.WriteLine(LOG_IDENT, $"Initiating teleport to server ({Data})");
                     _teleportMarker = true;
-
                     var joinTypeMatch = Regex.Match(logMessage, GameTeleportJoinTypePattern);
                     if (joinTypeMatch.Success && int.TryParse(joinTypeMatch.Groups[1].Value, out int joinTypeId))
                     {
@@ -302,6 +320,8 @@ namespace Bloxstrap.Integrations
                             App.Logger.WriteLine(LOG_IDENT, "Detected reserved server teleport");
                         }
                     }
+                    else
+                        App.Logger.WriteLine(LOG_IDENT, "Failed to detect teleport type");
                 }
                 else if (logMessage.StartsWith(GameMessageEntry))
                 {
@@ -379,6 +399,29 @@ namespace Bloxstrap.Integrations
                     OnRPCMessage?.Invoke(this, message);
 
                     LastRPCRequest = DateTime.Now;
+                }
+                else if (logMessage.StartsWith(GameServerUptimeEntry))
+                {
+                    Match match = Regex.Match(logMessage, GameServerUptimePattern);
+
+                    if (!match.Success && match.Groups.Count == 2)
+                    {
+                        App.Logger.WriteLine(LOG_IDENT, $"Failed to assert format for server uptime entry");
+                        App.Logger.WriteLine(LOG_IDENT, logMessage);
+                        return;
+                    }
+
+                    string startTime = match.Groups[1].Value;
+
+                    App.Logger.WriteLine(LOG_IDENT, $"Server started at {startTime}");
+
+                    Data.StartTime = DateTime.ParseExact(startTime, "yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal);
+
+                    // ip should be fetched by now
+                    if (App.Settings.Prop.ShowServerDetails && Data.MachineAddressValid)
+                        _ = Data.QueryServerLocation();
+
+                    ShowNotif?.Invoke(this, null!);
                 }
             }
         }

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -59,46 +59,46 @@
             : using a System.ComponentModel.TypeConverter
             : and then encoded with base64 encoding.
     -->
-  <xsd:schema xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="root">
-    <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
     <xsd:element name="root" msdata:IsDataSet="true">
       <xsd:complexType>
         <xsd:choice maxOccurs="unbounded">
           <xsd:element name="metadata">
             <xsd:complexType>
               <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
               </xsd:sequence>
-              <xsd:attribute name="name" use="required" type="xsd:string"/>
-              <xsd:attribute name="type" type="xsd:string"/>
-              <xsd:attribute name="mimetype" type="xsd:string"/>
-              <xsd:attribute ref="xml:space"/>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
             </xsd:complexType>
           </xsd:element>
           <xsd:element name="assembly">
             <xsd:complexType>
-              <xsd:attribute name="alias" type="xsd:string"/>
-              <xsd:attribute name="name" type="xsd:string"/>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
             </xsd:complexType>
           </xsd:element>
           <xsd:element name="data">
             <xsd:complexType>
               <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
-                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2"/>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
               </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1"/>
-              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3"/>
-              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4"/>
-              <xsd:attribute ref="xml:space"/>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
             </xsd:complexType>
           </xsd:element>
           <xsd:element name="resheader">
             <xsd:complexType>
               <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
               </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" use="required"/>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
             </xsd:complexType>
           </xsd:element>
         </xsd:choice>
@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Corestrap 未能自動更新到版本 {0}。請自行到官方網站下載最新版本並執行它來手動更新。</value>
+    <value>VuneStrap 未能自動更新到版本 {0}。請自行到官方網站下載最新版本並執行它來手動更新。</value>
   </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox 當前正在運行，開啟另一個窗口將會關掉它。您確定要繼續開啟嗎？</value>
@@ -127,13 +127,13 @@
     <value>Roblox 伺服器可能發生了故障；請參閱 {0} 以了解更多資訊。</value>
   </data>
   <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>無法連線，這可能是因為您的網路問題或者是防火牆設定，如果您的網路連線沒問題，請確認你的防毒軟體沒有干預 Corestrap 的網路權限。</value>
+    <value>無法連線，這可能是因為您的網路問題或者是防火牆設定，如果您的網路連線沒問題，請確認你的防毒軟體沒有干預 VuneStrap 的網路權限。</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
-    <value>您必須先安裝 Corestrap 才能解除安裝。</value>
+    <value>您要先安裝VuneStrap才能解除安裝。</value>
   </data>
   <data name="Bootstrapper.NotEnoughSpace" xml:space="preserve">
-    <value>你的電腦沒有足夠磁碟空間來安裝 Corestrap 和 Roblox ，請先釋放一些磁碟空間然後再試一遍。</value>
+    <value>你的電腦沒有足夠磁碟空間來安裝VuneStrap和Roblox，請先釋放一些磁碟空間然後再試一遍。</value>
   </data>
   <data name="Bootstrapper.Status.ApplyingModifications" xml:space="preserve">
     <value>正在套用 Roblox 修改</value>
@@ -157,9 +157,6 @@
   <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
     <value>正在更新 {product}...</value>
   </data>
-  <data name="Bootstrapper.Status.UpgradingBloxstrap" xml:space="preserve">
-    <value>正在取得新版 Corestrap...</value>
-  </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>正在等待其他 Roblox 進程...</value>
   </data>
@@ -172,10 +169,10 @@
     <comment>Text for style previews that use text button that says "Cancel"</comment>
   </data>
   <data name="Bootstrapper.SuccessfullyUninstalled" xml:space="preserve">
-    <value>Corestrap 解除安裝成功</value>
+    <value>VuneStrap解除安裝成功</value>
   </data>
   <data name="Bootstrapper.Uninstall.RobloxRunning" xml:space="preserve">
-    <value>Roblox 目前正在運行，但在解除安裝 Corestrap 之前必須先關閉它。您現在要關閉 Roblox 嗎？</value>
+    <value>Roblox 正在運行中，但在解除安裝 VuneStrap 之前，你必須先關閉 Roblox，請問你現在要關閉 Roblox 嗎？</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
     <value>Roblox 需要使用 Windows Media Foundation 元件（Windows 媒體基礎元件）。您的系統似乎缺少這些元件，可能是因為您使用的是 Windows 「N」版本。請先安裝這些元件，然後再啟動 Roblox。</value>
@@ -279,22 +276,17 @@
     <value>連接錯誤</value>
   </data>
   <data name="Dialog.Connectivity.UnableToConnect" xml:space="preserve">
-    <value>Corestrap 未能連接至 {0}</value>
+    <value>VuneStrap 未能連接至 {0}</value>
     <comment>{0} is the name of a service (i.e. Roblox, GitHub)</comment>
   </data>
   <data name="Dialog.Exception.CopyLogContents" xml:space="preserve">
     <value>複製日誌内容</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>發生例外狀況</value>
-  </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>[Corestrap Wiki]({0}) 中可能已有此問題的解決方案。
-
-若未找到，請透過 [GitHub Issue]({1}) 回報此例外狀況，並附上紀錄檔。</value>
+    <value>執行VuneStrap時出現了錯誤</value>
   </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
-    <value>Corestrap 異常</value>
+    <value>VuneStrap異常</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>自定義</value>
@@ -309,10 +301,10 @@
     <value>僞Byfron（2023）</value>
   </data>
   <data name="Enums.BootstrapperStyle.ClassicFluentDialog" xml:space="preserve">
-    <value>Corestrap（經典）</value>
+    <value>VuneStrap（經典）</value>
   </data>
   <data name="Enums.BootstrapperStyle.FluentAeroDialog" xml:space="preserve">
-    <value>Corestrap（透明）</value>
+    <value>VuneStrap（透明）</value>
   </data>
   <data name="Enums.BootstrapperStyle.LegacyDialog2008" xml:space="preserve">
     <value>經典（2008 - 2011）</value>
@@ -356,6 +348,18 @@
   <data name="Enums.FlagPresets.InGameMenuVersion.V4" xml:space="preserve">
     <value>2023 (V4)</value>
   </data>
+  <data name="Enums.FlagPresets.LightingMode.Default" xml:space="preserve">
+    <value>以遊戲預設為主</value>
+  </data>
+  <data name="Enums.FlagPresets.LightingMode.Future" xml:space="preserve">
+    <value>Future (第三階段)</value>
+  </data>
+  <data name="Enums.FlagPresets.LightingMode.ShadowMap" xml:space="preserve">
+    <value>ShadowMap (第二階段)</value>
+  </data>
+  <data name="Enums.FlagPresets.LightingMode.Voxel" xml:space="preserve">
+    <value>Voxel (第一階段)</value>
+  </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve">
     <value>Direct3D 10</value>
   </data>
@@ -378,10 +382,10 @@
     <value>明亮</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
-    <value>Corestrap 已經更新至 v{0}</value>
+    <value>VuneStrap 已經更新至 v{0}</value>
   </data>
   <data name="InstallChecker.VersionDifferentThanInstalled" xml:space="preserve">
-    <value>你目前運行的Corestrap版本和你目前已安裝的版本不同。請問你要升級目前已安裝的版本嗎？</value>
+    <value>你目前運行的VuneStrap版本和你目前已安裝的版本不同。請問你要升級目前已安裝的版本嗎？</value>
   </data>
   <data name="Menu.About.Contributors" xml:space="preserve">
     <value>貢獻者</value>
@@ -390,7 +394,7 @@
     <value>代碼</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>以下是對Corestrap有顯著貢獻的人，幫助它成為現在的樣子。</value>
+    <value>以下是對Fishstrap有顯著貢獻的人，幫助它成為現在的樣子。</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>功能建議</value>
@@ -401,17 +405,11 @@
   <data name="Menu.About.Description" xml:space="preserve">
     <value>一個專為 Roblox 設計，具有許多實用功能的第三方啟動器。</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Discord 伺服器</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>Github 代碼庫</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>幫助和資訊</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>授權條款</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>BSD 2-clause 授權條款</value>
@@ -420,7 +418,7 @@
     <value>MIT 授權條款</value>
   </data>
   <data name="Menu.About.ReportIssue" xml:space="preserve">
-    <value>回報問題</value>
+    <value>報告錯誤</value>
   </data>
   <data name="Menu.About.Title" xml:space="preserve">
     <value>關於</value>
@@ -436,7 +434,7 @@
     <value>在關閉所有目前開啟的 Roblox 用戶端之前，並非所有變更都會立即生效。</value>
   </data>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
-    <value>Corestrap 已經在執行中</value>
+    <value>VuneStrap已經在執行中</value>
   </data>
   <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
     <value>你可以讓它看起來與眾不同，如經典，亦或者就像 Roblox。</value>
@@ -463,13 +461,13 @@
     <value>標題</value>
   </data>
   <data name="Menu.Appearance.Description" xml:space="preserve">
-    <value>設定Corestrap的主題。</value>
+    <value>設定VuneStrap的主題。</value>
   </data>
   <data name="Menu.Appearance.Global.Theme.Title" xml:space="preserve">
     <value>全局主題</value>
   </data>
   <data name="Menu.Appearance.Icon.Description" xml:space="preserve">
-    <value>選擇Corestrap的圖示。</value>
+    <value>選擇VuneStrap的圖示。</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>圖標</value>
@@ -487,10 +485,10 @@
     <value>外觀</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Description" xml:space="preserve">
-    <value>Corestrap 在啟動 Roblox 時會自動進行檢查目前版本並且更新（如果有的話）。</value>
+    <value>VuneStrap在啟動Roblox時會自動進行檢查目前版本並且更新（如果有的話）。</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
-    <value>自動更新Corestrap</value>
+    <value>自動更新VuneStrap</value>
   </data>
   <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
     <value>防止因意外啟動另一個Roblox程式而導致當前運行的程式被關閉。</value>
@@ -499,7 +497,7 @@
     <value>在啟動另一個 Roblox 程式時顯示的確認訊息</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
-    <value>設定 Corestrap 在啟動 Roblox 時應執行的操作。</value>
+    <value>設定 VuneStrap 在啟動 Roblox 時應執行的操作。</value>
   </data>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Description" xml:space="preserve">
     <value>Roblox會在下次啟動時進行重新安裝。</value>
@@ -572,12 +570,30 @@
   <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
     <value>Fast Flag 編輯器</value>
   </data>
+  <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
+    <value>返回上一步</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Warning.Continue" xml:space="preserve">
+    <value>我知道我在做什麼</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Warning.Header" xml:space="preserve">
+    <value>你知道你在做什麼嗎？</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Warning.Text" xml:space="preserve">
+    <value>Fast Flags 非常強大，但這些功能原本是設計給 Roblox 工程師使用的。雖然它們可能非常有用，但手動設定可能會導致嚴重的穩定性和功能問題。如果你不確定自己在做什麼，請不要使用編輯器。
+
+請不要使用此功能來導入其他人提供的龐大「Flag 列表」，例如那些聲稱可以改善效能的 Fast Flags。 這些列表可能會引發上述問題，並且會對你造成非常多困擾，因為你無法完全了解它們更改了什麼。如果你正打算這麼做，回頭是岸。</value>
+  </data>
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>控制 Roblox 引擎的特定參數和功能的設定。</value>
   </data>
   <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
     <value>管理您的 Fast Flags；請小心使用。</value>
     <comment>Title is Menu.FastFlagEditor.Title</comment>
+  </data>
+  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
+    <value>了解更多有關 Fast Flags 的資訊，了解這些預設的功能以及如何使用它們。</value>
+    <comment>Title is Common.Help</comment>
   </data>
   <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
     <value>Alt + Enter鍵啟用為Direct3D [全螢幕獨佔模式]({0}) 已預設啟用。</value>
@@ -601,23 +617,13 @@
     <value>圖標文件</value>
   </data>
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
-    <value>Corestrap無法在此處資料夾安裝，請選擇在其他位置安裝，或點擊“重設”按鈕來使用其預設安裝路徑。</value>
-  </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>您所選擇用來安裝Corestrap的資料夾已經存在而且還有其他檔案。強烈建議將Corestrap安裝到自己的獨立資料夾中。
-
-建議更改為以下路徑：
-{0}
-
-請問您是否更改為建議路徑？
-選擇「不」會無視此警告並繼續安裝。</value>
-    <comment>{0} is a file path</comment>
+    <value>VuneStrap無法在此處資料夾安裝，請選擇在其他位置安裝，或點擊“重設”按鈕來使用其預設安裝路徑。</value>
   </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>你必須設置一個安裝路徑</value>
   </data>
   <data name="Menu.InstallLocation.NoWritePerms" xml:space="preserve">
-    <value>Corestrap對您選擇的安裝路徑沒有寫入權限，請選擇其他路徑。</value>
+    <value>VuneStrap對您選擇的安裝路徑沒有寫入權限，請選擇其他路徑。</value>
   </data>
   <data name="Menu.Integrations.ActivityTracking" xml:space="preserve">
     <value>活動追蹤</value>
@@ -669,7 +675,7 @@
     <value>不要在離開遊戲後返回主介面</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Description" xml:space="preserve">
-    <value>允許 Corestrap 偵測你正在遊玩的 Roblox 遊戲。某些功能需要此選項被啟用。</value>
+    <value>允許VuneStrap偵測您正在游玩Roblox的游戲，某些功能需要此選項被啟用。</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Title" xml:space="preserve">
     <value>開啟活動追蹤</value>
@@ -702,6 +708,9 @@
   <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
     <value>選擇字體...</value>
   </data>
+  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
+    <value>字體大小可在 “引擎設定” 中進行調整。</value>
+  </data>
   <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
     <value>你選擇的文件不是一個有效的字體文件。</value>
   </data>
@@ -722,9 +731,6 @@
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>首選表情符號類型</value>
-  </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>選擇兩種不同的經典鼠標風格。</value>
   </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>滑鼠游標</value>
@@ -757,7 +763,7 @@
     <value>設定已儲存！</value>
   </data>
   <data name="Menu.Title" xml:space="preserve">
-    <value>Corestrap 設定</value>
+    <value>VuneStrap 設定</value>
   </data>
   <data name="Dialog.LanguageSelector.Header" xml:space="preserve">
     <value>選擇啟動器語言</value>
@@ -769,7 +775,13 @@
     <value>語言</value>
   </data>
   <data name="Menu.Appearance.Language.Description" xml:space="preserve">
-    <value>重新啟動Corestrap以讓變更生效。</value>
+    <value>重新啟動VuneStrap以讓變更生效。</value>
+  </data>
+  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
+    <value>允許使用Roblox官方不支援的語言</value>
+  </data>
+  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
+    <value>只適用於從Roblox網站啟動的遊戲。</value>
   </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023（V4 + 最新UI）</value>
@@ -777,14 +789,20 @@
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>渲染和畫質</value>
   </data>
+  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
+    <value>使用者介面與布局</value>
+  </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
-    <value>允許 Corestrap 管理 Fast Flags</value>
+    <value>允許VuneStrap管理Fast Flags</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Description" xml:space="preserve">
     <value>禁用此功能將阻止任何在此設定的內容應用到 Roblox。</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>反鋸齒等級（MSAA）</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
+    <value>阻止在滑鼠移上頂部的時候出現標題列。</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>紋理品質</value>
@@ -802,7 +820,7 @@
     <value>等級 3（最高）</value>
   </data>
   <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Corestrap 無法下載 Roblox</value>
+    <value>VuneStrap無法下載Roblox</value>
   </data>
   <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
     <value>目前無法下載 Roblox。請閱讀此說明頁面以獲取更多資訊：{0}</value>
@@ -820,10 +838,10 @@
     <comment>Do not translate 'True' and 'False', those must stay in English</comment>
   </data>
   <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>'{0}' 的輸入無效，因為數值必須為整數。</value>
+    <value>'{0}'的條目無效；內容必須是數字</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
-    <value>這次啟動的日誌文件沒有被寫入因為Corestrap未能寫入至在'{0}'的文件夾</value>
+    <value>這次啟動的日誌文件沒有被寫入因為VuneStrap未能寫入至在'{0}'的文件夾</value>
   </data>
   <data name="Common.Default" xml:space="preserve">
     <value>預設</value>
@@ -838,7 +856,7 @@
     <value>'{0}' 的條件無效，因為位置過濾器的條件格式不正確。</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
-    <value>Corestrap 安裝程式</value>
+    <value>VuneStrap 安裝程式</value>
   </data>
   <data name="Installer.Welcome.Title" xml:space="preserve">
     <value>歡迎</value>
@@ -857,18 +875,15 @@
     <value>下一個</value>
   </data>
   <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>感謝您下載 Corestrap。 
+    <value>感謝您下載 VuneStrap。 
 
- {0} 或 {1} 都是 Corestrap 的官方網站。請確保您的 Corestrap 都是從官方來源下載來的。
+ {0} 或 {1} 都是 VuneStrap 的官方網站。請確保您的 VuneStrap 都是從官方來源下載來的。
 
-安裝過程快速簡單，安裝後您將能夠配置 Corestrap 的任何設定。</value>
+安裝過程快速簡單，安裝後您將能夠配置 VuneStrap 的任何設定。</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>請點擊 “下一步” 以繼續。</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>您正在嘗試安裝 Corestrap 的 {0} 版本，但是最新版本是 {1} 。您想下載嗎？</value>
+    <value>您正在嘗試安裝 VuneStrap 的 {0} 版本，但是最新版本是 {1} 。您想下載嗎？</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>選擇安裝位置</value>
@@ -889,16 +904,16 @@
     <value>開始功能表圖示</value>
   </data>
   <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Corestrap 已成功安裝。
+    <value>VuneStrap 已成功安裝。
 
-Roblox 尚未安裝，這將在您第一次使用 Corestrap 啟動時進行。在此之前，您可能想先配置 Corestrap 的設定。
+Roblox 尚未安裝，這將在您第一次使用 VuneStrap 啟動時進行。在此之前，您可能想先配置 VuneStrap 的設定。
 
-另外，請避免使用「Roblox Player」快捷方式來啟動 Roblox，因為 Corestrap 不會與 Roblox 一起啟動。如果您在從網站啟動時看不到 Corestrap 隨同 Roblox 一起啟動，請從桌面上使用 Corestrap 啟動 Roblox 以解決此問題。
+另外，請避免使用「Roblox Player」快捷方式來啟動 Roblox，因為 VuneStrap 不會與 Roblox 一起啟動。如果您在從網站啟動時看不到 VuneStrap 隨同 Roblox 一起啟動，請從桌面上使用 VuneStrap 啟動 Roblox 以解決此問題。
 
 請問您想做什麼？</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
-    <value>更改 Corestrap 的設定</value>
+    <value>更改 VuneStrap 的設定</value>
   </data>
   <data name="Installer.Completion.Settings.Description" xml:space="preserve">
     <value>調整它所提供的所有功能</value>
@@ -910,20 +925,22 @@ Roblox 尚未安裝，這將在您第一次使用 Corestrap 啟動時進行。�
     <value>一切完成後將帶您進入桌面應用程式</value>
   </data>
   <data name="Uninstaller.Title" xml:space="preserve">
-    <value>解除安裝 Corestrap</value>
+    <value>解除安裝 VuneStrap</value>
   </data>
   <data name="Uninstaller.Text" xml:space="preserve">
-    <value>解除安裝將從您的系統中移除 Corestrap，並在預設 Roblox 啟動器仍存在的情況下，自動將其重新設定。
+    <value>解除安裝將從您的系統中刪除 VuneStrap，並重新配置默認的 Roblox 啟動器。
 
-解除安裝過程可能會留下部分殘餘項目，您可能需要手動清除 Corestrap 安裝路徑下的剩餘檔案。
+如果您是因為 Roblox 出現問題，想要解除安裝，請先閱讀 [此幫助頁面]({0})。
 
-Corestrap 安裝位置為「{1}」。</value>
+解除安裝的過程可能無法刪除全部文件。 所以你可能需要手動清理 VuneStrap 的殘留文件。
+
+VuneStrap 安裝在 "{1}"。</value>
   </data>
   <data name="Uninstaller.KeepData.Label" xml:space="preserve">
     <value>保留我的設定和模組</value>
   </data>
   <data name="Uninstaller.KeepData.Description" xml:space="preserve">
-    <value>它們將保存在 Corestrap 安裝的位置，並且會在重新安裝時自動恢復</value>
+    <value>它們將保存在 VuneStrap 安裝的位置，並且會在重新安裝時自動恢復</value>
   </data>
   <data name="Uninstaller.Uninstall" xml:space="preserve">
     <value>解除安裝</value>
@@ -934,29 +951,17 @@ Corestrap 安裝位置為「{1}」。</value>
   <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
     <value>更改設定</value>
   </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>遇到問題了嗎？</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>查看 Wiki 以獲取幫助</value>
-  </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>您目前未安裝 WebView2 執行階段。某些 Roblox 功能（例如桌面應用程式）在沒有它的情況下將無法正常運行。您想現在下載 WebView2 嗎？</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
-    <value>Corestrap 無法為桌面和開始功能表創建捷徑。請稍後通過設置創建捷徑。</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>請您首先在 [Corestrap Wiki]({0}) 查看這個問題是否已被修復。
-
-如果沒有，請向此分支的維護者報告此異常。請勿在 Corestrap 的 GitHub 上開 Issues，因為這是一個非官方的版本。</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
+    <value>VuneStrap 無法為桌面和開始功能表創建捷徑。請稍後通過設置創建捷徑。</value>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>這些是調出多選啟動菜單的一般快捷鍵。特定功能的快捷鍵可以在設定中稍後創建。</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
-    <value>設定 Corestrap 的快速啟動方式。</value>
+    <value>設定 VuneStrap 的快速啟動方式。</value>
   </data>
   <data name="Menu.Shortcuts.General.Title" xml:space="preserve">
     <value>一般設定</value>
@@ -985,9 +990,6 @@ Corestrap 安裝位置為「{1}」。</value>
   <data name="Dialog.AlreadyRunning.Uninstaller" xml:space="preserve">
     <value>請等待解除安裝完成。</value>
   </data>
-  <data name="About.Title" xml:space="preserve">
-    <value>關於 Corestrap</value>
-  </data>
   <data name="About.Licenses.Title" xml:space="preserve">
     <value>授權條款</value>
     <comment>Referring to code licenses; see https://opensource.org/licenses for example</comment>
@@ -999,27 +1001,27 @@ Corestrap 安裝位置為「{1}」。</value>
     <value>您有未儲存的變更。確定要在不儲存的情況下關閉嗎？</value>
   </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
-    <value>您啟動的 Corestrap 版本比當前已安裝的版本舊。
+    <value>您啟動的 VuneStrap 版本比當前已安裝的版本舊。
 可能會發生問題，並且您的設定可能會被更改，請建議重新安裝。
 您確定要繼續嗎？</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
-    <value>Roblox 啟動失敗。
+    <value>Roblox 啟動失敗。</value>
+  </data>
+  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
+    <value>Roblox 已崩潰。</value>
+  </data>
+  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
+    <value>有關此錯誤發生的原因及解決方法，請參閱 [此幫助頁]({0})。
 
-這不一定是 Corestrap 造成的問題。若要釐清原因，請參閱 [此說明頁面]({0})。</value>
+請檢查 Roblox 是否能在 [原版啟動器]({1}) 中執行。
+如果不能，則這不是 VuneStrap 的問題；如果可以，那麼請參閱幫助頁面以為您除錯。</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>由於網絡錯誤，無法載入數據。</value>
   </data>
   <data name="Common.Loading" xml:space="preserve">
     <value>正在載入，請稍等...</value>
-  </data>
-  <data name="About.Supporters.Title" xml:space="preserve">
-    <value>贊助者</value>
-  </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>這些是使用 Ko-fi 來支持 Corestrap 的贊助者們；在此由衷感謝每一個協助 Corestrap 發展的贊助者們！
-（在此處的人都按其總捐款額來排名）</value>
   </data>
   <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
     <value>無法載入您的設置 。它們已被重設為默認設置。</value>
@@ -1049,12 +1051,12 @@ Corestrap 安裝位置為「{1}」。</value>
     <value>此次啟動將不會檢查 Roblox 更新，對模組的更改將不會被套用。</value>
   </data>
   <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>因為 Roblox 需要安裝或更新，Corestrap 無法繼續執行。</value>
+    <value>因為 Roblox 需要安裝或更新，VuneStrap 無法繼續執行。</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
-    <value>Corestrap 之前已安裝到此位置並且仍然存在，但安裝程式無法覆蓋舊的可執行文件。
+    <value>VuneStrap 之前已安裝到此位置並且仍然存在，但安裝程式無法覆蓋舊的可執行文件。
 
-請手動刪除安裝位置中的 Corestrap.exe，或者嘗試重啟系統，然後再嘗試重新安裝。</value>
+請手動刪除安裝位置中的 VuneStrap.exe，或者嘗試重啟系統，然後再嘗試重新安裝。</value>
   </data>
   <data name="Common.NotAvailable" xml:space="preserve">
     <value>無法使用</value>
@@ -1066,7 +1068,7 @@ Corestrap 安裝位置為「{1}」。</value>
     <value>配置應用程式參數，例如 DPI 縮放行為和 [全螢幕最佳化]({0})。</value>
   </data>
   <data name="Common.RobloxNotInstalled" xml:space="preserve">
-    <value>Roblox 尚未安裝。請至少使用 Corestrap 啟動一次 Roblox，然後再嘗試使用此選項。</value>
+    <value>Roblox 尚未安裝。請至少使用 VuneStrap 啟動一次 Roblox，然後再嘗試使用此選項。</value>
   </data>
   <data name="Installer.ShouldCancel" xml:space="preserve">
     <value>您確定要取消安裝嗎？</value>
@@ -1084,26 +1086,11 @@ Corestrap 安裝位置為「{1}」。</value>
     <value>提取 Roblox 圖示到資料夾</value>
   </data>
   <data name="Menu.Shortcuts.ExtractIcons.Description" xml:space="preserve">
-    <value>啟用此選項後將會在 Corestrap 安裝根目錄上創建一個名為 “Icons” 的資料夾。
+    <value>啟用此選項後將會在 VuneStrap 安裝根目錄上創建一個名為 “Icons” 的資料夾。
 （此選項允許您獲取 Roblox 圖示文件以便快捷應用於捷徑）[如何使用？]({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
-    <value>Corestrap 無法寫入 Windows 登錄檔。可能是防毒軟體干擾並導致問題。請檢查並確保沒有任何限制 Corestrap 操作的應用程式。</value>
-  </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>每月</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>一次性</value>
-  </data>
-  <data name="Menu.Bloxstrap.Description" xml:space="preserve">
-    <value>調整 Corestrap 自身行為相關的選項。</value>
-  </data>
-  <data name="Menu.Bloxstrap.Analytics.Title" xml:space="preserve">
-    <value>允許 Corestrap 對數據進行分析</value>
-  </data>
-  <data name="Menu.Bloxstrap.Analytics.Description" xml:space="preserve">
-    <value>這是匿名的，絕對沒有像政府一樣幹走您的個人資料。我們收集的內容和其原因，請參考我們的[隱私政策]({0})。</value>
+    <value>VuneStrap 無法寫入進 Windows 登錄檔。可能是防毒軟體干擾並導致問題。請檢查是否有任何會限制 VuneStrap 操作的應用程式。</value>
   </data>
   <data name="Common.Analytics" xml:space="preserve">
     <value>數據分析</value>
@@ -1112,7 +1099,7 @@ Corestrap 安裝位置為「{1}」。</value>
     <value>將所有設定重設為預設值</value>
   </data>
   <data name="Dialog.Exception.Report" xml:space="preserve">
-    <value>回報問題</value>
+    <value>報告錯誤</value>
   </data>
   <data name="Menu.TestMode" xml:space="preserve">
     <value>測試模式</value>
@@ -1126,7 +1113,7 @@ Corestrap 安裝位置為「{1}」。</value>
 您想要啟用測試模式嗎？</value>
   </data>
   <data name="About.Translators.Description" xml:space="preserve">
-    <value>Corestrap 的所有翻譯都是通過 [Crowdin]({0}) 由社群協力完成的。以下列出的人都是慷慨奉獻時間與精力來協助本地化 Corestrap 的貢獻者。對這裡的每一位，我們深表感謝！</value>
+    <value>Fishstrap 的所有翻譯都是通過 [Crowdin]({0}) 群眾外包而來。這裡列出的每一個人都是慷慨地志願貢獻時間和精力來幫助本地化 Fishstrap 的人。對這裡的每一位，我們深表感謝！</value>
   </data>
   <data name="Common.Navigation.Install" xml:space="preserve">
     <value>安裝</value>
@@ -1146,9 +1133,9 @@ Corestrap 安裝位置為「{1}」。</value>
     <value>自訂</value>
   </data>
   <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Corestrap 目前無法更新 Roblox；因為 Roblox 的文件被其他程式佔用。
+    <value>VuneStrap 目前無法更新 Roblox；因為當前 Roblox 的文件被其他佔用。
 
-請關閉任何可能正在使用 Roblox 程式文件的應用程式，然後重新啟動 Corestrap。</value>
+請關閉任何可能正在使用 Roblox 程式文件的應用程式，然後重新啟動 VuneStrap。</value>
     <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
   </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
@@ -1157,39 +1144,44 @@ Corestrap 安裝位置為「{1}」。</value>
   </data>
   <data name="Common.Export" xml:space="preserve">
     <value>導出</value>
-    <comment>Currently used under the "Corestrap" settings tab for the button to export diagnostic data</comment>
+    <comment>Currently used under the "VuneStrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Bloxstrap.ExportData.Title" xml:space="preserve">
-    <value>導出診斷數據</value>
+  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
+    <value>可能有東西正在阻止 VuneStrap 去連接網路。</value>
   </data>
-  <data name="Menu.Bloxstrap.ExportData.Description" xml:space="preserve">
-    <value>收集可以上傳到網際網路的記錄檔，以便排查您所遇到的問題。</value>
+  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
+    <value>連接超時。這可能是因為較差的網路或被防火牆阻止連線。</value>
   </data>
-  <data name="Menu.Bloxstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Corestrap 設定</value>
-    <comment>Label that appears next to a checkbox</comment>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="Menu.Channel.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
-  <data name="Menu.Bloxstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>所有 Corestrap 記錄檔</value>
-    <comment>Label that appears next to a checkbox</comment>
+  <data name="Common.Channel" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Menu.ChannelChanger.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Common.Version" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Common.VersionGuid" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="App.OSDeprecation.Win7_81" xml:space="preserve">
     <value>Roblox 已不再支援 Windows 7 和 8.1。 如果您想要繼續遊玩的話，請更新至 Windows 10 或更新的作業系統。</value>
   </data>
-  <data name="Bootstrapper.ExtractionFailed.Title" xml:space="preserve">
-    <value>無法解壓縮所有檔案</value>
+  <data name="Bootstrapper.Status.UpgradingBloxstrap" xml:space="preserve">
+    <value>正在取得最新的VuneStrap...</value>
   </data>
-  <data name="Bootstrapper.ExtractionFailed.Message" xml:space="preserve">
-    <value>某些內容可能已經損毁或遺失。 請在設定中強制重新安裝 Roblox 以修復此問題。</value>
+  <data name="Menu.Fishstrap.Description" xml:space="preserve">
+    <value>調整 VuneStrap 自身行為相關的選項。</value>
   </data>
-  <data name="Bootstrapper.ModificationsFailed.Title" xml:space="preserve">
-    <value>無法套用所有修改</value>
+  <data name="Menu.Fishstrap.Analytics.Title" xml:space="preserve">
+    <value>允許 VuneStrap 對數據進行分析</value>
   </data>
-  <data name="Bootstrapper.ModificationsFailed.Message" xml:space="preserve">
-    <value>並非所有修改都會出現在本次啟動中。</value>
-  </data>
-  <data name="Menu.About.Licenses.Apache" xml:space="preserve">
-    <value>Apache 授權條款 2.0</value>
+  <data name="Menu.Fishstrap.Analytics.Description" xml:space="preserve">
+    <value>這是匿名的，絕對沒有像政府一樣幹走您的個人資料。我們收集的內容和其原因，請參考我們的[隱私政策]({0})。</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>空白</value>
@@ -1312,12 +1304,6 @@ Corestrap 安裝位置為「{1}」。</value>
   <data name="CustomTheme.Editor.OpenThemeDirectory" xml:space="preserve">
     <value>開啟主題目錄</value>
   </data>
-  <data name="Common.CreateNew" xml:space="preserve">
-    <value>新建</value>
-  </data>
-  <data name="Common.Import" xml:space="preserve">
-    <value>匯入</value>
-  </data>
   <data name="CustomTheme.Add.Title" xml:space="preserve">
     <value>新增自訂主題</value>
   </data>
@@ -1354,28 +1340,16 @@ Corestrap 安裝位置為「{1}」。</value>
   <data name="CustomTheme.Errors.SetupFailed" xml:space="preserve">
     <value>無法設定自定義的啟動器：{0}。
 正在預設為 {1}。</value>
-    <comment>{0} is the error reason, {1} is the theme name (e.g. Corestrap (Classic))</comment>
+    <comment>{0} is the error reason, {1} is the theme name (e.g. Bloxstrap (Classic))</comment>
   </data>
   <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
     <value>未選取自訂主題。</value>
-  </data>
-  <data name="Common.Rename" xml:space="preserve">
-    <value>重新命名</value>
-  </data>
-  <data name="Common.Edit" xml:space="preserve">
-    <value>編輯</value>
   </data>
   <data name="Menu.Appearance.CustomThemes.DeleteFailed" xml:space="preserve">
     <value>無法刪除自訂主題 {0}: {1}</value>
   </data>
   <data name="Menu.Appearance.CustomThemes.RenameFailed" xml:space="preserve">
     <value>無法重命名自訂主題 {0}: {1}</value>
-  </data>
-  <data name="Menu.Behaviour.BackgroundUpdates.Title" xml:space="preserve">
-    <value>背景更新</value>
-  </data>
-  <data name="Menu.Behaviour.BackgroundUpdates.Description" xml:space="preserve">
-    <value>當有可用更新時，將在背景更新 Roblox 而非阻擋啟動。此功能需要至少 5GB 的可用儲存空間。</value>
   </data>
   <data name="CustomTheme.Templates.Blank.UIElements" xml:space="preserve">
     <value>將 UI 元素放在這裡</value>
@@ -1396,16 +1370,136 @@ Corestrap 安裝位置為「{1}」。</value>
   <data name="CustomTheme.Editor.Errors.PreviewFailed" xml:space="preserve">
     <value>無法預覽主題: {0}</value>
   </data>
-  <data name="Bootstrapper.Status.ShuttingDown" xml:space="preserve">
-    <value>正在關閉 {product}</value>
+  <data name="Bootstrapper.ModificationsFailed.Title" xml:space="preserve">
+    <value>無法套用所有修改</value>
   </data>
-  <data name="LaunchMenu.BloxstrapWiki" xml:space="preserve">
-    <value>Corestrap 百科</value>
+  <data name="Bootstrapper.ModificationsFailed.Message" xml:space="preserve">
+    <value>並非所有修改都會出現在本次啟動中。</value>
   </data>
-  <data name="LaunchMenu.RobloxCommunity" xml:space="preserve">
-    <value>Roblox 社群</value>
+  <data name="Bootstrapper.ExtractionFailed.Title" xml:space="preserve">
+    <value>無法解壓縮所有檔案</value>
   </data>
-  <data name="Menu.FastFlagEditor.AllowlistInformation" xml:space="preserve">
-    <value>由於 [Fast Flag 白名單更新]({0})，大多數自訂 Fast Flag 將無法在 Roblox Player 上生效。</value>
+  <data name="Bootstrapper.ExtractionFailed.Message" xml:space="preserve">
+    <value>某些內容可能已經損毁或遺失。 請在設定中強制重新安裝 Roblox 以修復此問題。</value>
+  </data>
+  <data name="Menu.Integrations.MultiInstanceLaunching.Title" xml:space="preserve">
+    <value>允許多重實例啟動</value>
+  </data>
+  <data name="Menu.Integrations.MultiInstanceLaunching.Description" xml:space="preserve">
+    <value>允許同時開啟多個 Roblox 遊戲用戶端。</value>
+  </data>
+  <data name="Common.Rename" xml:space="preserve">
+    <value>重新命名</value>
+  </data>
+  <data name="Common.CreateNew" xml:space="preserve">
+    <value>新建</value>
+  </data>
+  <data name="Menu.Behaviour.BackgroundUpdates.Title" xml:space="preserve">
+    <value>背景更新</value>
+  </data>
+  <data name="Menu.Behaviour.BackgroundUpdates.Description" xml:space="preserve">
+    <value>無需等待即可在背景更新 Roblox。不建議在網速較慢的情況下使用此功能。此功能至少需要 3 GB 的可用儲存空間才能正常運作。</value>
+  </data>
+  <data name="Common.Import" xml:space="preserve">
+    <value>匯入</value>
+  </data>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>編輯</value>
+  </data>
+  <data name="About.Title" xml:space="preserve">
+    <value>關於 VuneStrap</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.TwentyFiveDialog" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.FollowUser" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.Title" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.RandomizeServer.Title" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.RandomizeServer.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Menu.Integrations.MultiInstanceLaunching.Warning" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Enums.BootstrapperStyle.TerminalDialog" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Enums.DiscordRPCStatusDisplay.Name" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Enums.DiscordRPCStatusDisplay.Details" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Menu.Channel.RobloxUpgrades" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
+    <value>首選的ESC選單版本</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
+    <value>如果您想使用 Roblox 原本就有的幀率解鎖器，將數字設置為0以使用默認設置。</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
+    <value>幀數（FPS）上限</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
+    <value>用快捷鍵({0})開啟，此設定需加入[VuneStrap group]({1})。</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
+    <value>啟用隱藏介面功能</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
+    <value>此選擇會強制在全部遊戲使用。[小心，這可能會造成遊戲內的照明問題！]({0})</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
+    <value>首選的照明技術</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
+    <value>禁用後期處理效果</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
+    <value>關閉視窗標題列</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
+    <value>關閉玩家陰影</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
+    <value>字體大小</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
+    <value>預設值為1。如果使用自訂字體，可進行調整。</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
+    <value>關閉地形材質</value>
+  </data>
+  <data name="Menu.About.Licenses.Apache" xml:space="preserve">
+    <value>Apache 授權條款 2.0</value>
+  </data>
+  <data name="Menu.GBSEditor.Title" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Menu.GBSEditor.Transparency.Title" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Menu.GBSEditor.Transparency.Description" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Menu.GBSEditor.Graphics.Description" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Menu.Integrations.StatusDisplay.Title" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Menu.Integrations.StatusDisplay.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
 </root>

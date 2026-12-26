@@ -11,7 +11,6 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
     /// </summary>
     public partial class FastFlagsPage
     {
-        private bool _initialLoad = false;
 
         private FastFlagsViewModel _viewModel = null!;
 
@@ -19,7 +18,6 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         {
             SetupViewModel();
             InitializeComponent();
-            NoticeText.MarkdownText = String.Format(Strings.Menu_FastFlags_Notice, $"{StaticContent.WebsiteBase}/wiki/features/engine-settings/");
         }
 
         private void SetupViewModel()
@@ -27,7 +25,6 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             _viewModel = new FastFlagsViewModel();
 
             _viewModel.OpenFlagEditorEvent += OpenFlagEditor;
-            _viewModel.RequestPageReloadEvent += (_, _) => SetupViewModel();
 
             DataContext = _viewModel;
         }
@@ -35,20 +32,26 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         private void OpenFlagEditor(object? sender, EventArgs e)
         {
             if (Window.GetWindow(this) is INavigationWindow window)
-                    window.Navigate(typeof(FastFlagEditorPage));
+            {
+               window.Navigate(typeof(FastFlagEditorPage));
+            }
         }
 
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            // refresh datacontext on page load to synchronize with editor page
-            
-            if (!_initialLoad)
-            {
-                _initialLoad = true;
-                return;
-            }
-
+            // the editor may have changed them, even before this page was first shown
             SetupViewModel();
+        }
+
+        private void Hyperlink_RequestNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+        {
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = e.Uri.AbsoluteUri,
+                UseShellExecute = true
+            });
+
+            e.Handled = true;
         }
 
         private void ValidateInt32(object sender, TextCompositionEventArgs e) => e.Handled = e.Text != "-" && !Int32.TryParse(e.Text, out int _);

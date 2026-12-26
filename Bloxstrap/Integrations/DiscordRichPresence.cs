@@ -6,7 +6,13 @@ namespace Bloxstrap.Integrations
 {
     public class DiscordRichPresence : IDisposable
     {
-        private readonly DiscordRpcClient _rpcClient = new("1005469189907173486");
+        public const string ApplicationId = "1300914368070029433";
+
+        private const string DefaultActivityName = "Roblox";
+
+        public static string ActivityName { get; } = DefaultActivityName;
+
+        private readonly DiscordRpcClient _rpcClient = new(ApplicationId);
         private readonly ActivityWatcher _activityWatcher;
         private readonly Queue<Message> _messageQueue = new();
 
@@ -50,7 +56,36 @@ namespace Bloxstrap.Integrations
             _rpcClient.OnClose += (_, e) =>
                 App.Logger.WriteLine(LOG_IDENT, $"Lost connection to Discord RPC - {e.Reason} ({e.Code})");
 
+            _rpcClient.OnJoin += (_, e) => DiscordInvites.Join(e.Secret);
+
+            _rpcClient.OnJoinRequested += (_, e) => Task.Run(() => RespondToJoinRequest(e));
+
+            bool registered = DiscordInvites.Register(_rpcClient);
+
             _rpcClient.Initialize();
+
+            if (registered)
+                _rpcClient.Subscribe(App.Settings.Prop.AllowDiscordInvites ? EventType.Join | EventType.JoinRequest : EventType.Join);
+        }
+
+        private void RespondToJoinRequest(DiscordRPC.Message.JoinRequestMessage request)
+        {
+            const string LOG_IDENT = "DiscordRichPresence::RespondToJoinRequest";
+
+            App.Logger.WriteLine(LOG_IDENT, "Received a request to join");
+
+            bool accepted = DiscordInvites.AskToJoin(request);
+
+            App.Logger.WriteLine(LOG_IDENT, accepted ? "Accepted the request" : "Declined the request");
+
+            try
+            {
+                _rpcClient.Respond(request, accepted);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException(LOG_IDENT, ex);
+            }
         }
 
         public void ProcessRPCMessage(Message message, bool implicitUpdate = true)
@@ -321,6 +356,17 @@ namespace Bloxstrap.Integrations
                 _rpcClient.ClearPresence();
         }
 
+        internal static string GetAccountLine(string userName, string game, string creator)
+        {
+            string line = $"@{userName} {game} by {creator}";
+
+            // Discord's limit. An emoji takes two chars, and half of one can't be sent
+            while (Encoding.UTF8.GetByteCount(line) > 128)
+                line = line[..^(char.IsLowSurrogate(line[^1]) ? 2 : 1)];
+
+            return line;
+        }
+
         public async Task<bool> SetCurrentGame()
         {
             const string LOG_IDENT = "DiscordRichPresence::SetCurrentGame";
@@ -358,6 +404,12 @@ namespace Bloxstrap.Integrations
                 {
                     await UniverseDetails.FetchSingle(activity.UniverseId);
                 }
+                catch (InvalidHTTPResponseException ex)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"Universe {activity.UniverseId} is restricted");
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                    return false;
+                }
                 catch (Exception ex)
                 {
                     App.Logger.WriteException(LOG_IDENT, ex);
@@ -372,10 +424,14 @@ namespace Bloxstrap.Integrations
 
             icon = universeDetails.Thumbnail.ImageUrl!;
 
-            if (App.Settings.Prop.ShowAccountOnRichPresence)
-            {
-                var userDetails = await UserDetails.Fetch(activity.UserId);
+            bool showAccountLine = App.Settings.Prop.RichPresenceStatusDisplayType == DiscordRPCStatusDisplay.Account;
+            UserDetails? userDetails = null;
 
+            if (showAccountLine || App.Settings.Prop.ShowAccountOnRichPresence)
+                userDetails = await UserDetails.Fetch(activity.UserId);
+
+            if (userDetails is not null && App.Settings.Prop.ShowAccountOnRichPresence)
+            {
                 smallImage = userDetails.Thumbnail.ImageUrl!;
                 smallImageText = $"Playing on {userDetails.Data.DisplayName} (@{userDetails.Data.Name})"; // i.e. "axell (@Axelan_se)"
             }
@@ -386,11 +442,11 @@ namespace Bloxstrap.Integrations
                 return false;
             }
 
-            string status = _activityWatcher.Data.ServerType switch
+            string? status = _activityWatcher.Data.ServerType switch
             {
                 ServerType.Private => "In a private server",
                 ServerType.Reserved => "In a reserved server",
-                _ => $"by {universeDetails.Data.Creator.Name}" + (universeDetails.Data.Creator.HasVerifiedBadge ? " ☑️" : ""),
+                _ => $"by {universeDetails.Data.Creator.Name}" + (universeDetails.Data.Creator.HasVerifiedBadge ? " ☑️" : "")
             };
 
             string universeName = universeDetails.Data.Name;
@@ -398,9 +454,18 @@ namespace Bloxstrap.Integrations
             if (universeName.Length < 2)
                 universeName = $"{universeName}\x2800\x2800\x2800";
 
+            if (showAccountLine)
+            {
+                universeName = GetAccountLine(userDetails!.Data.Name, universeDetails.Data.Name, universeDetails.Data.Creator.Name);
+
+                if (_activityWatcher.Data.ServerType == ServerType.Public)
+                    status = null; // the line already names the creator
+            }
+
             _currentPresence = new DiscordRPC.RichPresence
             {
                 Details = universeName,
+                StatusDisplay = App.Settings.Prop.RichPresenceStatusDisplayType.ToStatusDisplayType(),
                 State = status,
                 Timestamps = new Timestamps { Start = timeStarted.ToUniversalTime() },
                 Buttons = GetButtons(),
@@ -412,6 +477,14 @@ namespace Bloxstrap.Integrations
                     SmallImageText = smallImageText
                 }
             };
+
+            if (DiscordInvites.CanHost(activity))
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Letting Discord friends join this server");
+
+                _currentPresence.Party = DiscordInvites.CreateParty(activity);
+                _currentPresence.Secrets = DiscordInvites.CreateSecrets(activity);
+            }
 
             // this is used for configuration from BloxstrapRPC
             _originalPresence = _currentPresence.Clone();
@@ -427,11 +500,14 @@ namespace Bloxstrap.Integrations
             return true;
         }
 
-        public Button[] GetButtons()
+        public Button[]? GetButtons()
         {
             var buttons = new List<Button>();
 
             var data = _activityWatcher.Data;
+
+            if (DiscordInvites.CanHost(data))
+                return null;
 
             if (!App.Settings.Prop.HideRPCButtons)
             {
@@ -447,7 +523,7 @@ namespace Bloxstrap.Integrations
                     buttons.Add(new Button
                     {
                         Label = "Join server",
-                        Url = data.GetInviteDeeplink()
+                        Url = data.GetInviteDeeplink(true, true)
                     });
                 }
             }

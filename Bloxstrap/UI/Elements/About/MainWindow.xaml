@@ -10,41 +10,39 @@
              mc:Ignorable="d"
              Title="{x:Static resources:Strings.About_Title}"
              Background="{ui:ThemeResource ApplicationBackgroundBrush}"
-             MinWidth="800"
-             Width="800"
-             Height="440"
              ExtendsContentIntoTitleBar="True"
              WindowBackdropType="Mica"
+             Width="920"
+             Height="600"
+             MinWidth="760"
+             MinHeight="440"
              WindowStartupLocation="CenterScreen">
-    <Grid>
+    <Grid Background="{DynamicResource MainWindowBackgroundBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="52" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Padding="8" x:Name="RootTitleBar" Grid.Row="0" ForceShutdown="False" MinimizeToTray="False" UseSnapLayout="True" Title="{x:Static resources:Strings.About_Title}" Icon="pack://application:,,,/App.ico" />
+        <Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource ContentBackgroundBrush}" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="1,1,0,0" CornerRadius="10,0,0,0" />
 
-        <Grid x:Name="RootGrid" Grid.Row="1" Margin="12,12,0,0" Visibility="Visible">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
+        <ui:TitleBar x:Name="RootTitleBar" Grid.ColumnSpan="2" Height="52" Padding="22,0,0,0" ForceShutdown="False" MinimizeToTray="False" UseSnapLayout="True" Title="{x:Static resources:Strings.About_Title}" Icon="pack://application:,,,/VuneStrap.ico" />
 
-            <ui:NavigationStore x:Name="RootNavigation" Grid.Row="1" Grid.Column="0" Margin="0,0,12,0" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="0">
-                <ui:NavigationStore.Items>
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_About_Title}" PageType="{x:Type pages:AboutPage}" Icon="QuestionCircle48" Tag="about" Margin="0,0,0,12" />
-                    <ui:NavigationItem PageType="{x:Type pages:TranslatorsPage}" Icon="Translate24" Tag="translators" Margin="0,0,0,12">
-                        <TextBlock x:Name="TranslatorsText" Text="{x:Static resources:Strings.About_Translators_Title}" FontSize="10" />
-                    </ui:NavigationItem>
-                    <ui:NavigationItem Content="{x:Static resources:Strings.About_Licenses_Title}" PageType="{x:Type pages:LicensesPage}" Icon="Code24" Tag="licenses" Margin="0,0,0,12" />
-                </ui:NavigationStore.Items>
-            </ui:NavigationStore>
+        <ui:NavigationFluent x:Name="RootNavigation" Grid.Row="1" Margin="12,0,12,12" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="0" TransitionType="FadeIn" TransitionDuration="{x:Static base:WpfUiWindow.PageTransition}">
+            <ui:NavigationFluent.Items>
+                <ui:NavigationItem Content="{x:Static resources:Strings.Menu_About_Title}" PageType="{x:Type pages:AboutPage}" Icon="Info24" Tag="about" />
+                <ui:NavigationItem Content="{x:Static resources:Strings.About_Translators_Title}" PageType="{x:Type pages:TranslatorsPage}" Icon="Translate24" Tag="translators" />
+                <ui:NavigationItem Content="{x:Static resources:Strings.About_Licenses_Title}" PageType="{x:Type pages:LicensesPage}" Icon="Code24" Tag="licenses" />
+            </ui:NavigationFluent.Items>
+        </ui:NavigationFluent>
 
-            <Frame x:Name="RootFrame" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" />
+        <Grid Grid.Column="1" MaxWidth="860" Margin="32,0" IsHitTestVisible="False">
+            <ui:Breadcrumb VerticalAlignment="Center" Margin="2,8,110,0" Navigation="{Binding ElementName=RootNavigation}" />
         </Grid>
+        <!--  the margin keeps scrolled content off the sheet's edge and corner  -->
+        <Frame x:Name="RootFrame" Grid.Row="1" Grid.Column="1" Margin="1,16,0,0" />
     </Grid>
 </base:WpfUiWindow>

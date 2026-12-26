@@ -20,7 +20,12 @@
 
             string directory = useTempDir ? Path.Combine(Paths.TempLogs) : Path.Combine(Paths.Base, "Logs");
             string timestamp = DateTime.UtcNow.ToString("yyyyMMdd'T'HHmmss'Z'");
-            string filename = $"{App.ProjectName}_{timestamp}.log";
+
+            // VuneStrap makes these starts itself, maybe within the same second, and the same name would count as a duplicate launch
+            var flags = App.LaunchSettings;
+            string? kind = new[] { flags.UpgradeFlag, flags.WatcherFlag, flags.BackgroundUpdaterFlag }.FirstOrDefault(x => x.Active)?.Identifiers;
+
+            string filename = $"{App.ProjectName}_{timestamp}{(kind is null ? "" : "_" + kind)}.log";
             string location = Path.Combine(directory, filename);
 
             WriteLine(LOG_IDENT, $"Initializing at {location}");
@@ -53,7 +58,7 @@
                 if (NoWriteMode)
                     return;
 
-                WriteLine(LOG_IDENT, $"Failed to initialize because cannot write to {directory}");
+                WriteLine(LOG_IDENT, $"Failed to initialize because Bloxstrap cannot write to {directory}");
 
                 Frontend.ShowMessageBox(
                     String.Format(Strings.Logger_NoWriteMode, directory), 
@@ -76,17 +81,14 @@
 
             FileLocation = location;
 
-            // delete older logs if there are more than 15
+            // clean up any logs older than a week
             if (Paths.Initialized && Directory.Exists(Paths.Logs))
             {
-                const int maxLogs = 15;
-                FileInfo[] logs = new DirectoryInfo(Paths.Logs).GetFiles();
-
-                if (logs.Length <= maxLogs)
-                    return;
-
-                foreach (FileInfo log in logs.OrderByDescending(log => log.LastWriteTimeUtc).Skip(maxLogs))
+                foreach (FileInfo log in new DirectoryInfo(Paths.Logs).GetFiles())
                 {
+                    if (log.LastWriteTimeUtc.AddDays(7) > DateTime.UtcNow)
+                        continue;
+
                     WriteLine(LOG_IDENT, $"Cleaning up old log file '{log.Name}'");
 
                     try

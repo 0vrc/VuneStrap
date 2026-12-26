@@ -4,6 +4,7 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
       xmlns:resources="clr-namespace:Bloxstrap.Resources"
       xmlns:local="clr-namespace:Bloxstrap.UI.Elements.Installer.Pages"
       mc:Ignorable="d" 
@@ -12,21 +13,23 @@
       Scrollable="True"
       Loaded="UiPage_Loaded">
 
-    <StackPanel Margin="0,0,14,14">
-        <TextBlock FontSize="14" Text="{x:Static resources:Strings.Installer_Completion_Text}" TextWrapping="Wrap" Margin="0,8,0,0" />
+    <StackPanel Margin="32,0,32,8">
+        <TextBlock Margin="2,0,0,20" FontSize="13" Text="{x:Static resources:Strings.Installer_Completion_Text}" TextWrapping="Wrap" />
 
-        <ui:CardAction Margin="0,16,0,0" Icon="Settings28" Command="{Binding LaunchSettingsCommand, Mode=OneTime}">
-            <StackPanel>
-                <TextBlock FontSize="14" Text="{x:Static resources:Strings.Installer_Completion_Settings_Title}" />
-                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{x:Static resources:Strings.Installer_Completion_Settings_Description}" Padding="0,0,16,0"  Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-            </StackPanel>
-        </ui:CardAction>
+        <controls:SettingsGroup>
+            <ui:CardAction Icon="ArrowRight12" Command="{Binding LaunchRobloxCommand, Mode=OneTime}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.Installer_Completion_Launch_Title}" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Installer_Completion_Launch_Description}" />
+                </StackPanel>
+            </ui:CardAction>
 
-        <ui:CardAction Margin="0,8,0,0" Icon="ArrowRight12" Command="{Binding LaunchRobloxCommand, Mode=OneTime}">
-            <StackPanel>
-                <TextBlock FontSize="14" Text="{x:Static resources:Strings.Installer_Completion_Launch_Title}" />
-                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{x:Static resources:Strings.Installer_Completion_Launch_Description}" Padding="0,0,16,0"  Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-            </StackPanel>
-        </ui:CardAction>
+            <ui:CardAction Icon="Settings28" Command="{Binding LaunchSettingsCommand, Mode=OneTime}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource RowTitle}" Text="{x:Static resources:Strings.Installer_Completion_Settings_Title}" />
+                    <TextBlock Style="{StaticResource RowDescription}" Text="{x:Static resources:Strings.Installer_Completion_Settings_Description}" />
+                </StackPanel>
+            </ui:CardAction>
+        </controls:SettingsGroup>
     </StackPanel>
 </ui:UiPage>

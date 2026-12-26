@@ -86,15 +86,16 @@ namespace Bloxstrap.UI.Elements.Dialogs
                 case MessageBoxButton.OK:
                 default:
                     SetButton(ButtonOne, MessageBoxResult.OK);
+                    ButtonOne.IsDefault = ButtonOne.IsCancel = true;
                     break;
             }
 
             // we're doing the width manually for this because ye
 
             if (ButtonThree.Visibility == Visibility.Visible)
-                Width = 356;
+                Width = 356; // the buttons with their margins and the bar padding
             else if (ButtonTwo.Visibility == Visibility.Visible)
-                Width = 245;
+                Width = 248;
 
             double textWidth = Math.Ceiling(Rendering.GetTextWidth(MessageTextBlock));
 
@@ -141,6 +142,7 @@ namespace Bloxstrap.UI.Elements.Dialogs
         public void SetButton(Button button, MessageBoxResult result)
         {
             button.Visibility = Visibility.Visible;
+            button.IsCancel = result == MessageBoxResult.Cancel;
             button.Content = GetTextForResult(result);
             button.Click += (_, _) =>
             {

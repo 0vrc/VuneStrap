@@ -27,8 +27,10 @@
     </Window.TaskbarItemInfo>
 
     <!--  Background is for Aero theme only  -->
-    <Grid Background="{Binding Path=BackgroundColourBrush, Mode=OneTime}">
+    <Grid Background="{Binding Path=MainWindowBackgroundBrush, Mode=OneTime}">
         <!--  Allow for drag  -->
+        <TextBlock Margin="5" VerticalAlignment="Top" HorizontalAlignment="Right" FontSize="10" FontFamily="{StaticResource Rubik}" Text="{Binding VersionText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+        <TextBlock Margin="5" VerticalAlignment="Top" HorizontalAlignment="Left" FontSize="10" FontFamily="{StaticResource Rubik}" Text="{Binding ChannelText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
         <ui:TitleBar
             VerticalAlignment="Top"
             CanMaximize="False"
@@ -58,6 +60,7 @@
                 Grid.Row="1"
                 Margin="0,0,0,8"
                 HorizontalAlignment="Center"
+                TextAlignment="Center"
                 FontSize="18"
                 Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                 Text="{Binding Message, Mode=OneWay}"

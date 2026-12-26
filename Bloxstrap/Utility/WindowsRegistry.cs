@@ -1,4 +1,5 @@
 ﻿using Microsoft.Win32;
+using System.CodeDom;
 
 namespace Bloxstrap.Utility
 {
@@ -106,6 +107,65 @@ namespace Bloxstrap.Utility
 
             if (uriKey.GetValue("") as string != RobloxPlaceKey)
                 uriKey.SetValueSafe("", RobloxPlaceKey);
+        }
+
+        public static void RegisterApis()
+        {
+            static void Register()
+            {
+                using var apisKey = Registry.CurrentUser.CreateSubKey(App.ApisKey);
+                apisKey.SetValueSafe("ApplicationPath", Paths.Application);
+                apisKey.SetValueSafe("InstallationPath", Paths.Base);
+            };
+
+            var currentApis = Registry.CurrentUser.OpenSubKey(App.ApisKey,false);
+
+            if (currentApis == null)
+            {
+                Register();
+            };
+            currentApis?.Dispose();
+        }
+
+        public static void RegisterClientLocation(bool isStudio, string? clientPath)
+        {
+            string keyName = isStudio ? "StudioPath" : "PlayerPath";
+            clientPath ??= "";
+
+            using var apisKey = Registry.CurrentUser.CreateSubKey(App.ApisKey);
+            apisKey.SetValueSafe(keyName, clientPath);
+        }
+
+        /// <summary>
+        /// Removes the autostart entry the Roblox player registers for itself when LaunchAtStartup is on
+        /// </summary>
+        public static void RemoveRobloxStartupEntry()
+        {
+            const string LOG_IDENT = "WindowsRegistry::RemoveRobloxStartupEntry";
+            const string valueName = "RobloxPlayerBeta";
+
+            try
+            {
+                using var runKey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true);
+
+                if (runKey?.GetValue(valueName) is not string entry)
+                    return;
+
+                // make sure we only ever delete roblox's own entry
+                if (!entry.Contains(App.RobloxPlayerAppName, StringComparison.OrdinalIgnoreCase))
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"Leaving '{valueName}' alone, it doesn't point at Roblox");
+                    return;
+                }
+
+                App.Logger.WriteLine(LOG_IDENT, $"Removing startup entry '{entry}'");
+                runKey.DeleteValue(valueName);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Failed to remove startup entry");
+                App.Logger.WriteException(LOG_IDENT, ex);
+            }
         }
 
         public static void Unregister(string key)

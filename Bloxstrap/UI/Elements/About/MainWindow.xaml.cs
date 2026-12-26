@@ -1,4 +1,5 @@
 ﻿using System.Windows.Controls;
+using Bloxstrap.UI.Utility;
 using Wpf.Ui.Controls.Interfaces;
 using Wpf.Ui.Mvvm.Contracts;
 
@@ -15,8 +16,7 @@ namespace Bloxstrap.UI.Elements.About
 
             App.Logger.WriteLine("MainWindow", "Initializing about window");
 
-            if (Locale.CurrentCulture.Name.StartsWith("tr"))
-                TranslatorsText.FontSize = 9;
+            RootNavigation.Navigated += (_, _) => Motion.MoveSelection(RootNavigation);
         }
 
         #region INavigationWindow methods

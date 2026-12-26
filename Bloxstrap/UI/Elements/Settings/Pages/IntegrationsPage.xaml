@@ -12,116 +12,277 @@
       d:DesignHeight="1080" d:DesignWidth="800"
       Title="IntegrationsPage"
       Scrollable="True">
-    <StackPanel Margin="0,0,14,14">
-        <TextBlock Text="{x:Static resources:Strings.Menu_Integrations_Description}" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+    <StackPanel Style="{StaticResource SettingsPage}">
+        <TextBlock Style="{StaticResource PageDescription}" Text="{x:Static resources:Strings.Menu_Integrations_Description}" />
 
-        <TextBlock Text="{x:Static resources:Strings.Menu_Integrations_ActivityTracking}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+        <controls:SettingsGroup Header="{x:Static resources:Strings.Menu_Integrations_ActivityTracking}">
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Integrations_EnableActivityTracking_Title}"
+                Description="{x:Static resources:Strings.Menu_Integrations_EnableActivityTracking_Description}"
+                HelpLink="https://github.com/selvoxel/corestrap/wiki/What-is-activity-tracking%3F"
+                x:Name="ActivityTrackingOption">
+                <ui:ToggleSwitch IsChecked="{Binding ActivityTrackingEnabled, Mode=TwoWay}" />
+            </controls:OptionControl>
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_Integrations_EnableActivityTracking_Title}" 
-            Description="{x:Static resources:Strings.Menu_Integrations_EnableActivityTracking_Description}" 
-            HelpLink="https://corestrap.app/wiki/features/activity-tracking/"
-            x:Name="ActivityTrackingOption">
-            <ui:ToggleSwitch IsChecked="{Binding ActivityTrackingEnabled, Mode=TwoWay}" />
-        </controls:OptionControl>
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Integrations_QueryServerLocation_Title}"
+                Description="{Binding Source={x:Static resources:Strings.Menu_Integrations_QueryServerLocation_Description}, Converter={StaticResource StringFormatConverter}, ConverterParameter='https://www.rovalra.com'}"
+                HelpLink="https://github.com/selvoxel/corestrap/wiki/What-is-activity-tracking%3F#server-location-querying"
+                IsEnabled="{Binding InnerContent.IsChecked, ElementName=ActivityTrackingOption, Mode=OneWay}">
+                <ui:ToggleSwitch IsChecked="{Binding ShowServerDetailsEnabled, Mode=TwoWay}" />
+            </controls:OptionControl>
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_Integrations_QueryServerLocation_Title}" 
-            Description="{Binding Source={x:Static resources:Strings.Menu_Integrations_QueryServerLocation_Description}, Converter={StaticResource StringFormatConverter}, ConverterParameter='https://ipinfo.io'}"
-            HelpLink="https://corestrap.app/wiki/features/server-location-hints/"
-            IsEnabled="{Binding InnerContent.IsChecked, ElementName=ActivityTrackingOption, Mode=OneWay}">
-            <ui:ToggleSwitch IsChecked="{Binding ShowServerDetailsEnabled, Mode=TwoWay}" />
-        </controls:OptionControl>
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Integrations_DesktopApp_Title}"
+                Description="{Binding Source={x:Static resources:Strings.Menu_Integrations_DesktopApp_Description}, Converter={StaticResource StringFormatConverter}, ConverterParameter='https://github.com/selvoxel/corestrap/wiki/What-is-activity-tracking%3F#dont-exit-to-desktop-app'}"
+                HelpLink="https://github.com/selvoxel/corestrap/wiki/What-is-activity-tracking%3F#dont-exit-to-desktop-app"
+                IsEnabled="{Binding InnerContent.IsChecked, ElementName=ActivityTrackingOption, Mode=OneWay}">
+                <ui:ToggleSwitch IsChecked="{Binding DisableAppPatchEnabled, Mode=TwoWay}" />
+            </controls:OptionControl>
+        </controls:SettingsGroup>
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_Integrations_DesktopApp_Title}" 
-            Description="{Binding Source={x:Static resources:Strings.Menu_Integrations_DesktopApp_Description}, Converter={StaticResource StringFormatConverter}, ConverterParameter='https://corestrap.app/wiki/features/dont-exit-to-desktop-app/'}"
-            HelpLink="https://corestrap.app/wiki/features/dont-exit-to-desktop-app/"
-            IsEnabled="{Binding InnerContent.IsChecked, ElementName=ActivityTrackingOption, Mode=OneWay}">
-            <ui:ToggleSwitch IsChecked="{Binding DisableAppPatchEnabled, Mode=TwoWay}" />
-        </controls:OptionControl>
+        <controls:SettingsGroup 
+            Header="{x:Static resources:Strings.Common_DiscordRichPresence}"
+            Description="{Binding Source={x:Static resources:Strings.Menu_Integrations_RequiresActivityTracking}, Converter={StaticResource StringFormatConverter}, ConverterParameter='https://github.com/selvoxel/corestrap/wiki/What-is-activity-tracking%3F#discord-rich-presence'}">
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Integrations_ShowGameActivity_Title}"
+                Description="{Binding Source={x:Static resources:Strings.Menu_Integrations_ShowGameActivity_Description}, Converter={StaticResource StringFormatConverter}, ConverterParameter='https://github.com/selvoxel/corestrap/wiki/Discord-Rich-Presence-does-not-work'}"
+                IsEnabled="{Binding InnerContent.IsChecked, ElementName=ActivityTrackingOption, Mode=OneWay}"
+                x:Name="DiscordActivityOption">
+                <ui:ToggleSwitch IsChecked="{Binding DiscordActivityEnabled, Mode=TwoWay}" />
+            </controls:OptionControl>
 
-        <TextBlock Text="{x:Static resources:Strings.Common_DiscordRichPresence}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
-        <controls:MarkdownTextBlock MarkdownText="{Binding Source={x:Static resources:Strings.Menu_Integrations_RequiresActivityTracking}, Converter={StaticResource StringFormatConverter}, ConverterParameter='https://corestrap.app/wiki/features/discord-rich-presence/'}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Integrations_StatusDisplay_Title}"
+                Description="{x:Static resources:Strings.Menu_Integrations_StatusDisplay_Description}">
+                <ComboBox Width="200" ItemsSource="{Binding DiscordActivityStatusDisplayTypes, Mode=OneTime}" SelectedItem="{Binding DiscordActivityStatusDisplayType, Mode=TwoWay}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </controls:OptionControl>
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_Integrations_ShowGameActivity_Title}" 
-            Description="{Binding Source={x:Static resources:Strings.Menu_Integrations_ShowGameActivity_Description}, Converter={StaticResource StringFormatConverter}, ConverterParameter='https://corestrap.app/wiki/help/discord-rich-presence-not-working/'}"
-            IsEnabled="{Binding InnerContent.IsChecked, ElementName=ActivityTrackingOption, Mode=OneWay}"
-            x:Name="DiscordActivityOption">
-            <ui:ToggleSwitch IsChecked="{Binding DiscordActivityEnabled, Mode=TwoWay}" />
-        </controls:OptionControl>
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Integrations_AllowActivityJoining_Title}"
+                Description="{x:Static resources:Strings.Menu_Integrations_AllowActivityJoining_Description}"
+                IsEnabled="{Binding InnerContent.IsChecked, ElementName=DiscordActivityOption, Mode=OneWay}">
+                <ui:ToggleSwitch IsChecked="{Binding DiscordActivityJoinEnabled, Mode=TwoWay}" />
+            </controls:OptionControl>
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_Integrations_AllowActivityJoining_Title}" 
-            Description="{x:Static resources:Strings.Menu_Integrations_AllowActivityJoining_Description}"
-            IsEnabled="{Binding InnerContent.IsChecked, ElementName=DiscordActivityOption, Mode=OneWay}">
-            <ui:ToggleSwitch IsChecked="{Binding DiscordActivityJoinEnabled, Mode=TwoWay}" />
-        </controls:OptionControl>
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Integrations_DiscordInvites_Title}"
+                Description="{x:Static resources:Strings.Menu_Integrations_DiscordInvites_Description}"
+                IsEnabled="{Binding InnerContent.IsChecked, ElementName=DiscordActivityOption, Mode=OneWay}">
+                <ui:ToggleSwitch IsChecked="{Binding DiscordInvitesEnabled, Mode=TwoWay}" />
+            </controls:OptionControl>
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_Integrations_ShowAccountOnProfile_Title}" 
-            Description="{x:Static resources:Strings.Menu_Integrations_ShowAccountOnProfile_Description}"
-            IsEnabled="{Binding InnerContent.IsChecked, ElementName=DiscordActivityOption, Mode=OneWay}">
-            <ui:ToggleSwitch IsChecked="{Binding DiscordAccountOnProfile, Mode=TwoWay}" />
-        </controls:OptionControl>
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Integrations_ShowAccountOnProfile_Title}"
+                Description="{x:Static resources:Strings.Menu_Integrations_ShowAccountOnProfile_Description}"
+                IsEnabled="{Binding InnerContent.IsChecked, ElementName=DiscordActivityOption, Mode=OneWay}">
+                <ui:ToggleSwitch IsChecked="{Binding DiscordAccountOnProfile, Mode=TwoWay}" />
+            </controls:OptionControl>
+        </controls:SettingsGroup>
 
-        <TextBlock Text="{x:Static resources:Strings.Menu_Integrations_Custom_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
-        <TextBlock Text="{x:Static resources:Strings.Menu_Integrations_Custom_Description}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-        <Grid Margin="0,8,0,0">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="250" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ListBox x:Name="CustomIntegrationsListBox" Grid.Row="0" Grid.Column="0" Margin="0,0,4,0" ItemsSource="{Binding CustomIntegrations, Mode=OneWay}" DisplayMemberPath="Name" SelectionChanged="CustomIntegrationSelection" SelectedIndex="{Binding SelectedCustomIntegrationIndex, Mode=TwoWay}" />
-            <Grid Grid.Row="1" Grid.Column="0" Margin="0,8,4,0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <ui:Button Grid.Column="0" Margin="0,0,4,0" Icon="Add28" Content="{x:Static resources:Strings.Common_New}" HorizontalAlignment="Stretch" Command="{Binding AddIntegrationCommand, Mode=OneTime}" />
-                <ui:Button Grid.Column="1" Margin="4,0,0,0" Icon="Delete28" Content="{x:Static resources:Strings.Common_Delete}" HorizontalAlignment="Stretch" Appearance="Danger" IsEnabled="{Binding IsCustomIntegrationSelected, Mode=OneWay}" Command="{Binding DeleteIntegrationCommand, Mode=OneTime}" />
-            </Grid>
-            <StackPanel Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Margin="4,0,0,0">
-                <StackPanel.Style>
-                    <Style>
+        <controls:SettingsGroup Header="{x:Static resources:Strings.Common_WindowManipulation}">
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Integrations_EnableWindowManipulation_Title}"
+                Description="{x:Static resources:Strings.Menu_Integrations_EnableWindowManipulation_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding EnableWindowManipulation, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Integrations_FakeVulkanBorderless_Title}"
+                Description="{x:Static resources:Strings.Menu_Integrations_FakeVulkanBorderless_Description}"
+                IsEnabled="{Binding VulkanFullscreenAllowed, Mode=OneWay}">
+                <ui:ToggleSwitch IsChecked="{Binding EnableFakeBorderlessFullscreen, Mode=TwoWay}" />
+            </controls:OptionControl>
+        </controls:SettingsGroup>
+
+        <controls:SettingsGroup Header="{x:Static resources:Strings.Menu_Integrations_RobloxApp}">
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Integrations_EnableRobloxBackgroundApp_Title}"
+                Description="{x:Static resources:Strings.Menu_Integrations_EnableRobloxBackgroundApp_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding EnableRobloxBackgroundApp, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Integrations_RobloxTheme_Title}"
+                Description="{x:Static resources:Strings.Menu_Integrations_RobloxTheme_Description}">
+                <ComboBox Width="200" ItemsSource="{Binding RobloxThemes, Mode=OneTime}" SelectedItem="{Binding RobloxTheme, Mode=TwoWay}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </controls:OptionControl>
+        </controls:SettingsGroup>
+
+        <controls:SettingsGroup
+            Header="Fleasion"
+            Description="{x:Static resources:Strings.Menu_Integrations_Fleasion_Description}">
+            <ContentControl Style="{StaticResource RowContent}">
+                <DockPanel>
+                    <ui:SymbolIcon Margin="0,0,8,0" VerticalAlignment="Center" Filled="True" FontSize="18" Foreground="{DynamicResource NoticeWarningBrush}" Symbol="Warning24" />
+                    <TextBlock VerticalAlignment="Center" FontSize="12" Text="{x:Static resources:Strings.Menu_Integrations_Fleasion_Warning}" TextWrapping="Wrap" />
+                </DockPanel>
+            </ContentControl>
+
+            <controls:OptionControl
+                x:Name="StartFleasionOption"
+                Header="{x:Static resources:Strings.Menu_Integrations_StartFleasion_Title}"
+                Description="{x:Static resources:Strings.Menu_Integrations_StartFleasion_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding StartFleasion, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                x:Name="FleasionLocationOption"
+                Header="{x:Static resources:Strings.Menu_Integrations_FleasionLocation_Title}"
+                Description="{Binding FleasionStatus}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock MaxWidth="180" Margin="0,0,12,0" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding FleasionFileName}" TextTrimming="CharacterEllipsis" ToolTip="{Binding FleasionLocation}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <Trigger Property="Text" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <ui:Button Margin="0,0,8,0" AutomationProperties.HelpText="{x:Static resources:Strings.Menu_Integrations_FleasionLocation_Title}" Command="{Binding DownloadFleasionCommand}" Content="{x:Static resources:Strings.Menu_Integrations_FleasionDownload}" Icon="ArrowDownload16" />
+                    <ui:Button AutomationProperties.HelpText="{x:Static resources:Strings.Menu_Integrations_FleasionLocation_Title}" Command="{Binding BrowseFleasionLocationCommand}" Content="{x:Static resources:Strings.Common_Browse}" Icon="Folder16" />
+                </StackPanel>
+            </controls:OptionControl>
+
+            <ContentControl x:Name="OtherFleasionRow">
+                <ContentControl.Style>
+                    <Style BasedOn="{StaticResource RowContent}" TargetType="ContentControl">
                         <Style.Triggers>
-                            <DataTrigger Binding="{Binding IsCustomIntegrationSelected}" Value="False">
-                                <Setter Property="StackPanel.Visibility" Value="Hidden"></Setter>
+                            <DataTrigger Binding="{Binding OtherFleasionText}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Collapsed" />
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
-                </StackPanel.Style>
-                <TextBlock Text="{x:Static resources:Strings.Common_Name}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                <ui:TextBox Margin="0,4,0,0" Text="{Binding SelectedCustomIntegration.Name, UpdateSourceTrigger=PropertyChanged}" />
-                <TextBlock Margin="0,8,0,0" Text="{x:Static resources:Strings.Menu_Integrations_Custom_AppLocation}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                <Grid Margin="0,4,0,0">
+                </ContentControl.Style>
+                <DockPanel>
+                    <ui:Button Margin="20,0,0,0" AutomationProperties.HelpText="{x:Static resources:Strings.Menu_Integrations_FleasionLocation_Title}" Command="{Binding UseInstalledFleasionCommand}" Content="{x:Static resources:Strings.Menu_Integrations_FleasionLocation_UseOther}" DockPanel.Dock="Right" />
+                    <ui:SymbolIcon Margin="0,0,8,0" VerticalAlignment="Center" FontSize="18" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Symbol="Info24" />
+                    <TextBlock VerticalAlignment="Center" FontSize="12" Text="{Binding OtherFleasionText}" TextWrapping="Wrap" ToolTip="{Binding InstalledFleasion}" />
+                </DockPanel>
+            </ContentControl>
+
+            <ContentControl x:Name="FleasionMissingRow">
+                <ContentControl.Style>
+                    <Style BasedOn="{StaticResource RowContent}" TargetType="ContentControl">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsFleasionMissing}" Value="False">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+                <DockPanel>
+                    <ui:SymbolIcon Margin="0,0,8,0" VerticalAlignment="Center" Filled="True" FontSize="18" Foreground="{DynamicResource NoticeErrorBrush}" Symbol="ErrorCircle24" />
+                    <TextBlock VerticalAlignment="Center" FontSize="12" Text="{Binding FleasionMissingText}" TextWrapping="Wrap" />
+                </DockPanel>
+            </ContentControl>
+        </controls:SettingsGroup>
+
+        <controls:SettingsGroup
+            Header="{x:Static resources:Strings.Menu_Integrations_Custom_Title}"
+            Description="{x:Static resources:Strings.Menu_Integrations_Custom_Description}">
+            <ContentControl Style="{StaticResource RowContent}">
+                <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" MinWidth="220" />
                         <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <ui:TextBox Grid.Column="0" Margin="0,0,0,0" PlaceholderText="C:\Windows\System32\cmd.exe" Text="{Binding SelectedCustomIntegration.Location}" />
-                    <ui:Button Grid.Column="1" Margin="8,0,0,0" Height="34" Icon="Folder24" Content="{x:Static resources:Strings.Common_Browse}" Command="{Binding BrowseIntegrationLocationCommand}" />
+
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <!--  no height of its own, so the form decides how tall the row is and a long list scrolls  -->
+                        <Canvas x:Name="ListArea" Grid.Row="0">
+                            <ListBox x:Name="CustomIntegrationsListBox" Width="{Binding ActualWidth, ElementName=ListArea}" Height="{Binding ActualHeight, ElementName=ListArea}" AutomationProperties.Name="{x:Static resources:Strings.Menu_Integrations_Custom_Title}" DisplayMemberPath="Name" ItemsSource="{Binding CustomIntegrations, Mode=OneWay}" SelectedIndex="{Binding SelectedCustomIntegrationIndex, Mode=TwoWay}" SelectionChanged="CustomIntegrationSelection" Style="{StaticResource RowList}" />
+                        </Canvas>
+                        <Grid Grid.Row="1" Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ui:Button Grid.Column="0" Margin="0,0,4,0" HorizontalAlignment="Stretch" Command="{Binding AddIntegrationCommand, Mode=OneTime}" Content="{x:Static resources:Strings.Common_New}" Icon="Add16" />
+                            <ui:Button Grid.Column="1" Margin="4,0,0,0" HorizontalAlignment="Stretch" Appearance="Danger" Command="{Binding DeleteIntegrationCommand, Mode=OneTime}" Content="{x:Static resources:Strings.Common_Delete}" Icon="Delete16" IsEnabled="{Binding IsCustomIntegrationSelected, Mode=OneWay}" />
+                        </Grid>
+                    </Grid>
+
+                    <Border Grid.Column="1" Width="1" Margin="12,0,16,0" Background="{DynamicResource RowDividerBrush}" />
+
+                    <StackPanel Grid.Column="2">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsCustomIntegrationSelected}" Value="False">
+                                        <Setter Property="Visibility" Value="Hidden" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Margin="0,0,0,4" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{x:Static resources:Strings.Common_Name}" />
+                        <ui:TextBox AutomationProperties.Name="{x:Static resources:Strings.Common_Name}" Text="{Binding SelectedCustomIntegration.Name, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Margin="0,12,0,4" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{x:Static resources:Strings.Menu_Integrations_Custom_AppLocation}" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ui:TextBox Grid.Column="0" AutomationProperties.Name="{x:Static resources:Strings.Menu_Integrations_Custom_AppLocation}" PlaceholderText="C:\Windows\System32\cmd.exe" Text="{Binding SelectedCustomIntegration.Location, UpdateSourceTrigger=PropertyChanged}" />
+                            <ui:Button Grid.Column="1" Margin="8,0,0,0" Command="{Binding BrowseIntegrationLocationCommand}" Content="{x:Static resources:Strings.Common_Browse}" Icon="Folder16" />
+                        </Grid>
+
+                        <TextBlock Margin="0,12,0,4" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{x:Static resources:Strings.Menu_Integrations_Custom_LaunchArgs}" />
+                        <ui:TextBox AutomationProperties.Name="{x:Static resources:Strings.Menu_Integrations_Custom_LaunchArgs}" AcceptsReturn="True" PlaceholderText="{Binding Source='/k echo {0}', Converter={StaticResource StringFormatConverter}, ConverterParameter={x:Static resources:Strings.Menu_Integrations_Custom_LaunchArgs_Placeholder}}" Text="{Binding SelectedCustomIntegration.LaunchArgs, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" />
+
+                        <CheckBox Margin="0,12,0,0" Content="{x:Static resources:Strings.Menu_Integrations_Custom_PreLaunch}" IsChecked="{Binding SelectedCustomIntegration.PreLaunch}" />
+                        <CheckBox Content="{x:Static resources:Strings.Menu_Integrations_Custom_AutoClose}" IsChecked="{Binding SelectedCustomIntegration.AutoClose}" />
+
+                        <TextBlock Margin="0,12,0,4" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{x:Static resources:Strings.Menu_Integrations_Custom_LaunchDelay}" />
+                        <ui:TextBox x:Name="DelayBox" Width="120" HorizontalAlignment="Left" AutomationProperties.Name="{x:Static resources:Strings.Menu_Integrations_Custom_LaunchDelay}" PlaceholderText="0" Text="{Binding SelectedCustomIntegrationDelay, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock x:Name="DelayError" Margin="0,4,0,0" FontSize="12" Foreground="{DynamicResource NoticeErrorBrush}" Text="{Binding DelayError}" TextWrapping="Wrap">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <Trigger Property="Text" Value="">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource RowDescription}" Margin="0,4,0,0" Text="{x:Static resources:Strings.Menu_Integrations_Custom_LaunchDelay_Description}" />
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{x:Static resources:Strings.Menu_Integrations_Custom_NoneSelected}" TextAlignment="Center" TextWrapping="Wrap">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsCustomIntegrationSelected}" Value="True">
+                                        <Setter Property="Visibility" Value="Hidden" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
                 </Grid>
-                <TextBlock Margin="0,8,0,0" Text="{x:Static resources:Strings.Menu_Integrations_Custom_LaunchArgs}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                <ui:TextBox Margin="0,4,0,0" PlaceholderText="{Binding Source='/k echo {0}', Converter={StaticResource StringFormatConverter}, ConverterParameter={x:Static resources:Strings.Menu_Integrations_Custom_LaunchArgs_Placeholder}}" Text="{Binding SelectedCustomIntegration.LaunchArgs}" TextWrapping="Wrap" AcceptsReturn="True" AcceptsTab="True" />
-                <CheckBox Margin="0,8,0,0" Content="{x:Static resources:Strings.Menu_Integrations_Custom_AutoClose}" IsChecked="{Binding SelectedCustomIntegration.AutoClose}" />
-            </StackPanel>
-            <TextBlock Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Text="{x:Static resources:Strings.Menu_Integrations_Custom_NoneSelected}" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center">
-                <TextBlock.Style>
-                    <Style>
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding IsCustomIntegrationSelected}" Value="True">
-                                <Setter Property="TextBlock.Visibility" Value="Hidden"></Setter>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
-        </Grid>
+            </ContentControl>
+        </controls:SettingsGroup>
     </StackPanel>
 </ui:UiPage>

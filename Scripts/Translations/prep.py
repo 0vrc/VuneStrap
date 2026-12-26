@@ -1,5 +1,3 @@
-import glob, shutil, re
-
 exports = input("Path of folder of exported Crowdin files: ")
 dest = input("Destination resources folder: ")
 

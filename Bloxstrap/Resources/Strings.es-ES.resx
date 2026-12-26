@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Corestrap no ha podido actualizarse automáticamente a la versión {0}. Por favor, actualícelo manualmente descargándolo y ejecutándolo desde el sitio web.</value>
+    <value>VuneStrap no ha podido actualizarse automáticamente a la versión {0}. Por favor, actualícelo manualmente descargándolo y ejecutándolo desde el sitio web.</value>
   </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox está en ejecución, e iniciar otra instancia lo cerrará. ¿Estás seguro qué deseas continuar?</value>
@@ -127,13 +127,13 @@
     <value>Roblox puede estar caído en este momento. Consulta {0} para obtener más información.</value>
   </data>
   <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>No se pudo establecer la conexión, lo que probablemente indica una mala conexión a internet o un bloqueo de cortafuegos. Si tu conexión está bien, por favor asegúrate de que tu antivirus no esté bloqueando a Corestrap.</value>
+    <value>No se pudo establecer la conexión, lo que probablemente indica una mala conexión a internet o un bloqueo de cortafuegos. Si tu conexión está bien, por favor asegúrate de que tu antivirus no esté bloqueando a VuneStrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
-    <value>Debes instalar Corestrap primero antes de desinstalarlo.</value>
+    <value>Debes instalar VuneStrap primero antes de desinstalarlo.</value>
   </data>
   <data name="Bootstrapper.NotEnoughSpace" xml:space="preserve">
-    <value>Corestrap no tiene espacio suficiente para descargar e instalar Roblox. Por favor, libera algo de espacio en el disco e intenta de nuevo.</value>
+    <value>VuneStrap no tiene espacio suficiente para descargar e instalar Roblox. Por favor, libera algo de espacio en el disco e intenta de nuevo.</value>
   </data>
   <data name="Bootstrapper.Status.ApplyingModifications" xml:space="preserve">
     <value>Aplicando las modificaciones de Roblox...</value>
@@ -157,9 +157,6 @@
   <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
     <value>Actualizando {product}...</value>
   </data>
-  <data name="Bootstrapper.Status.UpgradingBloxstrap" xml:space="preserve">
-    <value>Obteniendo la versión más reciente de Corestrap...</value>
-  </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Esperando a otras instancias...</value>
   </data>
@@ -172,10 +169,10 @@
     <comment>Text for style previews that use text button that says "Cancel"</comment>
   </data>
   <data name="Bootstrapper.SuccessfullyUninstalled" xml:space="preserve">
-    <value>Corestrap se ha desinstalado exitosamente</value>
+    <value>VuneStrap se ha desinstalado exitosamente</value>
   </data>
   <data name="Bootstrapper.Uninstall.RobloxRunning" xml:space="preserve">
-    <value>Roblox se está ejecutando, pero debe ser cerrado antes de desinstalar Corestrap. ¿Quieres cerrar Roblox?</value>
+    <value>Roblox se está ejecutando, pero debe ser cerrado antes de desinstalar VuneStrap. ¿Quieres cerrar Roblox?</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
     <value>Roblox requiere el uso de los componentes Windows Media Foundation. Parece que no los tienes, probablemente porque estás usando una edición N de Windows. Por favor, instálalos primero, y entonces inicia Roblox.</value>
@@ -279,22 +276,17 @@ Haga clic para más información</value>
     <value>Error de conexión</value>
   </data>
   <data name="Dialog.Connectivity.UnableToConnect" xml:space="preserve">
-    <value>Corestrap es incapaz de conectarse a {0}</value>
+    <value>VuneStrap es incapaz de conectarse a {0}</value>
     <comment>{0} is the name of a service (i.e. Roblox, GitHub)</comment>
   </data>
   <data name="Dialog.Exception.CopyLogContents" xml:space="preserve">
     <value>Copiar contenido del registro</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Ocurrió una excepción</value>
-  </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>Puede que el problema ya esté tratado en la [Wiki]({0})
-
-Si no lo está, por favor reporte esta excepción mediante un [issue en GitHub]({1}) junto con tu archivo de registro.</value>
+    <value>Ocurrió una excepción mientras VuneStrap se ejecutaba</value>
   </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
-    <value>Excepción de Corestrap</value>
+    <value>Excepción de VuneStrap</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>Personalizado</value>
@@ -309,10 +301,10 @@ Si no lo está, por favor reporte esta excepción mediante un [issue en GitHub](
     <value>Byfron Falso (2023)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ClassicFluentDialog" xml:space="preserve">
-    <value>Corestrap (Clásico)</value>
+    <value>VuneStrap (Clásico)</value>
   </data>
   <data name="Enums.BootstrapperStyle.FluentAeroDialog" xml:space="preserve">
-    <value>Corestrap (Cristal)</value>
+    <value>VuneStrap (Cristal)</value>
   </data>
   <data name="Enums.BootstrapperStyle.LegacyDialog2008" xml:space="preserve">
     <value>Clásico (2008 - 2011)</value>
@@ -347,6 +339,33 @@ Si no lo está, por favor reporte esta excepción mediante un [issue en GitHub](
   <data name="Enums.EmojiType.Windows8" xml:space="preserve">
     <value>Windows 8</value>
   </data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve">
+    <value>2015 (Versión 1)</value>
+  </data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V2" xml:space="preserve">
+    <value>2020 (Versión 2)</value>
+  </data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V4" xml:space="preserve">
+    <value>2023 (Versión 4)</value>
+  </data>
+  <data name="Enums.FlagPresets.LightingMode.Default" xml:space="preserve">
+    <value>Elegido por el juego</value>
+  </data>
+  <data name="Enums.FlagPresets.LightingMode.Future" xml:space="preserve">
+    <value>Futuro (Fase 3)</value>
+  </data>
+  <data name="Enums.FlagPresets.LightingMode.ShadowMap" xml:space="preserve">
+    <value>Shadow Map (Fase 2)</value>
+  </data>
+  <data name="Enums.FlagPresets.LightingMode.Voxel" xml:space="preserve">
+    <value>Voxel (Fase 1)</value>
+  </data>
+  <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve">
+    <value>Direct3D 10</value>
+  </data>
+  <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve">
+    <value>Direct3D 11</value>
+  </data>
   <data name="Enums.ServerType.Private" xml:space="preserve">
     <value>Servidor privado</value>
   </data>
@@ -363,10 +382,10 @@ Si no lo está, por favor reporte esta excepción mediante un [issue en GitHub](
     <value>Claro</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
-    <value>Corestrap ha actualizado a la versión {0}</value>
+    <value>VuneStrap ha actualizado a la versión {0}</value>
   </data>
   <data name="InstallChecker.VersionDifferentThanInstalled" xml:space="preserve">
-    <value>La versión de Corestrap que has iniciado es diferente a la versión que tienes instalada.
+    <value>La versión de VuneStrap que has iniciado es diferente a la versión que tienes instalada.
 ¿Quieres actualizar tu versión instalada?</value>
   </data>
   <data name="Menu.About.Contributors" xml:space="preserve">
@@ -376,7 +395,7 @@ Si no lo está, por favor reporte esta excepción mediante un [issue en GitHub](
     <value>Código</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Estas son las personas que han hecho notables contribuciones a Corestrap, ayudando a convertirlo en lo que es.</value>
+    <value>Estas son las personas que han hecho notables contribuciones a Fishstrap, ayudando a convertirlo en lo que es.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Ideas de Características</value>
@@ -387,17 +406,11 @@ Si no lo está, por favor reporte esta excepción mediante un [issue en GitHub](
   <data name="Menu.About.Description" xml:space="preserve">
     <value>Un iniciador alternativo de Roblox con un montón de características adicionales.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Servidor de Discord</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>Repositorio de Github</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>Ayuda e Información</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>Licencias</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>Licencia BSD 2-Clause</value>
@@ -422,7 +435,7 @@ Si no lo está, por favor reporte esta excepción mediante un [issue en GitHub](
     <value>Por favor, ten en cuenta que no todos tus cambios se aplicaran inmediatamente hasta que cierres todas las instancias de Roblox abiertas.</value>
   </data>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
-    <value>Corestrap ya está en ejecución</value>
+    <value>VuneStrap ya está en ejecución</value>
   </data>
   <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
     <value>Puedes hacer que se vea diferente, retro, o incluso tal cual como Roblox.</value>
@@ -449,7 +462,7 @@ Si no lo está, por favor reporte esta excepción mediante un [issue en GitHub](
     <value>Título</value>
   </data>
   <data name="Menu.Appearance.Description" xml:space="preserve">
-    <value>Configura como Corestrap debería verse.</value>
+    <value>Configura como VuneStrap debería verse.</value>
   </data>
   <data name="Menu.Appearance.Global.Theme.Title" xml:space="preserve">
     <value>Tema global</value>
@@ -473,10 +486,10 @@ Si no lo está, por favor reporte esta excepción mediante un [issue en GitHub](
     <value>Apariencia</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Description" xml:space="preserve">
-    <value>Corestrap se comprobará y actualizará automáticamente al iniciar Roblox.</value>
+    <value>VuneStrap se comprobará y actualizará automáticamente al iniciar Roblox.</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
-    <value>Actualizar Corestrap automáticamente</value>
+    <value>Actualizar VuneStrap automáticamente</value>
   </data>
   <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
     <value>Previene que tu juego se cierre por lanzar uno nuevo.</value>
@@ -485,7 +498,7 @@ Si no lo está, por favor reporte esta excepción mediante un [issue en GitHub](
     <value>Confirmar nueva instancia</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
-    <value>Configura lo que Corestrap debe hacer al iniciar Roblox.</value>
+    <value>Configura lo que VuneStrap debe hacer al iniciar Roblox.</value>
   </data>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Description" xml:space="preserve">
     <value>Roblox se instalará limpiamente en la siguiente ejecución.</value>
@@ -558,12 +571,30 @@ Más Información:
   <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
     <value>Editor de Fast Flags</value>
   </data>
+  <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
+    <value>Retroceder</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Warning.Continue" xml:space="preserve">
+    <value>Sé lo que estoy haciendo</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Warning.Header" xml:space="preserve">
+    <value>¿Sabes lo que estás haciendo?</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Warning.Text" xml:space="preserve">
+    <value>Los Fast Flags son herramientas extremadamente poderosas diseñadas exclusivamente para el uso de ingenieros de Roblox. Aunque pueden ser muy útiles, configurarlas manualmente puede causar algunos problemas importantes de estabilidad y funcionalidad. NO uses el editor si no estás seguro de lo que estás haciendo.
+
+NO los uses para importar grandes "listas de flags" creadas por otras personas que prometen mejorar el rendimiento u otros aspectos. Estas están sujetas a los problemas mencionados anteriormente y pueden causar problemas porque es posible que no estés completamente consciente de los cambios que están realizando. Si estabas a punto de hacer eso, RETROCEDE.</value>
+  </data>
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Controla que tan específicos son los parámetros y características del motor de Roblox.</value>
   </data>
   <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
     <value>Controla tus propias Fast Flags. Úsalo con cuidado.</value>
     <comment>Title is Menu.FastFlagEditor.Title</comment>
+  </data>
+  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
+    <value>Aprende más sobre Fast Flags, que hacen los preestablecidos, y como usarlos.</value>
+    <comment>Title is Common.Help</comment>
   </data>
   <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
     <value>Direct3D [pantalla completa exclusiva]({0}) usando Alt+Enter está activado por defecto.</value>
@@ -573,6 +604,9 @@ Más Información:
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Preservar la calidad de renderizado con escalado de resolución</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
+    <value>Modo de renderizado</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>Configuración del cliente</value>
@@ -584,23 +618,13 @@ Más Información:
     <value>Archivos de icono</value>
   </data>
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
-    <value>Corestrap no se puede instalar aquí. Elija una ubicación diferente o recurra a la ubicación predeterminada haciendo clic en el botón Restablecer.</value>
-  </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>La carpeta que elegiste para instalar Corestrap ya existe y NO esta vacía. Es muy recomendable instalar Corestrap en una carpeta independiente.
-
-Se te sugiera cambiar a la siguiente ubicación:
-{0}
-
-Te gustaría cambiar a la localización sugerida?
-Seleccionar "No" va a ignorar esta advertencia y continuara con la instalación.</value>
-    <comment>{0} is a file path</comment>
+    <value>VuneStrap no se puede instalar aquí. Elija una ubicación diferente o recurra a la ubicación predeterminada haciendo clic en el botón Restablecer.</value>
   </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Debes elegir una ubicación de instalación</value>
   </data>
   <data name="Menu.InstallLocation.NoWritePerms" xml:space="preserve">
-    <value>Corestrap no tiene permisos de escritura en la ubicación que seleccionaste. Por favor elija una ubicación diferente.</value>
+    <value>VuneStrap no tiene permisos de escritura en la ubicación que seleccionaste. Por favor elija una ubicación diferente.</value>
   </data>
   <data name="Menu.Integrations.ActivityTracking" xml:space="preserve">
     <value>Seguimiento de actividad</value>
@@ -651,7 +675,7 @@ Seleccionar "No" va a ignorar esta advertencia y continuara con la instalación.
     <value>No salir a la aplicación de escritorio</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Description" xml:space="preserve">
-    <value>Permite a Corestrap detectar que juegos de Roblox estás jugando. Algunas características requieren esto.</value>
+    <value>Permite a VuneStrap detectar que juegos de Roblox estás jugando. Algunas características requieren esto.</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Title" xml:space="preserve">
     <value>Habilitar seguimiento de actividad</value>
@@ -684,6 +708,9 @@ Seleccionar "No" va a ignorar esta advertencia y continuara con la instalación.
   <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
     <value>Elige la fuente...</value>
   </data>
+  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
+    <value>El tamaño de la fuente puede ser ajustado en el apartado Configuración del cliente.</value>
+  </data>
   <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
     <value>El archivo que has elegido no parece ser un archivo de fuente válido.</value>
   </data>
@@ -704,9 +731,6 @@ Seleccionar "No" va a ignorar esta advertencia y continuara con la instalación.
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Tipo de emoji preferido</value>
-  </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Escoge entre usar dos estilos del cursor de Roblox clásico.</value>
   </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Cursor de ratón</value>
@@ -739,7 +763,7 @@ Seleccionar "No" va a ignorar esta advertencia y continuara con la instalación.
     <value>¡Ajustes guardados!</value>
   </data>
   <data name="Menu.Title" xml:space="preserve">
-    <value>Ajustes de Corestrap</value>
+    <value>Ajustes de VuneStrap</value>
   </data>
   <data name="Dialog.LanguageSelector.Header" xml:space="preserve">
     <value>Elija su idioma preferido</value>
@@ -753,17 +777,32 @@ Seleccionar "No" va a ignorar esta advertencia y continuara con la instalación.
   <data name="Menu.Appearance.Language.Description" xml:space="preserve">
     <value>Es necesario relanzar para que los cambios tengan efecto.</value>
   </data>
+  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
+    <value>Permitir el uso de idiomas no compatibles con Roblox</value>
+  </data>
+  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
+    <value>Solo se aplica a los juegos lanzados desde el sitio web de Roblox.</value>
+  </data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
+    <value>2023 (Versión 4 + Nueva interfaz de usuario)</value>
+  </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Renderizado y gráficos</value>
   </data>
+  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
+    <value>Interfaz de usuario y diseño</value>
+  </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
-    <value>Permitir que Corestrap gestione las Fast Flags</value>
+    <value>Permitir que VuneStrap gestione las Fast Flags</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Description" xml:space="preserve">
     <value>Deshabilitar esto evitará que cualquier cosa configurada aquí se aplique a Roblox.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Calidad del suavizado de bordes (MSAA)</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
+    <value>Evita que se muestre cada vez que mueves el mouse a la parte superior de la pantalla.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Calidad de las texturas</value>
@@ -781,7 +820,7 @@ Seleccionar "No" va a ignorar esta advertencia y continuara con la instalación.
     <value>Nivel 3 (El más alto)</value>
   </data>
   <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Corestrap no es capaz de descargar Roblox</value>
+    <value>VuneStrap no es capaz de descargar Roblox</value>
   </data>
   <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
     <value>Roblox no puede descargarse en este momento. Por favor, lee la siguiente página de ayuda para más información: {0}</value>
@@ -799,10 +838,10 @@ Seleccionar "No" va a ignorar esta advertencia y continuara con la instalación.
     <comment>Do not translate 'True' and 'False', those must stay in English</comment>
   </data>
   <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>La entrada para «{0}» no es válida, ya que el valor debe ser un número entero</value>
+    <value>La entrada para '{0}' no es válida, ya que el valor debe ser un número</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
-    <value>No se escribirá ningún archivo de registro para este lanzamiento porque Corestrap no puede escribir en la carpeta '{0}'</value>
+    <value>No se escribirá ningún archivo de registro para este lanzamiento porque VuneStrap no puede escribir en la carpeta '{0}'</value>
   </data>
   <data name="Common.Default" xml:space="preserve">
     <value>Por defecto</value>
@@ -817,7 +856,7 @@ Seleccionar "No" va a ignorar esta advertencia y continuara con la instalación.
     <value>La entrada para '{0}' no es válida, ya que el filtro de lugar no está formateado correctamente.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
-    <value>Instalador de Corestrap</value>
+    <value>Instalador de VuneStrap</value>
   </data>
   <data name="Installer.Welcome.Title" xml:space="preserve">
     <value>Bienvenido</value>
@@ -836,18 +875,15 @@ Seleccionar "No" va a ignorar esta advertencia y continuara con la instalación.
     <value>Siguiente</value>
   </data>
   <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Gracias por descargar Corestrap.
+    <value>Gracias por descargar VuneStrap.
 
-Las únicas fuentes oficiales para descargar Corestrap son {0} y {1}, así que por favor verifique si lo obtuvo de una fuente oficial.
+Las únicas fuentes oficiales para descargar VuneStrap son {0} y {1}, así que por favor verifique si lo obtuvo de una fuente oficial.
 
-Este proceso de instalación será simple y rápido, y podrá configurar los ajustes de Corestrap después de la instalación.</value>
+Este proceso de instalación será simple y rápido, y podrá configurar los ajustes de VuneStrap después de la instalación.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Haga clic en "Siguiente" para continuar.</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Está intentando instalar la versión {0} de Corestrap, pero la última versión disponible es {1}. ¿Desea descargarla?</value>
+    <value>Está intentando instalar la versión {0} de VuneStrap, pero la última versión disponible es {1}. ¿Desea descargarla?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Elija a dónde instalar</value>
@@ -868,16 +904,16 @@ Este proceso de instalación será simple y rápido, y podrá configurar los aju
     <value>Icono del menú de inicio</value>
   </data>
   <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Corestrap se ha instalado correctamente.
+    <value>VuneStrap se ha instalado correctamente.
 
-Roblox aún no se ha instalado, eso ocurrirá cuando lo inicies con Corestrap por primera vez. Sin embargo, antes de hacer eso, es posible que desees configurar primero los ajustes de Corestrap.
+Roblox aún no se ha instalado, eso ocurrirá cuando lo inicies con VuneStrap por primera vez. Sin embargo, antes de hacer eso, es posible que desees configurar primero los ajustes de VuneStrap.
 
-Además, evita utilizar el acceso directo «Roblox Player» para iniciar Roblox, ya que Corestrap no se iniciará con Roblox. Si no ves Corestrap al iniciar desde el sitio web, simplemente inicia Roblox con Corestrap una vez desde el escritorio para solucionarlo.
+Además, evita utilizar el acceso directo «Roblox Player» para iniciar Roblox, ya que VuneStrap no se iniciará con Roblox. Si no ves VuneStrap al iniciar desde el sitio web, simplemente inicia Roblox con VuneStrap una vez desde el escritorio para solucionarlo.
 
 ¿Qué te gustaría hacer?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
-    <value>Configurar los ajustes de Corestrap</value>
+    <value>Configurar los ajustes de VuneStrap</value>
   </data>
   <data name="Installer.Completion.Settings.Description" xml:space="preserve">
     <value>Ajústelo con todas las características que tiene para ofrecer</value>
@@ -889,41 +925,43 @@ Además, evita utilizar el acceso directo «Roblox Player» para iniciar Roblox,
     <value>Te dejará en la aplicación de escritorio una vez que todo esté hecho</value>
   </data>
   <data name="Uninstaller.Title" xml:space="preserve">
-    <value>Desinstalar Corestrap</value>
+    <value>Desinstalar VuneStrap</value>
   </data>
   <data name="Uninstaller.Text" xml:space="preserve">
-    <value>La desinstalación eliminará Corestrap de tu sistema y reconfigurará automáticamente el lanzador predeterminado de Roblox si aún está instalado.
+    <value>La desinstalación eliminará VuneStrap de tu sistema, y reconfigurará automáticamente el lanzador por defecto de Roblox si aún está instalado.
 
-El proceso de desinstalación puede dejar algunos restos, por lo que quizá debas limpiar manualmente los archivos que permanezcan en la ubicación donde se instaló Corestrap.
+Si estás desinstalando o reinstalando porque tienes problemas con Roblox, lee primero [esta página de ayuda]({0}).
 
-Corestrap se instaló en «{1}».</value>
+Es posible que el proceso de desinstalación no sea capaz de limpiarse por sí solo, por lo que es posible que tengas que limpiar manualmente los archivos sobrantes donde se instaló VuneStrap.
+
+VuneStrap se instaló en «{1}».</value>
   </data>
   <data name="Uninstaller.KeepData.Label" xml:space="preserve">
     <value>Mantener mis ajustes y mods</value>
   </data>
   <data name="Uninstaller.KeepData.Description" xml:space="preserve">
-    <value>Se guardarán donde se instaló Corestrap, y se restaurarán automáticamente en una reinstalación.</value>
+    <value>Se guardarán donde se instaló VuneStrap, y se restaurarán automáticamente en una reinstalación.</value>
   </data>
   <data name="Uninstaller.Uninstall" xml:space="preserve">
     <value>Desinstalar</value>
+  </data>
+  <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
+    <value>Iniciar Roblox</value>
+  </data>
+  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
+    <value>Configurar ajustes</value>
   </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>Actualmente no tienes instalado el runtime WebView2. Algunas funciones de Roblox no funcionarán correctamente sin él, como la aplicación de escritorio. ¿Te gustaría descargarlo ahora?</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
-    <value>Corestrap no ha podido crear accesos directos para el Escritorio y el menú de Inicio. Intente crearlos más tarde a través de la configuración.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>Comprueba primero la [wiki de Corestrap]({0}) para ver si este problema ya ha sido tratado y tiene una solución.
-
-Si no es así, informa de esta excepción a los mantenedores de este fork. No lo reportes en los issues de GitHub de Corestrap, ya que esto es una build no oficial.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
+    <value>VuneStrap no ha podido crear accesos directos para el Escritorio y el menú de Inicio. Intente crearlos más tarde a través de la configuración.</value>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>Estos son accesos directos generales que abren un menú de inicio con varias opciones. Los accesos directos para funciones específicas pueden crearse posteriormente en los ajustes.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
-    <value>Configurar cómo Corestrap puede ser lanzado fácilmente.</value>
+    <value>Configurar cómo VuneStrap puede ser lanzado fácilmente.</value>
   </data>
   <data name="Menu.Shortcuts.General.Title" xml:space="preserve">
     <value>General</value>
@@ -952,9 +990,6 @@ Si no es así, informa de esta excepción a los mantenedores de este fork. No lo
   <data name="Dialog.AlreadyRunning.Uninstaller" xml:space="preserve">
     <value>Por favor, espere a que la desinstalación termine.</value>
   </data>
-  <data name="About.Title" xml:space="preserve">
-    <value>Acerca de Corestrap</value>
-  </data>
   <data name="About.Licenses.Title" xml:space="preserve">
     <value>Licencias</value>
     <comment>Referring to code licenses; see https://opensource.org/licenses for example</comment>
@@ -966,27 +1001,26 @@ Si no es así, informa de esta excepción a los mantenedores de este fork. No lo
     <value>Tiene cambios sin guardar ¿Estás seguro de que quieres cerrar sin guardar?</value>
   </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
-    <value>La versión de Corestrap que has lanzado es anterior a la versión que tienes instalada actualmente.
+    <value>La versión de VuneStrap que has lanzado es anterior a la versión que tienes instalada actualmente.
 Pueden producirse problemas y su configuración puede verse alterada. Se recomienda una reinstalación.
 ¿Está seguro de que desea continuar?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
-    <value>Roblox falló al iniciar.
+    <value>Roblox no se pudo ejecutar.</value>
+  </data>
+  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
+    <value>Roblox se ha crasheado.</value>
+  </data>
+  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
+    <value>Para obtener información sobre por qué esto puede estar pasando y como puede ser solucionado, por favor lee [este artículo de ayuda]({0}).
 
-Esto puede o no ser un problema de Corestrap. Para averiguarlo, consulta [esta página de ayuda]({0}).</value>
+Comprueba si Roblox funciona con el [iniciador original]({1}). Si no funciona, entonces no es un problema de VuneStrap. Si lo es, consulta el artículo de ayuda.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>No se pudieron cargar los datos debido a un error de red.</value>
   </data>
   <data name="Common.Loading" xml:space="preserve">
     <value>Cargando. Por favor, espere...</value>
-  </data>
-  <data name="About.Supporters.Title" xml:space="preserve">
-    <value>Colaboradores</value>
-  </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Estas son las personas que han apoyado a Corestrap mediante Ko-fi. ¡Mil gracias a todos los que están aquí!
-Cada persona aquí está clasificada por su aportación general.</value>
   </data>
   <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
     <value>No se ha podido cargar su configuración. Se han restablecido a la configuración por defecto.</value>
@@ -1016,12 +1050,12 @@ Cada persona aquí está clasificada por su aportación general.</value>
     <value>Para este lanzamiento, no se comprobarán las actualizaciones de Roblox ni se aplicarán los cambios a los mods.</value>
   </data>
   <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Debido a que Roblox necesita ser instalado o actualizado, Corestrap no puede continuar.</value>
+    <value>Debido a que Roblox necesita ser instalado o actualizado, VuneStrap no puede continuar.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
-    <value>Corestrap ha sido instalado en esta ubicación anteriormente y todavía está presente, sin embargo el instalador no puede sobrescribir el antiguo ejecutable. 
+    <value>VuneStrap ha sido instalado en esta ubicación anteriormente y todavía está presente, sin embargo el instalador no puede sobrescribir el antiguo ejecutable. 
 
-Elimine manualmente Corestrap.exe de la ubicación de instalación o reinicie el sistema y vuelva a intentar la instalación.</value>
+Elimine manualmente VuneStrap.exe de la ubicación de instalación o reinicie el sistema y vuelva a intentar la instalación.</value>
   </data>
   <data name="Common.NotAvailable" xml:space="preserve">
     <value>No disponible</value>
@@ -1033,7 +1067,7 @@ Elimine manualmente Corestrap.exe de la ubicación de instalación o reinicie el
     <value>Configurar parámetros de la aplicación como el comportamiento de escalado DPI o las [optimizaciones a pantalla completa]({0}).</value>
   </data>
   <data name="Common.RobloxNotInstalled" xml:space="preserve">
-    <value>Roblox aún no ha sido instalado. Por favor inicia Roblox utilizando Corestrap al menos una vez antes de intentar utilizar esta opción.</value>
+    <value>Roblox aún no ha sido instalado. Por favor inicia Roblox utilizando VuneStrap al menos una vez antes de intentar utilizar esta opción.</value>
   </data>
   <data name="Installer.ShouldCancel" xml:space="preserve">
     <value>¿Está seguro de que desea cancelar la instalación?</value>
@@ -1051,25 +1085,10 @@ Elimine manualmente Corestrap.exe de la ubicación de instalación o reinicie el
     <value>Extraer los iconos de Roblox a una carpeta</value>
   </data>
   <data name="Menu.Shortcuts.ExtractIcons.Description" xml:space="preserve">
-    <value>Te permite usar una variedad de iconos de Roblox que te proporciona Corestrap. [Ver cómo.]({0})</value>
+    <value>Te permite usar una variedad de iconos de Roblox que te proporciona VuneStrap. [Ver cómo.]({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
-    <value>Corestrap no puede escribir en el registro de Windows. Es probable que un antivirus esté interfiriendo y causando problemas. Por favor, compruebe que no hay nada que pueda restringir el funcionamiento de Corestrap.</value>
-  </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Mensualmente</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Una sola vez</value>
-  </data>
-  <data name="Menu.Bloxstrap.Description" xml:space="preserve">
-    <value>Configurar opciones relacionadas con el propio comportamiento de Corestrap.</value>
-  </data>
-  <data name="Menu.Bloxstrap.Analytics.Title" xml:space="preserve">
-    <value>Habilitar el envío de analíticas</value>
-  </data>
-  <data name="Menu.Bloxstrap.Analytics.Description" xml:space="preserve">
-    <value>Son anónimas y nada malas, promesa. Para saber qué recopilamos y por qué, consulta nuestra [política de privacidad]({0}).</value>
+    <value>VuneStrap no puede escribir en el registro de Windows. Es probable que un antivirus esté interfiriendo y causando problemas. Por favor, compruebe que no hay nada que pueda restringir el funcionamiento de VuneStrap.</value>
   </data>
   <data name="Common.Analytics" xml:space="preserve">
     <value>Analíticas</value>
@@ -1078,7 +1097,7 @@ Elimine manualmente Corestrap.exe de la ubicación de instalación o reinicie el
     <value>Restablecer todo a los valores por defecto</value>
   </data>
   <data name="Dialog.Exception.Report" xml:space="preserve">
-    <value>Crear informe</value>
+    <value>Reportar una excepción</value>
   </data>
   <data name="Menu.TestMode" xml:space="preserve">
     <value>Modo de prueba</value>
@@ -1092,7 +1111,7 @@ Mientras esté activado, se iniciará automáticamente Roblox después de cerrar
 ¿Quieres activar el modo de prueba?</value>
   </data>
   <data name="About.Translators.Description" xml:space="preserve">
-    <value>Todas las traducciones de Corestrap se realizan mediante colaboración abierta a través de [Crowdin]({0}). Todos los que aparecen aquí son personas que generosamente ofrecieron su tiempo y esfuerzo para ayudar a localizar Corestrap. ¡Un enorme agradecimiento a todos aquí!</value>
+    <value>Todas las traducciones de Fishstrap se realizan mediante colaboración abierta a través de [Crowdin]({0}). Todos los que aparecen aquí son personas que generosamente ofrecieron su tiempo y esfuerzo para ayudar a localizar Fishstrap. ¡Un enorme agradecimiento a todos aquí!</value>
   </data>
   <data name="Common.Navigation.Install" xml:space="preserve">
     <value>Instalar</value>
@@ -1102,6 +1121,9 @@ Mientras esté activado, se iniciará automáticamente Roblox después de cerrar
     <value>Iconos</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
   </data>
+  <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
+    <value>Iniciar Roblox Studio</value>
+  </data>
   <data name="Dialog.Exception.Version" xml:space="preserve">
     <value>Versión {0}</value>
   </data>
@@ -1109,7 +1131,7 @@ Mientras esté activado, se iniciará automáticamente Roblox después de cerrar
     <value>Personalizado</value>
   </data>
   <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Corestrap ha intentado actualizar Roblox pero no pudo porque los archivos de Roblox están en uso.
+    <value>VuneStrap ha intentado actualizar Roblox pero no pudo porque los archivos de Roblox están en uso.
 
 Por favor cierre las aplicaciones que estén usando los archivos de Roblox, y vuelve a iniciar.</value>
     <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
@@ -1120,39 +1142,44 @@ Por favor cierre las aplicaciones que estén usando los archivos de Roblox, y vu
   </data>
   <data name="Common.Export" xml:space="preserve">
     <value>Exportar</value>
-    <comment>Currently used under the "Corestrap" settings tab for the button to export diagnostic data</comment>
+    <comment>Currently used under the "VuneStrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Bloxstrap.ExportData.Title" xml:space="preserve">
-    <value>Exportar datos de diagnóstico</value>
+  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
+    <value>Es probable que algo esté impidiendo que VuneStrap se conecte a Internet.</value>
   </data>
-  <data name="Menu.Bloxstrap.ExportData.Description" xml:space="preserve">
-    <value>Reúne información que pueda ser subida a internet para arreglar el problema que tengas.</value>
+  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
+    <value>La conexión se ha interrumpido, lo que podría indicar una mala conexión a Internet o un bloqueo del cortafuegos.</value>
   </data>
-  <data name="Menu.Bloxstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Configuración de Corestrap</value>
-    <comment>Label that appears next to a checkbox</comment>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="Menu.Channel.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
-  <data name="Menu.Bloxstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Todos los registros de Corestrap</value>
-    <comment>Label that appears next to a checkbox</comment>
+  <data name="Common.Channel" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Menu.ChannelChanger.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Common.Version" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Common.VersionGuid" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="App.OSDeprecation.Win7_81" xml:space="preserve">
     <value>Roblox ya no soporta Windows 7 o 8.1. Para seguir jugando Roblox, por favor actualice a Windows 10 o posterior.</value>
   </data>
-  <data name="Bootstrapper.ExtractionFailed.Title" xml:space="preserve">
-    <value>Fallo al extraer archivos</value>
+  <data name="Bootstrapper.Status.UpgradingBloxstrap" xml:space="preserve">
+    <value>Obteniendo la versión más reciente de VuneStrap...</value>
   </data>
-  <data name="Bootstrapper.ExtractionFailed.Message" xml:space="preserve">
-    <value>Algunas cosas pueden faltar. Fuerce una reinstalación de Roblox en las configuración para arreglar esto.</value>
+  <data name="Menu.Fishstrap.Description" xml:space="preserve">
+    <value>Configurar opciones relacionadas con el propio comportamiento de VuneStrap.</value>
   </data>
-  <data name="Bootstrapper.ModificationsFailed.Title" xml:space="preserve">
-    <value>Fallo al aplicar modificaciones</value>
+  <data name="Menu.Fishstrap.Analytics.Title" xml:space="preserve">
+    <value>Habilitar el envío de analíticas</value>
   </data>
-  <data name="Bootstrapper.ModificationsFailed.Message" xml:space="preserve">
-    <value>No todas las modificaciones estarán presentes en el lanzamiento actual.</value>
-  </data>
-  <data name="Menu.About.Licenses.Apache" xml:space="preserve">
-    <value>Licencia de Apache 2.0</value>
+  <data name="Menu.Fishstrap.Analytics.Description" xml:space="preserve">
+    <value>Son anónimas y nada malas, promesa. Para saber qué recopilamos y por qué, consulta nuestra [política de privacidad]({0}).</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>En blanco</value>
@@ -1275,12 +1302,6 @@ Por favor cierre las aplicaciones que estén usando los archivos de Roblox, y vu
   <data name="CustomTheme.Editor.OpenThemeDirectory" xml:space="preserve">
     <value>Abrir el directorio de temas</value>
   </data>
-  <data name="Common.CreateNew" xml:space="preserve">
-    <value>Crear nuevo</value>
-  </data>
-  <data name="Common.Import" xml:space="preserve">
-    <value>Importar</value>
-  </data>
   <data name="CustomTheme.Add.Title" xml:space="preserve">
     <value>Añadir tema personalizado</value>
   </data>
@@ -1317,28 +1338,16 @@ Por favor cierre las aplicaciones que estén usando los archivos de Roblox, y vu
   <data name="CustomTheme.Errors.SetupFailed" xml:space="preserve">
     <value>Error al configurar el iniciador personalizado: {0}.
 Revirtiendo al tema {1}.</value>
-    <comment>{0} is the error reason, {1} is the theme name (e.g. Corestrap (Classic))</comment>
+    <comment>{0} is the error reason, {1} is the theme name (e.g. Bloxstrap (Classic))</comment>
   </data>
   <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
     <value>No se ha seleccionado ningún tema personalizado.</value>
-  </data>
-  <data name="Common.Rename" xml:space="preserve">
-    <value>Renombrar</value>
-  </data>
-  <data name="Common.Edit" xml:space="preserve">
-    <value>Editar</value>
   </data>
   <data name="Menu.Appearance.CustomThemes.DeleteFailed" xml:space="preserve">
     <value>Error al eliminar el tema personalizado {0}: {1}</value>
   </data>
   <data name="Menu.Appearance.CustomThemes.RenameFailed" xml:space="preserve">
     <value>Error al renombrar el tema personalizado {0}: {1}</value>
-  </data>
-  <data name="Menu.Behaviour.BackgroundUpdates.Title" xml:space="preserve">
-    <value>Actualizaciones de fondo</value>
-  </data>
-  <data name="Menu.Behaviour.BackgroundUpdates.Description" xml:space="preserve">
-    <value>Actualizar Roblox en segundo plano en lugar de bloquear el lanzamiento cuando haya una actualización disponible. Para esta función se requieren al menos 5 GB de espacio de almacenamiento libre.</value>
   </data>
   <data name="CustomTheme.Templates.Blank.UIElements" xml:space="preserve">
     <value>Coloca elementos de interfaz de usuario aquí</value>
@@ -1359,40 +1368,136 @@ Revirtiendo al tema {1}.</value>
   <data name="CustomTheme.Editor.Errors.PreviewFailed" xml:space="preserve">
     <value>Fallo al previsualizar el tema: {0}</value>
   </data>
-  <data name="Bootstrapper.Status.ShuttingDown" xml:space="preserve">
-    <value>Apagando {product}</value>
+  <data name="Bootstrapper.ModificationsFailed.Title" xml:space="preserve">
+    <value>Fallo al aplicar modificaciones</value>
   </data>
-  <data name="LaunchMenu.RobloxCommunity" xml:space="preserve">
-    <value>Comunidad de Roblox</value>
+  <data name="Bootstrapper.ModificationsFailed.Message" xml:space="preserve">
+    <value>No todas las modificaciones estarán presentes en el lanzamiento actual.</value>
   </data>
-  <data name="Menu.FastFlagEditor.AllowlistInformation" xml:space="preserve">
-    <value>Debido a la [actualización de la lista de Fast Flags permitidos]({0}), la mayoría de las Fast Flags personalizadas no tendrán efecto en el cliente de Roblox.</value>
+  <data name="Bootstrapper.ExtractionFailed.Title" xml:space="preserve">
+    <value>Fallo al extraer archivos</value>
   </data>
-  <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
-    <value>Iniciar Roblox</value>
+  <data name="Bootstrapper.ExtractionFailed.Message" xml:space="preserve">
+    <value>Algunas cosas pueden faltar. Fuerce una reinstalación de Roblox en las configuración para arreglar esto.</value>
   </data>
-  <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
-    <value>Iniciar Roblox Studio</value>
+  <data name="Menu.Integrations.MultiInstanceLaunching.Title" xml:space="preserve">
+    <value>Permitir el lanzamiento de múltiples instancias</value>
   </data>
-  <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve">
-    <value>2015 (Versión 1)</value>
+  <data name="Menu.Integrations.MultiInstanceLaunching.Description" xml:space="preserve">
+    <value>Permite tener más de una instancia del cliente de Roblox abierta simultáneamente.</value>
   </data>
-  <data name="Enums.FlagPresets.InGameMenuVersion.V2" xml:space="preserve">
-    <value>2020 (Versión 2)</value>
+  <data name="Common.Rename" xml:space="preserve">
+    <value>Renombrar</value>
   </data>
-  <data name="Enums.FlagPresets.InGameMenuVersion.V4" xml:space="preserve">
-    <value>2023 (Versión 4)</value>
+  <data name="Common.CreateNew" xml:space="preserve">
+    <value>Crear nuevo</value>
   </data>
-  <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve">
-    <value>Direct3D 10</value>
+  <data name="Menu.Behaviour.BackgroundUpdates.Title" xml:space="preserve">
+    <value>Actualizaciones de fondo</value>
   </data>
-  <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve">
-    <value>Direct3D 11</value>
+  <data name="Menu.Behaviour.BackgroundUpdates.Description" xml:space="preserve">
+    <value>Actualizar Roblox en segundo plano en lugar de esperar. No es recomendado para redes lentas. Se necesitan al menos 3GB de espacio de almacenamiento libre para que esta característica funcione.</value>
   </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Modo de renderizado</value>
+  <data name="Common.Import" xml:space="preserve">
+    <value>Importar</value>
   </data>
-  <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
-    <value>2023 (Versión 4 + Nueva interfaz de usuario)</value>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="About.Title" xml:space="preserve">
+    <value>Acerca de VuneStrap</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.TwentyFiveDialog" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.FollowUser" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.Title" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.RandomizeServer.Title" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.RandomizeServer.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Menu.Integrations.MultiInstanceLaunching.Warning" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Enums.BootstrapperStyle.TerminalDialog" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Enums.DiscordRPCStatusDisplay.Name" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Enums.DiscordRPCStatusDisplay.Details" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Menu.Channel.RobloxUpgrades" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
+    <value>Versión preferida del menú de escape</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
+    <value>Establece a 0 por defecto si quieres usar el desbloqueador de fotogramas nativo de Roblox.</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
+    <value>Límite de velocidad de fotogramas</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
+    <value>Alternado con [atajos de teclado]({0}). Solo funciona si estás en el [grupo de VuneStrap]({1}).</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
+    <value>Habilitar la capacidad de ocultar GUIs</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
+    <value>El elegido se activará a la fuerza en todos los juegos. [Cuidado, puede causar problemas de iluminación]({0})</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
+    <value>Tecnología de iluminación preferida</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
+    <value>Desactivar efectos de post-procesamiento</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
+    <value>Desactivar barra de título en pantalla completa</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
+    <value>Desactivar las sombras de los jugadores</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
+    <value>Tamaño de fuente</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
+    <value>El valor por defecto es 1. Ajústalo si utilizas una fuente personalizada.</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
+    <value>Desactivar texturas del terreno</value>
+  </data>
+  <data name="Menu.About.Licenses.Apache" xml:space="preserve">
+    <value>Licencia de Apache 2.0</value>
+  </data>
+  <data name="Menu.GBSEditor.Title" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Menu.GBSEditor.Transparency.Title" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Menu.GBSEditor.Transparency.Description" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Menu.GBSEditor.Graphics.Description" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Menu.Integrations.StatusDisplay.Title" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Menu.Integrations.StatusDisplay.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
 </root>

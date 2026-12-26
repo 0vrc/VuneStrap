@@ -3,6 +3,8 @@ using Bloxstrap.UI.ViewModels.Dialogs;
 using Microsoft.Win32;
 using System.IO.Compression;
 using System.Windows;
+using Bloxstrap;
+using ICSharpCode.SharpZipLib.Zip;
 
 namespace Bloxstrap.UI.Elements.Dialogs
 {
@@ -12,7 +14,6 @@ namespace Bloxstrap.UI.Elements.Dialogs
     public partial class AddCustomThemeDialog : WpfUiWindow
     {
         private const int CreateNewTabId = 0;
-        private const int ImportTabId = 1;
 
         private readonly AddCustomThemeViewModel _viewModel;
 
@@ -28,6 +29,12 @@ namespace Bloxstrap.UI.Elements.Dialogs
             DataContext = _viewModel;
 
             InitializeComponent();
+
+            Loaded += (_, _) =>
+            {
+                NameBox.Focus();
+                NameBox.SelectAll();
+            };
         }
 
         private static string GetThemePath(string name)
@@ -64,7 +71,7 @@ namespace Bloxstrap.UI.Elements.Dialogs
             }
 
             // last resort
-            return $"{name}_{Random.Shared.Next(maxTries+1, 1_000_000)}";
+            return $"{name}_{Random.Shared.Next(maxTries + 1, 1_000_000)}";
         }
 
         private static void CreateCustomTheme(string name, CustomThemeTemplate template)
@@ -121,7 +128,7 @@ namespace Bloxstrap.UI.Elements.Dialogs
             {
                 _viewModel.NameError = Strings.CustomTheme_Add_Errors_NameTaken;
                 return false;
-            }    
+            }
 
             return true;
         }
@@ -130,38 +137,23 @@ namespace Bloxstrap.UI.Elements.Dialogs
         {
             const string LOG_IDENT = "AddCustomThemeDialog::ValidateImport";
 
-            string filename = Path.GetFileName(_viewModel.FilePath);
+            string fileName = Path.GetFileNameWithoutExtension(_viewModel.FilePath);
 
-            if (!filename.EndsWith(".zip"))
+            if (
+                !_viewModel.FilePath.EndsWith(".zip") ||
+                fileName.Contains('.') ||
+                string.IsNullOrWhiteSpace(fileName)
+                )
             {
-                _viewModel.FileError = Strings.CustomTheme_Add_Errors_FileNotZip;
-                return false;
-            }
-
-            if (filename.StartsWith("."))
-            {
-                // i'm lazy and this probably doesn't warrant a whole
-                // new error message with 20 different translations for
-                // attempted abuse
                 _viewModel.FileError = Strings.CustomTheme_Add_Errors_FileNotZip;
                 return false;
             }
 
             try
             {
-                using var zipFile = ZipFile.OpenRead(_viewModel.FilePath);
-                var entries = zipFile.Entries;
-
-                bool foundThemeFile = false;
-
-                foreach (var entry in entries)
-                {
-                    if (entry.FullName == "Theme.xml")
-                    {
-                        foundThemeFile = true;
-                        break;
-                    }
-                }
+                using var zipFile = System.IO.Compression.ZipFile.OpenRead(_viewModel.FilePath);
+                bool foundThemeFile = zipFile.Entries.Any(entry =>
+                    Path.GetFileName(entry.FullName).Equals("Theme.xml", StringComparison.OrdinalIgnoreCase));
 
                 if (!foundThemeFile)
                 {
@@ -181,6 +173,7 @@ namespace Bloxstrap.UI.Elements.Dialogs
             }
         }
 
+
         private void CreateNew()
         {
             if (!ValidateCreateNew())
@@ -195,6 +188,25 @@ namespace Bloxstrap.UI.Elements.Dialogs
             Close();
         }
 
+        private static void MoveDirectoryContents(string sourceDir, string targetDir)
+        {
+            foreach (var file in Directory.GetFiles(sourceDir))
+            {
+                string destFile = Path.Combine(targetDir, Path.GetFileName(file));
+                File.Copy(file, destFile, overwrite: true);
+            }
+
+            foreach (var dir in Directory.GetDirectories(sourceDir))
+            {
+                string destDir = Path.Combine(targetDir, Path.GetFileName(dir));
+
+                if (Directory.Exists(destDir))
+                    MoveDirectoryContents(dir, destDir);
+                else
+                    Directory.Move(dir, destDir);
+            }
+        }
+
         private void Import()
         {
             if (!ValidateImport())
@@ -203,13 +215,51 @@ namespace Bloxstrap.UI.Elements.Dialogs
             string fileName = Path.GetFileNameWithoutExtension(_viewModel.FilePath);
             string name = GetUniqueName(fileName);
 
-            string directory = Path.Combine(Paths.CustomThemes, name);
-            if (Directory.Exists(directory))
-                Directory.Delete(directory, true);
-            Directory.CreateDirectory(directory);
+            string finalDir = Path.Combine(Paths.CustomThemes, name);
+            string root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Paths.CustomThemes)) + Path.DirectorySeparatorChar;
+            string full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(finalDir));
 
-            var fastZip = new ICSharpCode.SharpZipLib.Zip.FastZip();
-            fastZip.ExtractZip(_viewModel.FilePath, directory, null);
+            if (string.IsNullOrWhiteSpace(name) || !full.StartsWith(root, StringComparison.OrdinalIgnoreCase))
+                throw new UnauthorizedAccessException("Theme must be within Paths.CustomThemes");
+
+            finalDir = full;
+
+            string staging = Path.Combine(Path.GetTempPath(), "theme-import-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(staging);
+
+            try
+            {
+                var fastZip = new FastZip();
+                fastZip.ExtractZip(_viewModel.FilePath, staging, null);
+
+                if (Directory.Exists(finalDir))
+                    Directory.Delete(finalDir, true);
+                Directory.CreateDirectory(finalDir);
+
+                var entries = Directory.GetFileSystemEntries(staging);
+
+                if (entries.Length == 1 && Directory.Exists(entries[0]))
+                {
+                    Directory.Delete(finalDir, true);
+                    Directory.Move(entries[0], finalDir);
+                }
+                else
+                {
+                    foreach (var entry in entries)
+                    {
+                        string dest = Path.Combine(finalDir, Path.GetFileName(entry));
+                        if (Directory.Exists(entry))
+                            Directory.Move(entry, dest);
+                        else
+                            File.Copy(entry, dest);
+                    }
+                }
+            }
+            finally
+            {
+                if (Directory.Exists(staging))
+                    Directory.Delete(staging, true);
+            }
 
             Created = true;
             ThemeName = name;
@@ -237,6 +287,7 @@ namespace Bloxstrap.UI.Elements.Dialogs
                 return;
 
             _viewModel.FilePath = dialog.FileName;
+            _viewModel.FileError = "";
         }
     }
 }

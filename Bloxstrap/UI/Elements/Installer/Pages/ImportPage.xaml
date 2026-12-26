@@ -1,0 +1,15 @@
+<ui:UiPage x:Class="Bloxstrap.UI.Elements.Installer.Pages.ImportPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:settings="clr-namespace:Bloxstrap.UI.Elements.Settings"
+      xmlns:resources="clr-namespace:Bloxstrap.Resources"
+      Title="ImportPage"
+      Scrollable="True"
+      Loaded="UiPage_Loaded">
+
+    <StackPanel Margin="32,0,32,8">
+        <TextBlock Style="{StaticResource PageDescription}" Text="{x:Static resources:Strings.Installer_Import_Description}" />
+        <settings:ImportView />
+    </StackPanel>
+</ui:UiPage>

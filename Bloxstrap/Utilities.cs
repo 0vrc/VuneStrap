@@ -9,10 +9,10 @@ namespace Bloxstrap
         {
             try
             {
-                Process.Start(new ProcessStartInfo 
-                { 
-                    FileName = website, 
-                    UseShellExecute = true 
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = website,
+                    UseShellExecute = true
                 });
             }
             catch (Win32Exception ex)
@@ -43,7 +43,7 @@ namespace Bloxstrap
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="versionStr1"></param>
         /// <param name="versionStr2"></param>
@@ -65,7 +65,7 @@ namespace Bloxstrap
             catch (Exception)
             {
                 // temporary diagnostic log for the issue described here:
-                // https://github.com/bloxstraplabs/bloxstrap/issues/3193
+                // https://github.com/selvoxel/corestrap/issues/3193
                 // the problem is that this happens only on upgrade, so my only hope of catching this is bug reports following the next release
 
                 App.Logger.WriteLine("Utilities::CompareVersions", "An exception occurred when comparing versions");
@@ -89,6 +89,14 @@ namespace Bloxstrap
             }
 
             return version;
+        }
+
+        public static bool IsRobloxRunning()
+        {
+            Process[] processes = GetProcessesSafe();
+            string processName = Path.GetFileNameWithoutExtension(App.RobloxPlayerAppName);
+
+            return processes.Any(x => x.ProcessName == processName);
         }
 
         public static string GetRobloxVersionStr(IAppData data)
@@ -150,7 +158,7 @@ namespace Bloxstrap
 
         public static void KillBackgroundUpdater()
         {
-            using EventWaitHandle handle = new EventWaitHandle(false, EventResetMode.AutoReset, "Bloxstrap-BackgroundUpdaterKillEvent");
+            using EventWaitHandle handle = new EventWaitHandle(false, EventResetMode.AutoReset, $"{App.ProjectName}-BackgroundUpdaterKillEvent");
             handle.Set();
         }
     }

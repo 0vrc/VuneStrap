@@ -8,7 +8,7 @@
         xmlns:base="clr-namespace:Bloxstrap.UI.Elements.Base"
         xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
         mc:Ignorable="d"
-        Title="Corestrap"
+        Title="VuneStrap"
         d:DesignWidth="480"
         MinWidth="180"
         MaxWidth="480"
@@ -19,30 +19,26 @@
         Background="{ui:ThemeResource ApplicationBackgroundBrush}"
         ExtendsContentIntoTitleBar="True"
         WindowStartupLocation="CenterScreen">
-    <Grid>
+    <Grid Background="{DynamicResource MainWindowBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Grid.Row="0" Grid.ColumnSpan="2" Padding="8" x:Name="RootTitleBar" Title="Corestrap" ShowMinimize="False" ShowMaximize="False" CanMaximize="False" KeyboardNavigation.TabNavigation="None" />
+        <ui:TitleBar x:Name="RootTitleBar" Grid.Row="0" Padding="20,0,0,0" Title="VuneStrap" ShowMinimize="False" ShowMaximize="False" CanMaximize="False" KeyboardNavigation.TabNavigation="None" />
 
-        <Grid Grid.Row="1" Margin="15">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Image x:Name="IconImage" Grid.Column="0" RenderOptions.BitmapScalingMode="HighQuality" Width="32" Height="32" Margin="0,0,15,0" VerticalAlignment="Top" />
-            <controls:MarkdownTextBlock x:Name="MessageTextBlock" Grid.Column="1" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-        </Grid>
+        <DockPanel Grid.Row="1" Margin="20,4,20,20">
+            <Image x:Name="IconImage" Width="32" Height="32" Margin="0,0,14,0" VerticalAlignment="Top" DockPanel.Dock="Left" RenderOptions.BitmapScalingMode="HighQuality" />
+            <controls:MarkdownTextBlock x:Name="MessageTextBlock" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+        </DockPanel>
 
-        <Border Grid.Row="2" Margin="0,10,0,0" Padding="15" Background="{ui:ThemeResource SolidBackgroundFillColorSecondaryBrush}">
-            <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight" HorizontalAlignment="Right">
-                <Button x:Name="ButtonOne" MinWidth="100" Content="Button 1" />
-                <Button x:Name="ButtonTwo" MinWidth="100" Margin="12,0,0,0" Content="Button 2" />
-                <Button x:Name="ButtonThree" MinWidth="100" Margin="12,0,0,0" Content="Button 3" />
-            </StackPanel>
+        <Border Grid.Row="2" Padding="16,8" BorderBrush="{DynamicResource GroupStrokeBrush}" BorderThickness="0,1,0,0">
+            <WrapPanel HorizontalAlignment="Right">
+                <ui:Button x:Name="ButtonOne" MinWidth="100" Margin="4" Appearance="Primary" Content="Button 1" />
+                <ui:Button x:Name="ButtonTwo" MinWidth="100" Margin="4" Content="Button 2" />
+                <ui:Button x:Name="ButtonThree" MinWidth="100" Margin="4" Content="Button 3" />
+            </WrapPanel>
         </Border>
     </Grid>
 </base:WpfUiWindow>

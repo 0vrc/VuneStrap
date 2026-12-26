@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Corestrap kunne ikke automatisk opdatere til version {0}. Opdater det manuelt ved at downloade og køre det fra hjemmesiden.</value>
+    <value>Bloxstrap kunne ikke automatisk opdatere til version {0}. Opdater det manuelt ved at downloade og køre det fra hjemmesiden.</value>
   </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox kører i øjeblikket, og opstart af en anden instans vil lukke den. Er du sikker på, at du vil fortsætte med at starte?</value>
@@ -127,13 +127,13 @@
     <value>Roblox kan være nede lige nu. Se {0} for mere information.</value>
   </data>
   <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Der kunne ikke oprettes en forbindelse, hvilket sandsynligvis indikerer en dårlig internetforbindelse eller en firewall-blok. Hvis din forbindelse er fin, skal du sikre dig, at din antivirus ikke blokerer Corestrap.</value>
+    <value>Der kunne ikke oprettes en forbindelse, hvilket sandsynligvis indikerer en dårlig internetforbindelse eller en firewall-blok. Hvis din forbindelse er fin, skal du sikre dig, at din antivirus ikke blokerer Bloxstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
-    <value>Du skal først installere Corestrap før du afinstallere.</value>
+    <value>Du skal først installere Bloxstrap før du afinstallere.</value>
   </data>
   <data name="Bootstrapper.NotEnoughSpace" xml:space="preserve">
-    <value>Corestrap har ikke nok disk rum for at downloade og installere Roblox. Vær venlig at fri op noget plads på din disk og prøv igen.</value>
+    <value>Bloxstrap har ikke nok disk rum for at downloade og installere Roblox. Vær venlig at fri op noget plads på din disk og prøv igen.</value>
   </data>
   <data name="Bootstrapper.Status.ApplyingModifications" xml:space="preserve">
     <value>Tilføjer Roblox modifikationer...</value>
@@ -157,9 +157,6 @@
   <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
     <value>Opgradere {product}...</value>
   </data>
-  <data name="Bootstrapper.Status.UpgradingBloxstrap" xml:space="preserve">
-    <value>Finder den nyeste Corestrap...</value>
-  </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Venter på andre instanser...</value>
   </data>
@@ -172,10 +169,10 @@
     <comment>Text for style previews that use text button that says "Cancel"</comment>
   </data>
   <data name="Bootstrapper.SuccessfullyUninstalled" xml:space="preserve">
-    <value>Corestrap har succesfuldt afinstalleret</value>
+    <value>Bloxstrap har succesfuldt afinstalleret</value>
   </data>
   <data name="Bootstrapper.Uninstall.RobloxRunning" xml:space="preserve">
-    <value>Roblox er i gang med at køre, men er nød til at være lukket før afinstalleringen af Corestrap. Vil du gerne lukke Roblox nu?</value>
+    <value>Roblox er i gang med at køre, men er nød til at være lukket før afinstalleringen af Bloxstrap. Vil du gerne lukke Roblox nu?</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
     <value>Roblox kræver brugen af Windows Media Foundation komponenter. Du ser ud til at mangle dem, sandsynligvis fordi du bruger en N-udgave af Windows. Installér dem først, og start derefter Roblox.</value>
@@ -279,22 +276,17 @@ Klik for mere information</value>
     <value>Forbindelsesfejl</value>
   </data>
   <data name="Dialog.Connectivity.UnableToConnect" xml:space="preserve">
-    <value>Corestrap kan ikke oprette forbindelse til {0}</value>
+    <value>Bloxstrap kan ikke oprette forbindelse til {0}</value>
     <comment>{0} is the name of a service (i.e. Roblox, GitHub)</comment>
   </data>
   <data name="Dialog.Exception.CopyLogContents" xml:space="preserve">
     <value>Kopiér logindhold</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>En undtagelse opstod</value>
-  </data>
-  <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>Dette problem kan allerede være under håndtering i [WIki]({0}).
-
-Venligst rapporter denne undtagelse gennem en [GitHub issue]({1}) sammen med log filen, hvis dette ikke er tilfældet.</value>
+    <value>En undtagelse opstod under kørsel af Bloxstrap</value>
   </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
-    <value>Corestrap Undtagelse</value>
+    <value>Bloxstrap Undtagelse</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>Tilpasset</value>
@@ -309,10 +301,10 @@ Venligst rapporter denne undtagelse gennem en [GitHub issue]({1}) sammen med log
     <value>Falsk Byfron (2023)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ClassicFluentDialog" xml:space="preserve">
-    <value>Corestrap (Klassisk)</value>
+    <value>Bloxstrap (Klassisk)</value>
   </data>
   <data name="Enums.BootstrapperStyle.FluentAeroDialog" xml:space="preserve">
-    <value>Corestrap (Glas)</value>
+    <value>Bloxstrap (Glas)</value>
   </data>
   <data name="Enums.BootstrapperStyle.LegacyDialog2008" xml:space="preserve">
     <value>Arv (2008 - 2011)</value>
@@ -347,6 +339,33 @@ Venligst rapporter denne undtagelse gennem en [GitHub issue]({1}) sammen med log
   <data name="Enums.EmojiType.Windows8" xml:space="preserve">
     <value>Windows 8</value>
   </data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve">
+    <value>2015 (V1)</value>
+  </data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V2" xml:space="preserve">
+    <value>2020 (V2)</value>
+  </data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V4" xml:space="preserve">
+    <value>2023 (V4)</value>
+  </data>
+  <data name="Enums.FlagPresets.LightingMode.Default" xml:space="preserve">
+    <value>Valgt af spil</value>
+  </data>
+  <data name="Enums.FlagPresets.LightingMode.Future" xml:space="preserve">
+    <value>Future (Fase 3)</value>
+  </data>
+  <data name="Enums.FlagPresets.LightingMode.ShadowMap" xml:space="preserve">
+    <value>Shadow Map (Fase 2)</value>
+  </data>
+  <data name="Enums.FlagPresets.LightingMode.Voxel" xml:space="preserve">
+    <value>Voxel (Fase 1)</value>
+  </data>
+  <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve">
+    <value>Direct3D 10</value>
+  </data>
+  <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve">
+    <value>Direct3D 11</value>
+  </data>
   <data name="Enums.ServerType.Private" xml:space="preserve">
     <value>Privat server</value>
   </data>
@@ -363,10 +382,10 @@ Venligst rapporter denne undtagelse gennem en [GitHub issue]({1}) sammen med log
     <value>Lyst</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
-    <value>Corestrap er blevet opgraderet til v{0}</value>
+    <value>Bloxstrap er blevet opgraderet til v{0}</value>
   </data>
   <data name="InstallChecker.VersionDifferentThanInstalled" xml:space="preserve">
-    <value>Den version af Corestrap, du har startet, er forskellig fra den version, du har installeret i øjeblikket.
+    <value>Den version af Bloxstrap, du har startet, er forskellig fra den version, du har installeret i øjeblikket.
 Vil du gerne opgradere din nuværende installerede version?</value>
   </data>
   <data name="Menu.About.Contributors" xml:space="preserve">
@@ -376,7 +395,7 @@ Vil du gerne opgradere din nuværende installerede version?</value>
     <value>Kode</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Dette er de mennesker, der har ydet bemærkelsesværdige bidrag til Corestrap og hjulpet med at gøre det til det, det er.</value>
+    <value>Dette er de mennesker, der har ydet bemærkelsesværdige bidrag til Bloxstrap og hjulpet med at gøre det til det, det er.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Funktion idéer</value>
@@ -387,17 +406,11 @@ Vil du gerne opgradere din nuværende installerede version?</value>
   <data name="Menu.About.Description" xml:space="preserve">
     <value>En alternativ bootstrapper til Roblox med en masse ekstra funktioner.</value>
   </data>
-  <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Discord server</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>GitHub arkiv</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>Hjælp og information</value>
-  </data>
-  <data name="Menu.About.Licenses" xml:space="preserve">
-    <value>Licenser</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
     <value>BSD 2-klausul licens</value>
@@ -422,7 +435,7 @@ Vil du gerne opgradere din nuværende installerede version?</value>
     <value>Bemærk, at ikke alle dine ændringer vil gælde med det samme, før du lukker alle åbne Roblox-instanser.</value>
   </data>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
-    <value>Corestrap kører allerede</value>
+    <value>Bloxstrap kører allerede</value>
   </data>
   <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
     <value>Du kan få det til at se anderledes ud, retro eller bare som Roblox.</value>
@@ -449,7 +462,7 @@ Vil du gerne opgradere din nuværende installerede version?</value>
     <value>Titel</value>
   </data>
   <data name="Menu.Appearance.Description" xml:space="preserve">
-    <value>Konfigurer, hvordan Corestrap skal se ud.</value>
+    <value>Konfigurer, hvordan Bloxstrap skal se ud.</value>
   </data>
   <data name="Menu.Appearance.Global.Theme.Title" xml:space="preserve">
     <value>Globalt tema</value>
@@ -473,10 +486,10 @@ Vil du gerne opgradere din nuværende installerede version?</value>
     <value>Udseende</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Description" xml:space="preserve">
-    <value>Corestrap vil automatisk tjekke og opdatere sig selv, når Roblox startes.</value>
+    <value>Bloxstrap vil automatisk tjekke og opdatere sig selv, når Roblox startes.</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
-    <value>Opdater automatisk Corestrap</value>
+    <value>Opdater automatisk Bloxstrap</value>
   </data>
   <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
     <value>Undgå, at lukninger af dit eksisterende spil ved et uheld starter et andet.</value>
@@ -485,7 +498,7 @@ Vil du gerne opgradere din nuværende installerede version?</value>
     <value>Bed om at bekræfte, når du starter en anden Roblox instans</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
-    <value>Indstil hvad Corestrap skal gøre, når du starter Roblox.</value>
+    <value>Indstil hvad Bloxstrap skal gøre, når du starter Roblox.</value>
   </data>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Description" xml:space="preserve">
     <value>Roblox vil blive installeret frisk ved næste start.</value>
@@ -558,12 +571,30 @@ Er du sikker på, at du vil fortsætte?</value>
   <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
     <value>Fast Flag redigering</value>
   </data>
+  <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
+    <value>Gå tilbage</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Warning.Continue" xml:space="preserve">
+    <value>Jeg ved, hvad jeg laver</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Warning.Header" xml:space="preserve">
+    <value>Ved du, hvad du gør?</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Warning.Text" xml:space="preserve">
+    <value>Fast flag er ekstremt kraftfulde, da de er beregnet til kun at blive brugt af Roblox ingeniører. Mens de kan være meget nyttige, manuelt at konfigurere dem kan forårsage alvorlige problemer med stabilitet og funktionalitet. Brug IKKE editoren, hvis du er usikker på, hvad du laver.
+
+Brug IKKE dette til at importere store "flag lister" lavet af andre mennesker, der lover at forbedre ydeevnen eller sådanne. De er omfattet af førnævnte spørgsmål og de vil give problemer for dig, da du ikke vil være fuldt ud klar over, hvad de ændrer sig. Hvis du skulle til at gøre det, GÅ TILBAGE.</value>
+  </data>
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Kontroller, hvordan specifikke Roblox engine parametre og funktioner er konfigureret.</value>
   </data>
   <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
     <value>Administrer dine egne Fast Flags. Brug med forsigtighed.</value>
     <comment>Title is Menu.FastFlagEditor.Title</comment>
+  </data>
+  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
+    <value>Læs mere om Fast Flags, hvad disse forudindstillinger gør, og hvordan du bruger dem.</value>
+    <comment>Title is Common.Help</comment>
   </data>
   <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
     <value>Direct3D [eksklusiv fullscreen]({0}) ved brug af Alt+Enter er aktiveret som standard.</value>
@@ -573,6 +604,9 @@ Er du sikker på, at du vil fortsætte?</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Bevar gengivelseskvalitet med visningsskalering</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
+    <value>Gengivelsestilstand</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>Engine Indstillinger</value>
@@ -584,23 +618,13 @@ Er du sikker på, at du vil fortsætte?</value>
     <value>Ikon filer</value>
   </data>
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
-    <value>Corestrap kan ikke blive installeret her. Vælg venlight en anden placering eller brug standard placeringen ved at klikke nulstil knappen.</value>
-  </data>
-  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>Mappen som du har valgt at installere Corestrap eksistere alleredde og er ikke tom. Det anbefales kraftigt, at Corestrap installeres i en selvstændig mappe.
-
-Ændring til følgende placering er foreslået: 
-{0}
-
-Vil du ændre den til foreslåede placering?
-Hvis du vælger 'Nej', vil denne advarsel blive ignoreret, og installationen fortsætter.</value>
-    <comment>{0} is a file path</comment>
+    <value>Bloxstrap kan ikke blive installeret her. Vælg venlight en anden placering eller brug standard placeringen ved at klikke nulstil knappen.</value>
   </data>
   <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
     <value>Du skal angive en installering placering</value>
   </data>
   <data name="Menu.InstallLocation.NoWritePerms" xml:space="preserve">
-    <value>Corestrap har ikke skriveadgang til den valgte installationsplacering. Vælg venligst en anden placering.</value>
+    <value>Bloxstrap har ikke skriveadgang til den valgte installationsplacering. Vælg venligst en anden placering.</value>
   </data>
   <data name="Menu.Integrations.ActivityTracking" xml:space="preserve">
     <value>Aktivitetssporing</value>
@@ -651,7 +675,7 @@ Hvis du vælger 'Nej', vil denne advarsel blive ignoreret, og installationen for
     <value>Afslut ikke til desktop app</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Description" xml:space="preserve">
-    <value>Giver mulighed for Corestrap at opdage hvad Roblox spil du spiller. Visse funktioner kan kræve dette.</value>
+    <value>Giver mulighed for Bloxstrap at opdage hvad Roblox spil du spiller. Visse funktioner kan kræve dette.</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Title" xml:space="preserve">
     <value>Aktiver aktivitetssporing</value>
@@ -684,6 +708,9 @@ Hvis du vælger 'Nej', vil denne advarsel blive ignoreret, og installationen for
   <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
     <value>Vælg skrifttype...</value>
   </data>
+  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
+    <value>Skrifttypestørrelse kan justeres i fanen Hurtig Flags.</value>
+  </data>
   <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
     <value>Filen du har valgt ser ikke ud til at være en gyldig skrifttypefil.</value>
   </data>
@@ -704,9 +731,6 @@ Hvis du vælger 'Nej', vil denne advarsel blive ignoreret, og installationen for
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Foretrukken emoji type</value>
-  </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Vælg mellem to klassiske Roblox-markørstile.</value>
   </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Mus markør</value>
@@ -739,7 +763,7 @@ Hvis du vælger 'Nej', vil denne advarsel blive ignoreret, og installationen for
     <value>Indstillinger gemt!</value>
   </data>
   <data name="Menu.Title" xml:space="preserve">
-    <value>Corestrap Indstillinger</value>
+    <value>Bloxstrap Indstillinger</value>
   </data>
   <data name="Dialog.LanguageSelector.Header" xml:space="preserve">
     <value>Vælg foretrukket sprog</value>
@@ -753,17 +777,32 @@ Hvis du vælger 'Nej', vil denne advarsel blive ignoreret, og installationen for
   <data name="Menu.Appearance.Language.Description" xml:space="preserve">
     <value>En genstart er nødvendig for at ændringerne træder i kraft.</value>
   </data>
+  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
+    <value>Tillad brug af ikke-understøttede Roblox sprog</value>
+  </data>
+  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
+    <value>Gælder kun for spil kørt fra Roblox hjemmeside.</value>
+  </data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
+    <value>2023 (V4 + Nyt Layout)</value>
+  </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Rendering og grafik</value>
   </data>
+  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
+    <value>Brugerinterface og Layout</value>
+  </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
-    <value>Tillad Corestrap at administrere Hurtig Flag</value>
+    <value>Tillad Bloxstrap at administrere Hurtig Flag</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Description" xml:space="preserve">
     <value>Deaktivering af dette vil forhindre alt konfigureret her i at blive anvendt på Roblox.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Antialiasing quality (MSAA)</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
+    <value>Stopper det fra at vise, når du flytter musen til toppen af skærmen.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Teksturens kvalitet</value>
@@ -781,7 +820,7 @@ Hvis du vælger 'Nej', vil denne advarsel blive ignoreret, og installationen for
     <value>Niveau 3 (højeste)</value>
   </data>
   <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Corestrap kunne ikke downloade Roblox</value>
+    <value>Bloxstrap kunne ikke downloade Roblox</value>
   </data>
   <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
     <value>Roblox kan ikke downloades på nuværende tidspunkt. Læs venligst følgende hjælpeside for mere information: {0}</value>
@@ -799,10 +838,10 @@ Hvis du vælger 'Nej', vil denne advarsel blive ignoreret, og installationen for
     <comment>Do not translate 'True' and 'False', those must stay in English</comment>
   </data>
   <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Posten for '{0}' er ikke gyldig, da værdien skal være et heltal</value>
+    <value>Indtastningen for '{0}' er ikke gyldig, da værdien skal være et tal.</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
-    <value>Der vil ikke blive skrevet en logfil for denne opstart, da Corestrap ikke kan skrive til mappen på '{0}'.</value>
+    <value>Der vil ikke blive skrevet en logfil for denne opstart, da Bloxstrap ikke kan skrive til mappen på '{0}'.</value>
   </data>
   <data name="Common.Default" xml:space="preserve">
     <value>Standard</value>
@@ -817,7 +856,7 @@ Hvis du vælger 'Nej', vil denne advarsel blive ignoreret, og installationen for
     <value>Indtastningen for '{0}' er ikke gyldig, da stedfilteret ikke er formateret korrekt.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
-    <value>Corestrap Installer</value>
+    <value>Bloxstrap Installer</value>
   </data>
   <data name="Installer.Welcome.Title" xml:space="preserve">
     <value>Velkommen</value>
@@ -836,18 +875,15 @@ Hvis du vælger 'Nej', vil denne advarsel blive ignoreret, og installationen for
     <value>Næste</value>
   </data>
   <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Tak fordi du har downloadet Corestrap.
+    <value>Tak fordi du har downloadet Bloxstrap.
 
-De eneste officielle websteder, hvor du kan downloade Corestrap fra, er {0} og {1}, så sørg for at verificere, at du har hentet det fra en officiel kilde.
+De eneste officielle websteder, hvor du kan downloade Bloxstrap fra, er {0} og {1}, så sørg for at verificere, at du har hentet det fra en officiel kilde.
 
-Denne installationsproces vil være hurtig og enkel, og du vil kunne konfigurere alle Corestrap's indstillinger efter installationen.</value>
+Denne installationsproces vil være hurtig og enkel, og du vil kunne konfigurere alle Bloxstrap's indstillinger efter installationen.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Klik 'Næste' for at fortsætte.</value>
-  </data>
   <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Du forsøger at installere version {0} af Corestrap, men den nyeste tilgængelige version er {1}. Vil du downloade den?</value>
+    <value>Du forsøger at installere version {0} af Bloxstrap, men den nyeste tilgængelige version er {1}. Vil du downloade den?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Vælg hvor der skal installeres</value>
@@ -868,16 +904,16 @@ Denne installationsproces vil være hurtig og enkel, og du vil kunne konfigurere
     <value>Start Menu ikon</value>
   </data>
   <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Corestrap er blevet installeret med succes.
+    <value>Bloxstrap er blevet installeret med succes.
 
-Roblox er endnu ikke blevet installeret, det vil ske, når du starter det første gang med Corestrap. Før du gør det, kan det dog være en god idé at konfigurere Corestrap's indstillinger først.
+Roblox er endnu ikke blevet installeret, det vil ske, når du starter det første gang med Bloxstrap. Før du gør det, kan det dog være en god idé at konfigurere Bloxstrap's indstillinger først.
 
-Undgå også at bruge "Roblox Player"-genvejen til at starte Roblox, da Corestrap ikke vil starte sammen med Roblox. Hvis du ikke ser Corestrap, når du starter fra websiden, så start blot Roblox med Corestrap én gang fra skrivebordet for at løse problemet.
+Undgå også at bruge "Roblox Player"-genvejen til at starte Roblox, da Bloxstrap ikke vil starte sammen med Roblox. Hvis du ikke ser Bloxstrap, når du starter fra websiden, så start blot Roblox med Bloxstrap én gang fra skrivebordet for at løse problemet.
 
 Hvad vil du gerne gøre?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
-    <value>Konfigurer Corestrap's indstillinger</value>
+    <value>Konfigurer Bloxstrap's indstillinger</value>
   </data>
   <data name="Installer.Completion.Settings.Description" xml:space="preserve">
     <value>Justér alle de funktioner, det har at tilbyde</value>
@@ -889,41 +925,43 @@ Hvad vil du gerne gøre?</value>
     <value>Vil sende dig videre til desktop-appen, når alt er færdigt.</value>
   </data>
   <data name="Uninstaller.Title" xml:space="preserve">
-    <value>Afinstallere Corestrap</value>
+    <value>Afinstallere Bloxstrap</value>
   </data>
   <data name="Uninstaller.Text" xml:space="preserve">
-    <value>Afinstallation vil fjerne Corestrap fra dit system og automatisk re-konfigurere din standard Roblox launcher, hvis den stadig er installeret.
+    <value>Afinstallering vil fjerne Bloxstrap fra dit system, og automatisk omkonfigurere standard Roblox launcher hvis det stadig er installeret.
 
-Afinstallations processen kan efterlade nogle ting, så det kan være du manuelt skal rydde op i de resterende filer, hvor Corestrap var installeret.
+Hvis du afinstallerer eller geninstallerer fordi du har problemer med Roblox, så læs [denne hjælpeside] ({0}) første.
 
-Corestrap var installeret ved "{1}".</value>
+Afinstallationsprocessen kan muligvis ikke rydde op i sig selv, så du kan have brug for manuelt rydde op resterende filer, hvor Bloxstrap blev installeret.
+
+Bloxstrap blev installeret ved "{1}".</value>
   </data>
   <data name="Uninstaller.KeepData.Label" xml:space="preserve">
     <value>Behold mine indstillinger og mods</value>
   </data>
   <data name="Uninstaller.KeepData.Description" xml:space="preserve">
-    <value>De vil blive bevaret, hvor Corestrap blev installeret, og vil automatisk blive gendannet på en geninstallation.</value>
+    <value>De vil blive bevaret, hvor Bloxstrap blev installeret, og vil automatisk blive gendannet på en geninstallation.</value>
   </data>
   <data name="Uninstaller.Uninstall" xml:space="preserve">
     <value>Afinstaller</value>
+  </data>
+  <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
+    <value>Start Roblox</value>
+  </data>
+  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
+    <value>Konfigurér indstillinger</value>
   </data>
   <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
     <value>Du har i øjeblikket ikke WebView2 runtime installeret. Nogle Roblox funktioner vil ikke fungere korrekt uden det, såsom desktop app. Vil du downloade det nu?</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
-    <value>Corestrap kunne ikke oprette genveje til Desktop og Start menuen. Prøv at oprette dem senere gennem indstillingerne.</value>
-  </data>
-  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>Tjek [Corestrap Wikien]({0}) først for at se om dette problem allerede er løst med en rettelse.
-
-Hvis ikke, så venligst rapporter denne undtagelse til vedligeholderne af denne fork. Rapporter det ikke til Corestrap's GitHub issues, da dette er et uofficielt build.</value>
-    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
+    <value>Bloxstrap kunne ikke oprette genveje til Desktop og Start menuen. Prøv at oprette dem senere gennem indstillingerne.</value>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
     <value>Disse er generelle genveje, der viser en multi-valgs startmenu. Genveje for specifikke funktioner kan oprettes senere i indstillingerne.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
-    <value>Konfigurer hvordan Corestrap let kan startes.</value>
+    <value>Konfigurer hvordan Bloxstrap let kan startes.</value>
   </data>
   <data name="Menu.Shortcuts.General.Title" xml:space="preserve">
     <value>Generelt</value>
@@ -952,9 +990,6 @@ Hvis ikke, så venligst rapporter denne undtagelse til vedligeholderne af denne 
   <data name="Dialog.AlreadyRunning.Uninstaller" xml:space="preserve">
     <value>Vent venligst på at afinstallationen er færdig.</value>
   </data>
-  <data name="About.Title" xml:space="preserve">
-    <value>Om Corestrap</value>
-  </data>
   <data name="About.Licenses.Title" xml:space="preserve">
     <value>Licenser</value>
     <comment>Referring to code licenses; see https://opensource.org/licenses for example</comment>
@@ -966,27 +1001,26 @@ Hvis ikke, så venligst rapporter denne undtagelse til vedligeholderne af denne 
     <value>Du har ugemte ændringer. Er du sikker på, at du vil lukke uden at gemme?</value>
   </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
-    <value>Den version af Corestrap, du har kørt, er ældre end den version, du i øjeblikket har installeret.
+    <value>Den version af Bloxstrap, du har kørt, er ældre end den version, du i øjeblikket har installeret.
 Problemer kan forekomme og dine indstillinger kan blive ændret. En geninstallation anbefales.
 Er du sikker på, at du vil fortsætte?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
-    <value>Roblox kunne ikke starte.
+    <value>Roblox kunne ikke startes.</value>
+  </data>
+  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
+    <value>Roblox har crashet.</value>
+  </data>
+  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
+    <value>For information om, hvorfor dette kan ske, og hvordan dette kan løses, læs venligst [denne hjælpeartikel]({0}).
 
-Dette kan være et Corestrap problem. For at finde ud af om det er, se [denne hjælpe side]({0}).</value>
+Tjek om Roblox virker med [den oprindelige launcher]({1}). Hvis det ikke gør det, så er dette ikke et Bloxstrap problem. Hvis det gør, så henvises til hjælpeartiklen.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Kunne ikke indlæse data på grund af en netværksfejl.</value>
   </data>
   <data name="Common.Loading" xml:space="preserve">
     <value>Indlæser, vent venligst...</value>
-  </data>
-  <data name="About.Supporters.Title" xml:space="preserve">
-    <value>Støttere</value>
-  </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Det er de mennesker, der har støttet Corestrap gennem Ko-fi. En massiv tak til alle her!
-Hver person her er rangeret efter deres samlede løfte.</value>
   </data>
   <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
     <value>Dine indstillinger kunne ikke indlæses. De er blevet nulstillet til standardindstillingen.</value>
@@ -1016,12 +1050,12 @@ Hver person her er rangeret efter deres samlede løfte.</value>
     <value>Ved denne opstart vil Roblox ikke blive tjekket for opdateringer, og ændringer til mods vil ikke blive anvendt.</value>
   </data>
   <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Da Roblox skal installeres eller opgraderes, kan Corestrap ikke fortsætte.</value>
+    <value>Da Roblox skal installeres eller opgraderes, kan Bloxstrap ikke fortsætte.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
-    <value>Corestrap er blevet installeret på denne placering før og er stadig til stede, men installationsprogrammet kan ikke overskrive den gamle eksekverbare. 
+    <value>Bloxstrap er blevet installeret på denne placering før og er stadig til stede, men installationsprogrammet kan ikke overskrive den gamle eksekverbare. 
 
-Slet venligst Corestrap.exe manuelt fra installationsplaceringen eller prøv at genstarte dit system, og prøv derefter at genstarte installationen bagefter.</value>
+Slet venligst Bloxstrap.exe manuelt fra installationsplaceringen eller prøv at genstarte dit system, og prøv derefter at genstarte installationen bagefter.</value>
   </data>
   <data name="Common.NotAvailable" xml:space="preserve">
     <value>Ikke tilgængelig</value>
@@ -1033,7 +1067,7 @@ Slet venligst Corestrap.exe manuelt fra installationsplaceringen eller prøv at 
     <value>Konfigurere applikationsparametre såsom DPI skalering adfærd og [fuldskærm optimeringer]({0}).</value>
   </data>
   <data name="Common.RobloxNotInstalled" xml:space="preserve">
-    <value>Roblox er endnu ikke installeret. Start Roblox ved hjælp af Corestrap mindst én gang før du forsøger at bruge denne indstilling.</value>
+    <value>Roblox er endnu ikke installeret. Start Roblox ved hjælp af Bloxstrap mindst én gang før du forsøger at bruge denne indstilling.</value>
   </data>
   <data name="Installer.ShouldCancel" xml:space="preserve">
     <value>Er du sikker på, at du vil annullere installationen?</value>
@@ -1051,25 +1085,10 @@ Slet venligst Corestrap.exe manuelt fra installationsplaceringen eller prøv at 
     <value>Udpak Roblox ikoner til mappe</value>
   </data>
   <data name="Menu.Shortcuts.ExtractIcons.Description" xml:space="preserve">
-    <value>Tillader dig at bruge Corestraps sortiment af Roblox-ikoner til dine genveje. [Se hvordan.]({0})</value>
+    <value>Tillader dig at bruge Bloxstraps sortiment af Roblox-ikoner til dine genveje. [Se hvordan.]({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
-    <value>Corestrap er ude af stand til at skrive til registreringsdatabasen i Windows. En antivirus vil sandsynligvis forstyrre og forårsage problemer. Tjek venligst for at sikre, at der ikke er noget, der vil begrænse Corestrap's operation.</value>
-  </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Månedligt</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Enkeltstående</value>
-  </data>
-  <data name="Menu.Bloxstrap.Description" xml:space="preserve">
-    <value>Konfigurer indstillinger relateret til Corestraps opførsel.</value>
-  </data>
-  <data name="Menu.Bloxstrap.Analytics.Title" xml:space="preserve">
-    <value>Aktiver afsendelse af analyser</value>
-  </data>
-  <data name="Menu.Bloxstrap.Analytics.Description" xml:space="preserve">
-    <value>Det er anonymt, og der er intet ondt, vi lover. For indsigt i, hvad vi indsamler og hvorfor, se vores [privatlivspolitik]({0}).</value>
+    <value>Bloxstrap er ude af stand til at skrive til registreringsdatabasen i Windows. En antivirus vil sandsynligvis forstyrre og forårsage problemer. Tjek venligst for at sikre, at der ikke er noget, der vil begrænse Bloxstrap's operation.</value>
   </data>
   <data name="Common.Analytics" xml:space="preserve">
     <value>Analyse</value>
@@ -1078,7 +1097,7 @@ Slet venligst Corestrap.exe manuelt fra installationsplaceringen eller prøv at 
     <value>Nulstil alt til standardindstillinger</value>
   </data>
   <data name="Dialog.Exception.Report" xml:space="preserve">
-    <value>Lav rapport</value>
+    <value>Rapporter undtagelse</value>
   </data>
   <data name="Menu.TestMode" xml:space="preserve">
     <value>Test-tilstand</value>
@@ -1092,7 +1111,7 @@ Når den er aktiveret, vil den automatisk starte Roblox efter lukning af Indstil
 Vil du aktivere testtilstand?</value>
   </data>
   <data name="About.Translators.Description" xml:space="preserve">
-    <value>Alle Corestraps oversættelser er crowdsourced via [Crowdin]({0}). Alle, der er nævnt her, er personer, der generøst har brugt deres tid og kræfter på at hjælpe med at lokalisere Corestrap. En kæmpe tak til alle her!</value>
+    <value>Alle Bloxstraps oversættelser er crowdsourced via [Crowdin]({0}). Alle, der er nævnt her, er personer, der generøst har brugt deres tid og kræfter på at hjælpe med at lokalisere Bloxstrap. En kæmpe tak til alle her!</value>
   </data>
   <data name="Common.Navigation.Install" xml:space="preserve">
     <value>Installér</value>
@@ -1102,6 +1121,9 @@ Vil du aktivere testtilstand?</value>
     <value>Ikoner</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
   </data>
+  <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
+    <value>Start Roblox Studio</value>
+  </data>
   <data name="Dialog.Exception.Version" xml:space="preserve">
     <value>Version {0}</value>
   </data>
@@ -1109,7 +1131,7 @@ Vil du aktivere testtilstand?</value>
     <value>Tilpasset</value>
   </data>
   <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Corestrap forsøgte at opgradere Roblox, men kan ikke fordi Roblox' filer stadig er i brug.
+    <value>Bloxstrap forsøgte at opgradere Roblox, men kan ikke fordi Roblox' filer stadig er i brug.
 
 Luk alle programmer, der kan bruge Roblox's filer, og relancering.</value>
     <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
@@ -1120,39 +1142,13 @@ Luk alle programmer, der kan bruge Roblox's filer, og relancering.</value>
   </data>
   <data name="Common.Export" xml:space="preserve">
     <value>Eksport</value>
-    <comment>Currently used under the "Corestrap" settings tab for the button to export diagnostic data</comment>
-  </data>
-  <data name="Menu.Bloxstrap.ExportData.Title" xml:space="preserve">
-    <value>Eksport diagnostiske data</value>
-  </data>
-  <data name="Menu.Bloxstrap.ExportData.Description" xml:space="preserve">
-    <value>Saml oplysninger, der kan uploades online for at fejlfinde et problem, du har.</value>
-  </data>
-  <data name="Menu.Bloxstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Corestrap konfiguration</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Bloxstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Alle Corestrap logs</value>
-    <comment>Label that appears next to a checkbox</comment>
+    <comment>Currently used under the "Bloxstrap" settings tab for the button to export diagnostic data</comment>
   </data>
   <data name="App.OSDeprecation.Win7_81" xml:space="preserve">
     <value>Roblox understøtter ikke længere Windows 7 eller 8.1. For at fortsætte med at spille Roblox, bedes du opgradere til Windows 10 eller nyere.</value>
   </data>
-  <data name="Bootstrapper.ExtractionFailed.Title" xml:space="preserve">
-    <value>Kunne ikke udpakke filer</value>
-  </data>
-  <data name="Bootstrapper.ExtractionFailed.Message" xml:space="preserve">
-    <value>Noget indhold kan mangle. Tving en Roblox geninstallation i indstillinger for at løse dette.</value>
-  </data>
-  <data name="Bootstrapper.ModificationsFailed.Title" xml:space="preserve">
-    <value>Kunne ikke anvende ændringer</value>
-  </data>
-  <data name="Bootstrapper.ModificationsFailed.Message" xml:space="preserve">
-    <value>Ikke alle ændringer vil være til stede i den nuværende lancering.</value>
-  </data>
-  <data name="Menu.About.Licenses.Apache" xml:space="preserve">
-    <value>Apache Licens 2,0</value>
+  <data name="Bootstrapper.Status.UpgradingBloxstrap" xml:space="preserve">
+    <value>Finder den nyeste Bloxstrap...</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Blank</value>
@@ -1275,12 +1271,6 @@ Luk alle programmer, der kan bruge Roblox's filer, og relancering.</value>
   <data name="CustomTheme.Editor.OpenThemeDirectory" xml:space="preserve">
     <value>Åben Temamappe</value>
   </data>
-  <data name="Common.CreateNew" xml:space="preserve">
-    <value>Opret ny</value>
-  </data>
-  <data name="Common.Import" xml:space="preserve">
-    <value>Importer</value>
-  </data>
   <data name="CustomTheme.Add.Title" xml:space="preserve">
     <value>Tilføj Tilpasset Tema</value>
   </data>
@@ -1316,28 +1306,16 @@ Luk alle programmer, der kan bruge Roblox's filer, og relancering.</value>
   </data>
   <data name="CustomTheme.Errors.SetupFailed" xml:space="preserve">
     <value>Kunne ikke opsætte tilpasset bootstrapper: {0}. Standardindstilles til {1}.</value>
-    <comment>{0} is the error reason, {1} is the theme name (e.g. Corestrap (Classic))</comment>
+    <comment>{0} is the error reason, {1} is the theme name (e.g. Bloxstrap (Classic))</comment>
   </data>
   <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
     <value>Intet tilpasset tema valgt.</value>
-  </data>
-  <data name="Common.Rename" xml:space="preserve">
-    <value>Omdøb</value>
-  </data>
-  <data name="Common.Edit" xml:space="preserve">
-    <value>Rediger</value>
   </data>
   <data name="Menu.Appearance.CustomThemes.DeleteFailed" xml:space="preserve">
     <value>Kunne ikke slette tilpasset tema {0}: {1}</value>
   </data>
   <data name="Menu.Appearance.CustomThemes.RenameFailed" xml:space="preserve">
     <value>Kunne ikke omdøbe tilpasset tema {0}: {1}</value>
-  </data>
-  <data name="Menu.Behaviour.BackgroundUpdates.Title" xml:space="preserve">
-    <value>Baggrundsopdateringer</value>
-  </data>
-  <data name="Menu.Behaviour.BackgroundUpdates.Description" xml:space="preserve">
-    <value>Opdater Roblox i baggrunden i stedet for at blokere start, når en opdatering er tilgængelig. Mindst 5GB ledig lagerplads kræves for denne funktion.</value>
   </data>
   <data name="CustomTheme.Templates.Blank.UIElements" xml:space="preserve">
     <value>Sæt UI elementer her</value>
@@ -1358,40 +1336,157 @@ Luk alle programmer, der kan bruge Roblox's filer, og relancering.</value>
   <data name="CustomTheme.Editor.Errors.PreviewFailed" xml:space="preserve">
     <value>Kunne ikke forhåndsvise tema: {0}</value>
   </data>
-  <data name="Bootstrapper.Status.ShuttingDown" xml:space="preserve">
-    <value>Lukker {product}</value>
+  <data name="Bootstrapper.ModificationsFailed.Title" xml:space="preserve">
+    <value>Kunne ikke anvende ændringer</value>
   </data>
-  <data name="LaunchMenu.RobloxCommunity" xml:space="preserve">
-    <value>Roblox Fællesskab</value>
+  <data name="Bootstrapper.ModificationsFailed.Message" xml:space="preserve">
+    <value>Ikke alle ændringer vil være til stede i den nuværende lancering.</value>
   </data>
-  <data name="Menu.FastFlagEditor.AllowlistInformation" xml:space="preserve">
-    <value>På grund af [Fast Flag tilladelsesliste opdateringen]({0}), har de fleste tilpassede Fast Flags ikke nogen effekt på Roblox playeren.</value>
+  <data name="Bootstrapper.ExtractionFailed.Title" xml:space="preserve">
+    <value>Kunne ikke udpakke filer</value>
   </data>
-  <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
-    <value>Start Roblox</value>
+  <data name="Bootstrapper.ExtractionFailed.Message" xml:space="preserve">
+    <value>Noget indhold kan mangle. Tving en Roblox geninstallation i indstillinger for at løse dette.</value>
   </data>
-  <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
-    <value>Start Roblox Studio</value>
+  <data name="Menu.Integrations.MultiInstanceLaunching.Title" xml:space="preserve">
+    <value>Tillad multi-instans opstart</value>
   </data>
-  <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve">
-    <value>2015 (V1)</value>
+  <data name="Menu.Integrations.MultiInstanceLaunching.Description" xml:space="preserve">
+    <value>Tillader at have mere end en Roblox spil klient instans åben samtidigt.</value>
   </data>
-  <data name="Enums.FlagPresets.InGameMenuVersion.V2" xml:space="preserve">
-    <value>2020 (V2)</value>
+  <data name="Common.Rename" xml:space="preserve">
+    <value>Omdøb</value>
   </data>
-  <data name="Enums.FlagPresets.InGameMenuVersion.V4" xml:space="preserve">
-    <value>2023 (V4)</value>
+  <data name="Common.CreateNew" xml:space="preserve">
+    <value>Opret ny</value>
   </data>
-  <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve">
-    <value>Direct3D 10</value>
+  <data name="Menu.Bloxstrap.Description" xml:space="preserve">
+    <value>Konfigurer indstillinger relateret til Bloxstraps opførsel.</value>
   </data>
-  <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve">
-    <value>Direct3D 11</value>
+  <data name="Menu.Behaviour.BackgroundUpdates.Title" xml:space="preserve">
+    <value>Baggrundsopdateringer</value>
   </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Gengivelsestilstand</value>
+  <data name="Menu.Behaviour.BackgroundUpdates.Description" xml:space="preserve">
+    <value>Opdater Roblox i baggrunden i stedet for at vente. Ikke anbefalet for langsomme netværk. Mindst 3GB af ledig lagerplads kræves for at denne funktion kan fungere.</value>
   </data>
-  <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
-    <value>2023 (V4 + Nyt Layout)</value>
+  <data name="Common.Import" xml:space="preserve">
+    <value>Importer</value>
+  </data>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>Rediger</value>
+  </data>
+  <data name="About.Title" xml:space="preserve">
+    <value>Om Bloxstrap</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="Enums.BootstrapperStyle.TwentyFiveDialog" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.FollowUser" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.Title" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.RandomizeServer.Title" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.RandomizeServer.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Menu.Integrations.MultiInstanceLaunching.Warning" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Enums.BootstrapperStyle.TerminalDialog" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Enums.DiscordRPCStatusDisplay.Name" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Enums.DiscordRPCStatusDisplay.Details" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
+    <value>Foretrukken escape menu version</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
+    <value>Sæt til 0 for standardindstillinger, hvis du vil bruge Roblox' oprindelige framerate oplåsning.</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
+    <value>Framerate grænse</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
+    <value>Slået til med [tastaturgenveje]({0}). Virker kun, hvis du er i [Bloxstrap gruppen]({1}).</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
+    <value>Aktiver evne til at skjule GUI'er</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
+    <value>Valgt en vil blive aktiveret i alle spil. [Pas på, kan forårsage belysningsproblemer!]({0})</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
+    <value>Foretrukne belysningsteknologi</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
+    <value>Deaktiver efterbehandlingseffekter</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
+    <value>Deaktivér fuldskærm titelbar</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
+    <value>Deaktivér spiller-skygger</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
+    <value>Skriftstørrelse</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
+    <value>Standardværdi er 1. Justér hvis du bruger en brugerdefineret skrifttype.</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
+    <value>Deaktivér terræn teksturer</value>
+  </data>
+  <data name="Menu.About.Licenses.Apache" xml:space="preserve">
+    <value>Apache Licens 2,0</value>
+  </data>
+  <data name="Menu.GBSEditor.Title" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Menu.GBSEditor.Transparency.Title" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Menu.GBSEditor.Transparency.Description" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Menu.GBSEditor.Graphics.Description" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Menu.Bloxstrap.Analytics.Title" xml:space="preserve">
+    <value>Aktiver afsendelse af analyser</value>
+  </data>
+  <data name="Menu.Bloxstrap.Analytics.Description" xml:space="preserve">
+    <value>Det er anonymt, og der er intet ondt, vi lover. For indsigt i, hvad vi indsamler og hvorfor, se vores [privatlivspolitik]({0}).</value>
+  </data>
+  <data name="Menu.Bloxstrap.ExportData.Title" xml:space="preserve">
+    <value>Eksport diagnostiske data</value>
+  </data>
+  <data name="Menu.Bloxstrap.ExportData.Description" xml:space="preserve">
+    <value>Saml oplysninger, der kan uploades online for at fejlfinde et problem, du har.</value>
+  </data>
+  <data name="Menu.Bloxstrap.ExportData.ExportConfig" xml:space="preserve">
+    <value>Bloxstrap konfiguration</value>
+    <comment>Label that appears next to a checkbox</comment>
+  </data>
+  <data name="Menu.Bloxstrap.ExportData.ExportLogs" xml:space="preserve">
+    <value>Alle Bloxstrap logs</value>
+    <comment>Label that appears next to a checkbox</comment>
+  </data>
+  <data name="Menu.Integrations.StatusDisplay.Title" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Menu.Integrations.StatusDisplay.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
 </root>

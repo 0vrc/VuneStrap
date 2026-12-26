@@ -1,14 +1,17 @@
-﻿using System.Web;
+﻿using System.DirectoryServices.ActiveDirectory;
+using System.Runtime.InteropServices;
+using System.Web;
 using System.Windows;
 using System.Windows.Input;
 using Bloxstrap.AppData;
-using Bloxstrap.Models.APIs;
+using Bloxstrap.Models.APIs.RoValra;
 using CommunityToolkit.Mvvm.Input;
 
 namespace Bloxstrap.Models.Entities
 {
     public class ActivityData
     {
+
         private long _universeId = 0;
 
         /// <summary>
@@ -31,11 +34,15 @@ namespace Bloxstrap.Models.Entities
 
         public string JobId { get; set; } = string.Empty;
 
+        public DateTime? StartTime { get; set; }
+
         /// <summary>
         /// This will be empty unless the server joined is a private server
         /// </summary>
         public string AccessCode { get; set; } = string.Empty;
-        
+
+        public string LinkCode { get; set; } = string.Empty;
+
         public long UserId { get; set; } = 0;
 
         public string MachineAddress { get; set; } = string.Empty;
@@ -82,11 +89,15 @@ namespace Bloxstrap.Models.Entities
 
         private SemaphoreSlim serverQuerySemaphore = new(1, 1);
 
-        public string GetInviteDeeplink(bool launchData = true)
+        public string GetInviteDeeplink(bool launchData = true, bool useRobloxUri = false)
         {
-            string deeplink = $"roblox://experiences/start?placeId={PlaceId}";
+            // if our data isnt loaded it uses dummy data
+            // we only wait for important data
 
-            if (ServerType == ServerType.Private)
+            // we need useRobloxUri for rejoin feature
+            string deeplink = $"{(useRobloxUri ? "roblox://experiences/start" : App.RemoteData.Prop.DeeplinkUrl)}?placeId={PlaceId}";
+
+            if (ServerType == ServerType.Private) // thats not going to work
                 deeplink += "&accessCode=" + AccessCode;
             else
                 deeplink += "&gameInstanceId=" + JobId;
@@ -114,15 +125,21 @@ namespace Bloxstrap.Models.Entities
 
             try
             {
-                var ipInfo = await Http.GetJson<IPInfoResponse>($"https://ipinfo.io/{MachineAddress}/json");
+                Uri RoValraGeolocationUrl = new($"https://apis.rovalra.com/v1/geolocation?ip={MachineAddress}");
+                var response = await Http.GetJson<RoValraGeolocation>(RoValraGeolocationUrl);
+                var geolocation = response.Location;
 
-                if (string.IsNullOrEmpty(ipInfo.City))
-                    throw new InvalidHTTPResponseException("Reported city was blank");
-
-                if (ipInfo.City == ipInfo.Region)
-                    location = $"{ipInfo.Region}, {ipInfo.Country}";
+                if (geolocation is null)
+                    location = Strings.Common_Unknown;
                 else
-                    location = $"{ipInfo.City}, {ipInfo.Region}, {ipInfo.Country}";
+                {
+                    if (geolocation.City == geolocation.Region && geolocation.City == geolocation.Country)
+                        location = geolocation.Country;
+                    else if (geolocation.City == geolocation.Region)
+                        location = $"{geolocation.Region}, {geolocation.Country}";
+                    else
+                        location = $"{geolocation.City}, {geolocation.Region}, {geolocation.Country}";
+                }
 
                 GlobalCache.ServerLocation[MachineAddress] = location;
                 serverQuerySemaphore.Release();
@@ -135,12 +152,12 @@ namespace Bloxstrap.Models.Entities
                 GlobalCache.ServerLocation[MachineAddress] = location;
                 serverQuerySemaphore.Release();
 
-                /*Frontend.ShowConnectivityDialog(
-                    string.Format(Strings.Dialog_Connectivity_UnableToConnect, "ipinfo.io"),
+                Frontend.ShowConnectivityDialog(
+                    string.Format(Strings.Dialog_Connectivity_UnableToConnect, "rovalra.com"),
                     Strings.ActivityWatcher_LocationQueryFailed,
                     MessageBoxImage.Warning,
                     ex
-                );*/
+                );
             }
 
             return location;
@@ -152,7 +169,7 @@ namespace Bloxstrap.Models.Entities
         {
             string playerPath = new RobloxPlayerData().ExecutablePath;
 
-            Process.Start(playerPath, GetInviteDeeplink(false));
+            Process.Start(playerPath, GetInviteDeeplink(false, true));
         }
     }
 }
