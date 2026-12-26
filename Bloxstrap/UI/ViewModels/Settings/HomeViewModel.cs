@@ -51,7 +51,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
         };
 
         private static string? ShaderName => ShaderEffects.Presets.FirstOrDefault(x => x.Value == App.Settings.Prop.Shaders) is { Value: not null } match
-            ? Strings.ResourceManager.GetStringSafe($"Menu.Home.Shaders.{match.Key}")
+            ? Strings.ResourceManager.GetStringSafe($"Menu.Shaders.Preset.{match.Key}")
             : null;
     }
 }

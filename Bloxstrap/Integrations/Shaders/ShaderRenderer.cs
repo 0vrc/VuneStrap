@@ -10,7 +10,7 @@ namespace Bloxstrap.Integrations.Shaders
 {
     /// <summary>
     /// Draws a picture with the effects from Shaders.hlsl, on the graphics card.
-    /// Everything has to be called on the thread that made it.
+    /// Use it on the thread that made it, or on threads of the thread pool, one after the other.
     /// </summary>
     internal sealed unsafe class ShaderRenderer : IDisposable
     {

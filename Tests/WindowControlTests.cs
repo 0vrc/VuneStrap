@@ -13,17 +13,19 @@ using SettingsWindow = Bloxstrap.UI.Elements.Settings.MainWindow;
 
 namespace VuneStrap.Tests
 {
-    /// <summary>Uses the title bar like a person would, with the real mouse, so it only runs on GitHub unless VUNE_SCREEN is set.</summary>
+    /// <summary>For tests that need the real screen. They run on GitHub, unless they need a graphics card too, and here when VUNE_SCREEN is set.</summary>
+    internal class ScreenFact : FactAttribute
+    {
+        public ScreenFact(bool needsGraphicsCard = false)
+        {
+            if ((needsGraphicsCard || Environment.GetEnvironmentVariable("GITHUB_ACTIONS") is null) && Environment.GetEnvironmentVariable("VUNE_SCREEN") is null)
+                Skip = "Uses the real screen for a few seconds. Set VUNE_SCREEN=1 to run it.";
+        }
+    }
+
+    /// <summary>Uses the title bar like a person would, with the real mouse.</summary>
     public class WindowControlTests
     {
-        private class ScreenFact : FactAttribute
-        {
-            public ScreenFact()
-            {
-                if (Environment.GetEnvironmentVariable("GITHUB_ACTIONS") is null && Environment.GetEnvironmentVariable("VUNE_SCREEN") is null)
-                    Skip = "Takes over the mouse for a few seconds. Set VUNE_SCREEN=1 to run it.";
-            }
-        }
 
         private const uint LeftDown = 0x02, LeftUp = 0x04;
 

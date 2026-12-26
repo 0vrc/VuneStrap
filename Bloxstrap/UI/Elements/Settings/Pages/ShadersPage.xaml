@@ -95,7 +95,7 @@
                 <StackPanel Orientation="Horizontal">
                     <StackPanel.Resources>
                         <Style BasedOn="{StaticResource DefaultToggleButtonStyle}" TargetType="RadioButton">
-                            <Setter Property="MinHeight" Value="30" />
+                            <Setter Property="MinHeight" Value="32" />
                             <EventSetter Event="Click" Handler="PresetButton_Click" />
                         </Style>
                     </StackPanel.Resources>

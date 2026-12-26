@@ -46,7 +46,8 @@ float4 Glow(Corner corner) : SV_Target
 float4 Effects(Corner corner) : SV_Target
 {
     float2 place = corner.Place;
-    float3 colour = Picture.Load(int3(corner.Position.xy, 0)).rgb;
+    float4 original = Picture.Load(int3(corner.Position.xy, 0));
+    float3 colour = original.rgb;
 
     [branch] if (Sharpness > 0)
     {
@@ -89,5 +90,6 @@ float4 Effects(Corner corner) : SV_Target
         colour += (frac(52.9829189 * frac(dot(corner.Position.xy, float2(0.06711056, 0.00583715)))) - 0.5) / 255; // a little noise hides the steps in dark areas
     }
 
-    return float4(saturate(colour), 1);
+    // only the pixels outside the round corners of a window are completely empty, and they have to stay invisible
+    return float4(saturate(colour), any(original));
 }

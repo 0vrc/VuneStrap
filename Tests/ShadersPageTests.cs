@@ -6,6 +6,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 using Bloxstrap;
 using Bloxstrap.Enums;
@@ -140,6 +141,28 @@ namespace VuneStrap.Tests
 
             property.RemoveValueChanged(brush, count);
             Assert.Equal(1, renders);
+        });
+
+        [Fact]
+        public void The_right_half_of_the_preview_shows_the_effects() => Run(Theme.Dark, 1000, window =>
+        {
+            var page = Open(window);
+
+            static byte[] Pixels(object picture)
+            {
+                var source = (BitmapSource)((ImageBrush)((Border)picture).Background).ImageSource;
+                var pixels = new byte[source.PixelWidth * source.PixelHeight * 4];
+                source.CopyPixels(pixels, source.PixelWidth * 4, 0);
+                return pixels;
+            }
+
+            byte[] before = Pixels(page.FindName("BeforePicture")), vivid = Pixels(page.FindName("AfterPicture"));
+            Assert.Equal(before.Length, vivid.Length);
+            Assert.InRange(before.Zip(vivid, (a, b) => Math.Abs(a - b)).Average(), 5, 60);
+
+            Click(page, ShaderPreset.Cozy);
+            Ui.Settle(300);
+            Assert.NotEqual(vivid, Pixels(page.FindName("AfterPicture")));
         });
 
         [Fact]

@@ -1,5 +1,8 @@
-﻿using Bloxstrap.AppData;
+﻿using Windows.Win32;
+
+using Bloxstrap.AppData;
 using Bloxstrap.Integrations;
+using Bloxstrap.Integrations.Shaders;
 
 namespace Bloxstrap
 {
@@ -135,6 +138,10 @@ namespace Bloxstrap
             ActivityWatcher?.Start();
             WindowManipulation?.Start();
 
+            // also while they are off, because they can be turned on during the game
+            if (ShaderOverlay.IsSupported)
+                ShaderOverlay.Start(FindActiveRoblox, () => _notifyIcon!.ShowAlert(Strings.ShaderOverlay_Failed_Title, Strings.ShaderOverlay_Failed_Description, 10, null));
+
             while (Utilities.GetProcessesSafe().Any(x => x.Id == _watcherData.ProcessId))
                 await Task.Delay(1000);
 
@@ -159,6 +166,16 @@ namespace Bloxstrap
 
             if (App.LaunchSettings.TestModeFlag.Active)
                 Process.Start(Paths.Process, "-settings -testmode");
+        }
+
+        /// <summary>Returns the game's window while it's the active window, and otherwise zero.</summary>
+        private unsafe IntPtr FindActiveRoblox()
+        {
+            var window = PInvoke.GetForegroundWindow();
+            uint processId;
+            PInvoke.GetWindowThreadProcessId(window, &processId);
+
+            return processId == _watcherData!.ProcessId ? window : default;
         }
 
         public void Dispose()

@@ -14,17 +14,17 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
     /// </summary>
     public partial class ShadersPage
     {
-        private const int Width860 = 860, Height360 = 360; // Scene.jpg is 1720x720
+        private const int PreviewWidth = 860, PreviewHeight = 360; // Scene.jpg is 1720x720
 
         private readonly ShadersViewModel _viewModel = new();
 
         private readonly BitmapSource _scene;
 
-        private readonly byte[] _pixels = new byte[Width860 * Height360 * 4];
+        private readonly byte[] _pixels = new byte[PreviewWidth * PreviewHeight * 4];
 
         private ShaderRenderer? _renderer;
 
-        private bool _renderQueued;
+        private bool _isRendering, _isOutdated;
 
         public ShadersPage()
         {
@@ -34,11 +34,11 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             var picture = new BitmapImage();
             picture.BeginInit();
             picture.UriSource = new Uri("pack://application:,,,/Resources/Scene.jpg");
-            picture.DecodePixelWidth = Width860;
+            picture.DecodePixelWidth = PreviewWidth;
             picture.EndInit();
 
             _scene = new FormatConvertedBitmap(picture, PixelFormats.Bgr32, null, 0);
-            _scene.CopyPixels(_pixels, Width860 * 4, 0);
+            _scene.CopyPixels(_pixels, PreviewWidth * 4, 0);
             _scene.Freeze();
 
             BeforePicture.Background = new ImageBrush(_scene) { Stretch = Stretch.UniformToFill };
@@ -47,65 +47,63 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             _viewModel.PropertyChanged += (_, _) =>
             {
                 CheckPreset();
-                QueueRender();
+                Render();
             };
 
             CheckPreset();
 
-            Loaded += (_, _) => StartPreview();
+            Loaded += (_, _) => Render();
+            Unloaded += (_, _) => ReleaseRenderer();
+        }
 
-            Unloaded += (_, _) =>
+        private async void Render()
+        {
+            _isOutdated = true;
+
+            if (_isRendering)
+                return;
+
+            _isRendering = true;
+
+            while (_isOutdated)
+            {
+                // a preset or a dragged slider can change several values before the next picture
+                await Dispatcher.Yield(DispatcherPriority.Background);
+                _isOutdated = false;
+                var effects = _viewModel.Effects with { };
+
+                try
+                {
+                    // not on this thread, because starting the graphics driver would hold up the window
+                    byte[] result = await Task.Run(() =>
+                    {
+                        lock (_pixels)
+                            return (_renderer ??= new ShaderRenderer()).Render(_pixels, PreviewWidth, PreviewHeight, effects);
+                    });
+
+                    var bitmap = BitmapSource.Create(PreviewWidth, PreviewHeight, 96, 96, PixelFormats.Bgr32, null, result, PreviewWidth * 4);
+                    bitmap.Freeze();
+                    ((ImageBrush)AfterPicture.Background).ImageSource = bitmap;
+                    ShowNotice(false);
+                }
+                catch (Exception ex)
+                {
+                    ReleaseRenderer();
+                    PreviewFailed(ex);
+                }
+            }
+
+            _isRendering = false;
+        }
+
+        private void ReleaseRenderer() => Task.Run(() =>
+        {
+            lock (_pixels)
             {
                 _renderer?.Dispose();
                 _renderer = null;
-            };
-        }
-
-        private void StartPreview()
-        {
-            try
-            {
-                _renderer ??= new ShaderRenderer();
-                ShowNotice(false);
-                QueueRender();
             }
-            catch (Exception ex)
-            {
-                PreviewFailed(ex);
-            }
-        }
-
-        // a dragged slider or a preset changes several values before the next frame
-        private void QueueRender()
-        {
-            if (_renderQueued)
-                return;
-
-            _renderQueued = true;
-            Dispatcher.InvokeAsync(Render, DispatcherPriority.Background);
-        }
-
-        private void Render()
-        {
-            _renderQueued = false;
-
-            if (_renderer is null)
-                return;
-
-            try
-            {
-                byte[] result = _renderer.Render(_pixels, Width860, Height360, _viewModel.Effects);
-                var bitmap = BitmapSource.Create(Width860, Height360, 96, 96, PixelFormats.Bgr32, null, result, Width860 * 4);
-                bitmap.Freeze();
-                ((ImageBrush)AfterPicture.Background).ImageSource = bitmap;
-            }
-            catch (Exception ex)
-            {
-                _renderer.Dispose();
-                _renderer = null;
-                PreviewFailed(ex);
-            }
-        }
+        });
 
         private void PreviewFailed(Exception ex)
         {

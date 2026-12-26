@@ -12,7 +12,7 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="FastFlagEditorPage"
       Loaded="Page_Loaded">
-    <Grid MaxWidth="860" Margin="32,0,32,16">
+    <Grid MaxWidth="860" Margin="32,20,32,16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -33,7 +33,7 @@
                     <StackPanel Orientation="Horizontal">
                         <StackPanel.Resources>
                             <Style BasedOn="{StaticResource DefaultToggleButtonStyle}" TargetType="RadioButton">
-                                <Setter Property="MinHeight" Value="30" />
+                                <Setter Property="MinHeight" Value="32" />
                                 <EventSetter Event="Click" Handler="SignatureButton_Click" />
                             </Style>
                         </StackPanel.Resources>
@@ -59,7 +59,7 @@
                     </Style>
                 </ui:Button.Style>
             </ui:Button>
-            <ToggleButton x:Name="TogglePresetsButton" Margin="0,0,8,8" MinHeight="30" Content="{x:Static resources:Strings.Menu_FastFlagEditor_ShowPresetFlags}" Click="ToggleButton_Click" />
+            <ToggleButton x:Name="TogglePresetsButton" Margin="0,0,8,8" MinHeight="32" Content="{x:Static resources:Strings.Menu_FastFlagEditor_ShowPresetFlags}" Click="ToggleButton_Click" />
             <ui:Button Margin="0,0,0,8" Icon="ArrowExportRtl24" Content="{x:Static resources:Strings.Menu_FastFlagEditor_ExportJson}" Click="ExportJSONButton_Click" />
         </WrapPanel>
 
