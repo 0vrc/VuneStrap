@@ -11,6 +11,10 @@ Open an issue before you start on something large, so nobody does the same work 
 5. Add a line to [CHANGELOG.md](CHANGELOG.md) if users will notice the change.
 6. Open a pull request that says what changed, why, and how you tested it.
 
+## Take over a change from Corestrap
+
+VuneStrap is a fork of [Corestrap](https://github.com/selvoxel/corestrap). Add it once with `git remote add upstream https://github.com/selvoxel/corestrap.git`. Then run `git fetch upstream` and `git cherry-pick -x <commit>`, and expect conflicts where VuneStrap or Fishstrap changed the same code.
+
 ## Rules
 
 - Never run `Tests/installer.ps1` on a PC that you use. It installs and uninstalls VuneStrap and edits the Roblox links in the registry. GitHub Actions runs it on a machine that is thrown away afterwards.
@@ -19,6 +23,7 @@ Open an issue before you start on something large, so nobody does the same work 
 - Every setting on a page is an `OptionControl` or a `ui:CardAction`, because the search only finds those.
 - Use the colours and text styles from `Bloxstrap/UI/Style`, not fixed values.
 - Keep copyright and licence notices. If you add a library or code from another project, name it in the pull request, add it to the Licenses page, and put its licence text in `THIRD-PARTY-NOTICES.txt`. That file is part of the exe.
+- Don't copy code or pictures from GPL projects, such as Voidstrap. VuneStrap has the MIT licence, so they can't go in.
 
 ## Bugs that also exist in Fishstrap
 

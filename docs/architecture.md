@@ -6,7 +6,7 @@ VuneStrap is one Windows program, `VuneStrap.exe`, written in C# with WPF on .NE
 
 Fishstrap is built on Bloxstrap and never renamed the source folder or the `Bloxstrap` namespace. VuneStrap keeps both. Renaming them would touch almost every file, hide VuneStrap's own changes in the history, and make it hard to bring over a fix from Fishstrap. Everything that a user, Windows or GitHub sees says VuneStrap: `App.ProjectName` supplies the name for folders, registry keys and mutexes.
 
-The first commit is Fishstrap 3.3.1 as published, so `git diff 10a9f8f` shows everything that VuneStrap changed.
+The repository is a GitHub fork of [Corestrap](https://github.com/selvoxel/corestrap), formerly Bloxstrap, so its history has Corestrap's commits and VuneStrap's. VuneStrap's code starts at commit `10a9f8f`, which is Fishstrap 3.3.1 as published. `git diff 10a9f8f` shows everything that VuneStrap changed. Corestrap's commits that are newer than what Fishstrap 3.3.1 took over are in the history, but their changes aren't in the files.
 
 ## From start to Roblox
 
@@ -26,7 +26,7 @@ The first commit is Fishstrap 3.3.1 as published, so `git diff 10a9f8f` shows ev
 | none | the launch menu |
 
 4. `Bootstrapper.Run` checks for a VuneStrap update (see [Updates](#updates)), asks Roblox which version is current, downloads and extracts missing packages, applies mods and fast flags, and starts Roblox. With **Roblox upgrades** off, `GetLatestVersionInfo` takes the installed version instead of asking.
-5. If a feature needs it, the bootstrapper starts a second VuneStrap with `-watcher`. `ActivityWatcher` reads Roblox's log file to learn which game is running. `DiscordRichPresence`, the tray menu and `WindowManipulation` use that information.
+5. If a feature needs it, the bootstrapper starts a second VuneStrap with `-watcher`. `ActivityWatcher` reads Roblox's log file to learn which game is running. `DiscordRichPresence`, the tray menu and `WindowManipulation` use that information. The watcher also runs the [shaders](#shaders).
 
 ### Fleasion
 
@@ -45,6 +45,14 @@ VuneStrap recognises a running Fleasion by its process name: a release has the v
 ### Fast flags
 
 Roblox reads only the flags on [its allowlist](https://devforum.roblox.com/t/allowlist-for-local-client-configuration-via-fast-flags/3966569) and can remove one at any time. `FastFlagManager.SignatureFlags` holds the **VuneStrap Signature FPS presets** of the Fast Flag Editor. It has a value for every flag in every preset, so choosing a preset leaves nothing of the one before. VuneStrap doesn't store which preset is active: the editor compares the flags. A new install starts with **Quality**.
+
+## Shaders
+
+With `UseShaders` on, the watcher starts `ShaderOverlay` and stops it when it ends. The overlay captures the Roblox window with Windows.Graphics.Capture, puts each picture through the pixel shader in `Resources/Shaders.hlsl` on Direct3D 11, and shows it in a click-through window on top of the game. F8 turns it on and off.
+
+VuneStrap uses capture and an overlay so that it doesn't have to inject code into Roblox, open Roblox's process for this or change its files. The price is some graphics performance and a delay of about one screen refresh. The overlay only runs while Roblox is the active window, so it never covers another program that you switched to. It can't be seen in exclusive fullscreen, and Windows 10 draws a yellow frame around the captured window. It needs Windows 10 version 1903.
+
+The code is in `Integrations/Shaders`. `ShaderRenderer` is the Direct3D part, which the preview on the **Shaders** page uses too. `ShaderOverlay` is the window, the capture and the loop. `Models/ShaderEffects.cs` holds the values and presets, and the `Shaders` setting stores the chosen values. The watcher is a separate process from the settings window, so a change reaches a running game about a second after **Save**.
 
 ## Updates
 
@@ -98,9 +106,13 @@ Before an import or a reset, `BackupCurrent` puts everything in VuneStrap's fold
 
 `App.xaml` merges the style files in a fixed order: WPF-UI's theme, WPF-UI's controls, VuneStrap's colours (`UI/Style/Dark.xaml` or `Light.xaml`), `Default.xaml`, and `Controls.xaml` last. `WpfUiWindow.ApplyTheme` swaps the colour file when the theme changes, so pages refer to colours with `DynamicResource`.
 
-Each colour file has one accent, `AccentColor`. `ApplyTheme` gives it to WPF-UI, which uses it for switches, main buttons, links, icons and focus rings, and writes on it in black or white. A test checks that text and the accent have enough contrast.
+Each colour file has one accent, `AccentColor`. `ApplyTheme` gives it to WPF-UI, which uses it for switches, main buttons, links and focus rings, and writes on it in black or white. Icons are neutral grey, and the accent also marks the selected page. A test checks that text and the accent have enough contrast.
 
-The icon is a V plaited from two straps. The strand in front is solid, and the strand behind it is open. `Scripts/make-icon.py` draws every size, with fewer details in small ones, and takes both colours from `Dark.xaml`. Run it again after you change `AccentColor` or `ContentBackground` there.
+The icon is a V plaited from two straps. The strand in front is solid, and the strand behind it is open. `Scripts/make-icon.py` draws every size, with fewer details in small ones. It takes the accent colour from `Dark.xaml`, and the dark colour is fixed in the script. Run it again after you change `AccentColor`.
+
+The settings window has a frame and a sheet. The title bar with the search box, the sidebar and the bottom bar lie on the window background. The page is a lighter sheet (`ContentBackgroundBrush`) on top of it, and the groups on the sheet are lighter again. **Save and Launch** is the main button.
+
+The window has a **Home** page with a large picture, a **Play** button and quick access cards. The picture, `Resources/Scene.jpg`, is VuneStrap's own, and the preview on the **Shaders** page uses it too. `Scripts/make-scene.py` draws it and needs Pillow and numpy.
 
 The building blocks of a settings page are in `UI/Elements/Controls`:
 
@@ -108,7 +120,7 @@ The building blocks of a settings page are in `UI/Elements/Controls`:
 - `OptionControl` is one setting in that list: a title, a description, an optional help link and the control itself.
 - `CardAction` and `CardExpander` become rows inside a `SettingsGroup`. `ContentControl` with the `RowContent` style holds anything else.
 
-The search box finds every `OptionControl` and `CardAction`.
+The search box in the title bar finds every `OptionControl` and `CardAction`.
 
 `UI/Elements/Settings/MainWindow` creates each page once and shares it between the sidebar and the search. `Motion` holds the two animation times, 120 ms and 180 ms. Both are zero when animations are turned off in Windows.
 

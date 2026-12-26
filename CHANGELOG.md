@@ -4,7 +4,14 @@
 
 ### New
 
+- **Shaders**, a new page with sharpness, vibrance, contrast, warmth, bloom and vignette for the game. It has four presets, **Crisp**, **Vivid**, **Cinematic** and **Cozy**, and a preview of before and after. Shaders are off until you turn them on, and F8 turns them off and on in the game. They need Windows 10 version 1903 or newer. They use graphics performance and show each picture a little later, and you can't see them in exclusive fullscreen.
+- A **Home** page with a large picture, a **Play** button and quick access cards.
 - **VuneStrap Signature FPS presets** in the **Fast Flag Editor**, for a higher frame rate. **Quality** keeps all detail and uses Vulkan and 2x anti-aliasing, like a new install. **Balanced** also shows grass and shapes that are far away in less detail. **Performance** also turns anti-aliasing off. The presets only use flags that Roblox still accepts, and your other flags stay as they are. How much they help depends on your PC and the game.
+
+### Changed
+
+- A new look for the settings window: the page is a lighter sheet, the search box is in the title bar, and **Save and Launch** is the main button. The launch menu is new too.
+- VuneStrap's repository is now a GitHub fork of [Corestrap](https://github.com/selvoxel/corestrap), formerly Bloxstrap. The releases up to 1.4.1 are in [the old repository](https://github.com/0vrc/vunestrap-backup/releases).
 
 ### Fixed
 

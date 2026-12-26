@@ -8,10 +8,10 @@ A Roblox bootstrapper for Windows 10 and 11.
 
 </div>
 
-VuneStrap installs Roblox, keeps it up to date and starts it. One settings window covers fast flags, mods, launch screens, Roblox's own settings, Discord status and server details.
+VuneStrap installs Roblox, keeps it up to date and starts it. One settings window covers fast flags, mods, launch screens, Roblox's own settings, shaders, Discord status and server details.
 
 > [!NOTE]
-> This project is an independent copy and modification of the open-source FISHSTRAP GitHub repository. It was created without using GitHub's official Fork feature. Original project authors and applicable license information are acknowledged in accordance with the original project's license.
+> VuneStrap is a fork of [Corestrap](https://github.com/selvoxel/corestrap), formerly Bloxstrap, and its code starts from Fishstrap 3.3.1. It is an independent project. [Credits and licences](#credits-and-licences) names the original authors and their licences.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Images/settings-dark.png">
@@ -22,16 +22,40 @@ VuneStrap installs Roblox, keeps it up to date and starts it. One settings windo
 
 VuneStrap starts from Fishstrap 3.3.1 and keeps its features. These parts changed:
 
-- **The settings window.** Every page is now a set of grouped lists next to a sidebar, in light and dark. Press Ctrl+F to find a setting and Ctrl+S to save.
+- **The settings window.** It has a new look in light and dark, with a sidebar and grouped settings. Press Ctrl+F to find a setting and Ctrl+S to save.
+- **Home.** The window has a Home page with a large picture, a **Play** button and quick access cards. The launch menu is new too.
+- **Shaders.** Effects such as sharpness, bloom and warmer colours for the game. See [Shaders](#shaders).
 - **Moving in.** VuneStrap reads your Fishstrap or Bloxstrap settings, mods, fonts, fast flags and custom themes, and tells you what it couldn't take over. It never writes to the other app's folder.
 - **Living side by side.** VuneStrap has its own folder, registry entries and updates. You can keep Fishstrap installed.
 - **Uninstalling.** VuneStrap leaves Roblox's shared data folder alone. It gives the Roblox links to the official Roblox app, Fishstrap or Bloxstrap, whichever of them it finds first.
 
 [CHANGELOG.md](CHANGELOG.md) has the full list.
 
+## Shaders
+
+Shaders change how the game looks: sharpness, vibrance, contrast, warmth, bloom and vignette. They are off until you turn them on. They need Windows 10 version 1903 or newer.
+
+1. Open VuneStrap's settings and select **Shaders**.
+2. Turn the shaders on.
+3. Choose **Crisp**, **Vivid**, **Cinematic** or **Cozy**, or set each effect yourself. The preview shows the picture before and after.
+4. Click **Save**, then start Roblox.
+
+In the game, press F8 to turn the effects off and on again, so you can compare. If you change a value while the game runs, it shows about a second after you click **Save**.
+
+VuneStrap doesn't inject anything into Roblox and doesn't change its files. It takes the picture of the Roblox window, adds the effects and shows the result in a window on top of the game. That has limits:
+
+- The effects use graphics performance.
+- You see each picture a little later, by about one screen refresh.
+- On Windows 10, Windows draws a yellow frame around the Roblox window.
+- You can't see the effects in exclusive fullscreen.
+- The effects only run while Roblox is the active window.
+- A screenshot or recording of only the Roblox window doesn't show the effects.
+
+Roblox hasn't confirmed that it allows an overlay like this, so you use it at your own risk.
+
 ## Install
 
-1. Download `VuneStrap.exe` from [this repository's releases](https://github.com/0vrc/VuneStrap/releases).
+1. Download `VuneStrap.exe` from [this repository's releases](https://github.com/0vrc/VuneStrap/releases). Versions up to 1.4.1 are in [the releases of the old repository](https://github.com/0vrc/vunestrap-backup/releases).
 2. Open it. The file isn't signed, so Windows may show a SmartScreen warning. To continue, click **More info**, then **Run anyway**.
 3. If Windows says that .NET is missing, install the [.NET 6 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/6.0) and open the file again. VuneStrap needs this version, as Fishstrap does, although Microsoft stopped updating it in November 2024.
 4. Follow the wizard. If it finds Fishstrap or Bloxstrap, it offers to import your settings.
@@ -81,6 +105,8 @@ VuneStrap exists because of other people's work:
 - [Bloxstrap](https://github.com/selvoxel/corestrap), now called Corestrap, by pizzaboxer and contributors, MIT licence, in [LICENSE.Bloxstrap](LICENSE.Bloxstrap). VuneStrap's help links lead to the wikis of Bloxstrap and Fishstrap.
 - [WPF-UI](https://github.com/lepoco/wpfui) by Leszek Pomianowski and contributors, in the version that Fishstrap maintains, MIT licence, in [wpfui/LICENSE](wpfui/LICENSE).
 - [RoValra](https://www.rovalra.com) by Valra, whose service tells VuneStrap where a game server is.
+
+The new look was inspired by [Voidstrap](https://github.com/KloBraticc/Voidstrap). VuneStrap contains no code or pictures from it.
 
 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) has the licence texts of the libraries, fonts and icons in the exe. The app shows all of them under **About**, then **Licenses**. VuneStrap's own changes are available under the same MIT licence as Fishstrap.
 

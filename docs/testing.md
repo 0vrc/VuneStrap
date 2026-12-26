@@ -28,6 +28,9 @@ Two more variables change what you see:
 | `RenderTests` | every settings page in light and dark, without binding errors |
 | `AppearanceTests`, `DeploymentTests`, `FastFlagTests`, `GlobalSettingsTests` | states of the settings pages that need some input first, such as errors, warnings and selected items, and what each of the **VuneStrap Signature FPS presets** sets |
 | `WindowTests`, `WindowStateTests` | every other window: dialogs, About, the install wizard, the theme editor, tray windows and launch screens |
+| `HomeTests` | the **Home** page |
+| `ShadersPageTests` | the **Shaders** page |
+| `ShaderTests` | what the real shader does to small pictures, also on a machine without a graphics card |
 | `ShellTests` | search, keyboard use, popups and saving in the settings window |
 | `WindowControlTests` | dragging, resizing, double-clicking and the three title bar buttons, with real mouse input |
 | `ImporterTests` | converting settings, copying files, backups, and leaving the source untouched |
@@ -74,4 +77,5 @@ These things need a Roblox account, Discord or a real PC, so no test covers them
 6. Start Roblox Studio, if you use it.
 7. Click **Download** under **Integrations > Fleasion**, save, start Roblox and check that a replacement shows up in the game.
 8. Open a Fleasion that you downloaded without VuneStrap. Check that **Integrations** shows or offers it.
-9. After you publish the release, check both ways to update from the previous version. The first is **Update now** and **Restart now** under **Deployment**, which 1.2.0 and later have. The second is to start Roblox while **Automatically update VuneStrap** is on.
+9. Turn on the shaders, save and start a game. Check that the effects show, that F8 turns them off and on, and that they go away when you switch to another window.
+10. After you publish the release, check both ways to update from the previous version. The first is **Update now** and **Restart now** under **Deployment**, which 1.2.0 and later have. The second is to start Roblox while **Automatically update VuneStrap** is on.
