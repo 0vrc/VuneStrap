@@ -8,6 +8,8 @@ using Windows.Win32.Graphics.Dxgi;
 using Windows.Win32.System.WinRT.Direct3D11;
 using Windows.Win32.System.WinRT.Graphics.Capture;
 
+#pragma warning disable CA1416 // ShaderOverlay.IsSupported covers the version of Windows
+
 namespace Bloxstrap.Integrations.Shaders
 {
     /// <summary>

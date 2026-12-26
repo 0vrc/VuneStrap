@@ -12,6 +12,8 @@ using Windows.Win32.UI.HiDpi;
 using Windows.Win32.UI.Input.KeyboardAndMouse;
 using Windows.Win32.UI.WindowsAndMessaging;
 
+#pragma warning disable CA1416 // ShaderOverlay.IsSupported covers the version of Windows
+
 namespace Bloxstrap.Integrations.Shaders
 {
     /// <summary>
