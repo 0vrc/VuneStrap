@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.5.1
+
+What VuneStrap changes compared to Fishstrap is listed under [1.1.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#110) and [1.0.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#100) in the changelog.
+
+### Changed
+
+- The launch menu, the window that opens when you start VuneStrap, is small and simple now. The picture is gone, and **Launch Roblox** is the one big button.
+
+### Fixed
+
+- The Czech text for **About** still named Bloxstrap.
+
 ## 1.5.0
 
 What VuneStrap changes compared to Fishstrap is listed under [1.1.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#110) and [1.0.0](https://github.com/0vrc/VuneStrap/blob/main/CHANGELOG.md#100) in the changelog.
