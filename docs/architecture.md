@@ -112,8 +112,6 @@ The icon is a V plaited from two straps. The strand in front is solid, and the s
 
 The settings window has a frame and a sheet. The title bar with the search box, the sidebar and the bottom bar lie on the window background. The page is a lighter sheet (`ContentBackgroundBrush`) on top of it, and the groups on the sheet are lighter again. **Save and Launch** is the main button.
 
-The picture in the launch menu, `Resources/Scene.jpg`, is VuneStrap's own. `Scripts/make-scene.py` draws it and needs Pillow and numpy.
-
 The building blocks of a settings page are in `UI/Elements/Controls`:
 
 - `SettingsGroup` is a titled, rounded list.
