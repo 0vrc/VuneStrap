@@ -173,7 +173,7 @@ namespace VuneStrap.Tests
         }
 
         /// <summary>Shows a window where nobody sees it.</summary>
-        public static void Show(Window window)
+        public static void Show(Window window, int milliseconds = 350)
         {
             window.WindowStartupLocation = WindowStartupLocation.Manual;
             window.ShowActivated = false;
@@ -181,7 +181,7 @@ namespace VuneStrap.Tests
             window.Left = -20000;
             window.Top = 0;
             window.Show();
-            Settle();
+            Settle(milliseconds);
         }
 
         public static IEnumerable<T> Descendants<T>(DependencyObject parent) where T : DependencyObject
